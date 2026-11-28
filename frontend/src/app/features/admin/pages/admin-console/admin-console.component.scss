@@ -1,154 +1,118 @@
+@use '../../styles/admin-ui' as admin;
+
 // ── Variables ─────────────────────────────────────────────────────────────
-$bg-page:       #0f1117;
-$bg-card:       #111827;
-$bg-card-hover: #1a2235;
-$border:        rgba(255, 255, 255, 0.06);
-$indigo:        #6366f1;
-$indigo-hover:  #4f46e5;
-$text-primary:  #f1f5f9;
-$text-secondary:#94a3b8;
-$text-muted:    #64748b;
-$green:         #22c55e;
-$red:           #ef4444;
-$amber:         #f59e0b;
-$blue:          #3b82f6;
-$purple:        #a855f7;
-$teal:          #14b8a6;
-$slate:         #64748b;
-
-// ── Animations ────────────────────────────────────────────────────────────
-@keyframes shimmer {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+$bg-page: var(--bg-main);
+$bg-card: var(--surface-card);
+$bg-card-hover: var(--surface-hover);
+$border: var(--border-color);
+$indigo: var(--color-primary);
+$indigo-hover: var(--color-primary-dark);
+$text-primary: var(--text-primary);
+$text-secondary: var(--text-secondary);
+$text-muted: var(--text-muted);
+$green: var(--color-success-text);
+$red: var(--color-danger-text);
+$amber: var(--color-warning-text);
+$blue: var(--color-info-text);
+$purple: var(--color-primary-text);
+$teal: var(--color-success-text);
+$slate: var(--text-muted);
 
 // ── Shell ─────────────────────────────────────────────────────────────────
 .oc-shell {
-  max-width: 1200px;
-  padding: 24px 28px 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  color: $text-primary;
-  font-family: inherit;
-  position: relative;
+  @include admin.page-shell;
+  overflow-x: clip;
+  gap: 18px;
 }
 
 // ── Header ────────────────────────────────────────────────────────────────
 .oc-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  @include admin.canvas-header;
 
   &__left {
+    @include admin.header-copy;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 6px;
   }
 
   &__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: #818cf8;
+    @include admin.eyebrow;
   }
 
   &__title {
     margin: 0;
-    font-size: 1.75rem;
+    font-size: clamp(22px, 2.4vw, 28px);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #f1f5f9 0%, #818cf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
   }
 
   &__right {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    @include admin.header-actions;
     flex-shrink: 0;
   }
 }
 
 .oc-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #818cf8;
-  box-shadow: 0 0 6px rgba(129, 140, 248, 0.6);
-  flex-shrink: 0;
+  @include admin.eyebrow-dot;
 }
 
 .oc-org-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   color: $text-secondary;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-secondary);
   border: 1px solid $border;
   border-radius: 999px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   width: fit-content;
 }
 
-// ── Loading bar ───────────────────────────────────────────────────────────
+// ── Loading bar (overlaid inside header, 0px layout shift) ───────────────
 .oc-loading-bar {
-  height: 3px;
-  background: rgba(99, 102, 241, 0.15);
-  border-radius: 999px;
-  overflow: hidden;
-  position: relative;
+  @include admin.progress-track;
 
   &__shimmer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent 0%, $indigo 50%, transparent 100%);
-    animation: shimmer 1.4s infinite;
+    background: var(--color-primary);
   }
+}
+
+.oc-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 // ── Alerts ────────────────────────────────────────────────────────────────
 .oc-alert {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  animation: fadeIn 0.2s ease;
+  @include admin.alert-banner(info);
 
-  span { flex: 1; }
+  span {
+    flex: 1;
+  }
 
   &--error {
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.25);
-    color: #fca5a5;
+    @include admin.alert-banner(danger);
 
-    svg { color: $red; flex-shrink: 0; }
+    svg {
+      color: $red;
+      flex-shrink: 0;
+    }
   }
 
   &--success {
-    background: rgba(34, 197, 94, 0.1);
-    border: 1px solid rgba(34, 197, 94, 0.25);
-    color: #86efac;
+    @include admin.alert-banner(success);
 
-    svg { color: $green; flex-shrink: 0; }
+    svg {
+      color: $green;
+      flex-shrink: 0;
+    }
   }
 
   &__dismiss {
@@ -156,63 +120,65 @@ $slate:         #64748b;
     border: none;
     cursor: pointer;
     color: inherit;
-    opacity: 0.6;
-    padding: 2px;
+    opacity: 0.7;
+    padding: 4px;
     display: flex;
     align-items: center;
-    border-radius: 4px;
-    transition: opacity 0.15s;
+    border-radius: 6px;
     flex-shrink: 0;
 
-    &:hover { opacity: 1; }
+    &:hover {
+      opacity: 1;
+    }
   }
 }
 
 // ── Tab navigation ────────────────────────────────────────────────────────
 .oc-tabs {
-  display: flex;
-  gap: 0;
-  border-bottom: 1px solid $border;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar { display: none; }
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 8px;
 }
 
 .oc-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 16px;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: $text-muted;
-  font-size: 0.84rem;
+  @include admin.btn-base;
+  justify-content: center;
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: var(--surface-card);
+  color: $text-secondary;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
   white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-  margin-bottom: -1px;
 
-  svg { flex-shrink: 0; }
+  svg {
+    flex-shrink: 0;
+  }
 
   &:hover {
-    color: $text-secondary;
+    color: $text-primary;
+    background: var(--surface-secondary);
+    border-color: var(--border-strong);
   }
 
   &--active {
-    color: $indigo;
-    border-bottom-color: $indigo;
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary-border);
+    color: var(--color-primary-text);
   }
+}
+
+.oc-tab-error {
+  @include admin.alert-banner(danger);
 }
 
 // ── Tab panel ─────────────────────────────────────────────────────────────
 .oc-tab-panel {
-  animation: fadeIn 0.2s ease;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 18px;
 }
 
 // ── Section header ────────────────────────────────────────────────────────
@@ -220,30 +186,31 @@ $slate:         #64748b;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 12px;
+  flex-wrap: wrap;
 
   &__title {
     margin: 0;
-    font-size: 1rem;
+    font-size: 16px;
     font-weight: 700;
     color: $text-primary;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
   }
 }
 
 .oc-section {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 12px;
 
   &__title {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 11.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: $text-muted;
   }
 }
@@ -253,155 +220,94 @@ $slate:         #64748b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-primary-text);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 2px 8px;
-  min-width: 22px;
+  padding: 2px 9px;
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
 }
 
 // ── Empty state ───────────────────────────────────────────────────────────
 .oc-empty {
+  @include admin.empty-state;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  padding: 3rem 1rem;
-  color: $text-muted;
-  text-align: center;
+  gap: 10px;
+  padding: 36px 20px;
 
-  svg { opacity: 0.4; }
-  p { margin: 0; font-size: 0.9rem; }
+  svg {
+    opacity: 0.45;
+  }
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  &--compact {
+    padding: 16px;
+  }
 }
 
 // ── Buttons ───────────────────────────────────────────────────────────────
 .oc-btn-primary-sm {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: $indigo;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.15s;
-
-  &:hover {
-    background: $indigo-hover;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-  }
+  @include admin.btn-primary;
+  @include admin.btn-sm;
 }
 
 .oc-btn-ghost-sm {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: transparent;
-  color: $text-secondary;
-  border: 1px solid $border;
-  border-radius: 8px;
-  padding: 7px 13px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.12);
-    color: $text-primary;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    transform: none;
-  }
+  @include admin.btn-ghost;
+  @include admin.btn-sm;
 }
 
 .oc-btn-danger-sm {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(239, 68, 68, 0.1);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  border-radius: 8px;
-  padding: 7px 13px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.15s;
-
-  &:hover {
-    background: rgba(239, 68, 68, 0.18);
-    border-color: rgba(239, 68, 68, 0.4);
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    transform: none;
-  }
+  @include admin.btn-danger;
+  @include admin.btn-sm;
 }
 
-// ── Pill buttons (quick actions) ──────────────────────────────────────────
+// ── Pill buttons ──────────────────────────────────────────────────────────
 .oc-quick-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .oc-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(99, 102, 241, 0.08);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  border: 1px solid var(--color-primary-border);
   border-radius: 999px;
   padding: 6px 14px;
-  font-size: 0.8rem;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.15s;
 
   &:hover {
-    background: rgba(99, 102, 241, 0.15);
-    border-color: rgba(99, 102, 241, 0.4);
-    transform: translateY(-1px);
+    background: var(--surface-secondary);
   }
 }
 
 // ── Org info card ─────────────────────────────────────────────────────────
 .oc-org-card {
+  @include admin.card-surface(20px);
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  background: $bg-card;
-  border: 1px solid $border;
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
+  gap: 14px;
 
   &__icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(99, 102, 241, 0.12);
-    color: #818cf8;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -411,32 +317,32 @@ $slate:         #64748b;
   &__body {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 5px;
     flex: 1;
     min-width: 0;
   }
 
   &__name {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 18px;
     font-weight: 700;
     color: $text-primary;
   }
 
   &__slug {
-    font-size: 0.78rem;
+    font-size: 12px;
     font-weight: 600;
-    color: $indigo;
+    color: var(--color-primary-text);
     font-family: monospace;
-    background: rgba(99, 102, 241, 0.08);
+    background: var(--color-primary-soft);
     border-radius: 4px;
-    padding: 1px 6px;
+    padding: 2px 7px;
     width: fit-content;
   }
 
   &__desc {
-    margin: 0.25rem 0 0;
-    font-size: 0.875rem;
+    margin: 4px 0 0;
+    font-size: 13.5px;
     color: $text-secondary;
     line-height: 1.5;
   }
@@ -444,18 +350,16 @@ $slate:         #64748b;
   &__date {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 0.75rem;
+    gap: 5px;
+    font-size: 12px;
     color: $text-muted;
-    margin-top: 0.25rem;
+    margin-top: 2px;
   }
 }
 
 // ── Stats grid ────────────────────────────────────────────────────────────
 .oc-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.875rem;
+  @include admin.metric-grid(175px);
 }
 
 // ── Stat card ─────────────────────────────────────────────────────────────
@@ -463,17 +367,16 @@ $slate:         #64748b;
   position: relative;
   background: $bg-card;
   border: 1px solid $border;
-  border-radius: 12px;
-  padding: 1rem 1rem 1rem 1.25rem;
+  border-radius: 8px;
+  padding: 16px 16px 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 6px;
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: border-color 140ms ease;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    border-color: var(--border-strong);
   }
 
   &__accent {
@@ -482,120 +385,173 @@ $slate:         #64748b;
     top: 0;
     bottom: 0;
     width: 3px;
-    border-radius: 3px 0 0 3px;
   }
 
   &__icon {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 0.25rem;
+    margin-bottom: 4px;
   }
 
   &__value {
-    font-size: 2rem;
+    font-size: 26px;
     font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
 
   &__label {
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: $text-muted;
   }
 
-  // Color variants
   &--indigo {
-    .oc-stat-card__accent { background: $indigo; }
-    .oc-stat-card__icon   { background: rgba(99, 102, 241, 0.12); color: #818cf8; }
-    .oc-stat-card__value  { color: #818cf8; }
+    .oc-stat-card__accent {
+      background: $indigo;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-primary-soft);
+      color: var(--color-primary-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-primary-text);
+    }
   }
 
   &--blue {
-    .oc-stat-card__accent { background: $blue; }
-    .oc-stat-card__icon   { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
-    .oc-stat-card__value  { color: #60a5fa; }
+    .oc-stat-card__accent {
+      background: $blue;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-info-soft);
+      color: var(--color-primary-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-primary-text);
+    }
   }
 
   &--green {
-    .oc-stat-card__accent { background: $green; }
-    .oc-stat-card__icon   { background: rgba(34, 197, 94, 0.1); color: #4ade80; }
-    .oc-stat-card__value  { color: #4ade80; }
+    .oc-stat-card__accent {
+      background: $green;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-success-soft);
+      color: var(--color-success-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-success-text);
+    }
   }
 
   &--red {
-    .oc-stat-card__accent { background: $red; }
-    .oc-stat-card__icon   { background: rgba(239, 68, 68, 0.1); color: #f87171; }
-    .oc-stat-card__value  { color: #f87171; }
+    .oc-stat-card__accent {
+      background: $red;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-danger-soft);
+      color: var(--color-danger-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-danger-text);
+    }
   }
 
   &--amber {
-    .oc-stat-card__accent { background: $amber; }
-    .oc-stat-card__icon   { background: rgba(245, 158, 11, 0.1); color: #fbbf24; }
-    .oc-stat-card__value  { color: #fbbf24; }
+    .oc-stat-card__accent {
+      background: $amber;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-warning-soft);
+      color: var(--color-warning-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-warning-text);
+    }
   }
 
   &--purple {
-    .oc-stat-card__accent { background: $purple; }
-    .oc-stat-card__icon   { background: rgba(168, 85, 247, 0.1); color: #c084fc; }
-    .oc-stat-card__value  { color: #c084fc; }
+    .oc-stat-card__accent {
+      background: $purple;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-primary-soft);
+      color: var(--color-primary-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-primary-text);
+    }
   }
 
   &--teal {
-    .oc-stat-card__accent { background: $teal; }
-    .oc-stat-card__icon   { background: rgba(20, 184, 166, 0.1); color: #2dd4bf; }
-    .oc-stat-card__value  { color: #2dd4bf; }
+    .oc-stat-card__accent {
+      background: $teal;
+    }
+    .oc-stat-card__icon {
+      background: var(--color-success-soft);
+      color: var(--color-success-text);
+    }
+    .oc-stat-card__value {
+      color: var(--color-success-text);
+    }
   }
 
   &--slate {
-    .oc-stat-card__accent { background: $slate; }
-    .oc-stat-card__icon   { background: rgba(100, 116, 139, 0.12); color: #94a3b8; }
-    .oc-stat-card__value  { color: #94a3b8; }
+    .oc-stat-card__accent {
+      background: $slate;
+    }
+    .oc-stat-card__icon {
+      background: var(--surface-secondary);
+      color: var(--text-muted);
+    }
+    .oc-stat-card__value {
+      color: var(--text-muted);
+    }
   }
 }
 
-// ── Analytics grid ────────────────────────────────────────────────────────
+// ── Analytics & summary grids ─────────────────────────────────────────────
 .oc-analytics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.875rem;
+  @include admin.metric-grid(200px);
 }
 
-// ── Team summary grid ─────────────────────────────────────────────────────
 .oc-team-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.75rem;
+  @include admin.card-grid(240px);
 }
 
 .oc-team-summary-card {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 12px;
   background: $bg-card;
   border: 1px solid $border;
-  border-radius: 10px;
-  padding: 0.875rem 1rem;
-  transition: background 0.15s;
+  border-radius: 8px;
+  padding: 14px 16px;
+  transition: border-color 140ms ease;
 
-  &:hover { background: $bg-card-hover; }
+  &:hover {
+    border-color: var(--color-primary-border);
+  }
 
   &__avatar {
     width: 36px;
     height: 36px;
-    border-radius: 9px;
-    background: rgba(99, 102, 241, 0.12);
-    color: #818cf8;
+    border-radius: 6px;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary-text);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.9rem;
+    font-size: 14px;
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -608,7 +564,7 @@ $slate:         #64748b;
   }
 
   &__name {
-    font-size: 0.875rem;
+    font-size: 14px;
     font-weight: 600;
     color: $text-primary;
     white-space: nowrap;
@@ -617,33 +573,119 @@ $slate:         #64748b;
   }
 
   &__meta {
-    font-size: 0.72rem;
+    font-size: 12px;
     color: $text-muted;
+  }
+}
+
+// ── Membership Summary (flat hairline strip) ───────────────────────────────
+.oc-membership-card {
+  @include admin.card-surface(18px 20px);
+  display: grid;
+  gap: 12px;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 12px;
+  }
+}
+
+.oc-membership-strip {
+  @include admin.flat-metric-strip(4);
+}
+
+.oc-membership-item {
+  @include admin.flat-metric-item;
+
+  &__val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// ── Action Grid ───────────────────────────────────────────────────────────
+.oc-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.oc-action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  background: var(--surface-card);
+  color: $text-primary;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &:hover {
+    border-color: var(--color-primary-border);
+    background: var(--surface-secondary);
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+  }
+
+  &__sub {
+    font-size: 12.5px;
+    color: $text-secondary;
+    line-height: 1.45;
+    display: block;
+  }
+
+  &__arrow {
+    font-size: 15px;
+    color: var(--text-muted);
+    flex-shrink: 0;
   }
 }
 
 // ── Accordion (Teams) ─────────────────────────────────────────────────────
 .oc-accordion {
-  background: $bg-card;
-  border: 1px solid $border;
-  border-radius: 12px;
+  @include admin.card-surface(0);
   overflow: hidden;
-  transition: border-color 0.15s;
 
-  &:hover { border-color: rgba(255, 255, 255, 0.1); }
+  &:hover {
+    border-color: var(--border-strong);
+  }
 
   &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
+    gap: 14px;
+    padding: 16px 18px;
     cursor: pointer;
-    -webkit-user-select: none;
     user-select: none;
-    transition: background 0.15s;
+    transition: background 140ms ease;
 
-    &:hover { background: rgba(255, 255, 255, 0.02); }
+    &:hover {
+      background: var(--surface-secondary);
+    }
 
     &--open {
       border-bottom: 1px solid $border;
@@ -657,7 +699,7 @@ $slate:         #64748b;
   &__info {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 12px;
     flex: 1;
     min-width: 0;
   }
@@ -665,13 +707,14 @@ $slate:         #64748b;
   &__avatar {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
-    background: rgba(99, 102, 241, 0.12);
-    color: #818cf8;
+    border-radius: 6px;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary-text);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.9rem;
+    font-size: 14px;
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -684,7 +727,7 @@ $slate:         #64748b;
   }
 
   &__name {
-    font-size: 0.9rem;
+    font-size: 14.5px;
     font-weight: 600;
     color: $text-primary;
     white-space: nowrap;
@@ -693,7 +736,7 @@ $slate:         #64748b;
   }
 
   &__sub {
-    font-size: 0.75rem;
+    font-size: 12px;
     color: $text-muted;
     white-space: nowrap;
     overflow: hidden;
@@ -703,96 +746,94 @@ $slate:         #64748b;
   &__right {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 10px;
     flex-shrink: 0;
   }
 
   &__date {
-    font-size: 0.75rem;
+    font-size: 12px;
     color: $text-muted;
   }
 
   &__chevron {
     color: $text-muted;
-    transition: transform 0.2s;
+    transition: transform 180ms ease;
     flex-shrink: 0;
   }
 
   &__body {
-    padding: 1rem 1.25rem;
-    animation: fadeIn 0.15s ease;
+    padding: 16px 18px;
   }
 }
 
-// ── Avatar ────────────────────────────────────────────────────────────────
+// ── Avatar, Member Cell, Badges ───────────────────────────────────────────
 .oc-avatar {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
+  border-radius: 6px;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 13.5px;
   font-weight: 700;
   flex-shrink: 0;
 
   &--sm {
     width: 28px;
     height: 28px;
-    font-size: 0.72rem;
+    font-size: 11.5px;
   }
 
   &--xs {
     width: 24px;
     height: 24px;
-    font-size: 0.65rem;
+    font-size: 10.5px;
   }
 
   &--system {
-    background: rgba(100, 116, 139, 0.15);
+    background: var(--surface-secondary);
+    border-color: var(--border-color);
     color: $text-muted;
   }
 }
 
-// ── Member cell ───────────────────────────────────────────────────────────
 .oc-member-cell {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
-// ── Role badge ────────────────────────────────────────────────────────────
 .oc-role-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(100, 116, 139, 0.15);
+  background: var(--surface-secondary);
   color: $text-secondary;
 
   &--admin {
-    background: rgba(99, 102, 241, 0.12);
-    color: #818cf8;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
   }
 
   &--recruiter {
-    background: rgba(59, 130, 246, 0.12);
-    color: #60a5fa;
+    background: var(--color-info-soft);
+    color: var(--color-primary-text);
   }
 }
 
-// ── Status dot ────────────────────────────────────────────────────────────
 .oc-status-dot {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.78rem;
+  font-size: 12.5px;
   font-weight: 600;
 
   &::before {
@@ -804,59 +845,116 @@ $slate:         #64748b;
   }
 
   &--active {
-    color: #4ade80;
-    &::before { background: #4ade80; box-shadow: 0 0 5px rgba(74, 222, 128, 0.5); }
+    color: var(--color-success-text);
+    &::before {
+      background: var(--color-success-text);
+    }
   }
 
   &--inactive {
     color: $text-muted;
-    &::before { background: $text-muted; }
+    &::before {
+      background: $text-muted;
+    }
   }
 }
 
-// ── Generic badge ─────────────────────────────────────────────────────────
 .oc-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(100, 116, 139, 0.12);
+  background: var(--surface-secondary);
   color: $text-secondary;
 
-  &--green  { background: rgba(34, 197, 94, 0.1);   color: #4ade80; }
-  &--red    { background: rgba(239, 68, 68, 0.1);   color: #f87171; }
-  &--amber  { background: rgba(245, 158, 11, 0.1);  color: #fbbf24; }
-  &--blue   { background: rgba(59, 130, 246, 0.1);  color: #60a5fa; }
-  &--purple { background: rgba(168, 85, 247, 0.1);  color: #c084fc; }
-  &--slate  { background: rgba(100, 116, 139, 0.12); color: $text-secondary; }
+  &--green {
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+  }
+  &--red {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+  }
+  &--amber {
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+  }
+  &--blue {
+    background: var(--color-info-soft);
+    color: var(--color-primary-text);
+  }
+  &--purple {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+  }
+  &--teal {
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+  }
+  &--slate {
+    background: var(--surface-secondary);
+    color: $text-secondary;
+  }
 }
 
-// ── Recruiter card ────────────────────────────────────────────────────────
-.oc-recruiter-card {
-  background: $bg-card;
-  border: 1px solid $border;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color 0.15s;
+.oc-inline-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
-  &:hover { border-color: rgba(255, 255, 255, 0.1); }
+.oc-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.oc-inline-note {
+  margin: 0;
+  color: $text-secondary;
+  font-size: 13px;
+}
+
+// ── Recruiter cards & Toolbar ─────────────────────────────────────────────
+.oc-toolbar {
+  @include admin.card-surface(16px 18px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+
+  &__actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+}
+
+.oc-recruiter-card {
+  @include admin.card-surface(0);
+  overflow: hidden;
+  transition: border-color 140ms ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
 
   &__view {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
+    gap: 14px;
+    padding: 16px 18px;
     flex-wrap: wrap;
   }
 
   &__left {
     display: flex;
     align-items: center;
-    gap: 0.875rem;
+    gap: 14px;
     flex: 1;
     min-width: 0;
   }
@@ -864,19 +962,29 @@ $slate:         #64748b;
   &__info {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
+    flex: 1;
   }
 
   &__name {
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 14.5px;
+    font-weight: 700;
     color: $text-primary;
   }
 
   &__email {
-    font-size: 0.78rem;
+    font-size: 12.5px;
     color: $text-muted;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 4px 14px;
+    font-size: 12.5px;
+    color: $text-secondary;
   }
 
   &__badges {
@@ -889,61 +997,63 @@ $slate:         #64748b;
   &__actions {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 6px;
     flex-wrap: wrap;
     flex-shrink: 0;
   }
 
   &__edit {
-    padding: 1.25rem;
+    padding: 18px;
     border-top: 1px solid $border;
-    animation: fadeIn 0.15s ease;
   }
 
   &__edit-title {
-    margin: 0 0 1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: $text-secondary;
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
   }
 }
 
-// ── Edit grid ─────────────────────────────────────────────────────────────
 .oc-edit-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .oc-edit-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
-// ── Invite card ───────────────────────────────────────────────────────────
+// ── Invite card & Forms ───────────────────────────────────────────────────
 .oc-invite-card {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(17, 24, 39, 0.95) 100%);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
+  @include admin.card-surface(20px);
+  border-color: var(--color-primary-border);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 16px;
+
+  &--compact {
+    margin-bottom: 14px;
+  }
 
   &__header {
     display: flex;
     align-items: flex-start;
-    gap: 0.875rem;
+    gap: 12px;
   }
 
   &__icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    background: rgba(99, 102, 241, 0.15);
-    color: #818cf8;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -951,22 +1061,22 @@ $slate:         #64748b;
   }
 
   &__title {
-    margin: 0 0 0.2rem;
-    font-size: 0.95rem;
+    margin: 0 0 2px;
+    font-size: 15.5px;
     font-weight: 700;
     color: $text-primary;
   }
 
   &__sub {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 13px;
     color: $text-secondary;
   }
 
   &__form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
   }
 
   &__footer {
@@ -975,54 +1085,38 @@ $slate:         #64748b;
   }
 }
 
-// ── Form elements ─────────────────────────────────────────────────────────
 .oc-form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-}
+  gap: 6px;
+  min-width: 0;
 
-.oc-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: $text-secondary;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.oc-input {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.875rem;
-  color: $text-primary;
-  outline: none;
-  transition: border-color 0.15s, background 0.15s;
-  width: 100%;
-  box-sizing: border-box;
-  appearance: none;
-
-  &::placeholder { color: $text-muted; }
-
-  &:focus {
-    border-color: rgba(99, 102, 241, 0.5);
-    background: rgba(255, 255, 255, 0.06);
+  &--full {
+    grid-column: 1 / -1;
   }
 }
 
+.oc-label {
+  @include admin.field-label;
+}
+
+.oc-input {
+  @include admin.field-control;
+  appearance: none;
+}
+
 select.oc-input {
-  background-color: #141b2d;
+  background-color: var(--surface-input);
   color: $text-primary;
-}
 
-select.oc-input option {
-  background-color: #141b2d;
-  color: $text-primary;
-}
+  option {
+    background-color: var(--surface-input);
+    color: $text-primary;
+  }
 
-select.oc-input option:disabled {
-  color: $text-muted;
+  option:disabled {
+    color: $text-muted;
+  }
 }
 
 .oc-textarea {
@@ -1034,73 +1128,79 @@ select.oc-input option:disabled {
 
 // ── Table ─────────────────────────────────────────────────────────────────
 .oc-table-wrap {
-  overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid $border;
+  @include admin.table-wrap;
 }
 
 .oc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
+  font-size: 13.5px;
 
   thead tr {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-secondary);
     border-bottom: 1px solid $border;
   }
 
   th {
-    padding: 10px 14px;
+    padding: 11px 14px;
     text-align: left;
-    font-size: 0.7rem;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: $text-muted;
     white-space: nowrap;
   }
 
   td {
-    padding: 10px 14px;
+    padding: 11px 14px;
     color: $text-secondary;
     border-bottom: 1px solid $border;
     vertical-align: middle;
   }
 
   tbody tr {
-    transition: background 0.12s;
+    transition: background 120ms ease;
 
-    &:last-child td { border-bottom: none; }
-    &:hover { background: rgba(255, 255, 255, 0.02); }
+    &:last-child td {
+      border-bottom: none;
+    }
+    &:hover {
+      background: var(--surface-secondary);
+    }
   }
 }
 
-.oc-text-muted { color: $text-muted; }
-.oc-text-danger { color: #f87171; }
+.oc-text-muted {
+  color: $text-muted;
+}
+.oc-text-danger {
+  color: var(--color-danger-text);
+}
 
 .oc-expired-tag {
   display: inline-flex;
-  font-size: 0.65rem;
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
   border-radius: 4px;
-  padding: 1px 5px;
-  margin-left: 4px;
+  padding: 2px 6px;
+  margin-left: 6px;
 }
 
 .oc-action-group {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .oc-action-text {
-  font-size: 0.78rem;
-  max-width: 200px;
+  font-size: 12.5px;
+  max-width: 220px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1108,7 +1208,7 @@ select.oc-input option:disabled {
 
 .oc-route-cell {
   font-family: monospace;
-  font-size: 0.78rem;
+  font-size: 12.5px;
   color: $text-muted;
   max-width: 220px;
   white-space: nowrap;
@@ -1116,106 +1216,156 @@ select.oc-input option:disabled {
   text-overflow: ellipsis;
 }
 
-// ── Method badge ──────────────────────────────────────────────────────────
 .oc-method-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 10.5px;
   font-weight: 800;
   font-family: monospace;
   letter-spacing: 0.04em;
   padding: 2px 7px;
-  border-radius: 5px;
+  border-radius: 4px;
   min-width: 48px;
   text-align: center;
 
-  &--get    { background: rgba(34, 197, 94, 0.12);  color: #4ade80; }
-  &--post   { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
-  &--patch  { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
-  &--put    { background: rgba(168, 85, 247, 0.12); color: #c084fc; }
-  &--delete { background: rgba(239, 68, 68, 0.12);  color: #f87171; }
+  &--get {
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+  }
+  &--post {
+    background: var(--color-info-soft);
+    color: var(--color-primary-text);
+  }
+  &--patch {
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+  }
+  &--put {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+  }
+  &--delete {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+  }
 }
 
-// ── Status badge ──────────────────────────────────────────────────────────
 .oc-status-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 11.5px;
   font-weight: 700;
   font-family: monospace;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: 4px;
   min-width: 38px;
   text-align: center;
 
-  &--success  { background: rgba(34, 197, 94, 0.12);  color: #4ade80; }
-  &--redirect { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
-  &--error    { background: rgba(239, 68, 68, 0.12);  color: #f87171; }
+  &--success {
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+  }
+  &--redirect {
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+  }
+  &--error {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+  }
 }
 
-// ── Actor cell ────────────────────────────────────────────────────────────
 .oc-actor-cell {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .oc-actor-info {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .oc-actor-name {
-  font-size: 0.82rem;
+  font-size: 13px;
   font-weight: 600;
   color: $text-primary;
 }
 
 .oc-actor-role {
-  font-size: 0.68rem;
+  font-size: 11px;
   color: $text-muted;
   text-transform: capitalize;
 }
 
 .oc-perf-value {
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 700;
-  color: #818cf8;
+  color: var(--color-primary-text);
 }
 
-// ── Pagination ────────────────────────────────────────────────────────────
 .oc-pagination {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 0.5rem 0;
+  gap: 14px;
+  padding: 8px 0;
 
   &__info {
-    font-size: 0.82rem;
+    font-size: 13px;
     color: $text-muted;
     font-weight: 500;
+  }
+}
+
+.oc-redirect-card {
+  @include admin.card-surface(20px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  border-color: var(--color-primary-border);
+
+  &__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+  }
+
+  &__content {
+    h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 0;
+      color: $text-secondary;
+      line-height: 1.5;
+      font-size: 13.5px;
+    }
   }
 }
 
 // ── Preferences layout ────────────────────────────────────────────────────
 .oc-prefs-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
   align-items: start;
 }
 
-.oc-prefs-edit {
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 40%),
-    $bg-card;
-  border: 1px solid $border;
-  border-radius: 16px;
-  padding: 0;
+.oc-prefs-edit,
+.oc-prefs-readonly {
+  @include admin.card-surface(0);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1223,43 +1373,53 @@ select.oc-input option:disabled {
   &__head {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 1.25rem 1.5rem;
+    gap: 10px;
+    padding: 16px 20px;
     border-bottom: 1px solid $border;
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-secondary);
 
-    svg { color: #818cf8; flex-shrink: 0; }
+    svg {
+      color: var(--color-primary-text);
+      flex-shrink: 0;
+    }
   }
 
   &__title {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 15px;
     font-weight: 700;
     color: $text-primary;
   }
 }
 
-.oc-prefs-form-group {
-  padding: 0 1.5rem;
+.oc-prefs-readonly__head svg {
+  color: var(--color-success-text);
+}
 
-  &:first-of-type { padding-top: 1.25rem; }
-  &:last-of-type { padding-bottom: 1.25rem; }
+.oc-prefs-form-group {
+  padding: 0 20px;
+
+  &:first-of-type {
+    padding-top: 16px;
+  }
+  &:last-of-type {
+    padding-bottom: 16px;
+  }
 }
 
 .oc-prefs-hint {
-  margin: 0 0 0.5rem;
-  font-size: 0.76rem;
+  margin: 0 0 8px;
+  font-size: 12.5px;
   color: $text-muted;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .oc-prefs-divider {
   height: 1px;
   background: $border;
-  margin: 0 1.5rem;
+  margin: 0 20px;
 }
 
-// ── Toggle switches ────────────────────────────────────────────────────────
 .oc-toggle-grid {
   display: flex;
   flex-direction: column;
@@ -1270,14 +1430,16 @@ select.oc-input option:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.12s;
-  margin: 0 -1rem;
+  transition: background 120ms ease;
+  margin: 0 -14px;
 
-  &:hover { background: rgba(255, 255, 255, 0.03); }
+  &:hover {
+    background: var(--surface-secondary);
+  }
 }
 
 .oc-toggle-info {
@@ -1285,7 +1447,7 @@ select.oc-input option:disabled {
 
   &__title {
     display: block;
-    font-size: 0.86rem;
+    font-size: 13.5px;
     font-weight: 600;
     color: $text-primary;
     line-height: 1.3;
@@ -1293,7 +1455,7 @@ select.oc-input option:disabled {
 
   &__sub {
     display: block;
-    font-size: 0.74rem;
+    font-size: 12px;
     color: $text-muted;
     margin-top: 2px;
   }
@@ -1316,11 +1478,13 @@ select.oc-input option:disabled {
   &__slider {
     position: absolute;
     inset: 0;
-    background: rgba(100, 116, 139, 0.35);
+    background: var(--border-strong);
     border-radius: 999px;
-    border: 1px solid rgba(100, 116, 139, 0.3);
+    border: 1px solid var(--border-strong);
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
 
     &::before {
       content: '';
@@ -1330,121 +1494,109 @@ select.oc-input option:disabled {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #f1f5f9;
-      transition: transform 0.2s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      background: #ffffff;
+      transition: transform 160ms ease;
     }
   }
 
   input:checked + &__slider {
-    background: rgba(99, 102, 241, 0.55);
-    border-color: rgba(99, 102, 241, 0.6);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 
     &::before {
       transform: translateX(20px);
-      background: #fff;
     }
   }
 
   input:focus-visible + &__slider {
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
-  }
-}
-
-// ── Readonly org details cards ─────────────────────────────────────────────
-.oc-prefs-readonly {
-  background:
-    radial-gradient(circle at top right, rgba(20, 184, 166, 0.06), transparent 40%),
-    $bg-card;
-  border: 1px solid $border;
-  border-radius: 16px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-
-  &__head {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid $border;
-    background: rgba(255, 255, 255, 0.015);
-
-    svg { color: #2dd4bf; flex-shrink: 0; }
-  }
-
-  &__title {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: $text-primary;
+    box-shadow: var(--focus-ring);
   }
 }
 
 .oc-readonly-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  padding: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px;
+  padding: 16px;
+
+  &--compact {
+    margin-top: 12px;
+    padding: 0;
+  }
 }
 
 .oc-readonly-card {
-  padding: 1rem 1.25rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(255, 255, 255, 0.015);
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-secondary);
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  transition: border-color 0.15s;
+  gap: 4px;
 
-  &:hover { border-color: rgba(255, 255, 255, 0.08); }
-
-  &--span { grid-column: 1 / -1; }
+  &--span {
+    grid-column: 1 / -1;
+  }
 
   &__label {
-    font-size: 0.68rem;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: $text-muted;
   }
 
   &__value {
-    font-size: 0.9rem;
     font-weight: 600;
     color: $text-primary;
     word-break: break-all;
     font-family: monospace;
-    font-size: 0.8rem;
+    font-size: 13px;
   }
 
   &__hint {
-    font-size: 0.7rem;
+    font-size: 11.5px;
     color: $text-muted;
   }
+}
+
+.oc-diagnostics {
+  margin-top: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-secondary);
+  padding: 12px 16px;
+}
+
+.oc-diagnostics__summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .oc-detail-row {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-bottom: 0.875rem;
+  padding-bottom: 12px;
   border-bottom: 1px solid $border;
 
-  &:last-child { border-bottom: none; padding-bottom: 0; }
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
 
   &__label {
-    font-size: 0.7rem;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: $text-muted;
   }
 
   &__value {
-    font-size: 0.84rem;
+    font-size: 13.5px;
     color: $text-secondary;
     word-break: break-all;
   }
@@ -1452,312 +1604,33 @@ select.oc-input option:disabled {
 
 .oc-code {
   font-family: monospace;
-  font-size: 0.8rem;
-  background: rgba(255, 255, 255, 0.04);
+  font-size: 12.5px;
+  background: var(--surface-secondary);
   border-radius: 4px;
   padding: 2px 6px;
-  color: #818cf8;
+  color: var(--color-primary-text);
 }
 
-// ── Confirm dialog ────────────────────────────────────────────────────────
+// ── Overlay, Drawer & Confirm Dialog ──────────────────────────────────────
 .oc-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 1rem;
-  animation: fadeIn 0.15s ease;
-}
-
-.oc-dialog {
-  background: #1a2235;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 2rem;
-  max-width: 420px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-
-  &__icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    background: rgba(245, 158, 11, 0.12);
-    color: #fbbf24;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  &__title {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: $text-primary;
-  }
-
-  &__message {
-    margin: 0;
-    font-size: 0.875rem;
-    color: $text-secondary;
-    line-height: 1.55;
-  }
-
-  &__actions {
-    display: flex;
-    gap: 0.625rem;
-    justify-content: center;
-    margin-top: 0.25rem;
-  }
-}
-
-// ── Responsive ────────────────────────────────────────────────────────────
-@media (max-width: 768px) {
-  .oc-shell {
-    padding: 16px 16px 40px;
-    gap: 1.125rem;
-  }
-
-  .oc-header {
-    flex-direction: column;
-    gap: 0.75rem;
-
-    &__title { font-size: 1.4rem; }
-  }
-
-  .oc-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .oc-analytics-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .oc-prefs-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .oc-invite-card__form {
-    grid-template-columns: 1fr;
-  }
-
-  .oc-edit-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .oc-recruiter-card__view {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .oc-recruiter-card__actions {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .oc-accordion__right {
-    gap: 0.5rem;
-  }
-
-  .oc-accordion__date {
-    display: none;
-  }
-
-  .oc-team-summary-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .oc-stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .oc-analytics-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .oc-tab {
-    padding: 8px 10px;
-    font-size: 0.78rem;
-    gap: 4px;
-  }
-}
-
-.oc-shell {
-  max-width: 1360px;
-}
-
-.oc-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.625rem;
-  border-bottom: none;
-  overflow: visible;
-}
-
-.oc-tab {
-  justify-content: center;
-  border: 1px solid $border;
-  border-bottom-width: 1px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
-  min-height: 48px;
-  margin-bottom: 0;
-
-  &--active {
-    background: rgba(99, 102, 241, 0.14);
-    border-color: rgba(99, 102, 241, 0.35);
-    box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.15);
-  }
-}
-
-.oc-tab-error {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  border-radius: 12px;
-  color: #fca5a5;
-  background: rgba(239, 68, 68, 0.08);
-}
-
-.oc-action-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.875rem;
-}
-
-.oc-action-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
-  padding: 1rem 1.1rem;
-  border-radius: 14px;
-  border: 1px solid $border;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(17, 24, 39, 0.9));
-  color: $text-primary;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: rgba(129, 140, 248, 0.24);
-    background: linear-gradient(180deg, rgba(99, 102, 241, 0.09), rgba(17, 24, 39, 0.95));
-  }
-
-  &__title {
-    font-size: 0.92rem;
-    font-weight: 700;
-  }
-
-  &__sub {
-    font-size: 0.8rem;
-    color: $text-secondary;
-    line-height: 1.5;
-  }
-}
-
-.oc-toolbar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.875rem;
-  padding: 1rem;
-  border-radius: 14px;
-  border: 1px solid $border;
-  background: rgba(17, 24, 39, 0.82);
-
-  &__actions {
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-  }
-}
-
-.oc-recruiter-card__meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem 1rem;
-  font-size: 0.78rem;
-  color: $text-secondary;
-}
-
-.oc-inline-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
-.oc-panel-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-bottom: 1rem;
-}
-
-.oc-inline-note {
-  margin: 0;
-  color: $text-secondary;
-  font-size: 0.8rem;
-}
-
-.oc-redirect-card {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 1rem;
-  align-items: center;
-  padding: 1.4rem;
-  border-radius: 16px;
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(17, 24, 39, 0.94));
-
-  &__icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(99, 102, 241, 0.12);
-    color: #818cf8;
-  }
-
-  &__content {
-    h2 {
-      margin: 0 0 0.3rem;
-      font-size: 1rem;
-    }
-
-    p {
-      margin: 0;
-      color: $text-secondary;
-      line-height: 1.55;
-      font-size: 0.86rem;
-    }
-  }
+  padding: 16px;
 }
 
 .oc-drawer {
-  width: min(640px, 100%);
+  width: min(600px, 100%);
   height: 100%;
   max-height: 100%;
   margin-left: auto;
-  background: #121a2c;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
+  background: var(--surface-drawer);
+  border-left: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
 
@@ -1765,57 +1638,58 @@ select.oc-input option:disabled {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.25rem 1.25rem 1rem;
+    gap: 14px;
+    padding: 18px 20px 14px;
     border-bottom: 1px solid $border;
+    background: var(--surface-secondary);
   }
 
   &__title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 16.5px;
     font-weight: 700;
   }
 
   &__sub {
-    margin: 0.25rem 0 0;
+    margin: 4px 0 0;
     color: $text-secondary;
-    font-size: 0.84rem;
+    font-size: 13px;
   }
 
   &__body {
-    padding: 1.25rem;
+    padding: 18px 20px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 14px;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 12px;
   }
 }
 
 .oc-detail-card {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.95rem 1rem;
-  border-radius: 12px;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 6px;
   border: 1px solid $border;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-secondary);
 
   &__label {
-    font-size: 0.7rem;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: $text-muted;
   }
 
   &__value {
-    font-size: 0.9rem;
+    font-size: 14px;
     color: $text-primary;
     line-height: 1.45;
   }
@@ -1824,11 +1698,11 @@ select.oc-input option:disabled {
 .oc-detail-section {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 10px;
 
   h4 {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 13.5px;
     font-weight: 700;
     color: $text-primary;
   }
@@ -1836,80 +1710,108 @@ select.oc-input option:disabled {
   p {
     margin: 0;
     color: $text-secondary;
-    line-height: 1.6;
-    font-size: 0.86rem;
+    line-height: 1.55;
+    font-size: 13.5px;
   }
 }
 
 .oc-link-list {
   display: grid;
-  gap: 0.5rem;
+  gap: 8px;
   color: $text-secondary;
-  font-size: 0.84rem;
+  font-size: 13px;
 }
 
 .oc-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .oc-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.75rem;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.12);
-  color: #93c5fd;
-  font-size: 0.78rem;
+  background: var(--color-info-soft);
+  color: var(--color-primary-text);
+  font-size: 12px;
   font-weight: 600;
 
   &--muted {
-    background: rgba(100, 116, 139, 0.14);
+    background: var(--surface-secondary);
     color: $text-secondary;
   }
-}
-
-.oc-empty--compact {
-  padding: 1rem;
 }
 
 .oc-timeline {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 10px;
 
   &__item {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
-    padding-left: 1rem;
-    border-left: 2px solid rgba(99, 102, 241, 0.3);
+    gap: 3px;
+    padding-left: 14px;
+    border-left: 2px solid var(--color-primary-border);
   }
 
   &__title {
-    font-size: 0.84rem;
+    font-size: 13.5px;
     font-weight: 600;
     color: $text-primary;
   }
 
   &__meta {
-    font-size: 0.76rem;
+    font-size: 12px;
     color: $text-muted;
   }
 }
 
-.oc-invite-card--compact {
-  margin-bottom: 1rem;
-}
+.oc-dialog {
+  background: var(--surface-modal);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
 
-@media (max-width: 1100px) {
-  .oc-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .oc-toolbar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  &__title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 13.5px;
+    color: $text-secondary;
+    line-height: 1.55;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 4px;
   }
 }
 
@@ -1918,35 +1820,40 @@ select.oc-input option:disabled {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .oc-toolbar {
-    grid-template-columns: 1fr;
+  .oc-recruiter-card__view {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .oc-toolbar__actions {
+  .oc-recruiter-card__actions,
+  .oc-toolbar__actions,
+  .oc-redirect-card__actions {
+    width: 100%;
     justify-content: flex-start;
   }
 
-  .oc-recruiter-card__meta-grid,
-  .oc-drawer__grid,
   .oc-redirect-card {
     grid-template-columns: 1fr;
   }
 
-  .oc-redirect-card__actions {
-    width: 100%;
+  .oc-accordion__date {
+    display: none;
+  }
+
+  .oc-tab,
+  .oc-btn-primary-sm,
+  .oc-btn-ghost-sm,
+  .oc-btn-danger-sm,
+  .oc-pill-btn,
+  .oc-alert__dismiss,
+  .oc-input {
+    min-height: 44px;
   }
 }
 
-@media (max-width: 480px) {
-  .oc-tabs {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .oc-tab {
-    min-height: 44px;
-  }
-
-  .oc-drawer {
+@media (max-width: 640px) {
+  .oc-header__right {
     width: 100%;
+    justify-content: flex-start;
   }
 }

@@ -1,7 +1,7 @@
 <aside
   class="sidebar"
   id="application-navigation"
-  [class.developer-navigation]="developerWorkspace || recruiterWorkspace"
+  [class.developer-navigation]="developerWorkspace || recruiterWorkspace || adminWorkspace"
   [attr.role]="isMobile && isOpen ? 'dialog' : null"
   [attr.aria-modal]="isMobile && isOpen ? 'true' : null"
   aria-label="Application navigation"
@@ -142,7 +142,10 @@
                 [routerLink]="item.route"
                 routerLinkActive="active"
                 ariaCurrentWhenActive="page"
-                [routerLinkActiveOptions]="{ exact: item.route === '/app/admin/console' }"
+                [routerLinkActiveOptions]="{
+                  exact:
+                    item.route === '/app/admin/console' || item.route === '/app/admin/organization',
+                }"
                 class="nav-link nav-sublink"
                 [attr.aria-label]="item.label"
                 [attr.title]="!isOpen && !isMobile ? item.label : null"

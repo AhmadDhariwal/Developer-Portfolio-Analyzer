@@ -1,3 +1,5 @@
+const governance = require('../services/organizationGovernanceService');
+const { assertRecruiterInviterAuthority } = require('../services/invitationAcceptanceService');
 const crypto = require('node:crypto');
 
 const bcrypt = require('bcryptjs');
@@ -11,11 +13,12 @@ const RecruiterMatch = require('../../recruiter/models/RecruiterMatch');
 const RecruiterShortlist = require('../../recruiter/models/RecruiterShortlist');
 const AuditLog = require('../models/auditLog');
 const { sendRecruiterInvitationEmail } = require('../../../core/messaging/emailService');
-const {
-  getOrganizationSettingsSync,
-  getRecruiterSettingsSync
-} = require('../../super-admin/services/platformSettingsService');
+const { getRecruiterSettingsSync } = require('../../super-admin/services/platformSettingsService');
 const { validatePasswordAgainstPolicy } = require('../../auth/utils/passwordPolicy');
+const {
+  createRecruiterLimitError,
+  withOrganizationCapacityFence
+} = require('../services/teamCapacityService');
 
 const INVITATION_TTL_DAYS = 7;
 
@@ -169,7 +172,7 @@ const buildRecruiterMetricsMap = async (organizationId, recruiters = [], teamMap
     })
       .select('_id recruiterId status createdAt updatedAt')
       .lean(),
-    AuditLog.find({ organizationId, actor: { $in: recruiterIds } })
+    AuditLog.find({ organizationId, actor: { $in: recruiterIds }, deleted: { $ne: true } })
       .select('_id actor action method route statusCode timestamp')
       .sort({ timestamp: -1 })
       .limit(Math.max(recruiterIds.length * 30, 120))
@@ -371,35 +374,28 @@ const inviteRecruiter = async (req, res) => {
 
     const name = String(req.body?.name || '').trim();
     const email = normalizeEmail(req.body?.email);
+    const teamId = String(req.body?.teamId || '').trim() || null;
+
+    if (teamId && !/^[a-fA-F0-9]{24}$/.test(teamId)) {
+      return res.status(400).json({ message: 'Invalid teamId.' });
+    }
 
     if (!name || !email) {
       return res.status(400).json({ message: 'name and email are required.' });
     }
 
-    const organizationSettings = getOrganizationSettingsSync();
-    const [existingUser, existingPendingInvite, organization, recruiterCount] = await Promise.all([
+    const [existingUser, existingPendingInvite, organization] = await Promise.all([
       User.findOne({ email }).lean(),
       Invitation.findOne({
         email,
         organizationId: req.organizationId,
-        teamId: req.body?.teamId || null,
+        teamId,
         role: 'recruiter',
         status: 'pending',
         expiresAt: { $gt: new Date() }
       }).lean(),
-      Organization.findById(req.organizationId).select('name').lean(),
-      User.countDocuments({
-        role: 'recruiter',
-        organizationId: req.organizationId,
-        isActive: { $ne: false }
-      })
+      Organization.findById(req.organizationId).select('name').lean()
     ]);
-
-    if (recruiterCount >= Number(organizationSettings.recruiterLimitPerOrg || 5)) {
-      return res.status(400).json({
-        message: `Recruiter limit (${organizationSettings.recruiterLimitPerOrg}) reached for this organization.`
-      });
-    }
 
     if (
       existingUser?.organizationId &&
@@ -421,7 +417,6 @@ const inviteRecruiter = async (req, res) => {
     }
 
     let team = null;
-    const teamId = String(req.body?.teamId || '').trim() || null;
     if (teamId) {
       team = await Team.findOne({ _id: teamId, organizationId: req.organizationId, isActive: true })
         .select('_id name')
@@ -434,16 +429,77 @@ const inviteRecruiter = async (req, res) => {
     const token = crypto.randomBytes(32).toString('hex');
     const expiresAt = new Date(Date.now() + INVITATION_TTL_DAYS * 24 * 60 * 60 * 1000);
 
-    const invitation = await Invitation.create({
-      name,
-      email,
-      role: 'recruiter',
+    const invitation = await withOrganizationCapacityFence({
       organizationId: req.organizationId,
-      teamId: team ? team._id : null,
-      invitedBy: req.user._id,
-      status: 'pending',
-      token,
-      expiresAt
+      mutate: async (session, organizationId) => {
+        const organization = await governance.organizationPolicyInSession(
+          organizationId,
+          session,
+          'invitationCreation'
+        );
+        const { actor, organizationRole, owner, membership } = await governance.actorInSession(
+          { actorId: req.user._id, sessionRevision: Number(req.user.sessionRevision || 0) },
+          organization,
+          session
+        );
+        if (actor.role !== 'admin')
+          throw governance.fail(403, 'Organization Admin account role required.');
+        const platform = await governance.platformInSession(session);
+        if (platform.recruiter?.enableRecruiterAccess === false)
+          throw governance.restrictionError('recruiterAccess', 'platform_policy');
+        assertRecruiterInviterAuthority({
+          inviter: actor,
+          organization,
+          organizationRole,
+          owner,
+          membership,
+          platform
+        });
+        const recruiterCount = await User.countDocuments({
+          role: 'recruiter',
+          organizationId,
+          isActive: { $ne: false }
+        }).session(session);
+        const recruiterLimit = Number(platform.organization?.recruiterLimitPerOrg ?? 5);
+        if (recruiterCount >= recruiterLimit) throw createRecruiterLimitError(recruiterLimit);
+
+        const pendingInvite = await Invitation.findOne({
+          email,
+          organizationId,
+          teamId: team?._id || null,
+          role: 'recruiter',
+          status: 'pending',
+          expiresAt: { $gt: new Date() }
+        })
+          .session(session)
+          .lean();
+        if (pendingInvite) {
+          throw Object.assign(
+            new Error('An active recruiter invitation already exists for this email.'),
+            {
+              status: 409
+            }
+          );
+        }
+
+        const [createdInvitation] = await Invitation.create(
+          [
+            {
+              name,
+              email,
+              role: 'recruiter',
+              organizationId,
+              teamId: team ? team._id : null,
+              invitedBy: req.user._id,
+              status: 'pending',
+              token,
+              expiresAt
+            }
+          ],
+          { session }
+        );
+        return createdInvitation;
+      }
     });
 
     const frontendBase = String(process.env.FRONTEND_BASE_URL || '').replace(/\/$/, '');
@@ -480,6 +536,10 @@ const inviteRecruiter = async (req, res) => {
       }
     });
   } catch (error) {
+    if (error?.status)
+      return res
+        .status(error.status)
+        .json({ message: error.message, restriction: error.restriction });
     console.error('Admin invite recruiter error:', error.message);
     return res.status(500).json({ message: 'Failed to invite recruiter.' });
   }
@@ -503,16 +563,14 @@ const upsertDirectRecruiterRecord = async ({
   organizationId,
   name,
   email,
-  password
+  passwordHash,
+  session
 }) => {
-  const salt = await bcrypt.genSalt(10);
-  const hashedPassword = await bcrypt.hash(password, salt);
-
   if (existingUser) {
-    const recruiter = await User.findById(existingUser._id);
+    const recruiter = await User.findById(existingUser._id).session(session);
     recruiter.name = name;
     recruiter.email = email;
-    recruiter.password = hashedPassword;
+    recruiter.password = passwordHash;
     recruiter.role = 'recruiter';
     recruiter.organizationId = organizationId;
     recruiter.isVerified = true;
@@ -522,25 +580,37 @@ const upsertDirectRecruiterRecord = async ({
       recruiter.activeCareerStack || recruiter.careerStack || 'Full Stack';
     recruiter.activeExperienceLevel =
       recruiter.activeExperienceLevel || recruiter.experienceLevel || 'Student';
-    await recruiter.save();
+    await recruiter.save({ session });
     return recruiter;
   }
 
-  return User.create({
-    name,
-    email,
-    password: hashedPassword,
-    role: 'recruiter',
-    organizationId,
-    isVerified: true,
-    isActive: true,
-    onboardingCompleted: true,
-    activeCareerStack: 'Full Stack',
-    activeExperienceLevel: 'Student'
-  });
+  const [recruiter] = await User.create(
+    [
+      {
+        name,
+        email,
+        password: passwordHash,
+        role: 'recruiter',
+        organizationId,
+        isVerified: true,
+        isActive: true,
+        onboardingCompleted: true,
+        activeCareerStack: 'Full Stack',
+        activeExperienceLevel: 'Student'
+      }
+    ],
+    { session }
+  );
+  return recruiter;
 };
 
-const upsertRecruiterMemberships = async ({ organizationId, recruiterId, teamId, invitedBy }) => {
+const upsertRecruiterMemberships = async ({
+  organizationId,
+  recruiterId,
+  teamId,
+  invitedBy,
+  session
+}) => {
   const orgMembership = await Membership.findOneAndUpdate(
     {
       organizationId,
@@ -555,7 +625,7 @@ const upsertRecruiterMemberships = async ({ organizationId, recruiterId, teamId,
         joinedAt: new Date()
       }
     },
-    { upsert: true, setDefaultsOnInsert: true, new: true }
+    { upsert: true, setDefaultsOnInsert: true, new: true, session }
   );
 
   const teamMembership = teamId
@@ -573,7 +643,7 @@ const upsertRecruiterMemberships = async ({ organizationId, recruiterId, teamId,
             joinedAt: new Date()
           }
         },
-        { upsert: true, setDefaultsOnInsert: true, new: true }
+        { upsert: true, setDefaultsOnInsert: true, new: true, session }
       )
     : null;
 
@@ -594,25 +664,23 @@ const addRecruiterDirect = async (req, res) => {
     const password = String(req.body?.password || '');
     const teamId = String(req.body?.teamId || '').trim() || null;
 
+    if (teamId && !/^[a-fA-F0-9]{24}$/.test(teamId)) {
+      return res.status(400).json({ message: 'Invalid teamId.' });
+    }
+
     const validationError = validateDirectRecruiterInput({ name, email, password });
     if (validationError) {
       return res.status(validationError.status).json({ message: validationError.message });
     }
 
-    const organizationSettings = getOrganizationSettingsSync();
-    const [existingUser, organization, team, recruiterCount] = await Promise.all([
+    const [existingUser, organization, team] = await Promise.all([
       User.findOne({ email }).lean(),
       Organization.findById(req.organizationId).select('name').lean(),
       teamId
         ? Team.findOne({ _id: teamId, organizationId: req.organizationId, isActive: true })
             .select('_id name')
             .lean()
-        : null,
-      User.countDocuments({
-        role: 'recruiter',
-        organizationId: req.organizationId,
-        isActive: { $ne: false }
-      })
+        : null
     ]);
 
     if (!organization) {
@@ -632,15 +700,6 @@ const addRecruiterDirect = async (req, res) => {
         .json({ message: 'This email is already assigned to another organization.' });
     }
 
-    if (
-      (!existingUser || String(existingUser.organizationId || '') === String(req.organizationId)) &&
-      recruiterCount >= Number(organizationSettings.recruiterLimitPerOrg || 5)
-    ) {
-      return res.status(400).json({
-        message: `Recruiter limit (${organizationSettings.recruiterLimitPerOrg}) reached for this organization.`
-      });
-    }
-
     const restrictedRole = String(existingUser?.role || '').toLowerCase();
     if (restrictedRole === 'admin' || restrictedRole === 'super_admin') {
       return res
@@ -648,35 +707,98 @@ const addRecruiterDirect = async (req, res) => {
         .json({ message: 'This email is already linked to a restricted account role.' });
     }
 
-    const recruiter = await upsertDirectRecruiterRecord({
-      existingUser,
+    const salt = await bcrypt.genSalt(10);
+    const passwordHash = await bcrypt.hash(password, salt);
+    const result = await withOrganizationCapacityFence({
       organizationId: req.organizationId,
-      name,
-      email,
-      password
-    });
+      mutate: async (session, organizationId) => {
+        const currentUser = await User.findOne({ email }).session(session).lean();
+        if (
+          currentUser?.organizationId &&
+          String(currentUser.organizationId) !== String(organizationId)
+        ) {
+          throw Object.assign(
+            new Error('This email is already assigned to another organization.'),
+            {
+              status: 403
+            }
+          );
+        }
 
-    const { orgMembership, teamMembership } = await upsertRecruiterMemberships({
-      organizationId: req.organizationId,
-      recruiterId: recruiter._id,
-      teamId: team ? team._id : null,
-      invitedBy: req.user?._id || null
-    });
+        const recruiterCount = await User.countDocuments({
+          role: 'recruiter',
+          organizationId,
+          isActive: { $ne: false }
+        }).session(session);
+        const platform = await governance.platformInSession(session);
+        if (platform.recruiter?.enableRecruiterAccess === false)
+          throw governance.restrictionError('recruiterAccess', 'platform_policy');
+        const recruiterLimit = Number(platform.organization?.recruiterLimitPerOrg ?? 5);
+        if (recruiterCount >= recruiterLimit) throw createRecruiterLimitError(recruiterLimit);
 
-    const createdRecruiter = await User.findById(recruiter._id)
-      .select(
-        '_id name email role organizationId githubUsername linkedin phoneNumber isActive jobTitle bio createdAt'
-      )
-      .lean();
+        const currentRole = String(currentUser?.role || '').toLowerCase();
+        if (currentRole === 'admin' || currentRole === 'super_admin') {
+          throw Object.assign(
+            new Error('This email is already linked to a restricted account role.'),
+            {
+              status: 409
+            }
+          );
+        }
+
+        const currentTeam = teamId
+          ? await Team.findOne({ _id: teamId, organizationId, isActive: true })
+              .session(session)
+              .lean()
+          : null;
+        if (teamId && !currentTeam)
+          throw Object.assign(new Error('Team not found in this organization.'), { status: 404 });
+
+        const recruiter = await upsertDirectRecruiterRecord({
+          existingUser: currentUser,
+          organizationId,
+          name,
+          email,
+          passwordHash,
+          session
+        });
+        const { orgMembership, teamMembership } = await upsertRecruiterMemberships({
+          organizationId,
+          recruiterId: recruiter._id,
+          teamId: currentTeam?._id || null,
+          invitedBy: req.user?._id || null,
+          session
+        });
+        const createdRecruiter = await User.findById(recruiter._id)
+          .select(
+            '_id name email role organizationId githubUsername linkedin phoneNumber isActive jobTitle bio createdAt'
+          )
+          .session(session)
+          .lean();
+
+        return {
+          createdRecruiter,
+          orgMembership,
+          teamMembership,
+          team: currentTeam ? { _id: currentTeam._id, name: currentTeam.name } : null
+        };
+      }
+    });
 
     return res.status(201).json({
       message: 'Recruiter created successfully.',
-      recruiter: sanitizeRecruiter(createdRecruiter),
-      membership: orgMembership,
-      teamMembership,
-      team: team ? { _id: team._id, name: team.name } : null
+      recruiter: sanitizeRecruiter(result.createdRecruiter),
+      membership: result.orgMembership,
+      teamMembership: result.teamMembership,
+      team: result.team
     });
   } catch (error) {
+    if (error?.status)
+      return res
+        .status(error.status)
+        .json({ message: error.message, restriction: error.restriction });
+    if (error?.code === 11000)
+      return res.status(409).json({ message: 'Another account already uses this email.' });
     console.error('Admin direct recruiter create error:', error.message);
     return res.status(500).json({ message: 'Failed to create recruiter.' });
   }
@@ -743,26 +865,41 @@ const setRecruiterActive = async (req, res) => {
       return res.status(400).json({ message: 'isActive must be a boolean.' });
     }
 
-    const recruiter = await User.findOneAndUpdate(
-      {
-        _id: req.params.id,
-        role: 'recruiter',
-        organizationId: req.organizationId
-      },
-      {
-        $set: {
-          isActive: req.body.isActive
-        }
-      },
-      { new: true }
-    );
+    const recruiter = await withOrganizationCapacityFence({
+      organizationId: req.organizationId,
+      mutate: async (session, organizationId) => {
+        const current = await User.findOne({
+          _id: req.params.id,
+          role: 'recruiter',
+          organizationId
+        }).session(session);
 
-    if (!recruiter) {
-      return res.status(404).json({ message: 'Recruiter not found.' });
-    }
+        if (!current) throw Object.assign(new Error('Recruiter not found.'), { status: 404 });
+        if (req.body.isActive && current.isActive === false) {
+          const activeRecruiters = await User.countDocuments({
+            role: 'recruiter',
+            organizationId,
+            isActive: { $ne: false }
+          }).session(session);
+          const platform = await governance.platformInSession(session);
+          if (platform.recruiter?.enableRecruiterAccess === false)
+            throw governance.restrictionError('recruiterAccess', 'platform_policy');
+          const recruiterLimit = Number(platform.organization?.recruiterLimitPerOrg ?? 5);
+          if (activeRecruiters >= recruiterLimit) throw createRecruiterLimitError(recruiterLimit);
+        }
+
+        current.isActive = req.body.isActive;
+        await current.save({ session });
+        return current;
+      }
+    });
 
     return res.status(200).json({ recruiter: sanitizeRecruiter(recruiter) });
   } catch (error) {
+    if (error?.status)
+      return res
+        .status(error.status)
+        .json({ message: error.message, restriction: error.restriction });
     console.error('Admin recruiter activation error:', error.message);
     return res.status(500).json({ message: 'Failed to update recruiter status.' });
   }
@@ -837,12 +974,40 @@ const getPendingInvitations = async (req, res) => {
 
 const resendInvitation = async (req, res) => {
   try {
-    const invitation = await Invitation.findOne({
-      _id: req.params.id,
-      organizationId: req.organizationId,
-      role: 'recruiter',
-      status: 'pending'
-    }).lean();
+    const invitation = await governance.withGovernance(
+      {
+        actorId: req.user._id,
+        organizationId: req.organizationId,
+        sessionRevision: Number(req.user.sessionRevision || 0)
+      },
+      async ({ organization, actor, organizationRole, owner, membership, session }) => {
+        if (actor.role !== 'admin')
+          throw governance.fail(403, 'Organization Admin account role required.');
+        const { assertPolicy } = require('../config/organizationPolicies');
+        assertPolicy(organization, 'invitationCreation');
+        const platform = await governance.platformInSession(session);
+        if (platform.recruiter?.enableRecruiterAccess === false)
+          throw governance.restrictionError('recruiterAccess', 'platform_policy');
+        assertRecruiterInviterAuthority({
+          inviter: actor,
+          organization,
+          organizationRole,
+          owner,
+          membership,
+          platform
+        });
+        return Invitation.findOne({
+          _id: req.params.id,
+          organizationId: req.organizationId,
+          role: 'recruiter',
+          status: 'pending',
+          expiresAt: { $gt: new Date() }
+        })
+          .session(session)
+          .lean();
+      },
+      false
+    );
 
     if (!invitation) {
       return res.status(404).json({ message: 'Pending invitation not found.' });
@@ -871,6 +1036,10 @@ const resendInvitation = async (req, res) => {
       }
     });
   } catch (error) {
+    if (error.statusCode || error.status)
+      return res
+        .status(error.statusCode || error.status)
+        .json({ message: error.message, restriction: error.restriction });
     console.error('Admin resend invitation error:', error.message);
     return res.status(500).json({ message: 'Failed to resend invitation.' });
   }

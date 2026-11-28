@@ -1,0 +1,96 @@
+{
+  "productionDataUsed": false,
+  "rawDocumentsInspected": 4,
+  "syntheticSecretAbsent": true,
+  "records": [
+    {
+      "_id": "6b099c83ab362aee8b4b40d4",
+      "actor": "6b099c7fab362aee8b4b3dc1",
+      "organizationId": null,
+      "teamId": null,
+      "action": "POST /api/profile?tab=settings",
+      "method": "POST",
+      "route": "/api/profile?tab=settings",
+      "before": {
+        "query": {
+          "tab": "settings"
+        },
+        "body": {
+          "password": "***MASKED***",
+          "nested": {
+            "apiKey": "***MASKED***"
+          }
+        }
+      },
+      "after": {
+        "ok": true
+      },
+      "statusCode": 200,
+      "ipAddress": "127.0.0.1",
+      "userAgent": "node",
+      "deleted": false,
+      "deletedAt": null,
+      "timestamp": "2026-11-27T15:06:43.102Z"
+    },
+    {
+      "_id": "6b099c83ab362aee8b4b40d6",
+      "actor": "6b099c7fab362aee8b4b3dc1",
+      "organizationId": null,
+      "teamId": null,
+      "action": "POST /api/profile",
+      "method": "POST",
+      "route": "/api/profile",
+      "before": {
+        "body": {
+          "password": "***MASKED***",
+          "nested": {
+            "apiKey": "***MASKED***"
+          }
+        }
+      },
+      "after": {
+        "ok": true
+      },
+      "statusCode": 200,
+      "ipAddress": "127.0.0.1",
+      "userAgent": "node",
+      "deleted": false,
+      "deletedAt": null,
+      "timestamp": "2026-11-27T15:06:43.109Z"
+    },
+    {
+      "_id": "6b099c83ab362aee8b4b40d8",
+      "actor": "6b099c7fab362aee8b4b3dc1",
+      "organizationId": null,
+      "teamId": null,
+      "action": "POST /api/integrations/callback",
+      "method": "POST",
+      "route": "/api/integrations/callback",
+      "before": null,
+      "after": null,
+      "statusCode": 200,
+      "ipAddress": "127.0.0.1",
+      "userAgent": "node",
+      "deleted": false,
+      "deletedAt": null,
+      "timestamp": "2026-11-27T15:06:43.114Z"
+    },
+    {
+      "_id": "6b099c83ab362aee8b4b40da",
+      "actor": "6b099c7fab362aee8b4b3dc1",
+      "organizationId": null,
+      "teamId": null,
+      "action": "POST /api/recruiter-hub/shortlists?jobId=0123456789abcdef01234567",
+      "method": "POST",
+      "route": "/api/recruiter-hub/shortlists?jobId=0123456789abcdef01234567",
+      "before": null,
+      "after": null,
+      "statusCode": 200,
+      "ipAddress": "127.0.0.1",
+      "userAgent": "node",
+      "deleted": false,
+      "deletedAt": null,
+      "timestamp": "2026-11-27T15:06:43.120Z"
+    }
+  ]
+}

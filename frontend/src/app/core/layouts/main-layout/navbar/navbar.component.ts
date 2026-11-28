@@ -25,7 +25,10 @@ import {
   AppNotification,
   NotificationResponse,
 } from '../../../../shared/services/notification.service';
-import { TenantContextService } from '../../../../shared/services/tenant-context.service';
+import {
+  TenantContextService,
+  TenantContextState,
+} from '../../../../shared/services/tenant-context.service';
 import { ApiService } from '../../../../shared/services/api.service';
 import { ProfileService } from '../../../../shared/services/profile.service';
 import { ThemeService } from '../../../../shared/services/theme.service';
@@ -81,9 +84,12 @@ export class Navbar implements OnInit {
     myRole: 'admin' | 'manager' | 'member' | 'recruiter';
   }> = [];
   teams: Array<{ _id: string; name: string }> = [];
+  recruiterTeams: Array<{ _id: string; name: string }> = [];
+  recruiterOrganizationName = '';
   selectedOrganizationId = '';
   selectedTeamId = '';
   selectedRole: 'admin' | 'manager' | 'member' | 'recruiter' | '' = '';
+  private loadedTenantUserId = '';
 
   private cachedRepos: any[] = [];
   private cachedSkills: SearchSuggestion[] = [];
@@ -137,14 +143,44 @@ export class Navbar implements OnInit {
     },
     {
       type: 'page',
-      label: 'Admin Console',
-      sublabel: 'Organization hiring control center',
-      route: '/app/admin',
+      label: 'Admin Dashboard',
+      sublabel: 'Organization command overview',
+      route: '/app/admin/dashboard',
+    },
+    {
+      type: 'page',
+      label: 'Recruiters',
+      sublabel: 'Recruiter seats and invitations',
+      route: '/app/admin/recruiters',
+    },
+    {
+      type: 'page',
+      label: 'Teams',
+      sublabel: 'Hiring teams and memberships',
+      route: '/app/admin/teams',
+    },
+    {
+      type: 'page',
+      label: 'Developers',
+      sublabel: 'Public talent directory and assessments',
+      route: '/app/admin/developers',
+    },
+    {
+      type: 'page',
+      label: 'Organization Jobs',
+      sublabel: 'Active postings and candidate matching',
+      route: '/app/admin/jobs',
+    },
+    {
+      type: 'page',
+      label: 'Performance & Statistics',
+      sublabel: 'Team velocity and hiring effectiveness',
+      route: '/app/admin/performance',
     },
     {
       type: 'page',
       label: 'Activity Logs',
-      sublabel: 'My logs, team filters, and date filters',
+      sublabel: 'Organization audit trail and filters',
       route: '/app/admin/activity-logs',
     },
     { type: 'page', label: 'Profile', sublabel: 'Account settings', route: '/app/profile' },
@@ -156,9 +192,39 @@ export class Navbar implements OnInit {
     },
     {
       type: 'page',
-      label: 'User Management',
-      sublabel: 'Org overview, teams, roles, and invitations',
-      route: '/app/admin/console',
+      label: 'Organization Overview',
+      sublabel: 'Organization profile, membership and capacity',
+      route: '/app/admin/organization',
+    },
+    {
+      type: 'page',
+      label: 'General Settings',
+      sublabel: 'Organization control center',
+      route: '/app/admin/organization/settings',
+    },
+    {
+      type: 'page',
+      label: 'Policies & Permissions',
+      sublabel: 'Organization control center',
+      route: '/app/admin/organization/policies',
+    },
+    {
+      type: 'page',
+      label: 'Members & Access',
+      sublabel: 'Organization control center',
+      route: '/app/admin/organization/members',
+    },
+    {
+      type: 'page',
+      label: 'Invitations',
+      sublabel: 'Organization control center',
+      route: '/app/admin/organization/invitations',
+    },
+    {
+      type: 'page',
+      label: 'Resource Usage',
+      sublabel: 'Organization control center',
+      route: '/app/admin/organization/usage',
     },
     {
       type: 'page',
@@ -173,28 +239,130 @@ export class Navbar implements OnInit {
     return role === 'super_admin' || role === 'superadmin';
   }
 
+  get isAdmin(): boolean {
+    return String(this.authService.getCurrentUser()?.role || '').toLowerCase() === 'admin';
+  }
+
   get isRecruiter(): boolean {
     return String(this.authService.getCurrentUser()?.role || '').toLowerCase() === 'recruiter';
   }
 
+  get searchPlaceholder(): string {
+    if (this.isSuperAdmin) {
+      return 'Search platform workspace...';
+    }
+    if (this.isAdmin) {
+      return 'Search admin workspace...';
+    }
+    if (this.isRecruiter) {
+      return 'Search recruiter workspace...';
+    }
+    return 'Search repositories, skills...';
+  }
+
+  get profileLabel(): string {
+    if (this.isSuperAdmin) return 'Platform Settings';
+    return this.isAdmin ? 'Org Console' : 'Profile';
+  }
+
+  get notificationsActionLabel(): string {
+    return this.isSuperAdmin || this.isAdmin ? 'View Activity Logs' : 'View All Activities';
+  }
+
   get profileRoute(): string {
+    if (this.isSuperAdmin) return '/app/settings';
+    if (this.isAdmin) return '/app/admin/organization';
     return this.isRecruiter ? '/app/recruiter/profile' : '/app/profile';
   }
 
   get dashboardRoute(): string {
+    if (this.isSuperAdmin) return '/super-admin/dashboard';
+    if (this.isAdmin) return '/app/admin/dashboard';
     return this.isRecruiter ? '/app/recruiter/dashboard' : '/app/dashboard';
   }
 
   get notificationsRoute(): string {
+    if (this.isSuperAdmin) return '/app/settings/activity-logs';
+    if (this.isAdmin) return '/app/admin/activity-logs';
     return this.isRecruiter ? '/app/recruiter/notifications' : '/app/notifications';
+  }
+
+  get activeOrgName(): string {
+    const selected = this.organizations.find((org) => org._id === this.selectedOrganizationId);
+    return (
+      selected?.name ||
+      this.organizations[0]?.name ||
+      this.recruiterOrganizationName ||
+      this.tenantContext.snapshot.organizationName ||
+      ''
+    );
+  }
+
+  get showWorkspaceScopeBar(): boolean {
+    if (this.isSuperAdmin) return true;
+    if (this.isAdmin || this.isRecruiter) {
+      return this.organizations.length > 0 || Boolean(this.activeOrgName);
+    }
+    return this.organizations.length > 0;
+  }
+
+  get showOrgSelect(): boolean {
+    return !this.isSuperAdmin && !this.isAdmin && this.organizations.length > 1;
+  }
+
+  get showOrgPill(): boolean {
+    return !this.isSuperAdmin && !this.showOrgSelect && Boolean(this.activeOrgName);
+  }
+
+  get showRecruiterTeamPill(): boolean {
+    return this.isRecruiter && !this.isAdmin && !this.isSuperAdmin && Boolean(this.activeOrgName);
+  }
+
+  get showTeamSelect(): boolean {
+    return (
+      !this.isSuperAdmin &&
+      !this.isAdmin &&
+      !this.isRecruiter &&
+      this.organizations.length > 0 &&
+      this.teams.length > 0
+    );
+  }
+
+  get recruiterTeamLabel(): string {
+    if (this.recruiterTeams.length === 0) return 'Org-wide';
+    if (this.recruiterTeams.length === 1) return this.recruiterTeams[0].name;
+    return `${this.recruiterTeams[0].name} +${this.recruiterTeams.length - 1}`;
+  }
+
+  get recruiterTeamTitle(): string {
+    if (this.recruiterTeams.length === 0) {
+      return 'Organization-wide recruiter scope (no specific team assignment)';
+    }
+    return `Assigned teams: ${this.recruiterTeams.map((team) => team.name).join(', ')}`;
+  }
+
+  get roleBadgeLabel(): string {
+    if (this.isSuperAdmin) return 'Super Admin';
+    if (this.isAdmin) return 'Admin';
+    if (this.isRecruiter) return 'Recruiter';
+    return this.selectedRole || '';
   }
 
   private get searchablePages(): SearchSuggestion[] {
     const role = this.selectedRole;
     const sessionRole = String(this.authService.getCurrentUser()?.role || '').toLowerCase();
     const isSuperAdmin = sessionRole === 'super_admin' || sessionRole === 'superadmin';
-    const isAdmin = role === 'admin' || sessionRole === 'admin';
+    const isAdminSession = sessionRole === 'admin';
+    const isAdmin = role === 'admin' || isAdminSession;
     const isRecruiter = sessionRole === 'recruiter';
+
+    if (isAdminSession) {
+      return this.navPages.filter(
+        (page) =>
+          String(page.route || '').startsWith('/app/admin') &&
+          this.authService.canAccessUrl(page.route || ''),
+      );
+    }
 
     if (isRecruiter) {
       return [
@@ -253,6 +421,7 @@ export class Navbar implements OnInit {
     this.authService.currentUser$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((user) => {
       this.scheduleUi(() => {
         this.syncUserState(user);
+        this.syncWorkspaceContext(user);
         if (user && this.authService.isLoggedIn()) {
           const token = this.authService.getToken();
           if (token)
@@ -307,19 +476,62 @@ export class Navbar implements OnInit {
           String(user._id || user.email || 'current-user'),
           token,
         );
-      this.loadOrganizations();
+      this.syncWorkspaceContext(user);
     }
 
     this.tenantContext.state$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((ctx) => {
       this.scheduleUi(() => {
         this.selectedOrganizationId = ctx.organizationId;
         this.selectedTeamId = ctx.teamId;
-        this.selectedRole = ctx.myRole;
-        if (ctx.organizationId) {
+        this.selectedRole = this.resolveEffectiveRole(ctx.myRole);
+        if (ctx.organizationId && !this.isAdmin && !this.isRecruiter && !this.isSuperAdmin) {
           this.loadTeams(ctx.organizationId);
         }
       });
     });
+  }
+
+  private resolveEffectiveRole(orgRole?: string): TenantContextState['myRole'] {
+    if (this.isSuperAdmin) return '';
+    if (this.isAdmin) return 'admin';
+    if (this.isRecruiter) return 'recruiter';
+    return (orgRole || '') as TenantContextState['myRole'];
+  }
+
+  private syncWorkspaceContext(user: any): void {
+    if (!user || !this.authService.isLoggedIn()) {
+      this.loadedTenantUserId = '';
+      this.organizations = [];
+      this.teams = [];
+      this.recruiterTeams = [];
+      this.recruiterOrganizationName = '';
+      this.selectedOrganizationId = '';
+      this.selectedTeamId = '';
+      this.selectedRole = '';
+      return;
+    }
+
+    const uid = String(user._id || user.id || user.email || 'session');
+    if (this.loadedTenantUserId === uid) {
+      return;
+    }
+    this.loadedTenantUserId = uid;
+    this.organizations = [];
+    this.teams = [];
+    this.recruiterTeams = [];
+    this.recruiterOrganizationName = '';
+
+    if (this.isSuperAdmin) {
+      this.selectedOrganizationId = '';
+      this.selectedTeamId = '';
+      this.selectedRole = '';
+      return;
+    }
+
+    this.loadOrganizations();
+    if (this.isRecruiter && !this.isAdmin) {
+      this.loadRecruiterTeams();
+    }
   }
 
   private scheduleUi(update: () => void): void {
@@ -329,7 +541,38 @@ export class Navbar implements OnInit {
     });
   }
 
+  loadRecruiterTeams(): void {
+    this.apiService
+      .getRecruiterHubProfile()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          this.scheduleUi(() => {
+            const profile = res?.profile;
+            this.recruiterOrganizationName = String(profile?.organization?.name || '').trim();
+            this.recruiterTeams = Array.isArray(profile?.teams)
+              ? profile.teams
+                  .map((team: any) => ({
+                    _id: String(team?._id || ''),
+                    name: String(team?.name || '').trim(),
+                  }))
+                  .filter((team: { _id: string; name: string }) => Boolean(team.name))
+              : [];
+          });
+        },
+        error: () => {
+          this.scheduleUi(() => {
+            this.recruiterTeams = [];
+          });
+        },
+      });
+  }
+
   loadOrganizations(): void {
+    if (this.isSuperAdmin) {
+      return;
+    }
+
     this.apiService
       .getOrganizations()
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -339,12 +582,13 @@ export class Navbar implements OnInit {
             this.organizations = Array.isArray(res?.organizations) ? res.organizations : [];
             if (!this.selectedOrganizationId && this.organizations.length > 0) {
               const first = this.organizations[0];
+              const effectiveRole = this.resolveEffectiveRole(first.myRole);
               this.selectedOrganizationId = first._id;
-              this.selectedRole = first.myRole;
+              this.selectedRole = effectiveRole;
               this.tenantContext.setOrganization({
                 id: first._id,
                 name: first.name,
-                myRole: first.myRole,
+                myRole: effectiveRole,
               });
             }
 
@@ -353,7 +597,7 @@ export class Navbar implements OnInit {
               !this.organizations.some((org) => org._id === this.selectedOrganizationId)
             ) {
               this.selectedOrganizationId = '';
-              this.selectedRole = '';
+              this.selectedRole = this.resolveEffectiveRole('');
               this.selectedTeamId = '';
               this.teams = [];
               this.tenantContext.clearAll();
@@ -363,15 +607,16 @@ export class Navbar implements OnInit {
               (org) => org._id === this.selectedOrganizationId,
             );
             if (selectedOrg) {
-              this.selectedRole = selectedOrg.myRole;
+              const effectiveRole = this.resolveEffectiveRole(selectedOrg.myRole);
+              this.selectedRole = effectiveRole;
               this.tenantContext.syncOrganization({
                 id: selectedOrg._id,
                 name: selectedOrg.name,
-                myRole: selectedOrg.myRole,
+                myRole: effectiveRole,
               });
             }
 
-            if (this.selectedOrganizationId) {
+            if (this.selectedOrganizationId && !this.isAdmin && !this.isRecruiter) {
               this.loadTeams(this.selectedOrganizationId);
             }
           });
@@ -457,6 +702,9 @@ export class Navbar implements OnInit {
   }
 
   private loadGithubRepos(username: string): void {
+    if (this.isAdmin || this.isRecruiter) {
+      return;
+    }
     const handle = String(username || '').trim();
     // Skip emails / blank handles — GitHub usernames cannot contain '@'.
     if (!handle || handle.includes('@') || /\s/.test(handle)) return;
@@ -510,24 +758,26 @@ export class Navbar implements OnInit {
       .filter((p) => p.label.toLowerCase().includes(q) || p.sublabel?.toLowerCase().includes(q))
       .forEach((p) => results.push(p));
 
-    // Repositories
-    this.cachedRepos
-      .filter((r) => r.name.toLowerCase().includes(q) || r.description?.toLowerCase().includes(q))
-      .slice(0, 5)
-      .forEach((r) =>
-        results.push({
-          type: 'repo',
-          label: r.name,
-          sublabel: r.description || r.language || '',
-          url: r.html_url,
-        }),
-      );
+    if (!this.isAdmin && !this.isRecruiter) {
+      // Repositories
+      this.cachedRepos
+        .filter((r) => r.name.toLowerCase().includes(q) || r.description?.toLowerCase().includes(q))
+        .slice(0, 5)
+        .forEach((r) =>
+          results.push({
+            type: 'repo',
+            label: r.name,
+            sublabel: r.description || r.language || '',
+            url: r.html_url,
+          }),
+        );
 
-    // Skills (languages from repos)
-    this.cachedSkills
-      .filter((s) => s.label.toLowerCase().includes(q))
-      .slice(0, 4)
-      .forEach((s) => results.push(s));
+      // Skills (languages from repos)
+      this.cachedSkills
+        .filter((s) => s.label.toLowerCase().includes(q))
+        .slice(0, 4)
+        .forEach((s) => results.push(s));
+    }
 
     this.suggestions = results;
     this.showSuggestions = results.length > 0;

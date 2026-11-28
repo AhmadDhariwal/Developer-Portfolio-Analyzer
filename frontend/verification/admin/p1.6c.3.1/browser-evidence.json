@@ -1,0 +1,1499 @@
+{
+  "executedAt": "2026-11-28T14:36:17.409Z",
+  "productionDataUsed": false,
+  "navigation": [
+    {
+      "alias": "/app/admin-console",
+      "expected": "/app/admin/organization",
+      "directAndReload": true
+    },
+    {
+      "alias": "/app/admin-console/overview",
+      "expected": "/app/admin/organization",
+      "directAndReload": true
+    },
+    {
+      "alias": "/app/admin/console",
+      "expected": "/app/admin/organization",
+      "directAndReload": true
+    },
+    {
+      "alias": "/app/admin/console?tab=preferences",
+      "expected": "/app/admin/organization/settings",
+      "directAndReload": true
+    },
+    {
+      "alias": "/app/admin-console/performance-statistics",
+      "expected": "/app/admin/performance",
+      "directAndReload": true
+    }
+  ],
+  "notifications": [
+    {
+      "input": "/app/admin/organization",
+      "stored": "/app/admin/organization",
+      "api": "/app/admin/organization",
+      "browser": "/app/admin/organization"
+    },
+    {
+      "input": "/app/admin/organization/settings",
+      "stored": "/app/admin/organization/settings",
+      "api": "/app/admin/organization/settings",
+      "browser": "/app/admin/organization/settings"
+    },
+    {
+      "input": "/app/admin/organization/policies",
+      "stored": "/app/admin/organization/policies",
+      "api": "/app/admin/organization/policies",
+      "browser": "/app/admin/organization/policies"
+    },
+    {
+      "input": "/app/admin/organization/members",
+      "stored": "/app/admin/organization/members",
+      "api": "/app/admin/organization/members",
+      "browser": "/app/admin/organization/members"
+    },
+    {
+      "input": "/app/admin/organization/invitations",
+      "stored": "/app/admin/organization/invitations",
+      "api": "/app/admin/organization/invitations",
+      "browser": "/app/admin/organization/invitations"
+    },
+    {
+      "input": "/app/admin/organization/usage",
+      "stored": "/app/admin/organization/usage",
+      "api": "/app/admin/organization/usage",
+      "browser": "/app/admin/organization/usage"
+    },
+    {
+      "input": "/app/admin/dashboard",
+      "stored": "/app/admin/dashboard",
+      "api": "/app/admin/dashboard",
+      "browser": "/app/admin/dashboard"
+    },
+    {
+      "input": "/app/admin/teams",
+      "stored": "/app/admin/teams",
+      "api": "/app/admin/teams",
+      "browser": "/app/admin/teams"
+    },
+    {
+      "input": "/app/admin/recruiters",
+      "stored": "/app/admin/recruiters",
+      "api": "/app/admin/recruiters",
+      "browser": "/app/admin/recruiters"
+    },
+    {
+      "input": "/app/admin/developers",
+      "stored": "/app/admin/developers",
+      "api": "/app/admin/developers",
+      "browser": "/app/admin/developers"
+    },
+    {
+      "input": "/app/admin/jobs",
+      "stored": "/app/admin/jobs",
+      "api": "/app/admin/jobs",
+      "browser": "/app/admin/jobs"
+    },
+    {
+      "input": "/app/admin/performance",
+      "stored": "/app/admin/performance",
+      "api": "/app/admin/performance",
+      "browser": "/app/admin/performance"
+    },
+    {
+      "input": "/app/admin/activity-logs",
+      "stored": "/app/admin/activity-logs",
+      "api": "/app/admin/activity-logs",
+      "browser": "/app/admin/activity-logs"
+    },
+    {
+      "input": "/app/admin/console?tab=preferences",
+      "stored": "/app/admin/console?tab=preferences",
+      "api": "/app/admin/console?tab=preferences",
+      "browser": "/app/admin/organization/settings"
+    },
+    {
+      "input": "https://attacker.test/phish",
+      "stored": "/app/notifications",
+      "api": "/app/notifications",
+      "browser": "/app/admin/activity-logs"
+    },
+    {
+      "input": "//attacker.test/phish",
+      "stored": "/app/notifications",
+      "api": "/app/notifications",
+      "browser": "/app/admin/activity-logs"
+    },
+    {
+      "input": "/app/admin/organization/unknown",
+      "stored": "/app/notifications",
+      "api": "/app/notifications",
+      "browser": "/app/admin/activity-logs"
+    },
+    {
+      "input": "/app/admin/organization?redirect=https://attacker.test",
+      "stored": "/app/notifications",
+      "api": "/app/notifications",
+      "browser": "/app/admin/activity-logs"
+    },
+    {
+      "input": "/app/recruiter/jobs",
+      "stored": "/app/recruiter/jobs",
+      "api": "/app/recruiter/jobs",
+      "browser": "/app/admin/activity-logs"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "1440x900-light",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "scheme": "light",
+      "metrics": {
+        "documentWidth": 1440,
+        "documentScrollWidth": 1440,
+        "card": {
+          "left": 855,
+          "right": 1410,
+          "width": 555,
+          "scrollWidth": 553,
+          "clientWidth": 553
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 876,
+            "right": 1384.203125,
+            "width": 508.203125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 876,
+            "right": 1273.53125,
+            "width": 397.53125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 876,
+            "right": 1272.90625,
+            "width": 396.90625
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 876,
+            "right": 1273.484375,
+            "width": 397.484375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 876,
+            "right": 1273.46875,
+            "width": 397.46875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 1389,
+          "width": 513
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\1440x900-light-organization.png",
+      "governanceLinkClickable": true
+    },
+    {
+      "id": "1440x900-dark",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "scheme": "dark",
+      "metrics": {
+        "documentWidth": 1440,
+        "documentScrollWidth": 1440,
+        "card": {
+          "left": 855,
+          "right": 1410,
+          "width": 555,
+          "scrollWidth": 553,
+          "clientWidth": 553
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 876,
+            "right": 1384.203125,
+            "width": 508.203125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 876,
+            "right": 1273.53125,
+            "width": 397.53125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 876,
+            "right": 1272.90625,
+            "width": 396.90625
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 876,
+            "right": 1273.484375,
+            "width": 397.484375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 876,
+            "right": 1273.46875,
+            "width": 397.46875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 876,
+            "right": 1389,
+            "width": 513
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 1389,
+          "width": 513
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\1440x900-dark-organization.png",
+      "governanceLinkClickable": true
+    },
+    {
+      "id": "1024x768-system",
+      "width": 1024,
+      "height": 768,
+      "theme": "system",
+      "scheme": "light",
+      "metrics": {
+        "documentWidth": 1024,
+        "documentScrollWidth": 1024,
+        "card": {
+          "left": 647,
+          "right": 994,
+          "width": 347,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 668,
+            "right": 968.375,
+            "width": 300.375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 668,
+            "right": 964.421875,
+            "width": 296.421875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 668,
+            "right": 964.421875,
+            "width": 296.421875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 668,
+            "right": 964.421875,
+            "width": 296.421875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 668,
+            "right": 964.421875,
+            "width": 296.421875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 668,
+            "right": 973,
+            "width": 305
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 668,
+          "right": 973,
+          "width": 305
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\1024x768-system-organization.png",
+      "governanceLinkClickable": true
+    },
+    {
+      "id": "768x1024-light",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "scheme": "light",
+      "metrics": {
+        "documentWidth": 768,
+        "documentScrollWidth": 768,
+        "card": {
+          "left": 389,
+          "right": 748,
+          "width": 359,
+          "scrollWidth": 357,
+          "clientWidth": 357
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 410,
+            "right": 726.21875,
+            "width": 316.21875
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 410,
+            "right": 723.78125,
+            "width": 313.78125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 410,
+            "right": 723.78125,
+            "width": 313.78125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 410,
+            "right": 723.78125,
+            "width": 313.78125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 410,
+            "right": 723.78125,
+            "width": 313.78125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 410,
+            "right": 727,
+            "width": 317
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 410,
+          "right": 727,
+          "width": 317
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\768x1024-light-organization.png",
+      "governanceLinkClickable": true
+    },
+    {
+      "id": "390x844-light",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "scheme": "light",
+      "metrics": {
+        "documentWidth": 390,
+        "documentScrollWidth": 390,
+        "card": {
+          "left": 10,
+          "right": 374,
+          "width": 364,
+          "scrollWidth": 362,
+          "clientWidth": 362
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 27,
+            "right": 356.4375,
+            "width": 329.4375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 27,
+            "right": 349.453125,
+            "width": 322.453125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 27,
+            "right": 348.84375,
+            "width": 321.84375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 27,
+            "right": 349.453125,
+            "width": 322.453125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 27,
+            "right": 349.40625,
+            "width": 322.40625
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 357,
+          "width": 330
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\390x844-light-organization.png",
+      "governanceLinkClickable": true
+    },
+    {
+      "id": "390x844-dark",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "scheme": "dark",
+      "metrics": {
+        "documentWidth": 390,
+        "documentScrollWidth": 390,
+        "card": {
+          "left": 10,
+          "right": 374,
+          "width": 364,
+          "scrollWidth": 362,
+          "clientWidth": 362
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 27,
+            "right": 356.4375,
+            "width": 329.4375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 27,
+            "right": 349.453125,
+            "width": 322.453125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 27,
+            "right": 348.84375,
+            "width": 321.84375
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 27,
+            "right": 349.453125,
+            "width": 322.453125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 27,
+            "right": 349.40625,
+            "width": 322.40625
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 27,
+            "right": 357,
+            "width": 330
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 357,
+          "width": 330
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\390x844-dark-organization.png",
+      "governanceLinkClickable": true
+    },
+    {
+      "id": "320x640-light",
+      "width": 320,
+      "height": 640,
+      "theme": "light",
+      "scheme": "light",
+      "metrics": {
+        "documentWidth": 320,
+        "documentScrollWidth": 320,
+        "card": {
+          "left": 10,
+          "right": 304,
+          "width": 294,
+          "scrollWidth": 292,
+          "clientWidth": 292
+        },
+        "descendants": [
+          {
+            "tag": "H2",
+            "text": "Recent organization activity",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "DIV",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "STRONG",
+            "text": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRE",
+            "left": 27,
+            "right": 283.5,
+            "width": 256.5
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Owner Admin · Nov 28, 2026, 7:38:44 PM",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read Alpha Secondary A",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7369c9832ab5c961824/read",
+            "left": 27,
+            "right": 280.703125,
+            "width": 253.703125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:44 PM",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read Alpha Secondary A",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7349c9832ab5c9617a8/read",
+            "left": 27,
+            "right": 280.703125,
+            "width": 253.703125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:42 PM",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read Alpha Secondary A",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7339c9832ab5c96172d/read",
+            "left": 27,
+            "right": 280.703125,
+            "width": 253.703125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:40 PM",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "DIV",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read Alpha Secondary A",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "STRONG",
+            "text": "PUT /api/notifications/6b0ae7319c9832ab5c9616b2/read",
+            "left": 27,
+            "right": 280.703125,
+            "width": 253.703125
+          },
+          {
+            "tag": "P",
+            "text": "Alpha Secondary Admin · Nov 28, 2026, 7:37:38 PM",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "P",
+            "text": "Configuration version details are available in the authorized audit wo",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          },
+          {
+            "tag": "A",
+            "text": "View governance audit activity",
+            "left": 27,
+            "right": 287,
+            "width": 260
+          }
+        ],
+        "clipped": [],
+        "clippedControls": [],
+        "allCardsContained": true,
+        "auditText": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789ABCDEF",
+        "auditOverflowWrap": "anywhere",
+        "governanceLink": {
+          "tag": "A",
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 287,
+          "width": 260
+        }
+      },
+      "screenshot": "frontend\\verification\\admin\\p1.6c.3.1\\screenshots\\320x640-light-organization.png",
+      "governanceLinkClickable": true
+    }
+  ],
+  "authorization": [
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin-console",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin/organization",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin/organization/settings",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin/organization/policies",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin/organization/members",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin/organization/invitations",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "affiliationOnlyAdmin",
+      "target": "/app/admin/organization/usage",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin-console",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin/organization",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin/organization/settings",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin/organization/policies",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin/organization/members",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin/organization/invitations",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "disabledDirectAdmin",
+      "target": "/app/admin/organization/usage",
+      "landed": "/app/admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin-console",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin/organization",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin/organization/settings",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin/organization/policies",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin/organization/members",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin/organization/invitations",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "recruiter",
+      "target": "/app/admin/organization/usage",
+      "landed": "/app/recruiter/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin-console",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin/organization",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin/organization/settings",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin/organization/policies",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin/organization/members",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin/organization/invitations",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "developer",
+      "target": "/app/admin/organization/usage",
+      "landed": "/app/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin-console",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin/organization",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin/organization/settings",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin/organization/policies",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin/organization/members",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin/organization/invitations",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    },
+    {
+      "actor": "superAdmin",
+      "target": "/app/admin/organization/usage",
+      "landed": "/super-admin/dashboard",
+      "settingsFormAbsent": true
+    }
+  ],
+  "history": {
+    "back": true,
+    "forward": true
+  },
+  "affiliationLegacyDashboardRendered": true,
+  "telemetry": {
+    "auditWriteErrors": [],
+    "cspViolations": [],
+    "requestCount": 566,
+    "unexpectedRateLimits": []
+  },
+  "passed": true,
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 454,
+    "productionDataUsed": false,
+    "emptyFixtureRootRemoved": true
+  }
+}

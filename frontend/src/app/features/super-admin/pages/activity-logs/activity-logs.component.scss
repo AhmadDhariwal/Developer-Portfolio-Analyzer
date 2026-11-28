@@ -1,1 +1,12 @@
+@use '../../../admin/styles/admin-ui' as admin;
 @use '../../../../shared/styles/activity-logs-shared';
+
+.page {
+  max-width: none;
+  padding: 0 0 24px;
+}
+
+.page-header {
+  @include admin.canvas-header;
+  align-items: center;
+}

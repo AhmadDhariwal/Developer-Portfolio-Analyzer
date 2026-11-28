@@ -41,7 +41,7 @@
             : null
         "
         (keydown)="onSearchKeydown($event)"
-        placeholder="Search repositories, skills..."
+        [placeholder]="searchPlaceholder"
         autocomplete="off"
         [value]="searchQuery"
         (input)="onSearchInput($event)"
@@ -111,45 +111,154 @@
       </div>
     </div>
 
-    <div class="team-switcher" *ngIf="organizations.length > 0">
-      <div class="switcher-group" *ngIf="isSuperAdmin">
-        <a routerLink="/super-admin/dashboard" class="sa-console-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <div
+      class="team-switcher"
+      *ngIf="showWorkspaceScopeBar"
+      role="region"
+      aria-label="Workspace context"
+    >
+      <!-- Super Admin: Platform governance scope + console shortcut -->
+      <ng-container *ngIf="isSuperAdmin; else tenantContextContent">
+        <a
+          routerLink="/super-admin/dashboard"
+          class="sa-console-btn"
+          title="Open Super Admin console"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
           </svg>
           <span>Super Admin</span>
         </a>
-      </div>
-
-      <div class="switcher-group">
-        <label for="organization-switch">Organization</label>
-        <select
-          id="organization-switch"
-          class="switch-select"
-          title="Select organization context"
-          [ngModel]="selectedOrganizationId"
-          (ngModelChange)="onOrganizationSwitch($event)"
+        <span class="scope-divider" aria-hidden="true"></span>
+        <span
+          class="org-scope-pill org-scope-pill--platform"
+          title="Platform-wide governance scope"
         >
-          <option value="">Select organization</option>
-          <option *ngFor="let org of organizations" [value]="org._id">{{ org.name }}</option>
-        </select>
-      </div>
+          Platform Scope
+        </span>
+      </ng-container>
 
-      <div class="switcher-group">
-        <label for="team-switch">Team</label>
-        <select
-          id="team-switch"
-          class="switch-select"
-          title="Select team context"
-          [ngModel]="selectedTeamId"
-          (ngModelChange)="onTeamSwitch($event)"
-        >
-          <option value="">All teams</option>
-          <option *ngFor="let team of teams" [value]="team._id">{{ team.name }}</option>
-        </select>
-      </div>
+      <!-- Tenant roles: Admin (Organization scope), Recruiter (Org + Assigned Team), Multi-org Member (Selectors) -->
+      <ng-template #tenantContextContent>
+        <div class="switcher-item" *ngIf="showOrgPill">
+          <span class="scope-label">
+            <svg
+              class="scope-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l7-4 7 4v14"></path>
+              <path d="M9 21v-4h6v4"></path>
+            </svg>
+            <span class="scope-prefix-label">Org</span>
+          </span>
+          <span class="org-scope-pill" [title]="'Active organization scope: ' + activeOrgName">
+            {{ activeOrgName }}
+          </span>
+        </div>
 
-      <span class="role-badge" *ngIf="selectedRole">{{ selectedRole }}</span>
+        <div class="switcher-item" *ngIf="showOrgSelect">
+          <label for="organization-switch" class="scope-label">
+            <svg
+              class="scope-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l7-4 7 4v14"></path>
+            </svg>
+            <span class="scope-prefix-label">Org</span>
+          </label>
+          <select
+            id="organization-switch"
+            class="switch-select"
+            title="Select organization context"
+            [ngModel]="selectedOrganizationId"
+            (ngModelChange)="onOrganizationSwitch($event)"
+          >
+            <option value="">Select organization</option>
+            <option *ngFor="let org of organizations" [value]="org._id">{{ org.name }}</option>
+          </select>
+        </div>
+
+        <ng-container *ngIf="showRecruiterTeamPill">
+          <span class="scope-divider" aria-hidden="true"></span>
+          <div class="switcher-item">
+            <span class="scope-label">
+              <svg
+                class="scope-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span class="scope-prefix-label">Team</span>
+            </span>
+            <span class="org-scope-pill org-scope-pill--team" [title]="recruiterTeamTitle">
+              {{ recruiterTeamLabel }}
+            </span>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="showTeamSelect">
+          <span class="scope-divider" aria-hidden="true"></span>
+          <div class="switcher-item">
+            <label for="team-switch" class="scope-label">
+              <svg
+                class="scope-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+              <span class="scope-prefix-label">Team</span>
+            </label>
+            <select
+              id="team-switch"
+              class="switch-select"
+              title="Select team context"
+              [ngModel]="selectedTeamId"
+              (ngModelChange)="onTeamSwitch($event)"
+            >
+              <option value="">All teams</option>
+              <option *ngFor="let team of teams" [value]="team._id">{{ team.name }}</option>
+            </select>
+          </div>
+        </ng-container>
+      </ng-template>
+
+      <span
+        class="role-badge"
+        *ngIf="roleBadgeLabel"
+        [class.role-badge--admin]="isAdmin && !isSuperAdmin"
+        [class.role-badge--recruiter]="isRecruiter && !isAdmin && !isSuperAdmin"
+        [class.role-badge--super]="isSuperAdmin"
+      >
+        {{ roleBadgeLabel }}
+      </span>
     </div>
   </div>
 
@@ -252,7 +361,7 @@
         [routerLink]="notificationsRoute"
         (click)="closeNotifications()"
       >
-        View All Activities
+        {{ notificationsActionLabel }}
       </a>
 
       <ng-template #noNotif>
@@ -295,7 +404,7 @@
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
-          <span>Profile</span>
+          <span>{{ profileLabel }}</span>
         </a>
         <a [routerLink]="dashboardRoute" class="dropdown-item" (click)="closeUserMenu()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

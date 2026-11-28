@@ -1,17 +1,22 @@
-import { Component, OnInit, ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit, ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ApiService } from '../../../../shared/services/api.service';
-import { AuthService } from '../../../../shared/services/auth.service';
-import { TenantContextService } from '../../../../shared/services/tenant-context.service';
-import { AdminConsoleService, ConsoleTeam } from '../admin-console/admin-console.service';
+import { finalize } from 'rxjs/operators';
+
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
 import {
   SearchableSelectComponent,
   SearchableSelectOption,
 } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { ApiService } from '../../../../shared/services/api.service';
+import { AuthService } from '../../../../shared/services/auth.service';
+import { TenantContextService } from '../../../../shared/services/tenant-context.service';
+import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
+import { organizationAuditSummary } from '../../utils/organization-audit';
+import { AdminConsoleService, ConsoleTeam } from '../admin-console/admin-console.service';
 
 interface AuditActor {
   _id: string;
@@ -68,11 +73,19 @@ const SENSITIVE_KEY_PATTERNS = [
 @Component({
   selector: 'app-admin-activity-logs',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchableSelectComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SearchableSelectComponent,
+    ConfirmDialogComponent,
+    AdminLoaderComponent,
+  ],
   templateUrl: './admin-activity-logs.component.html',
   styleUrls: ['./admin-activity-logs.component.scss'],
 })
 export class AdminActivityLogsComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  readonly governanceSummary = organizationAuditSummary;
   logs: AuditLogItem[] = [];
   filteredLogs: AuditLogItem[] = [];
   selectedLog: AuditLogItem | null = null;
@@ -130,6 +143,8 @@ export class AdminActivityLogsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    if (this.route?.snapshot?.queryParamMap?.get('action') === 'ORGANIZATION_CONFIGURATION_UPDATED')
+      this.action = 'ORGANIZATION_CONFIGURATION_UPDATED';
     const currentUser = this.authService.getCurrentUser();
     this.currentUserId = String(currentUser?._id || '');
     const role = String(currentUser?.role || '').toLowerCase();
@@ -212,9 +227,9 @@ export class AdminActivityLogsComponent implements OnInit {
         type: 'Date',
         label: `${this.from || 'Any'} to ${this.to || 'Any'}`,
         clear: () => {
-          const today = new Date();
-          this.from = this.toDateString(today);
-          this.to = this.toDateString(today);
+          this.datePreset = 'all';
+          this.from = '';
+          this.to = '';
           this.applyFilters();
         },
       });
@@ -254,12 +269,39 @@ export class AdminActivityLogsComponent implements OnInit {
     return '';
   }
 
+  datePreset: 'today' | '7d' | '30d' | 'all' | 'custom' = '30d';
+  pendingArchiveLog: AuditLogItem | null = null;
+
+  get archiveConfirmMessage(): string {
+    const action = this.pendingArchiveLog?.action || 'this activity entry';
+    return `Archive activity log entry "${action}"? Archived logs remain retained in audit storage for compliance.`;
+  }
+
+  onManualDateChange(): void {
+    this.datePreset = this.from || this.to ? 'custom' : 'all';
+  }
+
+  applyDatePreset(preset: 'today' | '7d' | '30d' | 'all', fetch = true): void {
+    this.datePreset = preset;
+    if (preset === 'all') {
+      this.from = '';
+      this.to = '';
+    } else {
+      const end = new Date();
+      const start = new Date(end);
+      const offsetDays = preset === 'today' ? 0 : preset === '7d' ? 6 : 29;
+      start.setDate(start.getDate() - offsetDays);
+      this.from = this.toDateString(start);
+      this.to = this.toDateString(end);
+    }
+    if (fetch) {
+      this.applyFilters();
+    }
+  }
+
   private ensureDefaultDateRange(): void {
-    if (this.from && this.to) return;
-    const today = new Date();
-    const todayText = this.toDateString(today);
-    if (!this.from) this.from = todayText;
-    if (!this.to) this.to = todayText;
+    if (this.from || this.to || this.datePreset === 'all') return;
+    this.applyDatePreset('30d', false);
   }
 
   private toDateString(d: Date): string {
@@ -441,9 +483,7 @@ export class AdminActivityLogsComponent implements OnInit {
     this.selectedActionCategory = '';
     this.actionOptions = [];
     this.quickSearch = '';
-    const today = new Date();
-    this.from = this.toDateString(today);
-    this.to = this.toDateString(today);
+    this.applyDatePreset('30d', false);
     this.fetchLogs(1);
   }
 
@@ -543,8 +583,20 @@ export class AdminActivityLogsComponent implements OnInit {
 
   deleteLog(log: AuditLogItem): void {
     if (!log?._id) return;
-    const confirmed = globalThis.confirm('Archive this activity log entry?');
-    if (!confirmed) return;
+    this.pendingArchiveLog = log;
+  }
+
+  cancelArchiveLog(): void {
+    this.pendingArchiveLog = null;
+  }
+
+  confirmArchiveLog(): void {
+    const log = this.pendingArchiveLog;
+    if (!log?._id) {
+      this.pendingArchiveLog = null;
+      return;
+    }
+    this.pendingArchiveLog = null;
 
     this.apiService
       .deleteAuditLog(log._id)

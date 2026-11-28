@@ -44,7 +44,26 @@ const SAFE_PATHS = new Set([
   '/app/integrations',
   '/app/portfolio',
   '/app/jobs?view=internal',
-  '/app/recruiter/jobs'
+  '/app/recruiter/jobs',
+  '/app/admin/dashboard',
+  '/app/admin/recruiters',
+  '/app/admin/teams',
+  '/app/admin/developers',
+  '/app/admin/jobs',
+  '/app/admin/organization',
+  '/app/admin/organization/settings',
+  '/app/admin/organization/policies',
+  '/app/admin/organization/members',
+  '/app/admin/organization/invitations',
+  '/app/admin/organization/usage',
+  '/app/admin/performance',
+  '/app/admin/activity-logs',
+  '/app/admin/console',
+  '/app/admin/console/performance-statistics',
+  '/app/admin-console',
+  ...['overview', 'teams', 'recruiters', 'invitations', 'activity', 'preferences'].map(
+    (tab) => `/app/admin/console?tab=${tab}`
+  )
 ]);
 
 function navigation(type, meta = {}, preferenceKey = '') {
