@@ -6,7 +6,7 @@
   (refresh)="load(conflict())"
 >
   @if (message()) {
-    <div class="message" role="status">{{ message() }}</div>
+    <div class="message success" role="status">{{ message() }}</div>
   }
   @if (store.committed(); as committed) {
     <section class="message">
@@ -23,63 +23,89 @@
           Current server version: {{ committed.version }}. Compare the server values shown below
           with your staged controls, then choose review and save explicitly.
         </p>
-        <button type="button" (click)="conflict.set(false)" [disabled]="store.loading()">
-          I reviewed the server changes
-        </button>
+        <div class="actions">
+          <button type="button" (click)="conflict.set(false)" [disabled]="store.loading()">
+            I reviewed the server changes
+          </button>
+        </div>
       </section>
     }
-    <div class="content-grid">
+    <div class="policy-groups">
       @for (group of groups; track group) {
         <section class="card">
-          <h2>{{ group }}</h2>
-          @for (policy of catalog; track policy.id) {
-            @if (policy.group === group) {
-              <article class="policy">
-                <label class="check-row"
-                  ><input
-                    type="checkbox"
-                    [checked]="draft()[policy.id]"
-                    [disabled]="store.saving()"
-                    (change)="toggle(policy.id, $event)"
-                  />{{ policy.title }}</label
+          <div class="section-head">
+            <h2>{{ group }}</h2>
+          </div>
+          <div
+            class="policy-list"
+            [class.policy-list--three]="group === 'Team collaboration'"
+            [class.policy-list--single]="group === 'Candidate assessment'"
+          >
+            @for (policy of catalog; track policy.id) {
+              @if (policy.group === group) {
+                <article
+                  class="policy"
+                  [class.policy--dirty]="draft()[policy.id] !== committed.policies[policy.id]"
                 >
-                <span class="badge"
-                  >Server: {{ committed.policies[policy.id] ? 'Enabled' : 'Disabled' }} · Staged:
-                  {{ draft()[policy.id] ? 'Enabled' : 'Disabled' }}</span
-                >
-                <p>{{ policy.behavior }}</p>
-                <dl>
-                  <div>
-                    <dt>Affected roles</dt>
-                    <dd>{{ policy.roles }}</dd>
+                  <div class="policy__top">
+                    <label class="check-row"
+                      ><input
+                        type="checkbox"
+                        [checked]="draft()[policy.id]"
+                        [disabled]="store.saving()"
+                        (change)="toggle(policy.id, $event)"
+                      />{{ policy.title }}</label
+                    >
+                    <span
+                      class="badge"
+                      [class.badge--warning]="draft()[policy.id] !== committed.policies[policy.id]"
+                      [class.badge--success]="
+                        draft()[policy.id] === committed.policies[policy.id] && draft()[policy.id]
+                      "
+                      [class.badge--neutral]="
+                        draft()[policy.id] === committed.policies[policy.id] && !draft()[policy.id]
+                      "
+                      >Server: {{ committed.policies[policy.id] ? 'Enabled' : 'Disabled' }} ·
+                      Staged: {{ draft()[policy.id] ? 'Enabled' : 'Disabled' }}</span
+                    >
                   </div>
-                  <div>
-                    <dt>Prerequisites</dt>
-                    <dd>{{ policy.dependencies }}</dd>
-                  </div>
-                </dl>
-                <details>
-                  <summary>Existing resources and transition effects</summary>
-                  <p>{{ policy.existing }}</p>
-                  <p>{{ policy.warning }}</p>
-                </details>
-              </article>
+                  <p>{{ policy.behavior }}</p>
+                  <dl>
+                    <div>
+                      <dt>Affected roles</dt>
+                      <dd>{{ policy.roles }}</dd>
+                    </div>
+                    <div>
+                      <dt>Prerequisites</dt>
+                      <dd>{{ policy.dependencies }}</dd>
+                    </div>
+                  </dl>
+                  <details>
+                    <summary>Existing resources and transition effects</summary>
+                    <p>{{ policy.existing }}</p>
+                    <p>{{ policy.warning }}</p>
+                  </details>
+                </article>
+              }
             }
-          }
+          </div>
         </section>
       }
     </div>
-    <div class="card actions">
-      <button
-        type="button"
-        class="primary"
-        [disabled]="!dirty || conflict() || store.saving() || store.loading()"
-        (click)="confirming.set(true)"
-      >
-        {{ store.saving() ? 'Saving…' : 'Review and save policies' }}</button
-      ><button type="button" [disabled]="!dirty || store.saving()" (click)="reset()">
-        Cancel changes</button
-      ><a
+    <div class="card card-actions-bar">
+      <div class="actions">
+        <button
+          type="button"
+          class="primary submit-btn"
+          [disabled]="!dirty || conflict() || store.saving() || store.loading()"
+          (click)="confirming.set(true)"
+        >
+          {{ store.saving() ? 'Saving…' : 'Review and save policies' }}</button
+        ><button type="button" [disabled]="!dirty || store.saving()" (click)="reset()">
+          Cancel changes
+        </button>
+      </div>
+      <a
         routerLink="/app/admin/activity-logs"
         [queryParams]="{ action: 'ORGANIZATION_CONFIGURATION_UPDATED' }"
         >View governance activity</a

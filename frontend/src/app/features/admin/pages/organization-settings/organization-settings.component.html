@@ -6,7 +6,7 @@
   (refresh)="load(conflict())"
 >
   @if (message()) {
-    <div class="message" role="status">{{ message() }}</div>
+    <div class="message success" role="status">{{ message() }}</div>
   }
   @if (conflict() && store.committed()) {
     <section class="message warning" aria-labelledby="conflict-title">
@@ -42,23 +42,30 @@
           </tbody>
         </table>
       </div>
-      <button type="button" (click)="conflict.set(false)" [disabled]="store.loading()">
-        I reviewed the server changes
-      </button>
+      <div class="actions">
+        <button type="button" (click)="conflict.set(false)" [disabled]="store.loading()">
+          I reviewed the server changes
+        </button>
+      </div>
     </section>
   }
   @if (store.committed() && general && dashboard) {
     <form class="card stack" (ngSubmit)="saveGeneral()" novalidate>
-      <div>
-        <h2>Organization identity</h2>
-        <p>
-          Optional fields can be cleared by leaving them empty. Website and logo URLs must use HTTPS
-          without credentials, query strings or fragments.
-        </p>
+      <div class="section-head">
+        <div>
+          <h2>Organization identity</h2>
+          <p>
+            Optional fields can be cleared by leaving them empty. Website and logo URLs must use
+            HTTPS without credentials, query strings or fragments.
+          </p>
+        </div>
       </div>
       <div class="form-grid">
         @for (field of fields; track field.key) {
-          <div class="field">
+          <div
+            class="field"
+            [class.field--full]="field.key === 'name' || field.key === 'description'"
+          >
             <label [for]="field.key">{{ field.label }}</label>
             @if (field.key === 'description') {
               <textarea
@@ -66,6 +73,8 @@
                 [name]="field.key"
                 [(ngModel)]="general[field.key]"
                 [maxlength]="field.limit"
+                [attr.aria-invalid]="fieldError(field.key) ? 'true' : null"
+                [attr.aria-describedby]="field.key + '-help'"
               ></textarea>
             } @else {
               <input
@@ -95,29 +104,35 @@
         Branding is displayed on Organization Overview using the saved HTTPS logo URL and the
         existing content security policy. Remote image failures use a text fallback.
       </p>
-      <div class="actions">
-        <button
-          type="submit"
-          class="primary"
-          [disabled]="!generalDirty || store.loading() || store.saving() || conflict()"
-        >
-          {{ store.saving() ? 'Saving…' : 'Save organization' }}</button
-        ><button type="button" (click)="reset()" [disabled]="!dirty || store.saving()">
-          Cancel changes</button
-        ><a
+      <div class="card-footer-link">
+        <div class="actions">
+          <button
+            type="submit"
+            class="primary submit-btn"
+            [disabled]="!generalDirty || store.loading() || store.saving() || conflict()"
+          >
+            {{ store.saving() ? 'Saving…' : 'Save organization' }}</button
+          ><button type="button" (click)="reset()" [disabled]="!dirty || store.saving()">
+            Cancel changes
+          </button>
+        </div>
+        <a
           routerLink="/app/admin/activity-logs"
           [queryParams]="{ action: 'ORGANIZATION_CONFIGURATION_UPDATED' }"
           >View governance activity</a
         >
       </div>
     </form>
+
     <form class="card stack" (ngSubmit)="saveDashboard()">
-      <div>
-        <h2>Organization-wide Admin dashboard</h2>
-        <p>
-          These settings apply to the organization's Admin dashboard. Save or cancel organization
-          identity changes before saving this section.
-        </p>
+      <div class="section-head">
+        <div>
+          <h2>Organization-wide Admin dashboard</h2>
+          <p>
+            These settings apply to the organization's Admin dashboard. Save or cancel organization
+            identity changes before saving this section.
+          </p>
+        </div>
       </div>
       <div class="form-grid">
         <label
@@ -135,27 +150,30 @@
           </select></label
         >
       </div>
-      <div class="form-grid">
+      <div class="check-grid--five">
         @for (option of visibility; track option.key) {
-          <label class="check-row"
+          <label class="check-row check-card"
             ><input type="checkbox" [name]="option.key" [(ngModel)]="dashboard[option.key]" />{{
               option.label
             }}</label
           >
         }
       </div>
-      <div class="actions">
-        <button
-          type="submit"
-          class="primary"
-          [disabled]="
-            !dashboardDirty || generalDirty || store.loading() || store.saving() || conflict()
-          "
-        >
-          Save dashboard configuration</button
-        ><button type="button" (click)="reset()" [disabled]="!dirty || store.saving()">
-          Cancel changes</button
-        ><a routerLink="/app/admin/dashboard">Open dashboard</a>
+      <div class="card-footer-link">
+        <div class="actions">
+          <button
+            type="submit"
+            class="primary submit-btn"
+            [disabled]="
+              !dashboardDirty || generalDirty || store.loading() || store.saving() || conflict()
+            "
+          >
+            Save dashboard configuration</button
+          ><button type="button" (click)="reset()" [disabled]="!dirty || store.saving()">
+            Cancel changes
+          </button>
+        </div>
+        <a routerLink="/app/admin/dashboard">Open dashboard</a>
       </div>
     </form>
   }

@@ -1,54 +1,117 @@
 <div class="page">
-  <div class="page-header">
-    <h2>AI Version History</h2>
-    <p>Track generated AI outputs, compare versions, and rollback to a previous snapshot.</p>
-  </div>
+  <header class="page-header">
+    <div *ngIf="loading" class="progress-track" role="status" aria-label="Loading AI versions">
+      <span></span>
+    </div>
+    <div class="page-header__copy">
+      <div class="page-header__eyebrow">
+        <span class="eyebrow-dot"></span>
+        AI Governance
+      </div>
+      <h1>AI Version History</h1>
+      <p>Track generated AI outputs, compare versions, and rollback to a previous snapshot.</p>
+    </div>
+    <div class="page-header__actions">
+      <span class="count-pill">{{ versions.length }} snapshots</span>
+    </div>
+  </header>
 
-  <div class="toolbar card">
-    <input [(ngModel)]="source" (keyup.enter)="searchVersions()" placeholder="source filter e.g. portfolio_score" />
-    <button (click)="searchVersions()">Search</button>
-    <button class="ghost" (click)="clearSearch()" [disabled]="!source && !appliedSource">Clear</button>
-  </div>
+  <section class="toolbar card">
+    <div class="toolbar__controls">
+      <input
+        [(ngModel)]="source"
+        (keyup.enter)="searchVersions()"
+        placeholder="Source filter e.g. portfolio_score"
+        aria-label="Filter AI versions by source"
+      />
+      <button type="button" class="btn-primary" (click)="searchVersions()">Search</button>
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="clearSearch()"
+        [disabled]="!source && !appliedSource"
+      >
+        Clear
+      </button>
+    </div>
+    <div class="toolbar__meta" *ngIf="appliedSource && !loading">
+      <span class="source-pill">Active source: {{ appliedSource }}</span>
+    </div>
+  </section>
 
-  <div class="status" *ngIf="statusMessage">{{ statusMessage }}</div>
-  <div class="status" *ngIf="appliedSource && !loading">Active source: {{ appliedSource }}</div>
+  <div class="status-banner" *ngIf="statusMessage" role="status">{{ statusMessage }}</div>
 
-  <div *ngIf="loading" class="state">Loading versions...</div>
-  <div *ngIf="!loading && versions.length === 0" class="state">
-    No versions found yet. Run Skill Gap, Recommendations, or Portfolio Score analysis to generate AI snapshots automatically.
+  <div *ngIf="!loading && versions.length === 0" class="card empty-state">
+    <h3>No versions found yet</h3>
+    <p>
+      Run Skill Gap, Recommendations, or Portfolio Score analysis to generate AI snapshots
+      automatically.
+    </p>
   </div>
 
   <div class="main-grid" *ngIf="!loading && versions.length > 0">
-    <div class="card list-card">
-      <h3>Version History</h3>
-      <div class="version-item" *ngFor="let v of versions">
-        <div class="meta">
-          <strong>{{ v.source }} v{{ v.version }}</strong>
-          <span>{{ v.createdAt | date:'medium' }}</span>
-        </div>
-        <div class="actions">
-          <button class="ghost" (click)="selectedBaseId = v._id">Set Base</button>
-          <button class="ghost" (click)="selectedTargetId = v._id">Set Target</button>
-          <button (click)="rollback(v._id, v.source)">Rollback</button>
-        </div>
+    <section class="card list-card">
+      <div class="section-head">
+        <h2>Version History</h2>
+        <span class="count-pill">{{ versions.length }} total</span>
       </div>
-    </div>
+      <div class="version-list">
+        <article class="version-item" *ngFor="let v of versions">
+          <div class="meta">
+            <div class="meta__title">
+              <strong>{{ v.source }}</strong>
+              <span class="version-pill">v{{ v.version }}</span>
+            </div>
+            <span class="meta__date">{{ v.createdAt | date: 'medium' }}</span>
+          </div>
+          <div class="actions">
+            <button
+              type="button"
+              class="btn-secondary btn-sm"
+              [class.btn-active]="selectedBaseId === v._id"
+              (click)="selectedBaseId = v._id"
+            >
+              Set Base
+            </button>
+            <button
+              type="button"
+              class="btn-secondary btn-sm"
+              [class.btn-active]="selectedTargetId === v._id"
+              (click)="selectedTargetId = v._id"
+            >
+              Set Target
+            </button>
+            <button type="button" class="btn-primary btn-sm" (click)="rollback(v._id, v.source)">
+              Rollback
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <div class="card diff-card">
-      <h3>Diff Viewer</h3>
+    <section class="card diff-card">
+      <div class="section-head">
+        <h2>Diff Viewer</h2>
+      </div>
       <div class="selectors">
         <select [(ngModel)]="selectedBaseId" title="Base version selector">
           <option value="">Select base</option>
-          <option *ngFor="let v of versions" [value]="v._id">{{ v.source }} v{{ v.version }}</option>
+          <option *ngFor="let v of versions" [value]="v._id">
+            {{ v.source }} v{{ v.version }}
+          </option>
         </select>
         <select [(ngModel)]="selectedTargetId" title="Target version selector">
           <option value="">Select target</option>
-          <option *ngFor="let v of versions" [value]="v._id">{{ v.source }} v{{ v.version }}</option>
+          <option *ngFor="let v of versions" [value]="v._id">
+            {{ v.source }} v{{ v.version }}
+          </option>
         </select>
-        <button (click)="compare()">Compare</button>
+        <button type="button" class="btn-primary" (click)="compare()">Compare</button>
       </div>
 
-      <div *ngIf="diff.length === 0" class="state">No diff loaded.</div>
+      <div *ngIf="diff.length === 0" class="empty-inline">
+        Select a base and target version, then click Compare to inspect snapshot differences.
+      </div>
       <div class="diff-table" *ngIf="diff.length > 0">
         <div class="row header">
           <span>Line</span>
@@ -56,11 +119,11 @@
           <span>Target</span>
         </div>
         <div class="row" *ngFor="let line of diff">
-          <span>{{ line.line }}</span>
+          <span class="line-num">{{ line.line }}</span>
           <pre>{{ line.left }}</pre>
           <pre>{{ line.right }}</pre>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </div>

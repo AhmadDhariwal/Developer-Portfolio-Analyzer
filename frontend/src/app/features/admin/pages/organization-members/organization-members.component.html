@@ -7,25 +7,29 @@
 >
   @if (!error()) {
     <div class="metrics">
-      <section class="card">
+      <section class="card card--metric">
         <strong class="stat-value">{{ total() }}</strong>
         <p>Server directory total</p>
       </section>
-      <section class="card">
+      <section class="card card--metric">
         <strong class="stat-value">{{ rows().length }}</strong>
         <p>Unique loaded members</p>
       </section>
-      <section class="card">
+      <section class="card card--metric">
         <strong class="stat-value">{{ activeCount() }}</strong>
         <p>Active accounts</p>
       </section>
-      <section class="card">
+      <section class="card card--metric">
         <strong class="stat-value">{{ filtered().length }}</strong>
         <p>Matching current filters</p>
       </section>
     </div>
+
     <section class="card">
-      <div class="toolbar">
+      <div class="section-head">
+        <h2>Directory & access scopes</h2>
+      </div>
+      <div class="toolbar toolbar--three">
         <label
           >Search members<input
             type="search"
@@ -85,13 +89,15 @@
           </select></label
         >
       </div>
-      <p class="muted">
-        {{ filtered().length }} filtered / {{ total() }} server total. Filters and 20-row pages run
-        locally over the authorized dataset.
-      </p>
+      <div class="toolbar-meta">
+        <span>
+          {{ filtered().length }} filtered / {{ total() }} server total. Filters and 20-row pages
+          run locally over the authorized dataset.
+        </span>
+      </div>
       <div class="table-wrap">
         <table class="directory-table">
-          <caption class="muted">
+          <caption>
             Internal members and access scopes
           </caption>
           <thead>
@@ -106,32 +112,45 @@
             @for (row of visible(); track row._id) {
               <tr>
                 <td data-label="Member">
-                  <button type="button" class="text-button" (click)="show(row)">
-                    {{ row.name }}</button
-                  ><small>{{ row.email }}</small>
-                  @if (row.isOwner) {
-                    <span class="badge">Organization owner</span>
-                  }
+                  <div class="cell-stack">
+                    <button type="button" class="text-button" (click)="show(row)">
+                      {{ row.name }}
+                    </button>
+                    <small>{{ row.email }}</small>
+                    @if (row.isOwner) {
+                      <span class="badge">Organization owner</span>
+                    }
+                  </div>
                 </td>
                 <td data-label="Account">
-                  {{ row.accountRole
-                  }}<small>{{ row.isActive ? 'Active account' : 'Inactive account' }}</small>
+                  <div class="cell-stack">
+                    <span class="badge badge--neutral">{{ row.accountRole }}</span>
+                    <small>{{ row.isActive ? 'Active account' : 'Inactive account' }}</small>
+                  </div>
                 </td>
                 <td data-label="Direct membership">
-                  {{ row.organizationMembership?.role || 'No direct membership record'
-                  }}<small>{{
-                    row.organizationMembership?.status ||
-                      'Legacy affiliation or owner access is checked by the server'
-                  }}</small>
+                  <div class="cell-stack">
+                    <span>{{
+                      row.organizationMembership?.role || 'No direct membership record'
+                    }}</span>
+                    <small>{{
+                      row.organizationMembership?.status ||
+                        'Legacy affiliation or owner access is checked by the server'
+                    }}</small>
+                  </div>
                 </td>
                 <td data-label="Team assignments">
-                  {{ row.teams.length }} team memberships<button
-                    type="button"
-                    (click)="show(row)"
-                    [attr.aria-label]="'View access details for ' + row.name"
-                  >
-                    View details
-                  </button>
+                  <div class="cell-stack">
+                    <span>{{ row.teams.length }} team memberships</span>
+                    <button
+                      type="button"
+                      class="btn-sm"
+                      (click)="show(row)"
+                      [attr.aria-label]="'View access details for ' + row.name"
+                    >
+                      View details
+                    </button>
+                  </div>
                 </td>
               </tr>
             } @empty {
@@ -155,57 +174,66 @@
     </section>
   }
 </app-organization-shell>
+
 <dialog #details aria-labelledby="member-details-title" (close)="selected.set(null)">
   <button class="close" type="button" (click)="close()" aria-label="Close member details">
     Close
   </button>
   @if (selected(); as member) {
-    <h2 id="member-details-title">{{ member.name }}</h2>
-    <p>{{ member.email }}</p>
-    <dl>
+    <div class="stack">
       <div>
-        <dt>Account</dt>
-        <dd>{{ member.accountRole }} · {{ member.isActive ? 'Active' : 'Inactive' }}</dd>
+        <h2 id="member-details-title">{{ member.name }}</h2>
+        <p>{{ member.email }}</p>
       </div>
-      <div>
-        <dt>Organization owner</dt>
-        <dd>{{ member.isOwner ? 'Yes' : 'No' }}</dd>
+      <dl class="kv-grid">
+        <div class="kv-item">
+          <dt>Account</dt>
+          <dd>{{ member.accountRole }} · {{ member.isActive ? 'Active' : 'Inactive' }}</dd>
+        </div>
+        <div class="kv-item">
+          <dt>Organization owner</dt>
+          <dd>{{ member.isOwner ? 'Yes' : 'No' }}</dd>
+        </div>
+        <div class="kv-item field--full">
+          <dt>Direct organization membership</dt>
+          <dd>
+            {{ member.organizationMembership?.role || 'No direct membership record' }} ·
+            {{ member.organizationMembership?.status || 'Not recorded' }}
+          </dd>
+        </div>
+      </dl>
+      <h3>Team memberships</h3>
+      <div class="stack">
+        @for (team of member.teams; track team._id) {
+          <div class="kv-item">
+            <strong>{{ team.name }}</strong>
+            <p>
+              {{ team.role }} · {{ team.status }} membership ·
+              {{ team.isActive ? 'Active team' : 'Inactive team' }}
+            </p>
+          </div>
+        } @empty {
+          <p>No team memberships.</p>
+        }
       </div>
-      <div>
-        <dt>Direct organization membership</dt>
-        <dd>
-          {{ member.organizationMembership?.role || 'No direct membership record' }} ·
-          {{ member.organizationMembership?.status || 'Not recorded' }}
-        </dd>
-      </div>
-    </dl>
-    <h3>Team memberships</h3>
-    @for (team of member.teams; track team._id) {
-      <div class="card">
-        <strong>{{ team.name }}</strong>
-        <p>
-          {{ team.role }} · {{ team.status }} membership ·
-          {{ team.isActive ? 'Active team' : 'Inactive team' }}
-        </p>
-      </div>
-    } @empty {
-      <p>No team memberships.</p>
-    }
-    <p>
-      Account roles, direct membership roles and team roles are separate. Management actions use the
-      existing authorized workflows.
-    </p>
-    <div class="actions">
-      @if (member.accountRole === 'recruiter') {
-        <a
-          class="button"
-          routerLink="/app/admin/recruiters"
-          [queryParams]="{ member: member._id }"
-          (click)="close()"
-          >Manage this Recruiter</a
+      <p class="muted">
+        Account roles, direct membership roles and team roles are separate. Management actions use
+        the existing authorized workflows.
+      </p>
+      <div class="actions">
+        @if (member.accountRole === 'recruiter') {
+          <a
+            class="button"
+            routerLink="/app/admin/recruiters"
+            [queryParams]="{ member: member._id }"
+            (click)="close()"
+            >Manage this Recruiter</a
+          >
+        }
+        <a class="button" routerLink="/app/admin/teams" (click)="close()"
+          >Manage team assignments</a
         >
-      }
-      <a class="button" routerLink="/app/admin/teams" (click)="close()">Manage team assignments</a>
+      </div>
     </div>
   }
 </dialog>

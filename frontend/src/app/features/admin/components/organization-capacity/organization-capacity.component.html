@@ -1,20 +1,36 @@
-<section class="card">
-  <h2>{{ title }}</h2>
+<section class="card capacity-card">
+  <div class="capacity-card__head">
+    <h2>{{ title }}</h2>
+    <span
+      class="badge"
+      [class.badge--success]="capacity.label === 'Capacity available'"
+      [class.badge--warning]="capacity.label === 'At capacity'"
+      [class.badge--danger]="capacity.label === 'Over capacity'"
+      [class.badge--neutral]="capacity.label === 'Zero capacity'"
+      >{{ capacity.label }}</span
+    >
+  </div>
 
   <strong class="stat-value">{{ capacity.used }} / {{ capacity.limit }}</strong>
 
-  <span class="badge">{{ capacity.label }}</span>
+  <progress
+    max="100"
+    [value]="capacity.bar"
+    [class.progress--warning]="capacity.label === 'At capacity'"
+    [class.progress--danger]="capacity.label === 'Over capacity'"
+    [attr.aria-label]="title + ' utilization'"
+  ></progress>
 
-  <progress max="100" [value]="capacity.bar" [attr.aria-label]="title + ' utilization'"></progress>
-
-  <p>
-    {{ capacity.remaining }} remaining ·
-    {{
-      capacity.percentage === null
-        ? 'Percentage unavailable for a zero limit'
-        : capacity.percentage + '% utilized'
-    }}
-  </p>
+  <div class="capacity-card__meta">
+    <p>
+      {{ capacity.remaining }} remaining ·
+      {{
+        capacity.percentage === null
+          ? 'Percentage unavailable for a zero limit'
+          : capacity.percentage + '% utilized'
+      }}
+    </p>
+  </div>
 
   <small>
     Limit managed at platform level. Existing resources are retained when capacity is exceeded.

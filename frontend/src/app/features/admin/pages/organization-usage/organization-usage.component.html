@@ -21,9 +21,11 @@
     </div>
 
     <section class="card">
-      <h2>How usage is counted</h2>
-      <dl>
-        <div>
+      <div class="section-head">
+        <h2>How usage is counted</h2>
+      </div>
+      <dl class="kv-grid kv-grid--three">
+        <div class="kv-item">
           <dt>Recruiter seats</dt>
           <dd>
             {{ committed.resources.usage.activeRecruiters }} active Recruiter accounts. Pending
@@ -31,7 +33,7 @@
           </dd>
         </div>
 
-        <div>
+        <div class="kv-item">
           <dt>Teams</dt>
           <dd>
             {{ committed.resources.usage.teams }} total teams, including
@@ -40,7 +42,7 @@
           </dd>
         </div>
 
-        <div>
+        <div class="kv-item">
           <dt>Read-only platform limits</dt>
           <dd>
             Organization administrators cannot change these limits. Over-capacity resources are
@@ -49,10 +51,11 @@
         </div>
       </dl>
 
-      <div class="actions">
-        <a class="button" routerLink="/app/admin/recruiters">Manage Recruiters</a>
-
-        <a class="button" routerLink="/app/admin/teams">Manage teams</a>
+      <div class="card-footer-link">
+        <div class="actions">
+          <a class="button" routerLink="/app/admin/recruiters">Manage Recruiters</a>
+          <a class="button" routerLink="/app/admin/teams">Manage teams</a>
+        </div>
       </div>
     </section>
   }

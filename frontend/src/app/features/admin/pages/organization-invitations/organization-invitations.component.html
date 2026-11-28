@@ -6,8 +6,8 @@
   (refresh)="load()"
 >
   @if (message()) {
-    <div class="message" role="status">
-      {{ message() }}
+    <div class="message success" role="status">
+      <span>{{ message() }}</span>
       @if (deliveryLink()) {
         <label
           >Secure link from this delivery action<input
@@ -32,8 +32,16 @@
       </section>
     }
     <form class="card stack" (ngSubmit)="create()">
-      <h2>Invite a Recruiter</h2>
-      <div class="form-grid">
+      <div class="section-head">
+        <div>
+          <h2>Invite a Recruiter</h2>
+          <p>
+            Pending invitations do not reserve Recruiter seats. Direct Admin provisioning uses its
+            separate authority contract.
+          </p>
+        </div>
+      </div>
+      <div class="form-grid form-grid--three">
         <label
           >Name<input
             name="name"
@@ -62,22 +70,25 @@
           </select></label
         >
       </div>
-      <p>
-        Pending invitations do not reserve Recruiter seats. Direct Admin provisioning uses its
-        separate authority contract.
-      </p>
-      <div class="actions">
-        <button
-          type="submit"
-          class="primary"
-          [disabled]="!invitationAllowed() || busy() || loading() || !form.name || !form.email"
-        >
-          {{ busy() ? 'Working…' : 'Create invitation' }}</button
-        ><a routerLink="/app/admin/recruiters">Manage Recruiters and direct provisioning</a>
+      <div class="card-footer-link">
+        <div class="actions">
+          <button
+            type="submit"
+            class="primary submit-btn"
+            [disabled]="!invitationAllowed() || busy() || loading() || !form.name || !form.email"
+          >
+            {{ busy() ? 'Working…' : 'Create invitation' }}
+          </button>
+        </div>
+        <a routerLink="/app/admin/recruiters">Manage Recruiters and direct provisioning</a>
       </div>
     </form>
+
     <section class="card">
-      <div class="toolbar">
+      <div class="section-head">
+        <h2>Invitation ledger</h2>
+      </div>
+      <div class="toolbar toolbar--four">
         <label
           >Search<input
             type="search"
@@ -107,10 +118,12 @@
           </select></label
         >
       </div>
-      <p>
-        {{ filtered().length }} filtered / {{ rows().length }} loaded invitations. Client-side
-        filtering and 20-row pagination.
-      </p>
+      <div class="toolbar-meta">
+        <span>
+          {{ filtered().length }} filtered / {{ rows().length }} loaded invitations. Client-side
+          filtering and 20-row pagination.
+        </span>
+      </div>
       <div class="table-wrap">
         <table class="directory-table">
           <thead>
@@ -125,26 +138,40 @@
             @for (row of visible(); track row._id) {
               <tr>
                 <td data-label="Recipient">
-                  <strong>{{ row.name || row.email }}</strong
-                  ><small>{{ row.email }}</small
-                  ><span class="badge">{{ row.role }}</span>
+                  <div class="cell-stack">
+                    <strong>{{ row.name || row.email }}</strong>
+                    <small>{{ row.email }}</small>
+                    <span class="badge">{{ row.role }}</span>
+                  </div>
                 </td>
                 <td data-label="Scope and attribution">
-                  {{ teamName(row.teamId)
-                  }}<small
-                    >Inviter:
-                    {{ names()[row.invitedBy] || 'Authorized identity unavailable' }}</small
-                  ><small>Created {{ row.createdAt | date: 'medium' }}</small>
-                  @if (row.acceptedBy) {
+                  <div class="cell-stack">
+                    <span>{{ teamName(row.teamId) }}</span>
                     <small
-                      >Accepted by
-                      {{ names()[row.acceptedBy] || 'Account identity unavailable' }}</small
+                      >Inviter:
+                      {{ names()[row.invitedBy] || 'Authorized identity unavailable' }}</small
                     >
-                  }
+                    <small>Created {{ row.createdAt | date: 'medium' }}</small>
+                    @if (row.acceptedBy) {
+                      <small
+                        >Accepted by
+                        {{ names()[row.acceptedBy] || 'Account identity unavailable' }}</small
+                      >
+                    }
+                  </div>
                 </td>
                 <td data-label="Lifecycle">
-                  <span class="badge">{{ row.status }}</span
-                  ><small>Expires {{ row.expiresAt | date: 'medium' }}</small>
+                  <div class="cell-stack">
+                    <span
+                      class="badge"
+                      [class.badge--warning]="row.status === 'pending'"
+                      [class.badge--success]="row.status === 'accepted'"
+                      [class.badge--danger]="row.status === 'revoked'"
+                      [class.badge--neutral]="row.status === 'expired'"
+                      >{{ row.status }}</span
+                    >
+                    <small>Expires {{ row.expiresAt | date: 'medium' }}</small>
+                  </div>
                 </td>
                 <td data-label="Actions">
                   @if (row.status === 'pending') {
@@ -152,12 +179,14 @@
                       @if (row.role === 'recruiter') {
                         <button
                           type="button"
+                          class="btn-sm"
                           (click)="resend(row)"
                           [disabled]="busy() || loading() || !invitationAllowed()"
                         >
                           Resend</button
                         ><button
                           type="button"
+                          class="btn-sm"
                           (click)="pendingAction.set({ row: row, action: 'expire' })"
                           [disabled]="busy() || loading()"
                         >
@@ -166,6 +195,7 @@
                       }
                       <button
                         type="button"
+                        class="danger-btn"
                         (click)="pendingAction.set({ row: row, action: 'revoke' })"
                         [disabled]="busy() || loading()"
                       >
