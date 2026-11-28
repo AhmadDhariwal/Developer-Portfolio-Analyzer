@@ -1,0 +1,19 @@
+{
+  "deleted": [
+    {
+      "reason": "Task-owned one-time baseline/scaffold generator; generated regression and baseline retained",
+      "path": "backend/verification/admin/p1.6c.3.1/prepare.cjs",
+      "sha256": "1BD662A81D711DC2931AE90C4A215805B5E688D6D79A9BA14A65BA8C4946ED2E"
+    }
+  ],
+  "recursiveDeletion": false,
+  "historicalEvidenceDeleted": false,
+  "movedFiles": [],
+  "retainedEvidence": [
+    "git-baseline.json",
+    "before-backend-evidence.json",
+    "backend-evidence.json",
+    "browser-evidence.json",
+    "screenshots"
+  ]
+}

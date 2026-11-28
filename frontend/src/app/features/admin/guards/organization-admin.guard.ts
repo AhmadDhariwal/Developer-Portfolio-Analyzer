@@ -1,18 +1,31 @@
 import { inject } from '@angular/core';
 import { CanActivateChildFn, Router } from '@angular/router';
-import { map, take } from 'rxjs/operators';
+import { of } from 'rxjs';
+import { catchError, map, switchMap, take } from 'rxjs/operators';
 
 import { AuthService } from '../../../shared/services/auth.service';
+import { OrganizationGovernanceService } from '../../../shared/services/organization-governance.service';
 
-export const organizationAdminGuard: CanActivateChildFn = () => {
+export const organizationAdminGuard: CanActivateChildFn = (_route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
+  const governance = state.url?.split('?')[0].startsWith('/app/admin/organization')
+    ? inject(OrganizationGovernanceService)
+    : null;
   return auth.currentUser$.pipe(
     take(1),
-    map((user) =>
-      String(user?.role).toLowerCase() === 'admin'
-        ? true
-        : router.parseUrl(auth.getHomeRoute(user)),
-    ),
+    switchMap((user) => {
+      if (String(user?.role).toLowerCase() !== 'admin') {
+        return of(router.parseUrl(auth.getHomeRoute(user)));
+      }
+      if (!governance) return of(true);
+      // Account role and persisted tenant preferences cannot grant governance authority.
+      return governance.getGovernance().pipe(
+        map(() => true),
+        catchError((error) =>
+          of(error.status === 403 ? router.parseUrl('/app/admin/dashboard') : true),
+        ),
+      );
+    }),
   );
 };

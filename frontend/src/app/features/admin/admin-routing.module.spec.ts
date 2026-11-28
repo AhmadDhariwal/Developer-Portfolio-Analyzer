@@ -7,7 +7,9 @@ import { ADMIN_WORKSPACE_ROUTES } from './admin-routing.module';
 import { organizationUnsavedGuard } from './guards/organization-unsaved.guard';
 import { organizationAdminGuard } from './guards/organization-admin.guard';
 import { AuthService } from '../../shared/services/auth.service';
-import { of } from 'rxjs';
+import { firstValueFrom, of, throwError } from 'rxjs';
+import { OrganizationGovernanceService } from '../../shared/services/organization-governance.service';
+import { routes as appRoutes } from '../../app.routes';
 import { organizationAuditSummary } from './utils/organization-audit';
 
 @Component({ standalone: true, template: '<h1>{{ route.snapshot.data["title"] }}</h1>' })
@@ -16,6 +18,48 @@ class DestinationComponent {
   readonly dirty = false;
 }
 describe('Organization navigation contracts', () => {
+  it.each(['app/admin-console', 'app/admin-console/overview'])(
+    'sends the root legacy alias %s directly to Organization Overview',
+    async (alias) => {
+      const aliases = appRoutes.filter((route) => route.path?.startsWith('app/admin-console'));
+      TestBed.configureTestingModule({
+        providers: [
+          provideRouter([
+            ...aliases,
+            { path: 'app/admin/organization', component: DestinationComponent },
+          ]),
+        ],
+      });
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/' + alias);
+      expect(TestBed.inject(Router).url).toBe('/app/admin/organization');
+    },
+  );
+
+  it.each([200, 403, 503])(
+    'checks current server governance authority before organization navigation (HTTP %s)',
+    async (status) => {
+      const getGovernance = vi.fn(() => (status === 200 ? of({}) : throwError(() => ({ status }))));
+      TestBed.configureTestingModule({
+        providers: [
+          provideRouter([]),
+          { provide: AuthService, useValue: { currentUser$: of({ role: 'admin' }) } },
+          { provide: OrganizationGovernanceService, useValue: { getGovernance } },
+        ],
+      });
+      const result = TestBed.runInInjectionContext(() =>
+        organizationAdminGuard({} as any, { url: '/app/admin/organization/settings' } as any),
+      );
+      const decision = await firstValueFrom(result as any);
+      expect(getGovernance).toHaveBeenCalledOnce();
+      if (status === 403) {
+        expect(TestBed.inject(Router).serializeUrl(decision as any)).toBe('/app/admin/dashboard');
+      } else {
+        expect(decision).toBe(true);
+      }
+    },
+  );
+
   it.each([
     ['console?tab=overview', 'organization'],
     ['console?tab=preferences', 'organization/settings'],

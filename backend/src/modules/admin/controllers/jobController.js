@@ -106,7 +106,12 @@ const createAdminJob = async (req, res) => {
   try {
     const payload = req.body || {};
 
-    if (!payload.title || !payload.description) {
+    if (
+      typeof payload.title !== 'string' ||
+      !payload.title.trim() ||
+      typeof payload.description !== 'string' ||
+      !payload.description.trim()
+    ) {
       return res.status(400).json({ message: 'title and description are required.' });
     }
 
@@ -118,8 +123,12 @@ const createAdminJob = async (req, res) => {
 
     return res.status(201).json({ job });
   } catch (error) {
-    if (error.code === 400) {
-      return res.status(400).json({ message: error.message });
+    const status = error.statusCode || error.status || error.code;
+    if ([400, 403, 404, 409].includes(status)) {
+      return res.status(status).json({ message: error.message });
+    }
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+      return res.status(400).json({ message: 'Invalid organization job.' });
     }
 
     console.error('Admin create job error:', error.message);
@@ -136,7 +145,9 @@ const aiRankCandidates = async (req, res) => {
       !/^[a-f0-9]{24}$/i.test(jobId) ||
       !Array.isArray(inlineCandidates) ||
       inlineCandidates.length > 500 ||
-      inlineCandidates.some((candidate) => !candidate || typeof candidate !== 'object' || Array.isArray(candidate)) ||
+      inlineCandidates.some(
+        (candidate) => !candidate || typeof candidate !== 'object' || Array.isArray(candidate)
+      ) ||
       !Array.isArray(candidateIds) ||
       candidateIds.length > 500 ||
       candidateIds.some((id) => typeof id !== 'string' || !/^[a-f0-9]{24}$/i.test(id))

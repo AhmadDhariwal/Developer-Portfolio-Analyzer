@@ -84,7 +84,18 @@
 
   .stack {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .content-grid > *,
+  .stack > *,
+  .actions > * {
+    min-width: 0;
+  }
+
+  .card {
+    overflow-wrap: anywhere;
   }
 
   .actions,
@@ -119,6 +130,8 @@
     font-size: 0.85rem;
     cursor: pointer;
     text-decoration: none;
+    max-width: 100%;
+    white-space: normal;
   }
 
   button.primary,

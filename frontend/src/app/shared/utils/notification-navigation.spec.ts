@@ -18,6 +18,12 @@ describe('notification navigation', () => {
       { reportId: 'synthetic' },
       { target: '//attacker.test' },
       { target: '/app/admin/teams?token=unsafe' },
+      { target: '/app/admin/organization?next=https://attacker.test' },
+      { target: '/app/admin/organization/unknown' },
+      { target: '/app/admin/organization/../../recruiter/jobs' },
+      { target: '/app/admin/organization/%2e%2e/jobs' },
+      { target: 'javascript:alert(1)' },
+      { target: { path: '/app/admin/organization' } },
     ])
       expect(notificationTarget(notice(meta), 'admin')).toBe('/app/admin/activity-logs');
     for (const type of ['profile_update', 'resume_upload', 'github_update', 'low_score']) {
@@ -31,6 +37,13 @@ describe('notification navigation', () => {
       '/app/admin/dashboard',
       '/app/admin/jobs',
       '/app/admin/teams',
+      '/app/admin/organization',
+      '/app/admin/organization/settings',
+      '/app/admin/organization/policies',
+      '/app/admin/organization/members',
+      '/app/admin/organization/invitations',
+      '/app/admin/organization/usage',
+      '/app/admin/performance',
       '/app/admin/console?tab=teams',
       '/app/admin/console/performance-statistics',
       '/app/admin/activity-logs',
@@ -78,6 +91,10 @@ describe('notification navigation', () => {
       'https://attacker.test',
       '/super-admin/dashboard',
       '/app/profile?token=secret',
+      '/app/admin/organization/unknown',
+      '/app/admin/organization?redirect=https://attacker.test',
+      '/app/admin/organization/../teams',
+      '/app/admin/organization%2fsettings',
     ]) {
       expect(notificationTarget(notice({ target }))).toBe('/app/notifications');
     }
