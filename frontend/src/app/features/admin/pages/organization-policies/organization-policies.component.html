@@ -111,6 +111,12 @@
         >View governance activity</a
       >
     </div>
+  } @else if (store.loading()) {
+    <div class="skeleton-shell" aria-hidden="true">
+      <div class="skeleton-block skeleton-block--sm"></div>
+      <div class="skeleton-block skeleton-block--lg"></div>
+      <div class="skeleton-block skeleton-block--lg"></div>
+    </div>
   }
   <app-confirm-dialog
     [open]="confirming()"

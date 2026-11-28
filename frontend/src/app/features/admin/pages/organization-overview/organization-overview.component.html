@@ -232,5 +232,20 @@
         </section>
       </div>
     }
+  } @else if (store.loading() || loading()) {
+    <div class="skeleton-shell" aria-hidden="true">
+      <div class="skeleton-block"></div>
+      <div class="metrics">
+        <div class="skeleton-block skeleton-block--sm"></div>
+        <div class="skeleton-block skeleton-block--sm"></div>
+        <div class="skeleton-block skeleton-block--sm"></div>
+        <div class="skeleton-block skeleton-block--sm"></div>
+        <div class="skeleton-block skeleton-block--sm"></div>
+      </div>
+      <div class="content-grid">
+        <div class="skeleton-block skeleton-block--lg"></div>
+        <div class="skeleton-block skeleton-block--lg"></div>
+      </div>
+    </div>
   }
 </app-organization-shell>

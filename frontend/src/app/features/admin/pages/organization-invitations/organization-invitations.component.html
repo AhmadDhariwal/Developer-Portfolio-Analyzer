@@ -228,6 +228,11 @@
         pending invitation.
       </p>
     </section>
+  } @else if (loading() || store.loading()) {
+    <div class="skeleton-shell" aria-hidden="true">
+      <div class="skeleton-block"></div>
+      <div class="skeleton-block skeleton-block--lg"></div>
+    </div>
   }
   <app-confirm-dialog
     [open]="!!pendingAction()"

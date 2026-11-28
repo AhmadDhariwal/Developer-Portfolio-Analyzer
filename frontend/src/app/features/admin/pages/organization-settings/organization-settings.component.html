@@ -94,9 +94,11 @@
                 {{ field.limit }} characters maximum.
               }
             </small>
-            @if (fieldError(field.key)) {
-              <span class="field-error" role="alert">{{ fieldError(field.key) }}</span>
-            }
+            <div class="field-error-slot">
+              @if (fieldError(field.key)) {
+                <span class="field-error" role="alert">{{ fieldError(field.key) }}</span>
+              }
+            </div>
           </div>
         }
       </div>
@@ -176,5 +178,10 @@
         <a routerLink="/app/admin/dashboard">Open dashboard</a>
       </div>
     </form>
+  } @else if (store.loading()) {
+    <div class="skeleton-shell" aria-hidden="true">
+      <div class="skeleton-block skeleton-block--lg"></div>
+      <div class="skeleton-block"></div>
+    </div>
   }
 </app-organization-shell>

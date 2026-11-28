@@ -33,6 +33,131 @@
     (dismiss)="message = ''"
   ></app-shared-message>
 
+  <section class="create-panel">
+    <div class="panel-header">
+      <div class="panel-header__icon panel-header__icon--blue">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M12 5v14"></path>
+          <path d="M5 12h14"></path>
+        </svg>
+      </div>
+      <div>
+        <h3>Create Job Listing</h3>
+        <p>Publish an organization-scoped role, then filter, manage, and rank candidates below.</p>
+      </div>
+    </div>
+
+    <div class="form-grid form-grid--create">
+      <div class="form-field form-field--span-2">
+        <label for="job-title">Job Title <span class="required">*</span></label>
+        <input
+          id="job-title"
+          type="text"
+          [(ngModel)]="form.title"
+          placeholder="e.g. Senior Frontend Engineer"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="job-role">Role Label</label>
+        <input id="job-role" type="text" [(ngModel)]="form.role" placeholder="e.g. IC4 / Lead" />
+      </div>
+
+      <div class="form-field">
+        <label for="job-stack-input">Tech Stack</label>
+        <input
+          id="job-stack-input"
+          type="text"
+          [(ngModel)]="form.stack"
+          placeholder="Frontend, Backend, Full Stack"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="job-location-input">Location</label>
+        <input
+          id="job-location-input"
+          type="text"
+          [(ngModel)]="form.location"
+          placeholder="Remote / Hybrid / City"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="job-exp">Min Experience</label>
+        <input id="job-exp" type="number" min="0" [(ngModel)]="form.minExperienceYears" />
+      </div>
+
+      <div class="form-field">
+        <label for="job-type">Employment Type</label>
+        <select id="job-type" [(ngModel)]="form.employmentType">
+          <option *ngFor="let type of employmentTypeOptions" [value]="type">
+            {{ formatEmploymentType(type) }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="job-status-input">Status</label>
+        <select id="job-status-input" [(ngModel)]="form.status">
+          <option *ngFor="let status of statusOptions" [value]="status">
+            {{ status | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field form-field--span-2">
+        <label for="job-required">Required Skills</label>
+        <input
+          id="job-required"
+          type="text"
+          [(ngModel)]="form.requiredSkills"
+          placeholder="React, TypeScript, Node.js"
+        />
+      </div>
+
+      <div class="form-field form-field--span-2">
+        <label for="job-preferred">Preferred Skills</label>
+        <input
+          id="job-preferred"
+          type="text"
+          [(ngModel)]="form.preferredSkills"
+          placeholder="GraphQL, Docker, AWS"
+        />
+      </div>
+
+      <div class="form-field form-field--full">
+        <label for="job-desc">Job Description <span class="required">*</span></label>
+        <textarea
+          id="job-desc"
+          [(ngModel)]="form.description"
+          rows="3"
+          placeholder="Describe responsibilities, expectations, scope, and core evaluation criteria."
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="create-panel__footer">
+      <div class="form-error" role="alert" *ngIf="createError">{{ createError }}</div>
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="createJob()"
+        [disabled]="actionLoading || jobsLoading"
+      >
+        Create Job
+      </button>
+    </div>
+  </section>
+
   <section class="filters-card">
     <div class="filters-card__header">
       <div>
@@ -136,129 +261,6 @@
   </section>
 
   <div class="jobs-layout">
-    <section class="create-panel">
-      <div class="panel-header">
-        <div class="panel-header__icon panel-header__icon--blue">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M12 5v14"></path>
-            <path d="M5 12h14"></path>
-          </svg>
-        </div>
-        <div>
-          <h3>Create Job Listing</h3>
-          <p>Keep the job creation flow in place, with tighter validation and cleaner spacing.</p>
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <div class="form-field form-field--full">
-          <label for="job-title">Job Title <span class="required">*</span></label>
-          <input
-            id="job-title"
-            type="text"
-            [(ngModel)]="form.title"
-            placeholder="e.g. Senior Frontend Engineer"
-          />
-        </div>
-
-        <div class="form-field">
-          <label for="job-role">Role Label</label>
-          <input id="job-role" type="text" [(ngModel)]="form.role" placeholder="e.g. IC4 / Lead" />
-        </div>
-
-        <div class="form-field">
-          <label for="job-stack-input">Tech Stack</label>
-          <input
-            id="job-stack-input"
-            type="text"
-            [(ngModel)]="form.stack"
-            placeholder="Frontend, Backend, Full Stack"
-          />
-        </div>
-
-        <div class="form-field">
-          <label for="job-location-input">Location</label>
-          <input
-            id="job-location-input"
-            type="text"
-            [(ngModel)]="form.location"
-            placeholder="Remote / Hybrid / City"
-          />
-        </div>
-
-        <div class="form-field">
-          <label for="job-exp">Min Experience</label>
-          <input id="job-exp" type="number" min="0" [(ngModel)]="form.minExperienceYears" />
-        </div>
-
-        <div class="form-field">
-          <label for="job-type">Employment Type</label>
-          <select id="job-type" [(ngModel)]="form.employmentType">
-            <option *ngFor="let type of employmentTypeOptions" [value]="type">
-              {{ formatEmploymentType(type) }}
-            </option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="job-status-input">Status</label>
-          <select id="job-status-input" [(ngModel)]="form.status">
-            <option *ngFor="let status of statusOptions" [value]="status">
-              {{ status | titlecase }}
-            </option>
-          </select>
-        </div>
-
-        <div class="form-field form-field--full">
-          <label for="job-required">Required Skills</label>
-          <input
-            id="job-required"
-            type="text"
-            [(ngModel)]="form.requiredSkills"
-            placeholder="React, TypeScript, Node.js"
-          />
-        </div>
-
-        <div class="form-field form-field--full">
-          <label for="job-preferred">Preferred Skills</label>
-          <input
-            id="job-preferred"
-            type="text"
-            [(ngModel)]="form.preferredSkills"
-            placeholder="GraphQL, Docker, AWS"
-          />
-        </div>
-
-        <div class="form-field form-field--full">
-          <label for="job-desc">Job Description <span class="required">*</span></label>
-          <textarea
-            id="job-desc"
-            [(ngModel)]="form.description"
-            rows="6"
-            placeholder="Describe responsibilities, expectations, scope, and core evaluation criteria."
-          ></textarea>
-        </div>
-      </div>
-
-      <div class="form-error" role="alert" *ngIf="createError">{{ createError }}</div>
-      <button
-        type="button"
-        class="btn-primary"
-        (click)="createJob()"
-        [disabled]="actionLoading || jobsLoading"
-      >
-        Create Job
-      </button>
-    </section>
-
     <section class="list-panel">
       <div class="panel-header panel-header--spread">
         <div>

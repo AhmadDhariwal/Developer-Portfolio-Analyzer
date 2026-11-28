@@ -58,5 +58,13 @@
         </div>
       </div>
     </section>
+  } @else if (store.loading()) {
+    <div class="skeleton-shell" aria-hidden="true">
+      <div class="content-grid">
+        <div class="skeleton-block"></div>
+        <div class="skeleton-block"></div>
+      </div>
+      <div class="skeleton-block"></div>
+    </div>
   }
 </app-organization-shell>
