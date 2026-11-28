@@ -1,0 +1,37 @@
+<section class="organization-page" [attr.aria-busy]="loading">
+  <header class="page-header">
+    @if (loading) {
+      <div class="loading-state" role="status">
+        <span class="skeleton-line"></span>Loading organization information…
+      </div>
+    }
+    <div class="page-header__copy">
+      <nav aria-label="Breadcrumb">
+        <a routerLink="/app/admin/dashboard">Workspace</a><span aria-hidden="true"> / </span
+        ><a routerLink="/app/admin/organization">Organization</a><span aria-hidden="true"> / </span
+        ><span aria-current="page">{{ title }}</span>
+      </nav>
+      <h1>{{ title }}</h1>
+      <p>{{ description }}</p>
+    </div>
+    <div class="page-header__actions">
+      <button
+        type="button"
+        class="secondary refresh-btn"
+        [disabled]="loading"
+        (click)="refresh.emit()"
+      >
+        {{ loading ? 'Refreshing…' : 'Refresh' }}
+      </button>
+    </div>
+  </header>
+  @if (error) {
+    <div class="message error" role="alert">
+      <span>{{ error }}</span>
+      <button type="button" class="btn-sm" [disabled]="loading" (click)="refresh.emit()">
+        Retry
+      </button>
+    </div>
+  }
+  <ng-content />
+</section>

@@ -1,0 +1,250 @@
+{
+  "branch": "admin/settings",
+  "head": "f1ce6c5c6621fa2a52a834bbc399b045af9dd22d",
+  "targetBranch": "not applicable; no PR or integration requested",
+  "snapshotNote": "Hash baseline captured before application edits, after creating the task-owned regression scaffold. The seven staged QA files are pre-existing user work.",
+  "indexUnchanged": true,
+  "indexSha256": "9c232cf71044b5d7c61d4d327f5ef8b1b8669fc5d0c525ec550cb5ef1703f313",
+  "preservedFiles": 3213,
+  "dependenciesExcludedFromContentHashing": true,
+  "preExistingStagedFiles": [
+    "frontend/verification/admin/p1.6c.3/QA-ACCEPTANCE-REPORT.md",
+    "frontend/verification/admin/p1.6c.3/baseline-current.json",
+    "frontend/verification/admin/p1.6c.3/file-preservation-current.json",
+    "frontend/verification/admin/p1.6c.3/qa-backend-acceptance.test.cjs",
+    "frontend/verification/admin/p1.6c.3/qa-backend-evidence.json",
+    "frontend/verification/admin/p1.6c.3/qa-browser-acceptance.test.cjs",
+    "frontend/verification/admin/p1.6c.3/qa-browser-evidence.json"
+  ],
+  "modified": [
+    "backend/src/core/middleware/orgMiddleware.js",
+    "backend/src/modules/admin/controllers/jobController.js",
+    "backend/src/modules/notifications/services/notificationService.js",
+    "frontend/src/app/app.routes.ts",
+    "frontend/src/app/features/admin/admin-routing.module.spec.ts",
+    "frontend/src/app/features/admin/guards/organization-admin.guard.ts",
+    "frontend/src/app/features/admin/styles/_organization-page.scss",
+    "frontend/src/app/shared/utils/notification-navigation.spec.ts",
+    "frontend/src/app/shared/utils/notification-navigation.ts"
+  ],
+  "addedSource": [
+    "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+    "backend/src/tests/admin/adminJobErrors.test.js",
+    "backend/src/scripts/verifyAdminRemediationPreservation.js",
+    "frontend/scripts/admin-remediation-harness.cjs",
+    "frontend/scripts/verify-admin-remediation.cjs"
+  ],
+  "artifacts": [
+    "backend/verification/admin/p1.6c.3.1/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+    "backend/verification/admin/p1.6c.3.1/backend-tests.log",
+    "backend/verification/admin/p1.6c.3.1/before-backend-evidence.json",
+    "backend/verification/admin/p1.6c.3.1/before-backend-tests.log",
+    "backend/verification/admin/p1.6c.3.1/cleanup.json",
+    "backend/verification/admin/p1.6c.3.1/file-inventory.json",
+    "backend/verification/admin/p1.6c.3.1/final-backend-tests.log",
+    "backend/verification/admin/p1.6c.3.1/git-baseline.json",
+    "backend/verification/admin/p1.6c.3.1/git-whitespace.log",
+    "backend/verification/admin/p1.6c.3.1/integration-results.json",
+    "backend/verification/admin/p1.6c.3.1/preservation.log",
+    "backend/verification/admin/p1.6c.3.1/prettier.log",
+    "backend/verification/admin/p1.6c.3.1/raw-audit-inspection.json",
+    "backend/verification/admin/p1.6c.3.1/regression-tests.log",
+    "backend/verification/admin/p1.6c.3.1/syntax.log",
+    "frontend/verification/admin/p1.6c.3.1/VERIFICATION-REPORT.md",
+    "frontend/verification/admin/p1.6c.3.1/angular-build.log",
+    "frontend/verification/admin/p1.6c.3.1/angular-tests.log",
+    "frontend/verification/admin/p1.6c.3.1/browser-evidence.json",
+    "frontend/verification/admin/p1.6c.3.1/browser-tests.log",
+    "frontend/verification/admin/p1.6c.3.1/prettier.log",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/1024x768-system-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/1440x900-dark-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/1440x900-light-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/320x640-light-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/390x844-dark-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/390x844-light-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/screenshots/768x1024-light-organization.png",
+    "frontend/verification/admin/p1.6c.3.1/typescript.log"
+  ],
+  "files": [
+    {
+      "path": "backend/src/core/middleware/orgMiddleware.js",
+      "sha256": "fb4a27ab5c5076b52e3c748adf645f8409a133ad928f6db5c1de398c179efb8e"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/jobController.js",
+      "sha256": "c431f7520a83dc6002ce9c05837f6ccb477d084eb7e22f7bf3c13f1f14199bb7"
+    },
+    {
+      "path": "backend/src/modules/notifications/services/notificationService.js",
+      "sha256": "7258ee2fb04b61e00c6dc991ec4fb004f63fc12c8b000605700e02dcd2399729"
+    },
+    {
+      "path": "frontend/src/app/app.routes.ts",
+      "sha256": "8897287d45cd1ee1ad0e68fa4457726e1565733239c8932b432bb5e633ca5cea"
+    },
+    {
+      "path": "frontend/src/app/features/admin/admin-routing.module.spec.ts",
+      "sha256": "6e9c88a3972f32e0d2b366bfb43f1e7cfb987ada4cfb8fd37a1569e4cc442b24"
+    },
+    {
+      "path": "frontend/src/app/features/admin/guards/organization-admin.guard.ts",
+      "sha256": "e6a377b7425c7db373c973289aa210b20e64dd9681e3d8956090dcaf13d04cb0"
+    },
+    {
+      "path": "frontend/src/app/features/admin/styles/_organization-page.scss",
+      "sha256": "e45ac166f0e5fae014e79737b47bc8528ad31db2d8081c46d4572fe26ccb8647"
+    },
+    {
+      "path": "frontend/src/app/shared/utils/notification-navigation.spec.ts",
+      "sha256": "3a4a6b2037b1379708dc8e7654598d3a4bc430e5ee769526dce61b95ab400fcb"
+    },
+    {
+      "path": "frontend/src/app/shared/utils/notification-navigation.ts",
+      "sha256": "9da6464cd846df861b2276de363dd61978756eb239af2c4d2d7ab7d39c73a576"
+    },
+    {
+      "path": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "sha256": "adfbc616514c01a30f5f44636c20664abccb05695207a302be1916eeb61125b0"
+    },
+    {
+      "path": "backend/src/tests/admin/adminJobErrors.test.js",
+      "sha256": "257e9f9d8ce3b7124c0530664e23bfd4763d1de0a8336320628cedc6167baa4c"
+    },
+    {
+      "path": "backend/src/scripts/verifyAdminRemediationPreservation.js",
+      "sha256": "2d35db3924443039030bd8aec0e4b91b09bec98599e3a92e7d6c5bb84105f461"
+    },
+    {
+      "path": "frontend/scripts/admin-remediation-harness.cjs",
+      "sha256": "56d8d107871ffd8cefbf1f8e5ac8c9eca6d08c714f4751a800605d963a14bb17"
+    },
+    {
+      "path": "frontend/scripts/verify-admin-remediation.cjs",
+      "sha256": "7e4a7b10f2bd4acb434d50c969553c4a35d56bca8887d017da24e729390fa9cf"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "sha256": "a226853d8195caa8ef4b4699643d9c7656f7be24255e297914c450fefa6a726c"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/backend-tests.log",
+      "sha256": "87afaf1a9632e3db2dd2912dc5119361537f5ae1180bf23767a2ab1bcb241d38"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/before-backend-evidence.json",
+      "sha256": "926ff38b94c8482f2899b2b38581d8813ac79067baf434af55d40eb1c5a9d69d"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/before-backend-tests.log",
+      "sha256": "0ee0bac2a8068f7cf03d70a8ce19bd77ebba3e140c75ec4f024a54024d94040f"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/cleanup.json",
+      "sha256": "ac77f6288f3f162d2514f78f936e79fc110b8ea8dc25b0eee6ba0ac58789e4e3"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/final-backend-tests.log",
+      "sha256": "a34ee87ffbd605d793bafaba1114060723bfbf44d5d936c648be87a4f06a7b98"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/git-baseline.json",
+      "sha256": "0ea4c45e4e0869bb8b3b7222f6590bed72770d812ef9d4a7eba974a4668b789b"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/git-whitespace.log",
+      "sha256": "25a941d2f8c7b9b90fc995681ee63fe8a02b1fb43e6be5a8ed904906736b5122"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/IMPLEMENTATION-REPORT.md",
+      "sha256": "b41a13cc7e3b8ff9cd1fb2f9fb65d63ddfafca1f3c67ee0953505159ad67c24f"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/integration-results.json",
+      "sha256": "968a1770e9787dfb5ef3315ff8e0e04ec89476bae2143cc57adc60af9e463310"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/preservation.log",
+      "sha256": "1115f68d298a902c36b6251d44b64040b188b6dacd602481743ff1fc5e6f71cf"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/prettier.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/raw-audit-inspection.json",
+      "sha256": "de6ec84fd822df91400712d773e107c27d374c2ac5fb9bd9a9f9fb10f545e11e"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/regression-tests.log",
+      "sha256": "de6aeab725cbe0b556d4c158ad1e3aa206f7dace99d687289fe1633cb3fee6ff"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/syntax.log",
+      "sha256": "0661277c67f76c3c0caa91849efccf74ff38c5031861c20cdfc354b0ba49826c"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/angular-build.log",
+      "sha256": "8f87e0f06f19a0b29ec70bd82fcc7ced2c473af8333c60ce56d15b06ca12f73f"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/angular-tests.log",
+      "sha256": "6396a9dffe03f00a31fa1e776a0ab3f94f2b75483cbeacfdb5a10ca368229d8e"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/browser-evidence.json",
+      "sha256": "6a8dab8e3b8f1f7ce6bf04aa2325fd688f65ae27aa67eb5befb0cb56a4e97583"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/browser-tests.log",
+      "sha256": "d0b11860ab614e4c45b6d9e1f51b4770a4801b03f799fa3fd7aad6b49187f4e0"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/prettier.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/1024x768-system-organization.png",
+      "sha256": "2df70065720d759900b029aabd389a3d68c0751cb87a8713396f1044061e901b"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/1440x900-dark-organization.png",
+      "sha256": "397f58085d6c823b9bdc43749125f1f946ff2a87f561c3a4927af6cf3a491515"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/1440x900-light-organization.png",
+      "sha256": "be1d2246d2ddcda2212382b8518e61a19817973b33c9c153f2071824cb6ee201"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/320x640-light-organization.png",
+      "sha256": "92eeb6eec0483d341db24fc5e0c6991da7a27ed95bd69772fcacbfdd66f79e61"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/390x844-dark-organization.png",
+      "sha256": "bcdc8ebeed4b0e53b9f9c7b98faa85e02b60a942fea9ba7a3b1253c492ca32f9"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/390x844-light-organization.png",
+      "sha256": "0755115842fe47dab12309131aad15e6d08c5c3b0a9d7eb625d49b009acbb2ac"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/screenshots/768x1024-light-organization.png",
+      "sha256": "609cfe86c727bf0fa2a40b4ac169a14930461384e1eab284f33f0471f2057c10"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/typescript.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "frontend/verification/admin/p1.6c.3.1/VERIFICATION-REPORT.md",
+      "sha256": "1eba2e27c247f8b9d912a4c1fbaecf79b11298339b2f8d3434d95a1af1ffa41f"
+    }
+  ],
+  "moved": [],
+  "deletedSourceOrHistoricalFiles": [],
+  "deletedTaskOwnedTemporaryFiles": [
+    "backend/verification/admin/p1.6c.3.1/prepare.cjs"
+  ],
+  "unexpectedChanges": [],
+  "missingBaselineFiles": []
+}
