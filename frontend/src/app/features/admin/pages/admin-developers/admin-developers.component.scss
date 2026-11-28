@@ -208,13 +208,14 @@
 
 .btn-secondary {
   @include admin.btn-secondary;
-  margin-top: 8px;
+  @include admin.btn-sm;
 }
 
 .results-shell {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-height: 360px;
 }
 
 .results-bar {
@@ -246,19 +247,29 @@
 }
 
 .developer-grid {
-  @include admin.card-grid(330px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .developer-card {
-  padding: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  transition: border-color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
 
   &:hover {
-    border-color: var(--border-strong);
+    border-color: var(--color-primary-border, var(--border-strong));
+    box-shadow: var(--shadow-sm, 0 4px 14px rgb(15 23 42 / 0.05));
   }
 
   &__top,
@@ -266,13 +277,13 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    align-items: flex-start;
+    align-items: center;
     flex-wrap: wrap;
   }
 
   &__footer {
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 14px;
     border-top: 1px solid var(--border-color);
   }
 }
@@ -492,16 +503,6 @@
   gap: 6px;
 }
 
-.project-pill {
-  padding: 6px 0;
-  border-top: 1px solid var(--border-subtle, var(--border-color));
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-
 .project-card {
   border-radius: 6px;
   border: 1px solid var(--border-color);
@@ -510,6 +511,9 @@
 
 .project-pill {
   padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle, var(--surface-secondary));
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -535,12 +539,12 @@
 
 .action-row {
   justify-content: flex-end;
+  align-items: center;
 }
 
 .btn-link {
   @include admin.btn-base;
-  padding: 8px 14px;
-  font-size: 13px;
+  @include admin.btn-sm;
   text-decoration: none;
   color: var(--color-primary-text);
   border: 1px solid var(--color-primary-border);
@@ -552,6 +556,7 @@
 
   &--primary {
     @include admin.btn-primary;
+    @include admin.btn-sm;
   }
 }
 

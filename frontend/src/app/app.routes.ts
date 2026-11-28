@@ -57,8 +57,8 @@ export const routes: Routes = [
   { path: 'news', redirectTo: 'app/news', pathMatch: 'full' },
   { path: 'landing', redirectTo: '', pathMatch: 'full' },
   { path: 'app/recruiter-dashboard', redirectTo: 'app/recruiter', pathMatch: 'full' },
-  { path: 'app/admin-console', redirectTo: 'app/admin-console/overview', pathMatch: 'full' },
-  { path: 'app/admin-console/overview', redirectTo: 'app/admin/dashboard', pathMatch: 'full' },
+  { path: 'app/admin-console', redirectTo: 'app/admin/organization', pathMatch: 'full' },
+  { path: 'app/admin-console/overview', redirectTo: 'app/admin/organization', pathMatch: 'full' },
   { path: 'app/super-admin', redirectTo: 'app/super-admin/dashboard', pathMatch: 'full' },
   { path: 'app/super-admin/dashboard', redirectTo: 'super-admin/dashboard', pathMatch: 'full' },
 
@@ -116,8 +116,8 @@ export const routes: Routes = [
       },
 
       // Org Admin Console — now lives inside /app/admin/console
-      { path: 'admin-console', redirectTo: 'admin/console', pathMatch: 'full' },
-      { path: 'admin-console/overview', redirectTo: 'admin/dashboard', pathMatch: 'full' },
+      { path: 'admin-console', redirectTo: 'admin/organization', pathMatch: 'full' },
+      { path: 'admin-console/overview', redirectTo: 'admin/organization', pathMatch: 'full' },
       {
         path: 'admin-console/performance-statistics',
         redirectTo: 'admin/console/performance-statistics',

@@ -193,7 +193,7 @@
           >
         </div>
 
-        <div class="contact-grid">
+        <div class="contact-grid" *ngIf="dev.githubUsername || dev.linkedin || dev.website">
           <div class="contact-item" *ngIf="dev.githubUsername">
             <span class="contact-item__label">GitHub</span>
             <strong>@{{ dev.githubUsername }}</strong>

@@ -1,0 +1,120 @@
+{
+  "parsed": [
+    {
+      "file": "backend/src/tests/admin/adminJobErrors.test.js",
+      "exit": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "exit": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+      "exit": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+      "exit": 0,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+      "exit": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/admin/organizationGovernance.integration.test.js",
+      "exit": 0,
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/core/tenantAudit.integration.test.js",
+      "exit": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/notifications/notificationsProduction.test.js",
+      "exit": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/notifications/notificationsRequestLogging.test.js",
+      "exit": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/notifications/notificationsRetention.test.js",
+      "exit": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/recruiter/teamEvaluations.integration.test.js",
+      "exit": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "backend/src/tests/recruiter/teamSharedJobs.integration.test.js",
+      "exit": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totals": {
+    "files": 12,
+    "tests": 120,
+    "pass": 120,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

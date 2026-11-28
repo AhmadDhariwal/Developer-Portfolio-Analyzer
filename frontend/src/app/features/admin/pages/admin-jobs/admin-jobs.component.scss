@@ -120,13 +120,28 @@
 
 .jobs-layout {
   display: grid;
-  grid-template-columns: minmax(min(100%, 360px), 1fr) minmax(0, 1.45fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
 
 .form-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-grid--create {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.create-panel__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
 }
 
 .form-field {
@@ -148,11 +163,15 @@
 
   textarea {
     resize: vertical;
-    min-height: 120px;
+    min-height: 88px;
   }
 
   &--full {
     grid-column: 1 / -1;
+  }
+
+  &--span-2 {
+    grid-column: span 2;
   }
 
   &--search {
@@ -161,6 +180,22 @@
 
   &--compact {
     min-width: min(100%, 240px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .form-grid--create {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid--create {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-field--span-2 {
+    grid-column: auto;
   }
 }
 
@@ -328,14 +363,24 @@
 
 .job-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .ranking-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .job-card,
