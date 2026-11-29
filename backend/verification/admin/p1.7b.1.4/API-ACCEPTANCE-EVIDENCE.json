@@ -1,0 +1,202 @@
+{
+  "startedAt": "2026-11-29T20:25:29.995Z",
+  "productionDatabaseUsed": false,
+  "organizationDetailsMembershipCases": {
+    "1_active_account_active_direct_membership": {
+      "found": true,
+      "expected": {
+        "isActive": true,
+        "hasDirect": true,
+        "directStatus": "active"
+      },
+      "actual": {
+        "isActive": true,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "active"
+      },
+      "passed": true
+    },
+    "2_active_account_disabled_direct_membership": {
+      "found": true,
+      "expected": {
+        "isActive": true,
+        "hasDirect": true,
+        "directStatus": "disabled"
+      },
+      "actual": {
+        "isActive": true,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "disabled"
+      },
+      "passed": true
+    },
+    "3_inactive_account_active_direct_membership": {
+      "found": true,
+      "expected": {
+        "isActive": false,
+        "hasDirect": true,
+        "directStatus": "active"
+      },
+      "actual": {
+        "isActive": false,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "active"
+      },
+      "passed": true
+    },
+    "4_affiliation_only_admin": {
+      "found": true,
+      "expected": {
+        "isActive": true,
+        "hasDirect": false,
+        "directStatus": null
+      },
+      "actual": {
+        "isActive": true,
+        "hasDirectOrganizationMembership": false,
+        "directOrganizationMembershipStatus": null
+      },
+      "passed": true
+    },
+    "5_account_without_direct_membership": {
+      "found": true,
+      "expected": {
+        "isActive": false,
+        "hasDirect": false,
+        "directStatus": null
+      },
+      "actual": {
+        "isActive": false,
+        "hasDirectOrganizationMembership": false,
+        "directOrganizationMembershipStatus": null
+      },
+      "passed": true
+    },
+    "6_team_membership_without_direct_membership": {
+      "found": true,
+      "expected": {
+        "isActive": true,
+        "hasDirect": false,
+        "directStatus": null
+      },
+      "actual": {
+        "isActive": true,
+        "hasDirectOrganizationMembership": false,
+        "directOrganizationMembershipStatus": null
+      },
+      "passed": true
+    },
+    "7_invited_membership": {
+      "found": true,
+      "expected": {
+        "isActive": true,
+        "hasDirect": true,
+        "directStatus": "invited"
+      },
+      "actual": {
+        "isActive": true,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "invited"
+      },
+      "passed": true
+    },
+    "nuance_team_membership_null_org_observed": {
+      "found": false,
+      "expected": {
+        "isActive": true,
+        "hasDirect": false,
+        "directStatus": null
+      },
+      "actual": null,
+      "passed": false
+    },
+    "nuance_invited_recruiter_null_org_observed": {
+      "found": false,
+      "expected": {
+        "isActive": true,
+        "hasDirect": true,
+        "directStatus": "invited"
+      },
+      "actual": null,
+      "passed": false
+    },
+    "nuance_recruiter_affiliated_no_direct_observed": {
+      "found": true,
+      "expected": {
+        "isActive": true,
+        "hasDirect": false,
+        "directStatus": null
+      },
+      "actual": {
+        "isActive": true
+      },
+      "passed": false
+    },
+    "unboundControlExcluded": true,
+    "activityLogsStatus": 200,
+    "platformLogsTotal": 120,
+    "platformSuccessTotal": 11,
+    "platformAuditSeenCount": 1,
+    "tenantAuditLeakedCount": 0,
+    "platformActionLabelsValid": true,
+    "tenantLogsExcludedFromPlatformActivity": true
+  },
+  "invitationConcurrency": {
+    "acceptanceWins": {
+      "acceptStatus": 200,
+      "revokeStatus": 409,
+      "persistedInvitationStatus": "accepted",
+      "membershipCount": 1,
+      "membershipActive": true,
+      "userOrganizationMatches": true,
+      "userRole": "recruiter",
+      "auditLogCount": 2,
+      "auditLogRoutes": [
+        "200:/api/tenant/invitations/accept/:token",
+        "409:/api/tenant/organizations/6b0c8a42a7cefb120f372107/invitations/6b0c8a42a7cefb120f37210e/revoke"
+      ],
+      "auditTokenRedacted": true,
+      "auditPayloadsOmitted": true,
+      "notificationCount": 0
+    },
+    "revocationWins": {
+      "revokeStatus": 200,
+      "acceptStatus": 400,
+      "persistedInvitationStatus": "revoked",
+      "membershipCount": 0,
+      "userOrganizationNull": true,
+      "userRoleUnchanged": true,
+      "auditLogCount": 2,
+      "auditLogRoutes": [
+        "200:/api/tenant/organizations/6b0c8a42a7cefb120f372107/invitations/6b0c8a42a7cefb120f372137/revoke",
+        "400:/api/tenant/invitations/accept/:token"
+      ],
+      "auditTokenRedacted": true,
+      "auditPayloadsOmitted": true,
+      "notificationCount": 0
+    }
+  },
+  "settingsEncryptionAndConflict": {
+    "encryptedAtRestAi": true,
+    "encryptedAtRestGithub": true,
+    "decryptedAiMatches": true,
+    "decryptedGithubMatches": true,
+    "blankPreserveStatus": 200,
+    "blankPreserveKeptAiSecret": true,
+    "blankPreserveKeptGithubSecret": true,
+    "casConflictAttempts": 5,
+    "casConflictStatus": 409
+  },
+  "crossOrganizationIsolation": {
+    "foreignTeamAssignStatus": 404,
+    "foreignTeamRemoveStatus": 404,
+    "disabledDirectRecruiterAssignStatus": 403,
+    "inactiveTeamAssignStatus": 403,
+    "contradictoryAdminsTotal": 0,
+    "contradictoryRecruitersTotal": 0,
+    "contradictoryDevelopersTotal": 0,
+    "membershipCountUnchanged": true,
+    "suspendedOrgAssignAttemptStatus": 404
+  },
+  "finishedAt": "2026-11-29T20:25:38.852Z"
+}
