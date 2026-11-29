@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-28T18:57:25.750Z",
+  "executedAt": "2026-11-29T07:15:59.416Z",
   "policy7": {
     "disabledDenials": {
       "adminInviteRecruiter": 403,
@@ -226,7 +226,7 @@
           "POST /api/admin-console/teams": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED team 6b0b2423912780e79e202c49 (existed=true)",
+            "dbEffect": "CREATED team 6b0bd13e5037a3f8af1b076e (existed=true)",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -290,7 +290,7 @@
           "POST /api/admin/invite-recruiter": {
             "status": 201,
             "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
-            "dbEffect": "CREATED invitation 6b0b2424912780e79e202cb0",
+            "dbEffect": "CREATED invitation 6b0bd13f5037a3f8af1b07d5",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -306,7 +306,7 @@
           "POST /api/admin/recruiters/direct": {
             "status": 201,
             "message": "Recruiter created successfully.",
-            "dbEffect": "CREATED recruiter account 6b0b2424912780e79e202cd3",
+            "dbEffect": "CREATED recruiter account 6b0bd13f5037a3f8af1b07f8",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -338,7 +338,7 @@
           "POST /api/admin/jobs": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED job 6b0b2425912780e79e202d05",
+            "dbEffect": "CREATED job 6b0bd1405037a3f8af1b082a",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -484,7 +484,7 @@
           "POST /api/admin-console/teams": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED team 6b0b2427912780e79e202e09 (existed=true)",
+            "dbEffect": "CREATED team 6b0bd1415037a3f8af1b092e (existed=true)",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -548,7 +548,7 @@
           "POST /api/admin/invite-recruiter": {
             "status": 201,
             "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
-            "dbEffect": "CREATED invitation 6b0b2427912780e79e202e70",
+            "dbEffect": "CREATED invitation 6b0bd1425037a3f8af1b0995",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -564,7 +564,7 @@
           "POST /api/admin/recruiters/direct": {
             "status": 201,
             "message": "Recruiter created successfully.",
-            "dbEffect": "CREATED recruiter account 6b0b2428912780e79e202e93",
+            "dbEffect": "CREATED recruiter account 6b0bd1435037a3f8af1b09b8",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -596,7 +596,7 @@
           "POST /api/admin/jobs": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED job 6b0b2428912780e79e202ec5",
+            "dbEffect": "CREATED job 6b0bd1445037a3f8af1b09ea",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -742,7 +742,7 @@
           "POST /api/admin-console/teams": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED team 6b0b2429912780e79e202fb8 (existed=true)",
+            "dbEffect": "CREATED team 6b0bd1455037a3f8af1b0add (existed=true)",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -806,7 +806,7 @@
           "POST /api/admin/invite-recruiter": {
             "status": 201,
             "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
-            "dbEffect": "CREATED invitation 6b0b2429912780e79e20301e",
+            "dbEffect": "CREATED invitation 6b0bd1465037a3f8af1b0b43",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -822,7 +822,7 @@
           "POST /api/admin/recruiters/direct": {
             "status": 201,
             "message": "Recruiter created successfully.",
-            "dbEffect": "CREATED recruiter account 6b0b242a912780e79e203040",
+            "dbEffect": "CREATED recruiter account 6b0bd1465037a3f8af1b0b65",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -854,7 +854,7 @@
           "POST /api/admin/jobs": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED job 6b0b242a912780e79e203071",
+            "dbEffect": "CREATED job 6b0bd1465037a3f8af1b0b96",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true

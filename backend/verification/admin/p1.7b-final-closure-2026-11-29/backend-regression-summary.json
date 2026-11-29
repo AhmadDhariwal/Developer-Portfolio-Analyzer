@@ -1,0 +1,98 @@
+{
+  "executedAt": "2026-11-29T12:36:23.625Z",
+  "disposableRedisPort": 27392,
+  "sharedRedis6379Untouched": true,
+  "legacyBaselinesRestoredCount": 6,
+  "totals": {
+    "fileCount": 40,
+    "tests": 248,
+    "pass": 247,
+    "fail": 0,
+    "skipped": 1,
+    "cancelled": 0
+  },
+  "batches": [
+    {
+      "name": "admin-dashboard-audit-core-notifications",
+      "exitCode": 0,
+      "fileCount": 22,
+      "files": [
+        "src/tests/admin/adminJobErrors.test.js",
+        "src/tests/admin/adminRegressionClosure.integration.test.js",
+        "src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+        "src/tests/admin/adminSecurityRemediation.integration.test.js",
+        "src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+        "src/tests/admin/organizationGovernance.integration.test.js",
+        "src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "src/tests/dashboard/dashboardConsistency.test.js",
+        "src/tests/dashboard/dashboardEndpoints.test.js",
+        "src/tests/dashboard/dashboardMetrics.test.js",
+        "src/tests/dashboard/dashboardPortfolioScope.test.js",
+        "src/tests/dashboard/dashboardProvenance.test.js",
+        "src/tests/core/tenantAudit.integration.test.js",
+        "src/tests/core/auditLogSerialization.test.js",
+        "src/tests/core/requestFlowGovernance.test.js",
+        "src/tests/core/platformSettingsSession.integration.test.js",
+        "src/tests/core/boundedCaches.test.js",
+        "src/tests/core/cacheFreshness.test.js",
+        "src/tests/core/redisConnectionProbe.test.js",
+        "src/tests/notifications/notificationsProduction.test.js",
+        "src/tests/notifications/notificationsRequestLogging.test.js",
+        "src/tests/notifications/notificationsRetention.test.js"
+      ],
+      "logFile": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-admin-audit-core.log",
+      "tests": 165,
+      "pass": 164,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0
+    },
+    {
+      "name": "recruiter-regressions",
+      "exitCode": 0,
+      "fileCount": 14,
+      "files": [
+        "src/tests/recruiter/aiCompatibilityPaths.test.js",
+        "src/tests/recruiter/applicationConcurrency.integration.test.js",
+        "src/tests/recruiter/applicationIntegrity.integration.test.js",
+        "src/tests/recruiter/applicationShortlists.integration.test.js",
+        "src/tests/recruiter/applicationWorkflow.integration.test.js",
+        "src/tests/recruiter/candidateAnalytics.integration.test.js",
+        "src/tests/recruiter/candidateAssessment.test.js",
+        "src/tests/recruiter/candidateDiscovery.integration.test.js",
+        "src/tests/recruiter/candidateDiscoveryQuery.test.js",
+        "src/tests/recruiter/recruiterHttp.integration.test.js",
+        "src/tests/recruiter/recruiterRankingEngine.test.js",
+        "src/tests/recruiter/recruiterSummaryCache.test.js",
+        "src/tests/recruiter/teamEvaluations.integration.test.js",
+        "src/tests/recruiter/teamSharedJobs.integration.test.js"
+      ],
+      "logFile": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-recruiter.log",
+      "tests": 77,
+      "pass": 77,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "disposable-redis-suites",
+      "exitCode": 0,
+      "fileCount": 4,
+      "files": [
+        "src/tests/recruiter/recruiterAcceptance.integration.test.js",
+        "src/tests/recruiter/recruiterSummaryRedis.integration.test.js",
+        "src/tests/core/platformSettingsWorkers.test.js",
+        "src/tests/core/infrastructureWorkers.test.js"
+      ],
+      "logFile": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-disposable-redis.log",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ]
+}

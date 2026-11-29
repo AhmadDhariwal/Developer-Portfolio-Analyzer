@@ -143,6 +143,306 @@ describe('AdminDashboardPageComponent', () => {
     expect(component.error).toBe('Failed to load organization analytics.');
   });
 
+  it('starts with All teams even when the organization has a saved default team', () => {
+    const performance = {
+      filters: {
+        teams: [{ _id: 'team-1', name: 'Platform Team' }],
+        recruiters: [],
+        stacks: [],
+        jobStatuses: [],
+      },
+      teamMetrics: [],
+      recruiterMetrics: [],
+      hiringAnalytics: {
+        total: 0,
+        open: 0,
+        draft: 0,
+        closed: 0,
+        invitationFunnel: { accepted: 0 },
+      },
+      recentActivity: [],
+    } as unknown as PerformanceData;
+    const overview = {
+      organizationId: 'org-1',
+      recruitersCount: 1,
+      jobsCount: 0,
+      globalDevelopersCount: 0,
+      pendingInvitationsCount: 0,
+      activeTeamsCount: 1,
+      recentActivityCount: 0,
+      recentActivity: [],
+    };
+    const adminService = {
+      getOverview: () => of(overview),
+      getRecruiters: () => of([]),
+      getDevelopers: () => of({ developers: [] }),
+    };
+    const consoleService = {
+      getPreferences: () =>
+        of({
+          organization: {
+            dashboardConfig: {
+              preferredDateRangeDays: 14,
+              defaultTeamId: 'team-1',
+            },
+          },
+        }),
+    };
+    getPerformance.mockReturnValue(of(performance));
+
+    const page = TestBed.runInInjectionContext(
+      () =>
+        new AdminDashboardPageComponent(
+          adminService as unknown as AdminHiringService,
+          consoleService as unknown as AdminConsoleService,
+          { getPerformance } as unknown as AdminPerformanceService,
+          {} as Router,
+        ),
+    );
+
+    page.loadDashboard();
+
+    expect(page.selectedTeamId).toBe('');
+    expect(getPerformance).toHaveBeenCalledWith(14, {
+      teamId: undefined,
+      recruiterId: undefined,
+      stack: undefined,
+      jobStatus: undefined,
+    });
+  });
+
+  it('uses the all teams invitation total and falls back only when that value is unavailable', () => {
+    component.overview.pendingInvitationsCount = 4;
+    component.performance = {
+      summary: { pendingInvitations: 2 },
+    } as unknown as PerformanceData;
+
+    expect(component.pendingInvitationsDisplay).toBe('2');
+
+    component.performance = {
+      summary: { pendingInvitations: undefined },
+    } as unknown as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('4');
+
+    component.performance = {
+      summary: { pendingInvitations: null as unknown as number },
+    } as unknown as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('4');
+
+    component.performance = {} as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('4');
+
+    component.overview.pendingInvitationsCount = Number.NaN;
+    expect(component.pendingInvitationsDisplay).toBe('—');
+  });
+
+  it('uses a selected team invitation total without falling back to the organization count', () => {
+    component.selectedTeamId = 'team-1';
+    component.overview.pendingInvitationsCount = 5;
+    component.performance = {
+      summary: { pendingInvitations: 2 },
+    } as unknown as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('2');
+
+    component.performance = {
+      summary: { pendingInvitations: 0 },
+    } as unknown as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('0');
+  });
+
+  it('shows an unavailable value for a selected team when its invitation total is missing', () => {
+    component.selectedTeamId = 'team-1';
+    component.overview.pendingInvitationsCount = 5;
+    component.performance = {
+      summary: { pendingInvitations: undefined },
+    } as unknown as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('—');
+
+    component.performance = {
+      summary: { pendingInvitations: null as unknown as number },
+    } as unknown as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('—');
+
+    component.performance = {} as PerformanceData;
+    expect(component.pendingInvitationsDisplay).toBe('—');
+  });
+
+  it('updates the invitation KPI when switching between teams and All teams', () => {
+    const filters = {
+      teams: [
+        { _id: 'team-1', name: 'Platform Team' },
+        { _id: 'team-2', name: 'Product Team' },
+      ],
+      recruiters: [],
+      stacks: [],
+      jobStatuses: [],
+    };
+    const teamOne = {
+      filters,
+      summary: { pendingInvitations: 3 },
+    } as unknown as PerformanceData;
+    const teamTwo = {
+      filters,
+      summary: { pendingInvitations: 0 },
+    } as unknown as PerformanceData;
+    const allTeams = {
+      filters,
+      summary: { pendingInvitations: 5 },
+    } as unknown as PerformanceData;
+    component.overview.pendingInvitationsCount = 5;
+    getPerformance
+      .mockReturnValueOnce(of(teamOne))
+      .mockReturnValueOnce(of(teamTwo))
+      .mockReturnValueOnce(of(allTeams));
+
+    component.selectedTeamId = 'team-1';
+    component.onTeamChange();
+    expect(component.pendingInvitationsDisplay).toBe('3');
+
+    component.selectedTeamId = 'team-2';
+    component.onTeamChange();
+    expect(getPerformance.mock.lastCall?.[1]?.teamId).toBe('team-2');
+    expect(component.pendingInvitationsDisplay).toBe('0');
+
+    component.selectedTeamId = '';
+    component.onTeamChange();
+    expect(getPerformance.mock.lastCall?.[1]?.teamId).toBeUndefined();
+    expect(component.pendingInvitationsDisplay).toBe('5');
+  });
+
+  it('renders zero pending invitations in the template for a selected team without falling back to the organization total', async () => {
+    const baseFilters = {
+      teams: [
+        { _id: 'team-1', name: 'Platform Team' },
+        { _id: 'team-2', name: 'Product Team' },
+      ],
+      recruiters: [],
+      stacks: [],
+      jobStatuses: [],
+    };
+    const perfPayload = (pendingInvitations: number | undefined, totalJobs = 2) => ({
+      period: { days: 30, since: '2026-10-27T00:00:00.000Z' },
+      filters: baseFilters,
+      summary: {
+        totalRecruiters: 1,
+        activeRecruiters: 1,
+        totalTeams: 1,
+        pendingInvitations,
+        totalJobs,
+        openJobs: totalJobs,
+        draftJobs: 0,
+        closedJobs: 0,
+        matchesGenerated: 0,
+        aiRankUsage: 0,
+        topTeam: 'Platform Team',
+        topRecruiter: 'Ava',
+        organizationPerformanceScore: 50,
+      },
+      recruiterMetrics: [],
+      teamMetrics: [],
+      hiringAnalytics: {
+        open: totalJobs,
+        draft: 0,
+        closed: 0,
+        total: totalJobs,
+        recentTotal: totalJobs,
+        stackDistribution: [],
+        monthlyTrend: [],
+        invitationFunnel: {
+          total: pendingInvitations ?? 0,
+          pending: pendingInvitations,
+          accepted: 0,
+          revoked: 0,
+          expired: 0,
+        },
+        acceptanceRate: 0,
+      },
+      aiStats: { totalAnalyses: 0, recentAnalyses: 0, analysesByRecruiter: [] },
+      recentActivity: [],
+    });
+
+    const getPerf = vi
+      .fn()
+      .mockReturnValueOnce(of(perfPayload(4, 3)))
+      .mockReturnValueOnce(of(perfPayload(0, 1)))
+      .mockReturnValueOnce(of(perfPayload(undefined, 1)))
+      .mockReturnValueOnce(of(perfPayload(4, 3)));
+
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [AdminModule],
+      providers: [
+        {
+          provide: AdminHiringService,
+          useValue: {
+            getOverview: () =>
+              of({
+                organizationId: 'org-1',
+                recruitersCount: 2,
+                jobsCount: 3,
+                globalDevelopersCount: 5,
+                pendingInvitationsCount: 4,
+                activeTeamsCount: 2,
+                recentActivityCount: 0,
+                recentActivity: [],
+              }),
+            getRecruiters: () => of({ recruiters: [] }),
+            getDevelopers: () => of({ developers: [], pagination: { total: 0 } }),
+          },
+        },
+        {
+          provide: AdminConsoleService,
+          useValue: {
+            getPreferences: () =>
+              of({
+                organization: {
+                  _id: 'org-1',
+                  name: 'Nexora Systems',
+                  dashboardConfig: { preferredDateRangeDays: 30, defaultTeamId: null },
+                },
+              }),
+          },
+        },
+        {
+          provide: AdminPerformanceService,
+          useValue: { getPerformance: getPerf },
+        },
+        provideRouter([]),
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(AdminDashboardPageComponent);
+    fixture.detectChanges();
+    const readPending = () => {
+      const items = Array.from(
+        (fixture.nativeElement as HTMLElement).querySelectorAll('.overview-band__item'),
+      );
+      const target = items.find(
+        (el) =>
+          el.querySelector('.overview-band__label')?.textContent?.trim() === 'Pending Invitations',
+      );
+      return target?.querySelector('.overview-band__value')?.textContent?.trim();
+    };
+
+    expect(fixture.componentInstance.selectedTeamId).toBe('');
+    expect(readPending()).toBe('4');
+
+    fixture.componentInstance.selectedTeamId = 'team-2';
+    fixture.componentInstance.onTeamChange();
+    fixture.detectChanges();
+    expect(readPending()).toBe('0');
+
+    fixture.componentInstance.selectedTeamId = 'team-2';
+    fixture.componentInstance.onTeamChange();
+    fixture.detectChanges();
+    expect(readPending()).toBe('—');
+
+    fixture.componentInstance.resetFilters();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.selectedTeamId).toBe('');
+    expect(readPending()).toBe('4');
+  });
+
   it('destroys rendered charts when analytics fail or the page is destroyed', () => {
     getPerformance.mockReturnValueOnce(throwError(() => new Error('Analytics unavailable')));
     const previousChart = { destroy: vi.fn() } as unknown as Chart;

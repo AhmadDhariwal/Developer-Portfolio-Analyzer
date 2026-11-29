@@ -1,0 +1,255 @@
+{
+  "verifiedAt": "2026-11-29T09:07:44.994Z",
+  "productionDatabaseUsed": false,
+  "disposableDatabaseName": "dpa_admin_final_qa",
+  "rateLimitsWeakened": false,
+  "playwrightResolvedFrom": "C:\\Users\\Ahmad\\AppData\\Local\\npm-cache\\_npx\\e058441c325e062a\\node_modules\\playwright-core",
+  "browserExecutablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "allTeamsInitialSelectedOnOrgWithSavedDefault": true,
+  "pendingInvitationsAllTeams": "1",
+  "pendingInvitationsPlatformTeam": "1",
+  "pendingInvitationsProductTeamWithZero": "0",
+  "singleTeamOrgAllTeamsVerified": true,
+  "crossOrgTeamFilterStatus": 404,
+  "recruiterAdminGuardBlocked": true,
+  "errorStateVerified": "Simulated analytics outage\nDismiss",
+  "performanceUiParity": {
+    "teamsHeadingStyle": {
+      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "fontWeight": "600",
+      "fontSize": "28px"
+    },
+    "performance1440": {
+      "titleStyle": {
+        "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontWeight": "600",
+        "fontSize": "28px"
+      },
+      "cardTitleWeight": "600",
+      "selectCount": 5,
+      "selectRowSpreadPx": 0
+    },
+    "performance1280": {
+      "titleStyle": {
+        "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontWeight": "600",
+        "fontSize": "28px"
+      },
+      "cardTitleWeight": "600",
+      "selectCount": 5,
+      "selectRowSpreadPx": 0
+    }
+  },
+  "layoutChecksCount": 18,
+  "overflowFailureCount": 0,
+  "layoutChecks": [
+    {
+      "label": "dashboard-all-teams-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "dashboard-team-zero-pending-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/recruiters-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/teams-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/jobs-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/developers-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/organization-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/organization/members-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/organization/invitations-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/organization/usage-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-1280-light",
+      "theme": "light",
+      "docClientWidth": 1280,
+      "docScrollWidth": 1280,
+      "innerWidth": 1280,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/performance-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "/app/admin/activity-logs-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "dashboard-1440-dark",
+      "theme": "dark",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-1440-dark",
+      "theme": "dark",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "dashboard-390-dark",
+      "theme": "dark",
+      "docClientWidth": 390,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "organization-overview-390-light",
+      "theme": "light",
+      "docClientWidth": 390,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-390-light",
+      "theme": "light",
+      "docClientWidth": 390,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    }
+  ],
+  "screenshots": [
+    "backend/verification/admin/final-acceptance/screenshots/dashboard-all-teams-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/dashboard-team-zero-pending-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/recruiters-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/teams-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/jobs-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/developers-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-overview-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-members-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-invitations-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-usage-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/performance-1280-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/performance-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/activity-logs-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-settings-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-policies-1440-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/dashboard-1440-dark.png",
+    "backend/verification/admin/final-acceptance/screenshots/performance-1440-dark.png",
+    "backend/verification/admin/final-acceptance/screenshots/dashboard-390-dark.png",
+    "backend/verification/admin/final-acceptance/screenshots/organization-overview-390-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/performance-390-light.png",
+    "backend/verification/admin/final-acceptance/screenshots/dashboard-single-team-org-1440-light.png"
+  ],
+  "consoleErrorCount": 0,
+  "runtimeErrorCount": 0,
+  "unexpectedApiErrorCount": 0,
+  "expectedNegativeProbeCount": 4,
+  "apiTotalRequests": 110
+}

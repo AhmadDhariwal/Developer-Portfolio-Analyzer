@@ -1,0 +1,492 @@
+{
+  "branch": "fix/super-admin",
+  "head": "84139a8d0893cce5d4b8f2ce30890373c188986c",
+  "scope": "New investigation artifacts and the two intentional source edits. The inventory excludes itself.",
+  "files": [
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/FINAL-ADMIN-ACCEPTANCE-REPORT.md",
+      "bytes": 5016,
+      "sha256": "3fa87fc9b37a8ae9a45c9ab78318f3e03dd4b418d0b2ee71c80dec1191651a44"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/IMPLEMENTATION-REPORT.md",
+      "bytes": 1590,
+      "sha256": "195e4e07e0c145bfd464188cc26116709d4eb4f11e381386520e5c680c7d1f2a"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/SKILL-GAP-TRENDS-DATA-PARITY.json",
+      "bytes": 23142,
+      "sha256": "258751115d103f0e15a9841ba8a8f09d0aef1f78950665ec76d254b04ccbd81b"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/SKILL-GAP-TRENDS-ROOT-CAUSE-REPORT.md",
+      "bytes": 9655,
+      "sha256": "28bf9183d2b4e8a48086fadd6b6a9ae756ffa05246f53b42926df9a1be8338fc"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/additional-evidence-baselines.json",
+      "bytes": 751,
+      "sha256": "e229c9cb0e4df8b24bb4dbf1061d5723c00e0fd9d66260447edc3ca4bdc7cd62"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-build-final.log",
+      "bytes": 1854,
+      "sha256": "5f6094f47936c6a618d36b41a001dd2745d9b1ea36910c8707be14697676c1e7"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-build.log",
+      "bytes": 1840,
+      "sha256": "ce40d7e4de97b4d32bc470729dce2c6b07f873fc74d8b72d1e910554e1b38ed6"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-performance-focused-final.log",
+      "bytes": 2481,
+      "sha256": "f1193d188e074f33074a38812204cc3eb13f0b3e08eeabd7fc91624e9a464da8"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-performance-focused-rerun.log",
+      "bytes": 2368,
+      "sha256": "f489183bae56b4ce5c1fc04f45c90d9aa45abae5f154134c220ea74fb80327b2"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-performance-focused.log",
+      "bytes": 290,
+      "sha256": "4d4aafae0bfdbda99e200f21814aa96999beb5a4f8c1472a16d13eaab2186cae"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-tests-final.log",
+      "bytes": 134346,
+      "sha256": "ee2d36c6cb36077338661649fdf69fb39ac3f6ee9111a837297d5ded92c64aba"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-tests-rerun.log",
+      "bytes": 137145,
+      "sha256": "f3ba0b4420a024a55a9a7270fa90f663f814e2ac4646e9b1882f7094a32fb1f5"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-tests.log",
+      "bytes": 146913,
+      "sha256": "90fc85a6266e602972990d69795ce768e5fee00ed4f84a18a602201585a07995"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/backend-regressions.log",
+      "bytes": 62902,
+      "sha256": "62c28158e240695c7c89e48f5fc11d6d92e31ae66ba1236571453605a23789ea"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/core-isolated-rerun.log",
+      "bytes": 3103,
+      "sha256": "501f5b43081d09a0543aeb64949bc2bc7cc2a6a6e59cfdf52d08775b1e29cf9b"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/core-settings-disposable-redis.log",
+      "bytes": 571,
+      "sha256": "65a89fc1b991fd7a3672ede8ecb1aadbb247af2583a222b4b3c7d4a8ae5fb2bf"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/current-projection-replay.log",
+      "bytes": 2838,
+      "sha256": "252226615d5c93bd0fc5cb471440cdb0e2a56091d245a29d3c9693da105be182"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed.log",
+      "bytes": 13966,
+      "sha256": "5cc348d807e54952cf066b9ec13fe7be5f26caa5b48fe891f1148a27830cea2e"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/real-stack-browser-evidence.json",
+      "bytes": 11368,
+      "sha256": "55716703c5ca88935449e8f15985ec9151e3cac3a1df7f5399e106b6955cf0bc"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/activity-logs-1440-light.png",
+      "bytes": 230966,
+      "sha256": "3e042fb74529a5387ff3b2495a69cf165ea32888f17fd0f4003ea2559aebab77"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-1440-dark.png",
+      "bytes": 535101,
+      "sha256": "54bfa3c6d7ba070d77031c2a8ccf198ea9f2d16ea250ba5b7bdde0e1db2a609d"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-1440-system.png",
+      "bytes": 535939,
+      "sha256": "07f31ab1fbd4d26370a2e440a11269b4debc3d4768b6e4a48bba4fea6cce02b6"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-390-dark.png",
+      "bytes": 502551,
+      "sha256": "06752abb6c31fdb02d33a8e45aae78ea639dd95a1734410f19c34e3e483b849f"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-all-teams-1440-light.png",
+      "bytes": 455375,
+      "sha256": "441dc0452b60d3aae4758f179bc52ce93f975ee4ad9e1fa38236b42431936ca7"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-error-state-1440-light.png",
+      "bytes": 106446,
+      "sha256": "8353fca6893f6ea6e47fac2ceabc71ef8ef6cbf4362d037a029783b5216e455a"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-mutations-propagated-1440-light.png",
+      "bytes": 535601,
+      "sha256": "b50d654456dc3371bb82c3928eb9db305e28f9a6d8db60b420b52adab244d560"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-single-team-account-switch-1440-light.png",
+      "bytes": 366507,
+      "sha256": "3d774a27146595aa1e9c84521a27d09db104d508b0044d8482bcb32581a5a7d8"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-team-zero-pending-1440-light.png",
+      "bytes": 379200,
+      "sha256": "8140e9f88c4d61d9ca7527c08c41f2d5174375e73bcffb65a19fc78aa822c226"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/developers-1440-light.png",
+      "bytes": 168399,
+      "sha256": "43159b916ca48e97d86befb78ab1a10662e6014661fa33109db1b74e438f1971"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/jobs-1440-light.png",
+      "bytes": 223738,
+      "sha256": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/jobs-created-edited-empty-state-1440-light.png",
+      "bytes": 217746,
+      "sha256": "bf34f4712bcff4eec39e2a4b1b2d3e5488efe37b7b9e647ec22d2b42543451a9"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-1440-light.png",
+      "bytes": 176770,
+      "sha256": "8f21bf71408f1f181330dc0125f69f06977c25fa97c3381157c6196d6248d5a2"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-390-light.png",
+      "bytes": 88791,
+      "sha256": "46cc518ece8a994be3923dc4e0349077bf96050362b9bfa7fa86092b4fe05cb5"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-final-ledger-1440-light.png",
+      "bytes": 260385,
+      "sha256": "b06e53dd1d6a9536ee7e5c6392aa6695808ab169e479c4355a89c44301422c6f"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-policy-restricted-1440-light.png",
+      "bytes": 182527,
+      "sha256": "eaee084bdd11302c7a464fcb584f8b8f27f1bb9f6832ac6009e050d95982b207"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-members-1440-light.png",
+      "bytes": 177981,
+      "sha256": "eb3c7e8ded2d6ceba862a546c11399c56c44de9bd738295dca2e6dab1c826e4d"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-overview-1440-light.png",
+      "bytes": 313770,
+      "sha256": "aef7b61ead4fddea7a3374ba3671296c58875151365cba43ff6e31344be354e3"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-overview-390-light.png",
+      "bytes": 24569,
+      "sha256": "20ee67127d2339640511d1ba87e0e46ed0cea4737e1a0e1b32d4e8e5af870517"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-policies-1440-light.png",
+      "bytes": 369258,
+      "sha256": "99026105ee0b91cb01b82dfe33ee387a086d43fdd6c67305c8f4324cc233e8ab"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-settings-1440-light.png",
+      "bytes": 177427,
+      "sha256": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-usage-1440-light.png",
+      "bytes": 132677,
+      "sha256": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/performance-1440-dark.png",
+      "bytes": 228242,
+      "sha256": "91c04caa2f647dc1cf0eadf5a8b197f6b457d6b8a2ab8ccdd39a8affadf95315"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/performance-1440-light.png",
+      "bytes": 200660,
+      "sha256": "646b1b0b0d619a64b4de4a2a32772606c723e06afcf54bcba515046f129988ff"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/performance-390-light.png",
+      "bytes": 173281,
+      "sha256": "fb208f71687e2acdccf3ff751b881368ff44dfd258767e11e06e9bcc6e9d89e7"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/recruiters-1440-light.png",
+      "bytes": 226603,
+      "sha256": "a533e3c219b792993f24b2d293720ba97d9e843b63d92543b8d887512f09a939"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+      "bytes": 52480,
+      "sha256": "9ecd73d2dc1bebb9d71c74a1fd599b36508dcd84953948db914f95bbfe64b2d3"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/team-drawer-390-light.png",
+      "bytes": 108034,
+      "sha256": "e4d4b751744be3b6c923d4f9299ebb224dc2aa5cc63ad1adeba1f17a54cf96be"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/teams-1440-light.png",
+      "bytes": 121285,
+      "sha256": "1b91c152831cb2e48bf4479d7637d03fff827d5e2929b66aba623df641d3d58a"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/teams-created-through-ui-1440-light.png",
+      "bytes": 163953,
+      "sha256": "0a84176745f56c1395655fc24c8a89efffb51f35a8edf625226c0656e56faf58"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final.log",
+      "bytes": 13847,
+      "sha256": "f46cc1c8a293e0986b9dcdc076fc4b2b3ef77e02718c8d230c6a9963fc546939"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/real-stack-browser-evidence.json",
+      "bytes": 11248,
+      "sha256": "331bb3cd3ccb7a068f9e80fb5d7c24cc01d24474c68c599a590455319416295b"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/activity-logs-1440-light.png",
+      "bytes": 229247,
+      "sha256": "7f37ea4a740d125a8c0db542f12c7341a205ea622cb5e682795e5d955b21b06c"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-1440-dark.png",
+      "bytes": 507866,
+      "sha256": "acf6985939c1ddb6cdf08d9f22da04e5592ab8c84bed8fa4b145261c2b050f34"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-1440-system.png",
+      "bytes": 534704,
+      "sha256": "f6f65a447078985000a30f774c8eccf6c4a117464b93eefde1c522749abb90c8"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-390-dark.png",
+      "bytes": 501535,
+      "sha256": "48496bc6f7b7d29a542041d573d25bd8c46945b616ee12e126a8957e639c81fd"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-all-teams-1440-light.png",
+      "bytes": 412518,
+      "sha256": "fd84ab4fcf1b10cb777f0c65e40c494ee954f6f6e59644cbe0973e60e8f2bbdd"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-error-state-1440-light.png",
+      "bytes": 106354,
+      "sha256": "98e4d60d98e2db82f8824af8219272202dc017550a4d8140dc6a180d632cbc84"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-mutations-propagated-1440-light.png",
+      "bytes": 534367,
+      "sha256": "ce2849a61627228fbfa08d9bc00757c85123fe6f7b18b748e4fac9ab5054c0f1"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-single-team-account-switch-1440-light.png",
+      "bytes": 366507,
+      "sha256": "3d774a27146595aa1e9c84521a27d09db104d508b0044d8482bcb32581a5a7d8"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-team-zero-pending-1440-light.png",
+      "bytes": 346652,
+      "sha256": "c6c61c01674e7982a767cf63ca474f32637bd749772822ee689319aa0277aa31"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/developers-1440-light.png",
+      "bytes": 168399,
+      "sha256": "43159b916ca48e97d86befb78ab1a10662e6014661fa33109db1b74e438f1971"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/jobs-1440-light.png",
+      "bytes": 223738,
+      "sha256": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/jobs-created-edited-empty-state-1440-light.png",
+      "bytes": 217748,
+      "sha256": "ce5106687547a504ef375ba1db560ffd4a7a8ea35ae582bd170fd3d2de579bbb"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-1440-light.png",
+      "bytes": 176955,
+      "sha256": "0d76939fe2ec73f4599bd7239d2084c8aefad89ef48d578ec37754ebbadc2fe5"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-390-light.png",
+      "bytes": 88861,
+      "sha256": "495d1d3befea710985cad30ab3447128bc6eb8c378e16925093aa96a6b27311a"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-final-ledger-1440-light.png",
+      "bytes": 259784,
+      "sha256": "36db8c30567956d146890bddca014fe1c099f2911f481079bfe371dae650b39b"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-policy-restricted-1440-light.png",
+      "bytes": 158093,
+      "sha256": "d8391616a6e4b8acd909d68753af5c7b955408a61b43d7583863d6f884a406c6"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-members-1440-light.png",
+      "bytes": 178002,
+      "sha256": "5b7abf92d86d6ea6ef371878adcdea6c7223f5c09904ad53dc36f2c100b368b7"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-overview-1440-light.png",
+      "bytes": 313326,
+      "sha256": "2e9dd0926693a2414ee329fa75309c65737a8022c92f103158992bfc843d4903"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-overview-390-light.png",
+      "bytes": 24501,
+      "sha256": "ba12afc3a0f973a3f55fc3144b8df5c8ddb4dd529a423c3b341370fe5e5c4aa4"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-policies-1440-light.png",
+      "bytes": 369258,
+      "sha256": "99026105ee0b91cb01b82dfe33ee387a086d43fdd6c67305c8f4324cc233e8ab"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-settings-1440-light.png",
+      "bytes": 177427,
+      "sha256": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-usage-1440-light.png",
+      "bytes": 132677,
+      "sha256": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/performance-1440-dark.png",
+      "bytes": 228516,
+      "sha256": "ed5da18627edbdb8cb462bfa3f59d852ac3599a5a81da1c8794bdfcbb6ebb894"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/performance-1440-light.png",
+      "bytes": 200956,
+      "sha256": "bc787515bc2ef54d7f3a3799cab73424810100bec82fd8e508022122b4f4ff83"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/performance-390-light.png",
+      "bytes": 173448,
+      "sha256": "90b3639e6c1a26d4254fdc831e7650b3700d8a685f95dc3e475a1867b78498ca"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/recruiters-1440-light.png",
+      "bytes": 174497,
+      "sha256": "51160be9f0c446674e57b898973114c8c3e1658f4339244c25de1c8e5731a594"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+      "bytes": 52477,
+      "sha256": "99cb9cf9a9c2304995da68b642d351db3a1c0d1a634d93acefb58ccf94171f62"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/team-drawer-390-light.png",
+      "bytes": 108034,
+      "sha256": "e4d4b751744be3b6c923d4f9299ebb224dc2aa5cc63ad1adeba1f17a54cf96be"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/teams-1440-light.png",
+      "bytes": 147629,
+      "sha256": "25a63423b210437773b032b949d06d427c1efbd920261e719a0e462bc1133539"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/teams-created-through-ui-1440-light.png",
+      "bytes": 163953,
+      "sha256": "0a84176745f56c1395655fc24c8a89efffb51f35a8edf625226c0656e56faf58"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser.log",
+      "bytes": 1064,
+      "sha256": "59aa37fa5df121d26619b8141fcb446a7de721f8301373927000097da7bef481"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/git-final.json",
+      "bytes": 40567,
+      "sha256": "cc6695ef18b6272ba8b4f52ced9278466b162f8986a56d25f3591149c62b956f"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/git-preflight.json",
+      "bytes": 2573856,
+      "sha256": "198240f9740620a48ade45fc405ff959ac58a5496444a15fcd797a6717d330b9"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/git-preservation-report.md",
+      "bytes": 1416,
+      "sha256": "3bd7be5558578a37f858f003828a615f0abe32c5c4621c443079b9339a6abd10"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/git-whitespace.log",
+      "bytes": 5183,
+      "sha256": "b2f50d6d29a17b81df9dc675a1e11e110f8f87a613086c61d0f6b9437125e174"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/historical-projection-replay.log",
+      "bytes": 4446,
+      "sha256": "a6eded220fcc5b07eb71871e08f74d1193cc6867718072b72db1a91c10f09a99"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/legacy-admin-core-evidence-recovery.json",
+      "bytes": 839,
+      "sha256": "2a643a00f6deef00908a213532c5a1d2fada475070acf6dc3e09b1bc91635a96"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/legacy-recruiter-evidence-recovery.json",
+      "bytes": 560,
+      "sha256": "96025b9bd755cd93d42cc0baeee210e7c9f7deefd8de742e2ba28ba4167a86b1"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/local-listener-evidence.json",
+      "bytes": 309,
+      "sha256": "23af7442664c9dff36d3f675c66ea31a5df246bbf3c24b3e3d84fb57c947f6a7"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/preload-historical-candidate-projection.cjs",
+      "bytes": 1026,
+      "sha256": "5cd56f656f52bb495f49642ac257e5f17d98ee4e130b5f9df7e044055b733ed7"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/read-source-counts.cjs",
+      "bytes": 3455,
+      "sha256": "dc7148c6ed3bb06cee66b5bb807e933c4d1a2e3cc78da1b4a8afbc99379d309b"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/recruiter-disposable-redis.log",
+      "bytes": 2584,
+      "sha256": "01a85c519299a7559b7e097461afbe93905fb109caec17ed604f8a85599b361a"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/source-counts.json",
+      "bytes": 3057,
+      "sha256": "4d9e8ba5307ede0534b414508d7f14c32cf92c36b75c9896a8a09296344e03ad"
+    },
+    {
+      "path": "backend/verification/admin/skill-gap-parity-2026-11-29/typescript-final.log",
+      "bytes": 14,
+      "sha256": "78e1eefdd5b61c51d0683723752d200301095922e4bb612ea6dd3ea448d410bf"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "bytes": 39972,
+      "sha256": "53cf6783142bdcd67b5c8346c0d631668b02d0fbb45408273618d1eb0e1398cc"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.spec.ts",
+      "bytes": 5783,
+      "sha256": "80cce66496b1fe2f79f6eb46d2d685e34caed2d7cf854f0d330561926fb572de"
+    }
+  ]
+}

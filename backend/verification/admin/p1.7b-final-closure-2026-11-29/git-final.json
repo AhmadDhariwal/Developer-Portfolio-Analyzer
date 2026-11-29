@@ -1,0 +1,22 @@
+{
+  "verifiedUtc": "2026-11-29T12:48:45.769Z",
+  "branch": "fix/super-admin",
+  "head": "84139a8d0893cce5d4b8f2ce30890373c188986c",
+  "stagedCount": 32,
+  "stagedExactMatchWithPreflight": true,
+  "preflight234Files": {
+    "total": 234,
+    "matched": 234,
+    "mismatched": []
+  },
+  "additional4Baselines": {
+    "total": 4,
+    "matched": 4,
+    "mismatched": []
+  },
+  "priorSkillGapParity97Files": {
+    "total": 97,
+    "matched": 97,
+    "mismatched": []
+  }
+}

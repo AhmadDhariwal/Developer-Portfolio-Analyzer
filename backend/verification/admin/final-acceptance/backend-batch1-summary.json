@@ -1,0 +1,134 @@
+[
+  {
+    "suite": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 25",
+      "ℹ pass 25",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 20129.9585"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 6",
+      "ℹ pass 6",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 49987.7345"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 10",
+      "ℹ pass 10",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 15176.7078"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/admin/organizationGovernance.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 21",
+      "ℹ pass 21",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 22087.231"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 5",
+      "ℹ pass 5",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 13392.8385"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/admin/adminJobErrors.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 1",
+      "ℹ pass 1",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 3880.1363"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 6",
+      "ℹ pass 6",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 10715.7134"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/core/tenantAudit.integration.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 1",
+      "ℹ pass 1",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 11434.1468"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/core/auditLogSerialization.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 1",
+      "ℹ pass 1",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 2899.8865"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/notifications/notificationsProduction.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 15",
+      "ℹ pass 15",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 46169.6197"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/notifications/notificationsRetention.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 9",
+      "ℹ pass 9",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 22179.4662"
+    ]
+  },
+  {
+    "suite": "backend/src/tests/notifications/notificationsRequestLogging.test.js",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 10",
+      "ℹ pass 10",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "ℹ duration_ms 379.8722"
+    ]
+  }
+]
