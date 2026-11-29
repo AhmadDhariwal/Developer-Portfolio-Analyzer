@@ -1594,7 +1594,9 @@
               class="oc-timeline__item"
               *ngFor="let activity of recruiter.metrics?.recentActivity || []"
             >
-              <span class="oc-timeline__title">{{ activity.actionLabel || activity.action }}</span>
+              <span class="oc-timeline__title" [title]="activity.action">{{
+                formatAction(activity.actionLabel || activity.action)
+              }}</span>
               <span class="oc-timeline__meta"
                 >{{ activity.method }} • {{ activity.statusCode }} •
                 {{ activity.timestamp | date: 'medium' }}</span

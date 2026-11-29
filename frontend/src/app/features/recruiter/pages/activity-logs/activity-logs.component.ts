@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { finalize } from 'rxjs/operators';
 import { PerformanceChartItem } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 
 @Component({
   selector: 'app-recruiter-activity-logs',
@@ -55,10 +56,10 @@ export class RecruiterActivityLogsComponent implements OnInit {
   get hasActiveFilters(): boolean {
     return Boolean(
       this.filters.action ||
-        this.filters.candidateId ||
-        this.filters.jobId ||
-        this.filters.from ||
-        this.filters.to,
+      this.filters.candidateId ||
+      this.filters.jobId ||
+      this.filters.from ||
+      this.filters.to,
     );
   }
 
@@ -78,14 +79,7 @@ export class RecruiterActivityLogsComponent implements OnInit {
   }
 
   formatActionLabel(action: string): string {
-    const cleaned = String(action || '')
-      .replace(/RECRUITER_/g, '')
-      .replaceAll('_', ' ')
-      .trim();
-    if (!cleaned) {
-      return 'Event';
-    }
-    return cleaned.toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase());
+    return formatAuditActionLabel(action, { stripRecruiterPrefix: true, emptyLabel: 'Event' });
   }
 
   loadActivity(): void {

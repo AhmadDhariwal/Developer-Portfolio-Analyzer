@@ -387,7 +387,7 @@
                 <span class="method-badge" [class]="methodBadgeClass(log.method)">{{
                   log.method
                 }}</span>
-                <span class="action-text">{{ log.action }}</span>
+                <span class="action-text" [title]="log.action">{{ formatAction(log.action) }}</span>
                 <span class="log-category" *ngIf="log.actionCategory">{{
                   titleCase(log.actionCategory)
                 }}</span>
@@ -453,7 +453,7 @@
           <span class="method-badge method-badge--lg" [class]="methodBadgeClass(log.method)">{{
             log.method
           }}</span>
-          <span>{{ log.action }}</span>
+          <span [title]="log.action">{{ formatAction(log.action) }}</span>
           <span class="log-category log-category--detail" *ngIf="log.actionCategory">{{
             titleCase(log.actionCategory)
           }}</span>

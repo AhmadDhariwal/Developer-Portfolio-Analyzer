@@ -94,6 +94,7 @@ export class ProfileComponent implements OnInit {
   avatarVersion = Date.now();
   isTogglingVisibility = false;
   visibilityMessage = '';
+  visibilityMessageIsError = false;
   private avatarPreviewUrl: string | null = null;
   private pendingAvatarFile: File | null = null;
   private readonly destroyRef = inject(DestroyRef);
@@ -534,11 +535,13 @@ export class ProfileComponent implements OnInit {
     const next = !this.profile.isPublic;
     this.isTogglingVisibility = true;
     this.visibilityMessage = '';
+    this.visibilityMessageIsError = false;
 
     this.profileService.updateVisibility(next).subscribe({
       next: (res) => {
         this.profile.isPublic = res.isPublic;
         this.snapshot.isPublic = res.isPublic;
+        this.visibilityMessageIsError = false;
         this.visibilityMessage = res.isPublic
           ? 'Your profile is now visible to recruiters.'
           : 'Your profile is now hidden from the talent pool.';
@@ -546,10 +549,12 @@ export class ProfileComponent implements OnInit {
         this.cdr.detectChanges();
         setTimeout(() => {
           this.visibilityMessage = '';
+          this.visibilityMessageIsError = false;
           this.cdr.detectChanges();
         }, 3000);
       },
       error: (err) => {
+        this.visibilityMessageIsError = true;
         this.visibilityMessage = err?.error?.message || 'Failed to update visibility.';
         this.isTogglingVisibility = false;
         this.cdr.detectChanges();

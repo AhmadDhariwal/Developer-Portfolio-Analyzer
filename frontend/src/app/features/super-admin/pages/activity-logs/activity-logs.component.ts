@@ -6,7 +6,11 @@ import { forkJoin } from 'rxjs';
 import { ApiService } from '../../../../shared/services/api.service';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { SuperAdminService } from '../../shared/super-admin.service';
-import { SearchableSelectComponent, SearchableSelectOption } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
+import {
+  SearchableSelectComponent,
+  SearchableSelectOption,
+} from '../../../../shared/components/searchable-select/searchable-select.component';
 
 interface AuditActor {
   _id?: string;
@@ -57,7 +61,7 @@ interface ActorOption {
   standalone: true,
   imports: [CommonModule, FormsModule, SearchableSelectComponent],
   templateUrl: './activity-logs.component.html',
-  styleUrl: './activity-logs.component.scss'
+  styleUrl: './activity-logs.component.scss',
 })
 export class ActivityLogsComponent implements OnInit {
   logs: AuditLogItem[] = [];
@@ -85,7 +89,7 @@ export class ActivityLogsComponent implements OnInit {
   constructor(
     private readonly apiService: ApiService,
     private readonly authService: AuthService,
-    private readonly superAdminService: SuperAdminService
+    private readonly superAdminService: SuperAdminService,
   ) {}
 
   ngOnInit(): void {
@@ -108,14 +112,14 @@ export class ActivityLogsComponent implements OnInit {
   get organizationSelectOptions(): SearchableSelectOption[] {
     return this.organizations.map((organization) => ({
       value: organization._id,
-      label: organization.name
+      label: organization.name,
     }));
   }
 
   get teamSelectOptions(): SearchableSelectOption[] {
     return this.teams.map((team) => ({
       value: team._id,
-      label: team.name
+      label: team.name,
     }));
   }
 
@@ -124,7 +128,7 @@ export class ActivityLogsComponent implements OnInit {
       { value: 'super_admin', label: 'Super Admin' },
       { value: 'admin', label: 'Admin' },
       { value: 'recruiter', label: 'Recruiter' },
-      { value: 'developer', label: 'Developer' }
+      { value: 'developer', label: 'Developer' },
     ];
   }
 
@@ -132,14 +136,16 @@ export class ActivityLogsComponent implements OnInit {
     return this.actorOptions.map((actor) => ({
       value: actor._id,
       label: this.fmtActorOption(actor),
-      meta: [actor.email, actor.role].filter(Boolean).join(' • ')
+      meta: [actor.email, actor.role].filter(Boolean).join(' • '),
     }));
   }
+
+  readonly formatAction = formatAuditActionLabel;
 
   get actionSelectOptions(): SearchableSelectOption[] {
     return this.actionOptions.map((action) => ({
       value: action,
-      label: action
+      label: formatAuditActionLabel(action),
     }));
   }
 
@@ -150,8 +156,8 @@ export class ActivityLogsComponent implements OnInit {
 
   private toDateString(d: Date): string {
     const yyyy = d.getFullYear();
-    const mm   = String(d.getMonth() + 1).padStart(2, '0');
-    const dd   = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
     return `${yyyy}-${mm}-${dd}`;
   }
 
@@ -190,7 +196,7 @@ export class ActivityLogsComponent implements OnInit {
       teamId: this.selectedTeamId || undefined,
       role: this.selectedRole || undefined,
       page: this.page,
-      limit: 20
+      limit: 20,
     };
 
     if (this.from) {
@@ -201,36 +207,38 @@ export class ActivityLogsComponent implements OnInit {
       params.to = this.toEndOfDayIso(this.to);
     }
 
-    this.apiService.getAuditLogs(params)
+    this.apiService
+      .getAuditLogs(params)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-      next: (res) => {
-        this.logs = Array.isArray(res?.logs) ? res.logs : [];
-        this.total = Number(res?.total || 0);
-        this.totalPages = Number(res?.totalPages || 1);
-        this.actorOptions = Array.isArray(res?.actorOptions) ? res.actorOptions : [];
-        this.actionOptions = Array.isArray(res?.actionOptions)
-          ? res.actionOptions.map((value: unknown) => String(value || '')).filter(Boolean)
-          : [];
-        this.selectedLog = this.logs[0] || null;
-        this.loading = false;
-        this.cdr.markForCheck();
-        this.statusMessage = '';
-      },
-      error: () => {
-        this.logs = [];
-        this.actorOptions = [];
-        this.selectedLog = null;
-        this.loading = false;
-        this.cdr.markForCheck();
-        this.statusMessage = 'Failed to load activity logs.';
-      }
-    });
+        next: (res) => {
+          this.logs = Array.isArray(res?.logs) ? res.logs : [];
+          this.total = Number(res?.total || 0);
+          this.totalPages = Number(res?.totalPages || 1);
+          this.actorOptions = Array.isArray(res?.actorOptions) ? res.actorOptions : [];
+          this.actionOptions = Array.isArray(res?.actionOptions)
+            ? res.actionOptions.map((value: unknown) => String(value || '')).filter(Boolean)
+            : [];
+          this.selectedLog = this.logs[0] || null;
+          this.loading = false;
+          this.cdr.markForCheck();
+          this.statusMessage = '';
+        },
+        error: () => {
+          this.logs = [];
+          this.actorOptions = [];
+          this.selectedLog = null;
+          this.loading = false;
+          this.cdr.markForCheck();
+          this.statusMessage = 'Failed to load activity logs.';
+        },
+      });
   }
 
   loadOrganizations(): void {
     if (this.isSuperAdmin) {
-      this.superAdminService.getOrganizations({ page: '1', limit: '100' })
+      this.superAdminService
+        .getOrganizations({ page: '1', limit: '100' })
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
           next: (res) => {
@@ -239,7 +247,7 @@ export class ActivityLogsComponent implements OnInit {
               ? res.organizations.map((org: any) => ({
                   _id: org._id,
                   name: org.name,
-                  myRole: 'admin'
+                  myRole: 'admin',
                 }))
               : [];
             this.loadTeams();
@@ -254,27 +262,28 @@ export class ActivityLogsComponent implements OnInit {
             this.actorOptions = [];
             this.cdr.markForCheck();
             this.fetchLogs();
-          }
+          },
         });
       return;
     }
 
-    this.apiService.getOrganizations()
+    this.apiService
+      .getOrganizations()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-      next: (res) => {
-        this.ensureDefaultDateRange();
-        this.organizations = Array.isArray(res?.organizations) ? res.organizations : [];
-        this.cdr.markForCheck();
-        this.fetchLogs();
-      },
-      error: () => {
-        this.ensureDefaultDateRange();
-        this.organizations = [];
-        this.cdr.markForCheck();
-        this.fetchLogs();
-      }
-    });
+        next: (res) => {
+          this.ensureDefaultDateRange();
+          this.organizations = Array.isArray(res?.organizations) ? res.organizations : [];
+          this.cdr.markForCheck();
+          this.fetchLogs();
+        },
+        error: () => {
+          this.ensureDefaultDateRange();
+          this.organizations = [];
+          this.cdr.markForCheck();
+          this.fetchLogs();
+        },
+      });
   }
 
   onOrganizationChange(): void {
@@ -305,7 +314,7 @@ export class ActivityLogsComponent implements OnInit {
   }
 
   resetFilters(): void {
-    this.actor  = '';
+    this.actor = '';
     this.action = '';
     this.selectedRole = '';
     this.selectedOrganizationId = '';
@@ -314,7 +323,7 @@ export class ActivityLogsComponent implements OnInit {
     this.actionOptions = [];
     const today = new Date();
     this.from = this.toDateString(today);
-    this.to   = this.toDateString(today);
+    this.to = this.toDateString(today);
     this.loadTeams();
     this.loadActorOptions();
     this.fetchLogs(1);
@@ -328,16 +337,19 @@ export class ActivityLogsComponent implements OnInit {
       params['organizationId'] = this.selectedOrganizationId;
     }
 
-    this.superAdminService.getTeams(params)
+    this.superAdminService
+      .getTeams(params)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
           this.teams = Array.isArray(res?.teams)
-            ? res.teams.map((team: any) => ({
-                _id: String(team._id || ''),
-                name: String(team.name || 'Unnamed team'),
-                organizationId: team.organizationId
-              })).filter((team: TeamItem) => team._id)
+            ? res.teams
+                .map((team: any) => ({
+                  _id: String(team._id || ''),
+                  name: String(team.name || 'Unnamed team'),
+                  organizationId: team.organizationId,
+                }))
+                .filter((team: TeamItem) => team._id)
             : [];
 
           if (this.selectedTeamId && !this.teams.some((team) => team._id === this.selectedTeamId)) {
@@ -349,7 +361,7 @@ export class ActivityLogsComponent implements OnInit {
           this.teams = [];
           this.selectedTeamId = '';
           this.cdr.markForCheck();
-        }
+        },
       });
   }
 
@@ -357,19 +369,22 @@ export class ActivityLogsComponent implements OnInit {
     if (!this.isSuperAdmin) return;
 
     const requests: any[] = [];
-    const appendUsers = (items: any[] = [], fallbackRole = '') => items.map((item) => ({
-      _id: String(item._id || ''),
-      name: item.name,
-      email: item.email,
-      githubUsername: item.githubUsername,
-      role: String(item.role || fallbackRole || '').toLowerCase() as ActorOption['role']
-    })).filter((item) => item._id);
+    const appendUsers = (items: any[] = [], fallbackRole = '') =>
+      items
+        .map((item) => ({
+          _id: String(item._id || ''),
+          name: item.name,
+          email: item.email,
+          githubUsername: item.githubUsername,
+          role: String(item.role || fallbackRole || '').toLowerCase() as ActorOption['role'],
+        }))
+        .filter((item) => item._id);
 
     const organizationId = this.selectedOrganizationId || '';
     const teamId = this.selectedTeamId || '';
     const commonParams: Record<string, string> = {
       page: '1',
-      limit: '200'
+      limit: '200',
     };
     if (organizationId) {
       commonParams['organizationId'] = organizationId;
@@ -388,15 +403,18 @@ export class ActivityLogsComponent implements OnInit {
       requests.push(this.superAdminService.getDevelopers(commonParams));
     }
 
-    if ((!organizationId && !teamId) && (!this.selectedRole || this.selectedRole === 'super_admin')) {
-      this.actorOptions = this.selectedRole === 'super_admin'
-        ? [{
-            _id: String(this.authService.getCurrentUser()?._id || ''),
-            name: String(this.authService.getCurrentUser()?.name || 'Super Admin'),
-            email: String(this.authService.getCurrentUser()?.email || ''),
-            role: 'super_admin' as const
-          }].filter((item) => item._id)
-        : this.actorOptions;
+    if (!organizationId && !teamId && (!this.selectedRole || this.selectedRole === 'super_admin')) {
+      this.actorOptions =
+        this.selectedRole === 'super_admin'
+          ? [
+              {
+                _id: String(this.authService.getCurrentUser()?._id || ''),
+                name: String(this.authService.getCurrentUser()?.name || 'Super Admin'),
+                email: String(this.authService.getCurrentUser()?.email || ''),
+                role: 'super_admin' as const,
+              },
+            ].filter((item) => item._id)
+          : this.actorOptions;
     }
 
     if (requests.length === 0) {
@@ -414,7 +432,11 @@ export class ActivityLogsComponent implements OnInit {
             list.forEach((item) => options.set(item._id, item));
           });
 
-          if ((!organizationId && !teamId) && (!this.selectedRole || this.selectedRole === 'super_admin')) {
+          if (
+            !organizationId &&
+            !teamId &&
+            (!this.selectedRole || this.selectedRole === 'super_admin')
+          ) {
             const me = this.authService.getCurrentUser();
             const myId = String(me?._id || '');
             if (myId) {
@@ -422,7 +444,7 @@ export class ActivityLogsComponent implements OnInit {
                 _id: myId,
                 name: String(me?.name || 'Super Admin'),
                 email: String(me?.email || ''),
-                role: 'super_admin'
+                role: 'super_admin',
               });
             }
           }
@@ -433,7 +455,7 @@ export class ActivityLogsComponent implements OnInit {
         error: () => {
           this.actorOptions = [];
           this.cdr.markForCheck();
-        }
+        },
       });
   }
 
@@ -446,26 +468,27 @@ export class ActivityLogsComponent implements OnInit {
     const confirmed = globalThis.confirm('Delete this activity log?');
     if (!confirmed) return;
 
-    this.apiService.deleteAuditLog(log._id, {
-      organizationId: this.selectedOrganizationId || undefined
-    })
+    this.apiService
+      .deleteAuditLog(log._id, {
+        organizationId: this.selectedOrganizationId || undefined,
+      })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-      next: () => {
-        this.logs = this.logs.filter((item) => item._id !== log._id);
-        if (this.selectedLog?._id === log._id) {
-          this.selectedLog = this.logs[0] || null;
-        }
-        this.cdr.markForCheck();
-        if (this.logs.length === 0 && this.page > 1) {
-          this.fetchLogs(this.page - 1);
-        }
-      },
-      error: () => {
-        this.statusMessage = 'Failed to delete log.';
-        this.cdr.markForCheck();
-      }
-    });
+        next: () => {
+          this.logs = this.logs.filter((item) => item._id !== log._id);
+          if (this.selectedLog?._id === log._id) {
+            this.selectedLog = this.logs[0] || null;
+          }
+          this.cdr.markForCheck();
+          if (this.logs.length === 0 && this.page > 1) {
+            this.fetchLogs(this.page - 1);
+          }
+        },
+        error: () => {
+          this.statusMessage = 'Failed to delete log.';
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   fmtActor(actor: AuditActor | null): string {

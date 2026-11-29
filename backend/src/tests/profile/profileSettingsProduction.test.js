@@ -98,6 +98,62 @@ test('recruiter discovery revocation preserves the separate publication opt-in',
   await api.updateProfileVisibility({ user, body: { isPublic: false } }, res);
   assert.deepEqual(res.body, { isPublic: false });
 });
+test('developer profile and visibility honor fresh platform settings without stale sync lag', async () => {
+  let settings = {
+    developer: {
+      publicPortfolioVisibility: true,
+      githubRequirement: true,
+      profileCompletionRequirement: 0
+    }
+  };
+  let refreshed = 0;
+  const user = {
+    _id: 'owner',
+    role: 'developer',
+    name: 'Dev User',
+    githubUsername: 'octocat',
+    activeGithubUsername: 'octocat',
+    isPublic: false,
+    async save() {
+      return this;
+    }
+  };
+  const api = controller({
+    '../models/user': { findById: async () => user },
+    '../services/platformSettingsService': {
+      getSettings: async (opts) => {
+        if (opts?.forceRefresh) refreshed++;
+        return settings;
+      },
+      getDeveloperSettingsSync: () => ({
+        publicPortfolioVisibility: true,
+        githubRequirement: true,
+        profileCompletionRequirement: 0
+      })
+    },
+    '../services/developerContextService': { ...context, resolveResumeFile: async () => null }
+  });
+  const blockedClear = response();
+  await api.updateProfile({ user, body: { githubUsername: '' } }, blockedClear);
+  assert.equal(blockedClear.statusCode, 400);
+
+  settings = {
+    developer: {
+      publicPortfolioVisibility: false,
+      githubRequirement: false,
+      profileCompletionRequirement: 0
+    }
+  };
+  const allowedClear = response();
+  await api.updateProfile({ user, body: { githubUsername: '' } }, allowedClear);
+  assert.equal(allowedClear.statusCode, 200);
+  assert.equal(user.githubUsername, '');
+
+  const blockedVisibility = response();
+  await api.updateProfileVisibility({ user, body: { isPublic: true } }, blockedVisibility);
+  assert.equal(blockedVisibility.statusCode, 403);
+  assert.ok(refreshed >= 3);
+});
 test('password read explicitly selects the hash and rejects concurrent credential changes', async () => {
   const bcrypt = require('bcryptjs');
   const password = await bcrypt.hash('Original-password-1!', 4);
