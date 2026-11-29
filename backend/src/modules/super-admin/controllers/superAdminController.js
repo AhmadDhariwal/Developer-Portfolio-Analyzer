@@ -1,6 +1,8 @@
+const dto = require('../dto/platformResponses');
+const { escapeRegex } = require('../../../core/utils/validation');
+const { normalizeUserRole } = require('../../../core/middleware/authmiddleware');
 const Organization = require('../../admin/models/organization');
 const User = require('../../auth/models/user');
-const Job = require('../../recruiter/models/Job');
 const Membership = require('../../admin/models/membership');
 const Team = require('../../admin/models/team');
 const Analysis = require('../../skill-gap/models/analysis');
@@ -22,6 +24,33 @@ const normalizeEmail = (value) =>
     .toLowerCase();
 const isTruthy = (value) => String(value || '').toLowerCase() === 'true';
 const isFalsy = (value) => String(value || '').toLowerCase() === 'false';
+const findTeamMemberIds = async ({ teamId, organizationId }) => {
+  const team = await Team.findOne({
+    _id: teamId,
+    ...(organizationId && { organizationId })
+  })
+    .select('organizationId')
+    .lean();
+  if (!team) return [];
+  return Membership.find({
+    teamId,
+    organizationId: team.organizationId,
+    status: 'active'
+  }).distinct('userId');
+};
+
+const recruiterTeamScope = async (recruiterId, teamId) => {
+  const team = await Team.findById(teamId).select('organizationId isActive').lean();
+  if (!team) return null;
+  const recruiter = await User.findOne({
+    _id: recruiterId,
+    role: 'recruiter',
+    organizationId: team.organizationId
+  })
+    .select('isActive')
+    .lean();
+  return recruiter ? { recruiter, team } : null;
+};
 const intersectIdSets = (currentIds = null, nextIds = []) => {
   const normalizedNextIds = (nextIds || []).map((value) => String(value || '')).filter(Boolean);
   if (!currentIds) return normalizedNextIds;
@@ -64,16 +93,21 @@ const getPlatformMetrics = async (req, res) => {
     ]);
 
     const [latestOrgs, topDevelopers, activeAdmins] = await Promise.all([
-      Organization.find().sort({ createdAt: -1 }).limit(5).populate('ownerId', 'name email').lean(),
+      Organization.find()
+        .select('_id name slug isSuspended createdAt ownerId')
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(5)
+        .populate('ownerId', 'name')
+        .lean(),
       User.find({ role: 'developer' })
         .sort({ score: -1 })
         .limit(5)
-        .select('name email githubUsername score careerStack')
+        .select('name score careerStack')
         .lean(),
       User.find({ role: 'admin', isActive: true })
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .limit(5)
-        .select('name email organizationId createdAt')
+        .select('name organizationId createdAt')
         .lean()
     ]);
 
@@ -83,24 +117,28 @@ const getPlatformMetrics = async (req, res) => {
       recentDeveloperRegistrations,
       recentAiAnalyses
     ] = await Promise.all([
-      Organization.find().sort({ createdAt: -1 }).limit(4).populate('ownerId', 'name email').lean(),
+      Organization.find()
+        .select('_id name slug isSuspended createdAt ownerId')
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(4)
+        .populate('ownerId', 'name')
+        .lean(),
       Invitation.find({ role: 'recruiter' })
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .limit(4)
         .populate('organizationId', 'name')
-        .populate('invitedBy', 'name email')
-        .select('name email role status createdAt organizationId invitedBy')
+        .select('name role status createdAt organizationId')
         .lean(),
       User.find({ role: 'developer' })
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .limit(4)
         .populate('organizationId', 'name')
-        .select('name email careerStack experienceLevel isActive createdAt organizationId')
+        .select('name careerStack experienceLevel isActive createdAt organizationId')
         .lean(),
       Analysis.find()
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .limit(4)
-        .populate('userId', 'name email careerStack')
+        .populate('userId', 'name careerStack')
         .select('githubScore readinessScore createdAt userId')
         .lean()
     ]);
@@ -116,9 +154,9 @@ const getPlatformMetrics = async (req, res) => {
         recentOrgs,
         recentUsers
       },
-      latestOrgs,
-      topDevelopers,
-      activeAdmins,
+      latestOrgs: latestOrgs.map(dto.organization),
+      topDevelopers: topDevelopers.map(dto.summaryAccount),
+      activeAdmins: activeAdmins.map(dto.summaryAccount),
       recentActivity: {
         organizations: recentOrganizations.map(mapRecentOrganization),
         recruiterInvites: recentRecruiterInvites.map(mapRecentInvite),
@@ -127,7 +165,7 @@ const getPlatformMetrics = async (req, res) => {
       }
     });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch platform metrics', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch platform metrics' });
   }
 };
 
@@ -164,16 +202,21 @@ const getDashboard = async (req, res) => {
       Organization.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
       Organization.countDocuments({ createdAt: { $gte: sixtyDaysAgo, $lt: thirtyDaysAgo } }),
       User.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
-      Organization.find().sort({ createdAt: -1 }).limit(5).populate('ownerId', 'name email').lean(),
+      Organization.find()
+        .select('_id name slug isSuspended createdAt ownerId')
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(5)
+        .populate('ownerId', 'name')
+        .lean(),
       User.find({ role: 'developer' })
         .sort({ score: -1 })
         .limit(5)
-        .select('name email githubUsername score careerStack experienceLevel')
+        .select('name score careerStack experienceLevel')
         .lean(),
       User.find({ role: 'admin', isActive: true })
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .limit(5)
-        .select('name email organizationId createdAt')
+        .select('name organizationId createdAt')
         .lean()
     ]);
 
@@ -227,9 +270,9 @@ const getDashboard = async (req, res) => {
         recentUsers,
         platformGrowth
       },
-      latestOrgs,
-      topDevelopers,
-      activeAdmins,
+      latestOrgs: latestOrgs.map(dto.organization),
+      topDevelopers: topDevelopers.map(dto.summaryAccount),
+      activeAdmins: activeAdmins.map(dto.summaryAccount),
       charts: {
         monthLabels: months.map((m) => m.label),
         userGrowth: {
@@ -245,7 +288,7 @@ const getDashboard = async (req, res) => {
       }
     });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch dashboard', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch dashboard' });
   }
 };
 
@@ -255,7 +298,7 @@ const getAnalytics = async (req, res) => {
     const payload = await getPlatformAnalyticsData(req.query);
     res.json(payload);
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch analytics', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch analytics' });
   }
 };
 
@@ -264,22 +307,28 @@ const getAllOrganizations = async (req, res) => {
   try {
     const { page, limit } = parsePage(req.query);
     const filter = {};
-    if (req.query.search) filter.name = { $regex: req.query.search, $options: 'i' };
+    if (req.query.search) filter.name = { $regex: escapeRegex(req.query.search), $options: 'i' };
     if (req.query.suspended === 'true') filter.isSuspended = true;
     if (req.query.suspended === 'false') filter.isSuspended = false;
 
     const [organizations, total] = await Promise.all([
       Organization.find(filter)
-        .sort({ createdAt: -1 })
+        .select('_id name slug isSuspended createdAt ownerId')
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
-        .populate('ownerId', 'name email')
+        .populate('ownerId', 'name')
         .lean(),
       Organization.countDocuments(filter)
     ]);
-    res.json({ organizations, total, page, totalPages: Math.ceil(total / limit) || 1 });
+    res.json({
+      organizations: organizations.map(dto.organization),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit) || 1
+    });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch organizations', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch organizations' });
   }
 };
 
@@ -291,9 +340,9 @@ const suspendOrganization = async (req, res) => {
       { returnDocument: 'after' }
     ).lean();
     if (!org) return res.status(404).json({ message: 'Organization not found.' });
-    res.json({ organization: org });
+    res.json({ organization: dto.organization(org) });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to suspend organization', error: err?.message });
+    res.status(500).json({ message: 'Failed to suspend organization' });
   }
 };
 
@@ -305,9 +354,9 @@ const activateOrganization = async (req, res) => {
       { returnDocument: 'after' }
     ).lean();
     if (!org) return res.status(404).json({ message: 'Organization not found.' });
-    res.json({ organization: org });
+    res.json({ organization: dto.organization(org) });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to activate organization', error: err?.message });
+    res.status(500).json({ message: 'Failed to activate organization' });
   }
 };
 
@@ -318,33 +367,35 @@ const getAllAdmins = async (req, res) => {
     const filter = { role: 'admin' };
     if (req.query.search)
       filter.$or = [
-        { name: { $regex: req.query.search, $options: 'i' } },
-        { email: { $regex: req.query.search, $options: 'i' } }
+        { name: { $regex: escapeRegex(req.query.search), $options: 'i' } },
+        { email: { $regex: escapeRegex(req.query.search), $options: 'i' } }
       ];
     if (req.query.organizationId) filter.organizationId = req.query.organizationId;
     if (isTruthy(req.query.active)) filter.isActive = true;
     if (isFalsy(req.query.active)) filter.isActive = false;
     if (req.query.teamId) {
-      const teamMemberIds = await Membership.find({
-        teamId: req.query.teamId,
-        status: 'active'
-      }).distinct('userId');
+      const teamMemberIds = await findTeamMemberIds(req.query);
       filter._id = { $in: teamMemberIds };
     }
 
     const [admins, total] = await Promise.all([
       User.find(filter)
-        .select('-password')
+        .select(dto.directoryProjection)
         .populate('organizationId', 'name')
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       User.countDocuments(filter)
     ]);
-    res.json({ admins, total, page, totalPages: Math.ceil(total / limit) || 1 });
+    res.json({
+      admins: admins.map(dto.account),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit) || 1
+    });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch admins', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch admins' });
   }
 };
 
@@ -357,8 +408,8 @@ const getAllRecruiters = async (req, res) => {
     // basic text search
     if (req.query.search)
       filter.$or = [
-        { name: { $regex: req.query.search, $options: 'i' } },
-        { email: { $regex: req.query.search, $options: 'i' } }
+        { name: { $regex: escapeRegex(req.query.search), $options: 'i' } },
+        { email: { $regex: escapeRegex(req.query.search), $options: 'i' } }
       ];
     if (isTruthy(req.query.active)) filter.isActive = true;
     if (isFalsy(req.query.active)) filter.isActive = false;
@@ -372,10 +423,7 @@ const getAllRecruiters = async (req, res) => {
     }
     // team scope
     if (req.query.teamId) {
-      const teamMemberIds = await Membership.find({
-        teamId: req.query.teamId,
-        status: 'active'
-      }).distinct('userId');
+      const teamMemberIds = await findTeamMemberIds(req.query);
       scopedIds = intersectIdSets(scopedIds, teamMemberIds);
     }
     // stack/experience filter
@@ -393,9 +441,9 @@ const getAllRecruiters = async (req, res) => {
 
     const [recruiters, total] = await Promise.all([
       User.find(filter)
-        .select('-password')
+        .select(dto.directoryProjection)
         .populate('organizationId', 'name')
-        .sort({ [sortField]: sortOrder })
+        .sort({ [sortField]: sortOrder, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
@@ -425,10 +473,10 @@ const getAllRecruiters = async (req, res) => {
         const analytics = await getRecruiterReportingSnapshot(rec);
 
         return {
-          ...rec,
+          ...dto.account(rec),
           organizationName: rec?.organizationId?.name,
           assignedTeams,
-          ...analytics,
+          ...dto.reporting(analytics),
           status: rec.isActive ? 'Active' : 'Inactive',
           applicationRoute: '/super-admin/users/' + rec._id
         };
@@ -437,7 +485,7 @@ const getAllRecruiters = async (req, res) => {
 
     res.json({ recruiters: enriched, total, page, totalPages: Math.ceil(total / limit) || 1 });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch recruiters', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch recruiters' });
   }
 };
 
@@ -446,15 +494,17 @@ const getRecruiterAnalytics = async (req, res) => {
   try {
     const recruiterId = requireObjectId(req.params.id, 'recruiterId');
     const recruiter = await User.findOne({ _id: recruiterId, role: 'recruiter' })
-      .select('-password')
+      .select(dto.directoryProjection)
       .lean();
     if (!recruiter) return res.status(404).json({ message: 'Recruiter not found.' });
     const analytics = await getRecruiterReportingSnapshot(recruiter);
-    return res.json({ recruiter, analytics });
+    return res.json({ recruiter: dto.account(recruiter), analytics: dto.reporting(analytics) });
   } catch (error) {
-    return res.status(error.statusCode || 500).json({
-      message: error.statusCode ? error.message : 'Failed to fetch recruiter analytics'
-    });
+    return res
+      .status([400, 403, 404, 409].includes(error.statusCode) ? error.statusCode : 500)
+      .json({
+        message: 'Failed to fetch recruiter analytics.'
+      });
   }
 };
 
@@ -462,29 +512,46 @@ const getRecruiterAnalytics = async (req, res) => {
 const assignTeamToRecruiter = async (req, res) => {
   try {
     const recruiterId = req.params.id;
-    const teamId = req.body.teamId;
-    if (!teamId) return res.status(400).json({ message: 'teamId is required' });
-    const team = await Team.findById(teamId).lean();
-    if (!team) return res.status(404).json({ message: 'Team not found' });
+    const { teamId } = req.body;
+    const scope = await recruiterTeamScope(recruiterId, teamId);
+    if (!scope) return res.status(404).json({ message: 'Recruiter or team not found in scope.' });
+    const { recruiter, team } = scope;
+    if (
+      recruiter.isActive === false ||
+      team.isActive === false ||
+      !(await Organization.exists({ _id: team.organizationId, isSuspended: { $ne: true } })) ||
+      (await Membership.exists({
+        userId: recruiterId,
+        organizationId: team.organizationId,
+        teamId: null,
+        status: { $ne: 'active' }
+      }))
+    ) {
+      return res.status(403).json({ message: 'Team assignment is unavailable.' });
+    }
 
-    // upsert membership for recruiter to team
-    const MembershipModel = Membership;
-    const exist = await MembershipModel.findOne({
+    // Retain the legacy idempotent response for an existing active grant.
+    const exist = await Membership.findOne({
+      organizationId: team.organizationId,
       userId: recruiterId,
       teamId,
       status: 'active'
     }).lean();
-    if (exist) return res.json({ message: 'Already assigned', membership: exist });
-    const membership = await MembershipModel.create({
+    if (exist) return res.json({ message: 'Already assigned', membership: dto.membership(exist) });
+    const membership = await Membership.create({
       organizationId: team.organizationId,
       teamId,
       userId: recruiterId,
       role: 'member',
       status: 'active'
     });
-    res.status(201).json({ membership });
+    res.status(201).json({ membership: dto.membership(membership) });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to assign team to recruiter', error: err?.message });
+    if (err.code === 11000)
+      return res.status(409).json({ message: 'The record conflicts with existing data.' });
+    if (err.name === 'ValidationError')
+      return res.status(400).json({ message: 'Invalid platform request.' });
+    res.status(500).json({ message: 'Failed to assign team to recruiter' });
   }
 };
 
@@ -493,20 +560,25 @@ const removeRecruiterTeam = async (req, res) => {
   try {
     const recruiterId = req.params.id;
     const teamId = req.params.teamId;
-    if (!teamId) return res.status(400).json({ message: 'teamId is required' });
-    await Membership.deleteOne({ userId: recruiterId, teamId });
+    const scope = await recruiterTeamScope(recruiterId, teamId);
+    if (!scope) return res.status(404).json({ message: 'Recruiter or team not found in scope.' });
+    await Membership.deleteOne({
+      userId: recruiterId,
+      teamId,
+      organizationId: scope.team.organizationId
+    });
     res.json({ success: true });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to remove recruiter from team', error: err?.message });
+    res.status(500).json({ message: 'Failed to remove recruiter from team' });
   }
 };
 
 // ── DELETE /users/:id ────────────────────────────────────────────────
 const deleteUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select('-password').lean();
+    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
-    if (user.role === 'super_admin')
+    if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot delete super admin.' });
 
     await require('../../integrations/services/integrationPersistenceService').deleteAccount(
@@ -525,7 +597,7 @@ const deleteUser = async (req, res) => {
 
     return res.json({ message: 'User deleted successfully.' });
   } catch (err) {
-    return res.status(500).json({ message: 'Failed to delete user.', error: err?.message });
+    return res.status(500).json({ message: 'Failed to delete user.' });
   }
 };
 
@@ -537,8 +609,8 @@ const getAllDevelopers = async (req, res) => {
     let scopedIds = null;
     if (req.query.search)
       filter.$or = [
-        { name: { $regex: req.query.search, $options: 'i' } },
-        { email: { $regex: req.query.search, $options: 'i' } }
+        { name: { $regex: escapeRegex(req.query.search), $options: 'i' } },
+        { email: { $regex: escapeRegex(req.query.search), $options: 'i' } }
       ];
     if (req.query.careerStack) filter.careerStack = req.query.careerStack;
     if (req.query.experienceLevel) filter.experienceLevel = req.query.experienceLevel;
@@ -552,26 +624,28 @@ const getAllDevelopers = async (req, res) => {
       scopedIds = intersectIdSets(scopedIds, ids);
     }
     if (req.query.teamId) {
-      const teamMemberIds = await Membership.find({
-        teamId: req.query.teamId,
-        status: 'active'
-      }).distinct('userId');
+      const teamMemberIds = await findTeamMemberIds(req.query);
       scopedIds = intersectIdSets(scopedIds, teamMemberIds);
     }
     if (scopedIds) filter._id = { $in: scopedIds };
 
     const [developers, total] = await Promise.all([
       User.find(filter)
-        .select('-password')
-        .sort({ score: -1, createdAt: -1 })
+        .select(dto.directoryProjection)
+        .sort({ score: -1, createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       User.countDocuments(filter)
     ]);
-    res.json({ developers, total, page, totalPages: Math.ceil(total / limit) || 1 });
+    res.json({
+      developers: developers.map(dto.account),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit) || 1
+    });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch developers', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch developers' });
   }
 };
 
@@ -581,40 +655,46 @@ const getAllTeams = async (req, res) => {
     const { page, limit } = parsePage(req.query);
     const filter = {};
     if (req.query.organizationId) filter.organizationId = req.query.organizationId;
-    if (req.query.search) filter.name = { $regex: req.query.search, $options: 'i' };
+    if (req.query.search) filter.name = { $regex: escapeRegex(req.query.search), $options: 'i' };
 
     const [teams, total] = await Promise.all([
       Team.find(filter)
-        .sort({ createdAt: -1 })
+        .select('_id name slug isActive createdAt organizationId')
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .populate('organizationId', 'name')
         .lean(),
       Team.countDocuments(filter)
     ]);
-    res.json({ teams, total, page, totalPages: Math.ceil(total / limit) || 1 });
+    res.json({
+      teams: teams.map(dto.team),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit) || 1
+    });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch teams', error: err?.message });
+    res.status(500).json({ message: 'Failed to fetch teams' });
   }
 };
 
 // ── PATCH /users/:id/toggle-active ───────────────────────────────────────────
 const toggleUserActive = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select('-password').lean();
+    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
-    if (user.role === 'super_admin')
+    if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot deactivate super admin.' });
     const updated = await User.findByIdAndUpdate(
       req.params.id,
       { isActive: !user.isActive },
       { returnDocument: 'after' }
     )
-      .select('-password')
+      .select(dto.directoryProjection)
       .lean();
-    res.json({ user: updated });
+    res.json({ user: dto.account(updated) });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to toggle user status', error: err?.message });
+    res.status(500).json({ message: 'Failed to toggle user status' });
   }
 };
 
@@ -622,7 +702,7 @@ const toggleUserActive = async (req, res) => {
 const getUserDetails = async (req, res) => {
   try {
     const user = await User.findById(req.params.id)
-      .select('-password')
+      .select(dto.accountProjection)
       .populate('organizationId', 'name isSuspended createdAt')
       .lean();
 
@@ -634,9 +714,12 @@ const getUserDetails = async (req, res) => {
       .sort({ updatedAt: -1 })
       .lean();
 
-    return res.json({ user, memberships });
+    return res.json({
+      user: dto.accountDetail(user),
+      memberships: memberships.map(dto.membership)
+    });
   } catch (err) {
-    return res.status(500).json({ message: 'Failed to fetch user details', error: err?.message });
+    return res.status(500).json({ message: 'Failed to fetch user details' });
   }
 };
 
@@ -655,6 +738,9 @@ const createUser = async (req, res) => {
 
     if (!name) return res.status(400).json({ message: 'Name is required.' });
     if (!email) return res.status(400).json({ message: 'Email is required.' });
+    if (organizationId && !(await Organization.exists({ _id: organizationId }))) {
+      return res.status(404).json({ message: 'Organization not found.' });
+    }
     const passwordPolicy = validatePasswordAgainstPolicy(password);
     if (!passwordPolicy.valid) return res.status(400).json({ message: passwordPolicy.message });
 
@@ -695,21 +781,25 @@ const createUser = async (req, res) => {
     }
 
     const created = await User.findById(user._id)
-      .select('-password')
+      .select(dto.directoryProjection)
       .populate('organizationId', 'name')
       .lean();
-    return res.status(201).json({ user: created });
+    return res.status(201).json({ user: dto.account(created) });
   } catch (err) {
-    return res.status(500).json({ message: 'Failed to create user', error: err?.message });
+    if (err.code === 11000)
+      return res.status(409).json({ message: 'The record conflicts with existing data.' });
+    if (err.name === 'ValidationError')
+      return res.status(400).json({ message: 'Invalid platform request.' });
+    return res.status(500).json({ message: 'Failed to create user' });
   }
 };
 
 // ── PATCH /users/:id (edit user) ───────────────────────────────────────────────
 const updateUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select('-password').lean();
+    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
-    if (user.role === 'super_admin')
+    if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot modify super admin.' });
 
     const update = {};
@@ -739,6 +829,9 @@ const updateUser = async (req, res) => {
 
     const nextOrgId =
       req.body.organizationId === undefined ? user.organizationId : req.body.organizationId || null;
+    if (req.body.organizationId && !(await Organization.exists({ _id: nextOrgId }))) {
+      return res.status(404).json({ message: 'Organization not found.' });
+    }
     update.organizationId = nextOrgId;
 
     if (req.body.password) {
@@ -755,7 +848,7 @@ const updateUser = async (req, res) => {
     }
 
     const updated = await User.findByIdAndUpdate(req.params.id, update, { returnDocument: 'after' })
-      .select('-password')
+      .select(dto.directoryProjection)
       .populate('organizationId', 'name')
       .lean();
 
@@ -779,9 +872,13 @@ const updateUser = async (req, res) => {
       );
     }
 
-    return res.json({ user: updated });
+    return res.json({ user: dto.account(updated) });
   } catch (err) {
-    return res.status(500).json({ message: 'Failed to update user', error: err?.message });
+    if (err.code === 11000)
+      return res.status(409).json({ message: 'The record conflicts with existing data.' });
+    if (err.name === 'ValidationError')
+      return res.status(400).json({ message: 'Invalid platform request.' });
+    return res.status(500).json({ message: 'Failed to update user' });
   }
 };
 

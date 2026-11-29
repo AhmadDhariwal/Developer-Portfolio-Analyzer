@@ -84,7 +84,11 @@ test('assessment preserves missing/zero evidence, provenance and existing rankin
   assert.equal(result.evidence[1].recordedAt, stamp);
   assert.equal(result.evidence[2].recordedAt, stamp);
 
-  analysis = { githubScore: 80, githubSignals: { analyzedAt: stamp } };
+  analysis = {
+    githubScore: 80,
+    githubSignals: { analyzedAt: stamp },
+    missingSkills: ['System Design', 'Kubernetes']
+  };
   resume = undefined;
   result = await assess();
   assert.equal(result.availableSignalScore, 52); // (existing readiness 24 + GitHub 80) / 2
@@ -96,6 +100,7 @@ test('assessment preserves missing/zero evidence, provenance and existing rankin
   const rankedInput = (await matching.getCandidatesByIds([id], { organizationId: id })).get(id);
   assert.equal(rankedInput.resumeScore, 10, 'Existing matching calculation remains unchanged');
   assert.equal(rankedInput.score, 27);
+  assert.deepEqual(rankedInput.skillGaps, ['System Design', 'Kubernetes']);
   assert.equal(result.assessmentType, 'deterministic');
   assert.match(result.scoreExplanation, /neither statistical confidence nor a job-match score/);
   const before = auditCount;

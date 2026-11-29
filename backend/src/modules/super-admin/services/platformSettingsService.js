@@ -79,7 +79,9 @@ const unavailable = () =>
   });
 
 const getKey = () => {
-  const source = String(process.env.SETTINGS_ENCRYPTION_KEY || process.env.JWT_SECRET || 'devinsight-settings-key');
+  const source = String(
+    process.env.SETTINGS_ENCRYPTION_KEY || process.env.JWT_SECRET || 'devinsight-settings-key'
+  );
   return crypto.createHash('sha256').update(source).digest();
 };
 
@@ -137,7 +139,11 @@ const deepMerge = (target, source) => {
   return output;
 };
 
-const normalizeNumber = (value, fallback, { min = Number.NEGATIVE_INFINITY, max = Number.POSITIVE_INFINITY } = {}) => {
+const normalizeNumber = (
+  value,
+  fallback,
+  { min = Number.NEGATIVE_INFINITY, max = Number.POSITIVE_INFINITY } = {}
+) => {
   const parsed = Number(value);
   if (Number.isNaN(parsed)) return fallback;
   return Math.max(min, Math.min(max, parsed));
@@ -162,23 +168,43 @@ const buildStoredDocument = (input = {}, existing = null) => {
   const base = deepClone(existing || DEFAULT_SETTINGS);
   const next = deepMerge(base, input);
 
-  next.general.platformName = normalizeString(input?.general?.platformName, base.general.platformName);
+  next.general.platformName = normalizeString(
+    input?.general?.platformName,
+    base.general.platformName
+  );
   next.general.logoUrl = normalizeString(input?.general?.logoUrl, base.general.logoUrl);
-  next.general.maintenanceMode = normalizeBoolean(input?.general?.maintenanceMode, base.general.maintenanceMode);
-  next.general.defaultTimezone = normalizeString(input?.general?.defaultTimezone, base.general.defaultTimezone);
-  next.general.defaultLanguage = normalizeString(input?.general?.defaultLanguage, base.general.defaultLanguage);
+  next.general.maintenanceMode = normalizeBoolean(
+    input?.general?.maintenanceMode,
+    base.general.maintenanceMode
+  );
+  next.general.defaultTimezone = normalizeString(
+    input?.general?.defaultTimezone,
+    base.general.defaultTimezone
+  );
+  next.general.defaultLanguage = normalizeString(
+    input?.general?.defaultLanguage,
+    base.general.defaultLanguage
+  );
 
   next.ai.enabled = normalizeBoolean(input?.ai?.enabled, base.ai.enabled);
   next.ai.provider = normalizeString(input?.ai?.provider, base.ai.provider);
   next.ai.model = normalizeString(input?.ai?.model, base.ai.model);
-  next.ai.usageLimitPerDay = normalizeNumber(input?.ai?.usageLimitPerDay, base.ai.usageLimitPerDay, {
-    min: 0,
-    max: 1_000_000
-  });
-  next.ai.recommendationLimit = normalizeNumber(input?.ai?.recommendationLimit, base.ai.recommendationLimit, {
-    min: 1,
-    max: 100
-  });
+  next.ai.usageLimitPerDay = normalizeNumber(
+    input?.ai?.usageLimitPerDay,
+    base.ai.usageLimitPerDay,
+    {
+      min: 0,
+      max: 1_000_000
+    }
+  );
+  next.ai.recommendationLimit = normalizeNumber(
+    input?.ai?.recommendationLimit,
+    base.ai.recommendationLimit,
+    {
+      min: 1,
+      max: 100
+    }
+  );
   next.ai.promptTemplate = normalizeString(input?.ai?.promptTemplate, base.ai.promptTemplate);
   if (input?.ai?.providerApiKey !== undefined) {
     next.ai.providerApiKey = normalizeString(input.ai.providerApiKey)
@@ -233,15 +259,26 @@ const buildStoredDocument = (input = {}, existing = null) => {
     { min: 0, max: 100 }
   );
 
-  next.security.jwtExpiresIn = normalizeString(input?.security?.jwtExpiresIn, base.security.jwtExpiresIn);
-  next.security.otpExpiryMinutes = normalizeNumber(input?.security?.otpExpiryMinutes, base.security.otpExpiryMinutes, {
-    min: 1,
-    max: 120
-  });
-  next.security.otpMaxAttempts = normalizeNumber(input?.security?.otpMaxAttempts, base.security.otpMaxAttempts, {
-    min: 1,
-    max: 20
-  });
+  next.security.jwtExpiresIn = normalizeString(
+    input?.security?.jwtExpiresIn,
+    base.security.jwtExpiresIn
+  );
+  next.security.otpExpiryMinutes = normalizeNumber(
+    input?.security?.otpExpiryMinutes,
+    base.security.otpExpiryMinutes,
+    {
+      min: 1,
+      max: 120
+    }
+  );
+  next.security.otpMaxAttempts = normalizeNumber(
+    input?.security?.otpMaxAttempts,
+    base.security.otpMaxAttempts,
+    {
+      min: 1,
+      max: 20
+    }
+  );
   next.security.passwordMinLength = normalizeNumber(
     input?.security?.passwordMinLength,
     base.security.passwordMinLength,
@@ -251,10 +288,14 @@ const buildStoredDocument = (input = {}, existing = null) => {
     input?.security?.requireStrongPassword,
     base.security.requireStrongPassword
   );
-  next.security.loginMaxFailures = normalizeNumber(input?.security?.loginMaxFailures, base.security.loginMaxFailures, {
-    min: 1,
-    max: 50
-  });
+  next.security.loginMaxFailures = normalizeNumber(
+    input?.security?.loginMaxFailures,
+    base.security.loginMaxFailures,
+    {
+      min: 1,
+      max: 50
+    }
+  );
   next.security.loginLockoutMinutes = normalizeNumber(
     input?.security?.loginLockoutMinutes,
     base.security.loginLockoutMinutes,
@@ -293,14 +334,23 @@ const buildStoredDocument = (input = {}, existing = null) => {
     input?.notifications?.recruiterAlerts,
     base.notifications.recruiterAlerts
   );
-  next.notifications.adminAlerts = normalizeBoolean(input?.notifications?.adminAlerts, base.notifications.adminAlerts);
+  next.notifications.adminAlerts = normalizeBoolean(
+    input?.notifications?.adminAlerts,
+    base.notifications.adminAlerts
+  );
 
   next.integrations.github.enabled = normalizeBoolean(
     input?.integrations?.github?.enabled,
     base.integrations.github.enabled
   );
-  next.integrations.news.enabled = normalizeBoolean(input?.integrations?.news?.enabled, base.integrations.news.enabled);
-  next.integrations.jobs.enabled = normalizeBoolean(input?.integrations?.jobs?.enabled, base.integrations.jobs.enabled);
+  next.integrations.news.enabled = normalizeBoolean(
+    input?.integrations?.news?.enabled,
+    base.integrations.news.enabled
+  );
+  next.integrations.jobs.enabled = normalizeBoolean(
+    input?.integrations?.jobs?.enabled,
+    base.integrations.jobs.enabled
+  );
   if (input?.integrations?.github?.apiKey !== undefined) {
     next.integrations.github.apiKey = normalizeString(input.integrations.github.apiKey)
       ? encryptSecret(input.integrations.github.apiKey)
@@ -322,8 +372,20 @@ const buildStoredDocument = (input = {}, existing = null) => {
 
 const maskSecret = (value) => (value ? 'configured' : '');
 
+const selectSettingFields = (section, shape) =>
+  Object.fromEntries(
+    Object.entries(shape).map(([key, fallback]) => [
+      key,
+      typeof fallback === 'object'
+        ? selectSettingFields(section?.[key], fallback)
+        : typeof section?.[key] === typeof fallback
+          ? section[key]
+          : fallback
+    ])
+  );
+
 const sanitizeForClient = (doc) => {
-  const data = deepClone(doc || DEFAULT_SETTINGS);
+  const data = selectSettingFields(doc, DEFAULT_SETTINGS);
   return {
     general: data.general,
     ai: {
@@ -360,7 +422,9 @@ const getSettingsDocument = async (force = false) => {
   if (refreshPromise) return refreshPromise;
   const generation = cacheGeneration;
   refreshPromise = (async () => {
-    let doc = await PlatformSettings.findOne({ scope: 'global' }).setOptions({ timeoutMS: 5000 }).lean();
+    let doc = await PlatformSettings.findOne({ scope: 'global' })
+      .setOptions({ timeoutMS: 5000 })
+      .lean();
     if (!doc)
       doc = await PlatformSettings.findOneAndUpdate(
         { scope: 'global' },
@@ -482,10 +546,13 @@ const updateSettings = async (payload = {}, updatedBy = null, attempt = 0) => {
     { returnDocument: 'after', timestamps: false, timeoutMS: 5000 }
   ).lean();
   if (!updated && attempt < 4) return updateSettings(payload, updatedBy, attempt + 1);
-  if (!updated) throw Object.assign(new Error('Settings changed concurrently. Please retry.'), { status: 409 });
+  if (!updated)
+    throw Object.assign(new Error('Settings changed concurrently. Please retry.'), { status: 409 });
   cacheGeneration += 1;
   // Concurrent write responses can arrive in the opposite order to Mongo commits.
-  if (new Date(updated.updatedAt).getTime() >= new Date(settingsCache.value?.updatedAt || 0).getTime()) {
+  if (
+    new Date(updated.updatedAt).getTime() >= new Date(settingsCache.value?.updatedAt || 0).getTime()
+  ) {
     settingsCache = { value: updated, expiresAt: Date.now() + CACHE_TTL_MS };
   }
   const redis = getRedisCacheClient();

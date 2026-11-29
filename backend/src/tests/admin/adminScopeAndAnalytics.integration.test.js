@@ -14,6 +14,7 @@ const Team = require('../../modules/admin/models/team');
 const AuditLog = require('../../modules/admin/models/auditLog');
 const Invitation = require('../../modules/admin/models/invitation');
 const Job = require('../../modules/recruiter/models/Job');
+const Analysis = require('../../modules/skill-gap/models/analysis');
 const { auditLogMiddleware } = require('../../core/middleware/auditLogMiddleware');
 const platformSettings = require('../../modules/super-admin/services/platformSettingsService');
 const { isDuplicateOrganizationTeamSlug } = require('../../modules/admin/services/teamCapacityService');
@@ -69,7 +70,8 @@ test(
       Team.init(),
       AuditLog.init(),
       Invitation.init(),
-      Job.init()
+      Job.init(),
+      Analysis.init()
     ]);
 
     const organizationA = await Organization.create({
@@ -1017,6 +1019,60 @@ test(
       assert.equal(result.total, 1);
       assert.equal(result.developers.length, 1);
       assert.equal(Object.hasOwn(result.developers[0], 'email'), false);
+    });
+
+    await t.test('performance analytics surfaces candidate skillGaps in skillGapTrends', async () => {
+      const [firstCandidate, secondCandidate] = await User.create([
+        {
+          name: 'Skill Gap Candidate One',
+          email: 'skillgap-one@example.test',
+          role: 'developer',
+          isPublic: true,
+          isActive: true,
+          isVerified: true,
+          providers: ['github']
+        },
+        {
+          name: 'Skill Gap Candidate Two',
+          email: 'skillgap-two@example.test',
+          role: 'developer',
+          isPublic: true,
+          isActive: true,
+          isVerified: true,
+          providers: ['github']
+        }
+      ]);
+      await Analysis.create([
+        { userId: firstCandidate._id, githubScore: 72, missingSkills: ['Kubernetes', 'System Design'] },
+        { userId: secondCandidate._id, githubScore: 68, missingSkills: ['Kubernetes'] }
+      ]);
+      await AuditLog.create([
+        {
+          actor: recruiter._id,
+          organizationId: organizationA._id,
+          action: 'RECRUITER_CANDIDATE_ANALYZED',
+          method: 'POST',
+          route: '/api/recruiter-hub/candidates/analyze',
+          statusCode: 200,
+          after: { candidateId: String(firstCandidate._id) }
+        },
+        {
+          actor: recruiter._id,
+          organizationId: organizationA._id,
+          action: 'RECRUITER_CANDIDATE_ANALYZED',
+          method: 'POST',
+          route: '/api/recruiter-hub/candidates/analyze',
+          statusCode: 200,
+          after: { candidateId: String(secondCandidate._id) }
+        }
+      ]);
+      const response = await request('/api/admin-console/performance?days=30');
+      assert.equal(response.status, 200);
+      const data = await response.json();
+      assert.deepEqual(data.skillGapTrends, [
+        { skill: 'Kubernetes', count: 2 },
+        { skill: 'System Design', count: 1 }
+      ]);
     });
   }
 );

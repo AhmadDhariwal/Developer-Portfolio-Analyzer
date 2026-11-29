@@ -237,7 +237,13 @@ app.use('/api/support', supportroute);
 app.use('/api/preview', previewroute);
 app.get('/metrics', metricsHandler);
 
-app.use((error, _req, res, next) => {
+app.use((error, req, res, next) => {
+  if (
+    error?.type === 'entity.parse.failed' &&
+    /^\/api\/super-admin(?:\/|\?|$)/i.test(req.originalUrl)
+  ) {
+    return res.status(400).json({ message: 'Invalid platform request.' });
+  }
   if (error?.type === 'entity.too.large' || error?.status === 413) {
     return res.status(413).json({
       message: 'Request too large. Please upload a smaller resume or use file upload.',

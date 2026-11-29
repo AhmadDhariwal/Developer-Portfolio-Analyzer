@@ -1,4 +1,13 @@
-import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -50,7 +59,7 @@ interface ActivityItem {
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './super-admin-dashboard.component.html',
-  styleUrls: ['./super-admin-dashboard.component.scss']
+  styleUrls: ['./super-admin-dashboard.component.scss'],
 })
 export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('userGrowthChart') userGrowthRef!: ElementRef<HTMLCanvasElement>;
@@ -69,7 +78,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     organizations: [] as ActivityItem[],
     recruiterInvites: [] as ActivityItem[],
     developerRegistrations: [] as ActivityItem[],
-    aiAnalyses: [] as ActivityItem[]
+    aiAnalyses: [] as ActivityItem[],
   };
 
   summary: any = {};
@@ -83,46 +92,49 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   constructor(
     private readonly sa: SuperAdminService,
     private readonly cdr: ChangeDetectorRef,
-    private readonly destroyRef: DestroyRef
+    private readonly destroyRef: DestroyRef,
   ) {}
 
   ngOnInit(): void {
-    this.sa.getDashboardBundle().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        const dashboard = res?.dashboard ?? {};
-        const analytics = res?.analytics ?? {};
+    this.sa
+      .getDashboardBundle()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          const dashboard = res?.dashboard ?? {};
+          const analytics = res?.analytics ?? {};
 
-        this.metrics = dashboard?.metrics ?? {};
-        this.latestOrgs = dashboard?.latestOrgs ?? [];
-        this.topDevelopers = dashboard?.topDevelopers ?? [];
-        this.activeAdmins = dashboard?.activeAdmins ?? [];
-        this.recentActivity = dashboard?.recentActivity ?? this.recentActivity;
-        this.summary = analytics?.summary ?? {};
-        this.comparisons = analytics?.comparisons ?? {};
-        this.charts = dashboard?.charts ?? {};
+          this.metrics = dashboard?.metrics ?? {};
+          this.latestOrgs = dashboard?.latestOrgs ?? [];
+          this.topDevelopers = dashboard?.topDevelopers ?? [];
+          this.activeAdmins = dashboard?.activeAdmins ?? [];
+          this.recentActivity = dashboard?.recentActivity ?? this.recentActivity;
+          this.summary = analytics?.summary ?? {};
+          this.comparisons = analytics?.comparisons ?? {};
+          this.charts = dashboard?.charts ?? {};
 
-        this.error = '';
-        this.loading = false;
-        this.dataReady = true;
+          this.error = '';
+          this.loading = false;
+          this.dataReady = true;
 
-        setTimeout(() => {
+          setTimeout(() => {
+            try {
+              this.cdr.detectChanges();
+            } catch {}
+
+            if (this.viewReady) {
+              this.buildCharts();
+            }
+          }, 0);
+        },
+        error: () => {
+          this.loading = false;
+          this.error = 'Unable to load dashboard data right now.';
           try {
             this.cdr.detectChanges();
           } catch {}
-
-          if (this.viewReady) {
-            this.buildCharts();
-          }
-        }, 0);
-      },
-      error: () => {
-        this.loading = false;
-        this.error = 'Unable to load dashboard data right now.';
-        try {
-          this.cdr.detectChanges();
-        } catch {}
-      }
-    });
+        },
+      });
   }
 
   ngAfterViewInit(): void {
@@ -142,7 +154,8 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   get metricCards(): MetricCard[] {
-    const platformDelta = this.comparisons?.platformOverview?.deltaPct ?? this.metrics.platformGrowth ?? 0;
+    const platformDelta =
+      this.comparisons?.platformOverview?.deltaPct ?? this.metrics.platformGrowth ?? 0;
     const orgSeries = this.charts?.userGrowth?.organizations ?? [];
     const recruiterSeries = this.charts?.userGrowth?.recruiters ?? [];
     const developerSeries = this.charts?.userGrowth?.developers ?? [];
@@ -158,7 +171,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         trendText: this.trendLabel(platformDelta),
         sparkline: this.sparkline(orgSeries),
         tone: 'blue',
-        link: '../organizations'
+        link: '../organizations',
       },
       {
         label: 'Recruiters',
@@ -167,7 +180,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         trendText: this.trendLabel(this.summary?.recruiterPerformance?.trendPct ?? 0),
         sparkline: this.sparkline(recruiterSeries),
         tone: 'green',
-        link: '../recruiters'
+        link: '../recruiters',
       },
       {
         label: 'Developers',
@@ -176,7 +189,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         trendText: this.trendLabel(this.summary?.developerInsights?.githubActivityTrendPct ?? 0),
         sparkline: this.sparkline(developerSeries),
         tone: 'orange',
-        link: '../developers'
+        link: '../developers',
       },
       {
         label: 'AI Analyses',
@@ -185,7 +198,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         trendText: this.trendLabel(this.summary?.aiUsage?.githubTrendPct ?? 0),
         sparkline: this.sparkline(analysisSeries),
         tone: 'purple',
-        link: null
+        link: null,
       },
       {
         label: 'Platform Growth',
@@ -194,7 +207,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         trendText: this.trendLabel(platformDelta),
         sparkline: this.sparkline(orgSeries),
         tone: platformDelta >= 0 ? 'indigo' : 'red',
-        link: null
+        link: null,
       },
       {
         label: 'System Health',
@@ -205,11 +218,11 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
           Number(health.avgResponseTimeMs || 0),
           Number(health.p95ResponseTimeMs || 0),
           Number(health.failedRequests || 0),
-          Number(health.errorRatePct || 0)
+          Number(health.errorRatePct || 0),
         ]),
         tone: 'teal',
-        link: '../analytics'
-      }
+        link: '../analytics',
+      },
     ];
   }
 
@@ -224,40 +237,44 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     return [
       {
         label: 'Active organizations',
-        value: Number(platform.totalOrganizations || this.metrics.activeOrgs || this.metrics.totalOrgs || 0),
+        value: Number(
+          platform.totalOrganizations || this.metrics.activeOrgs || this.metrics.totalOrgs || 0,
+        ),
         sub: `${Number(this.latestOrgs.filter((org: any) => !org.isSuspended).length || 0)} recent active orgs`,
-        tone: 'blue'
+        tone: 'blue',
       },
       {
         label: 'Recruiter activity',
         value: Number(recruiter.activeRecruiters || 0),
         sub: `${Number(recruiter.candidatesAnalyzed || 0)} candidates analyzed`,
-        tone: 'green'
+        tone: 'green',
       },
       {
         label: 'AI usage',
-        value: Number((ai.githubAnalyses || 0) + (ai.resumeAnalyses || 0) + (ai.recommendationsGenerated || 0)),
+        value: Number(
+          (ai.githubAnalyses || 0) + (ai.resumeAnalyses || 0) + (ai.recommendationsGenerated || 0),
+        ),
         sub: `${Number(ai.githubAnalyses || 0)} GitHub, ${Number(ai.resumeAnalyses || 0)} resume`,
-        tone: 'purple'
+        tone: 'purple',
       },
       {
         label: 'Developer activity',
         value: Number(developer.mostActiveDevelopers?.length || this.topDevelopers.length || 0),
         sub: `${Number(developer.profileCompletionPct || 0)}% profile completion`,
-        tone: 'orange'
+        tone: 'orange',
       },
       {
         label: 'Platform growth',
         value: `${Number(platform.platformGrowthPct || this.metrics.platformGrowth || 0)}%`,
         sub: `${Number(platform.organizationGrowthPct || 0)}% organization growth`,
-        tone: 'indigo'
+        tone: 'indigo',
       },
       {
         label: 'API / system health',
         value: `${Number(health.errorRatePct || 0)}%`,
         sub: `${Number(health.avgResponseTimeMs || 0)} ms avg, ${Number(health.totalRequests || 0)} requests`,
-        tone: 'teal'
-      }
+        tone: 'teal',
+      },
     ];
   }
 
@@ -267,7 +284,10 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     const recruiter = this.comparisons?.recruiterPerformance ?? {};
     const resume = this.comparisons?.resumeUsage ?? {};
     const recommendation = this.comparisons?.recommendations ?? {};
-    const topOrgCounts = this.summary?.organizationPerformance?.topOrganizations?.map((org: any) => Number(org.memberCount || 0)) ?? [];
+    const topOrgCounts =
+      this.summary?.organizationPerformance?.topOrganizations?.map((org: any) =>
+        Number(org.memberCount || 0),
+      ) ?? [];
     const aiSeries = this.charts?.analysisGrowth ?? [];
 
     return [
@@ -278,7 +298,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         delta: Number(platform.deltaPct || 0),
         deltaText: this.trendLabel(platform.deltaPct ?? 0),
         sparkline: this.sparkline(this.charts?.userGrowth?.organizations ?? []),
-        tone: 'blue'
+        tone: 'blue',
       },
       {
         label: 'Recruiter performance',
@@ -287,7 +307,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         delta: Number(recruiter.deltaPct || 0),
         deltaText: this.trendLabel(recruiter.deltaPct ?? 0),
         sparkline: this.sparkline(this.charts?.analysisGrowth ?? []),
-        tone: 'green'
+        tone: 'green',
       },
       {
         label: 'Stack popularity',
@@ -296,7 +316,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         delta: this.deltaFromPair(topOrgCounts[0], topOrgCounts[1]),
         deltaText: `${this.deltaFromPair(topOrgCounts[0], topOrgCounts[1]) >= 0 ? '+' : ''}${this.deltaFromPair(topOrgCounts[0], topOrgCounts[1])}%`,
         sparkline: this.sparkline(topOrgCounts),
-        tone: 'orange'
+        tone: 'orange',
       },
       {
         label: 'Hiring trends',
@@ -305,8 +325,8 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         delta: Number(recruiter.deltaPct || 0),
         deltaText: this.trendLabel(recruiter.deltaPct ?? 0),
         sparkline: this.sparkline(aiSeries.length ? aiSeries : []),
-        tone: 'purple'
-      }
+        tone: 'purple',
+      },
     ];
   }
 
@@ -316,47 +336,51 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         title: 'New organizations',
         items: this.recentActivity.organizations ?? [],
         empty: 'No organizations have been created yet.',
-        tone: 'blue'
+        tone: 'blue',
       },
       {
         title: 'Recruiter invites',
         items: this.recentActivity.recruiterInvites ?? [],
         empty: 'No recruiter invitations yet.',
-        tone: 'purple'
+        tone: 'purple',
       },
       {
         title: 'Developer registrations',
         items: this.recentActivity.developerRegistrations ?? [],
         empty: 'No developer registrations yet.',
-        tone: 'green'
+        tone: 'green',
       },
       {
         title: 'AI analyses generated',
         items: this.recentActivity.aiAnalyses ?? [],
         empty: 'No AI analyses have been generated yet.',
-        tone: 'orange'
+        tone: 'orange',
       },
       {
         title: 'Active admins',
         items: this.activeAdmins.map((admin: any) => ({
-          id: String(admin._id || admin.id || admin.email || admin.name),
+          id: String(admin._id || admin.id || admin.name),
           title: admin.name || 'Admin',
-          meta: admin.email || 'No email',
+          meta: '',
           status: 'Active',
           createdAt: admin.createdAt,
-          tone: 'teal'
+          tone: 'teal',
         })),
         empty: 'No active admins yet.',
-        tone: 'teal'
-      }
+        tone: 'teal',
+      },
     ];
   }
 
   get topStacks(): Array<{ stack: string; count: number }> {
-    return this.summary?.developerInsights?.topStacks ?? this.charts?.stackDistribution?.map((stack: any) => ({
-      stack: stack.stack,
-      count: Number(stack.count || 0)
-    })) ?? [];
+    return (
+      this.summary?.developerInsights?.topStacks ??
+      this.charts?.stackDistribution?.map((stack: any) => ({
+        stack: stack.stack,
+        count: Number(stack.count || 0),
+      })) ??
+      []
+    );
   }
 
   get topOrganizations(): Array<any> {
@@ -364,9 +388,11 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   get hasUserGrowthData(): boolean {
-    return this.hasSeries(this.charts?.userGrowth?.organizations)
-      || this.hasSeries(this.charts?.userGrowth?.recruiters)
-      || this.hasSeries(this.charts?.userGrowth?.developers);
+    return (
+      this.hasSeries(this.charts?.userGrowth?.organizations) ||
+      this.hasSeries(this.charts?.userGrowth?.recruiters) ||
+      this.hasSeries(this.charts?.userGrowth?.developers)
+    );
   }
 
   get hasRoleDistributionData(): boolean {
@@ -374,7 +400,9 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   get hasStackDistributionData(): boolean {
-    return Array.isArray(this.charts?.stackDistribution) && this.charts.stackDistribution.length > 0;
+    return (
+      Array.isArray(this.charts?.stackDistribution) && this.charts.stackDistribution.length > 0
+    );
   }
 
   get hasAnalysisData(): boolean {
@@ -386,100 +414,114 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     const c = this.charts ?? {};
 
     if (this.userGrowthRef?.nativeElement && this.hasUserGrowthData) {
-      this.chartInstances.push(new Chart(this.userGrowthRef.nativeElement, {
-        type: 'line',
-        data: {
-          labels: c.monthLabels ?? [],
-          datasets: [
-            {
-              label: 'Organizations',
-              data: c.userGrowth?.organizations ?? [],
-              borderColor: '#38bdf8',
-              backgroundColor: 'rgba(56, 189, 248, 0.12)',
-              tension: 0.4,
-              fill: true,
-              pointRadius: 2
-            },
-            {
-              label: 'Recruiters',
-              data: c.userGrowth?.recruiters ?? [],
-              borderColor: '#22c55e',
-              backgroundColor: 'rgba(34, 197, 94, 0.10)',
-              tension: 0.4,
-              fill: true,
-              pointRadius: 2
-            },
-            {
-              label: 'Developers',
-              data: c.userGrowth?.developers ?? [],
-              borderColor: '#f59e0b',
-              backgroundColor: 'rgba(245, 158, 11, 0.10)',
-              tension: 0.4,
-              fill: true,
-              pointRadius: 2
-            }
-          ]
-        },
-        options: this.lineOpts()
-      }));
+      this.chartInstances.push(
+        new Chart(this.userGrowthRef.nativeElement, {
+          type: 'line',
+          data: {
+            labels: c.monthLabels ?? [],
+            datasets: [
+              {
+                label: 'Organizations',
+                data: c.userGrowth?.organizations ?? [],
+                borderColor: '#38bdf8',
+                backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 2,
+              },
+              {
+                label: 'Recruiters',
+                data: c.userGrowth?.recruiters ?? [],
+                borderColor: '#22c55e',
+                backgroundColor: 'rgba(34, 197, 94, 0.10)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 2,
+              },
+              {
+                label: 'Developers',
+                data: c.userGrowth?.developers ?? [],
+                borderColor: '#f59e0b',
+                backgroundColor: 'rgba(245, 158, 11, 0.10)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 2,
+              },
+            ],
+          },
+          options: this.lineOpts(),
+        }),
+      );
     }
 
     if (this.roleDistRef?.nativeElement && this.hasRoleDistributionData) {
-      this.chartInstances.push(new Chart(this.roleDistRef.nativeElement, {
-        type: 'doughnut',
-        data: {
-          labels: c.roleDistribution.map((role: any) => role.role),
-          datasets: [{
-            data: c.roleDistribution.map((role: any) => role.count),
-            backgroundColor: ['#7c3aed', '#22c55e', '#f59e0b'],
-            borderWidth: 0,
-            hoverOffset: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '68%',
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: { color: '#94a3b8', font: { size: 11 } }
-            }
-          }
-        }
-      }));
+      this.chartInstances.push(
+        new Chart(this.roleDistRef.nativeElement, {
+          type: 'doughnut',
+          data: {
+            labels: c.roleDistribution.map((role: any) => role.role),
+            datasets: [
+              {
+                data: c.roleDistribution.map((role: any) => role.count),
+                backgroundColor: ['#7c3aed', '#22c55e', '#f59e0b'],
+                borderWidth: 0,
+                hoverOffset: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: '#94a3b8', font: { size: 11 } },
+              },
+            },
+          },
+        }),
+      );
     }
 
     if (this.stackDistRef?.nativeElement && this.hasStackDistributionData) {
-      this.chartInstances.push(new Chart(this.stackDistRef.nativeElement, {
-        type: 'bar',
-        data: {
-          labels: c.stackDistribution.map((stack: any) => stack.stack),
-          datasets: [{
-            label: 'Developers',
-            data: c.stackDistribution.map((stack: any) => stack.count),
-            backgroundColor: ['#6366f1', '#22c55e', '#f59e0b', '#ec4899', '#06b6d4'],
-            borderRadius: 8
-          }]
-        },
-        options: this.barOpts()
-      }));
+      this.chartInstances.push(
+        new Chart(this.stackDistRef.nativeElement, {
+          type: 'bar',
+          data: {
+            labels: c.stackDistribution.map((stack: any) => stack.stack),
+            datasets: [
+              {
+                label: 'Developers',
+                data: c.stackDistribution.map((stack: any) => stack.count),
+                backgroundColor: ['#6366f1', '#22c55e', '#f59e0b', '#ec4899', '#06b6d4'],
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: this.barOpts(),
+        }),
+      );
     }
 
     if (this.analysisRef?.nativeElement && this.hasAnalysisData) {
-      this.chartInstances.push(new Chart(this.analysisRef.nativeElement, {
-        type: 'bar',
-        data: {
-          labels: c.monthLabels ?? [],
-          datasets: [{
-            label: 'AI analyses',
-            data: c.analysisGrowth ?? [],
-            backgroundColor: 'rgba(99, 102, 241, 0.72)',
-            borderRadius: 6
-          }]
-        },
-        options: this.barOpts()
-      }));
+      this.chartInstances.push(
+        new Chart(this.analysisRef.nativeElement, {
+          type: 'bar',
+          data: {
+            labels: c.monthLabels ?? [],
+            datasets: [
+              {
+                label: 'AI analyses',
+                data: c.analysisGrowth ?? [],
+                backgroundColor: 'rgba(99, 102, 241, 0.72)',
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: this.barOpts(),
+        }),
+      );
     }
   }
 
@@ -494,19 +536,19 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       maintainAspectRatio: false,
       interaction: { intersect: false, mode: 'index' },
       plugins: {
-        legend: { labels: { color: '#cbd5e1', usePointStyle: true, pointStyle: 'circle' } }
+        legend: { labels: { color: '#cbd5e1', usePointStyle: true, pointStyle: 'circle' } },
       },
       scales: {
         x: {
           ticks: { color: '#94a3b8', font: { size: 11 } },
-          grid: { color: 'rgba(255,255,255,0.04)' }
+          grid: { color: 'rgba(255,255,255,0.04)' },
         },
         y: {
           beginAtZero: true,
           ticks: { color: '#94a3b8', font: { size: 11 } },
-          grid: { color: 'rgba(255,255,255,0.04)' }
-        }
-      }
+          grid: { color: 'rgba(255,255,255,0.04)' },
+        },
+      },
     };
   }
 
@@ -516,19 +558,19 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       maintainAspectRatio: false,
       interaction: { intersect: false, mode: 'index' },
       plugins: {
-        legend: { display: false }
+        legend: { display: false },
       },
       scales: {
         x: {
           ticks: { color: '#94a3b8', font: { size: 10 } },
-          grid: { display: false }
+          grid: { display: false },
         },
         y: {
           beginAtZero: true,
           ticks: { color: '#94a3b8', font: { size: 10 } },
-          grid: { color: 'rgba(255,255,255,0.04)' }
-        }
-      }
+          grid: { color: 'rgba(255,255,255,0.04)' },
+        },
+      },
     };
   }
 
@@ -541,7 +583,10 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     return `${value >= 0 ? '+' : ''}${value}% vs prior period`;
   }
 
-  private deltaFromPair(current: number | string | undefined, previous: number | string | undefined): number {
+  private deltaFromPair(
+    current: number | string | undefined,
+    previous: number | string | undefined,
+  ): number {
     const currentValue = Number(current || 0);
     const previousValue = Number(previous || 0);
     if (!previousValue) return currentValue > 0 ? 100 : 0;
@@ -559,11 +604,13 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     const span = Math.max(max - min, 1);
     const step = points.length > 1 ? width / (points.length - 1) : width;
 
-    return points.map((point, index) => {
-      const x = index * step;
-      const normalized = (point - min) / span;
-      const y = height - (normalized * (height - 4)) - 2;
-      return `${index === 0 ? 'M' : 'L'} ${x.toFixed(2)} ${y.toFixed(2)}`;
-    }).join(' ');
+    return points
+      .map((point, index) => {
+        const x = index * step;
+        const normalized = (point - min) / span;
+        const y = height - normalized * (height - 4) - 2;
+        return `${index === 0 ? 'M' : 'L'} ${x.toFixed(2)} ${y.toFixed(2)}`;
+      })
+      .join(' ');
   }
 }
