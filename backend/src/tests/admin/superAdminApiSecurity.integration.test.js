@@ -70,7 +70,9 @@ test(
         ...extra
       });
     const platform = await user('super_admin', 'Platform');
-    const inactivePlatform = await user('super_admin', 'Inactive', { isActive: false });
+    const inactivePlatform = await user('super_admin', 'Inactive', {
+      isActive: false
+    });
     const org = (name, extra = {}) =>
       Organization.create({
         name,
@@ -122,7 +124,11 @@ test(
       ...settings.DEFAULT_SETTINGS,
       integrations: {
         ...settings.DEFAULT_SETTINGS.integrations,
-        github: { enabled: true, apiKey: sentinel, unexpectedCredential: sentinel }
+        github: {
+          enabled: true,
+          apiKey: sentinel,
+          unexpectedCredential: sentinel
+        }
       }
     });
     const AuditLog = require('../../modules/admin/models/auditLog');
@@ -135,7 +141,8 @@ test(
     });
     const app = express();
     app.use(express.json(), require('../../core/middleware/auditLogMiddleware').auditLogMiddleware);
-    app.use('/api/super-admin', require('../../modules/super-admin/routes/super-admin.routes'));
+    const platformRouter = require('../../modules/super-admin/routes/super-admin.routes');
+    app.use('/api/super-admin', platformRouter);
     app.use('/api/admin', require('../../modules/admin/routes/admin.routes'));
     app.use('/api/admin-console', require('../../modules/admin/routes/adminConsole.routes'));
     app.use('/api/profile', require('../../modules/profile/profile.routes'));
@@ -167,6 +174,17 @@ test(
 
     await t.test('authorization and tenant separation', async () => {
       const before = await snapshot();
+      const registeredOperations = platformRouter.stack.flatMap(({ route }) =>
+        route
+          ? Object.keys(route.methods).map((method) => ({
+              method: method.toUpperCase(),
+              path: route.path
+                .replace(':id', String(recruiter._id))
+                .replace(':teamId', String(alphaTeam._id))
+            }))
+          : []
+      );
+      assert.equal(registeredOperations.length, 22);
       for (const actor of [
         admin,
         affiliation,
@@ -179,6 +197,11 @@ test(
         null
       ]) {
         const status = actor ? 403 : 401;
+        for (const operation of registeredOperations) {
+          const denial = await api(actor, operation.path, operation.method);
+          assert.equal(denial.status, status, operation.method + ' ' + operation.path);
+          assert.deepEqual(Object.keys(denial.data), ['message']);
+        }
         assert.equal((await api(actor, '/organizations?organizationId=' + b._id)).status, status);
         assert.equal(
           (
@@ -221,17 +244,27 @@ test(
       assert.equal((await api(platform, '/not-registered')).status, 404);
       assert.equal((await api(platform, '/users/' + new mongoose.Types.ObjectId())).status, 404);
       assert.equal(
-        (await api(platform, '/users/' + recruiter._id, 'PATCH', { isActive: 'false' })).status,
+        (
+          await api(platform, '/users/' + recruiter._id, 'PATCH', {
+            isActive: 'false'
+          })
+        ).status,
         400
       );
       assert.equal(
-        (await api(platform, '/users/' + recruiter._id, 'PATCH', { membershipRole: 'admin' }))
-          .status,
+        (
+          await api(platform, '/users/' + recruiter._id, 'PATCH', {
+            membershipRole: 'admin'
+          })
+        ).status,
         400
       );
       assert.equal(
-        (await api(platform, '/users/' + recruiter._id, 'PATCH', { email: developer.email }))
-          .status,
+        (
+          await api(platform, '/users/' + recruiter._id, 'PATCH', {
+            email: developer.email
+          })
+        ).status,
         409
       );
       assert.equal(
@@ -270,7 +303,11 @@ test(
       );
       assert.equal((await api(platform, '/organizations?search=.*')).data.total, 0);
       assert.equal(
-        (await api(platform, '/settings', 'PUT', { security: { unexpected: sentinel } })).status,
+        (
+          await api(platform, '/settings', 'PUT', {
+            security: { unexpected: sentinel }
+          })
+        ).status,
         400
       );
       assert.deepEqual(await snapshot(), before);
@@ -321,13 +358,207 @@ test(
       }
     );
 
+    await t.test(
+      'organization detail separates account status, direct membership and affiliation',
+      async () => {
+        const inactive = await orgUser('admin', 'InactiveMember');
+        await User.updateOne({ _id: inactive._id }, { isActive: false });
+        const teamOnly = await orgUser('admin', 'TeamOnly');
+        const unbound = await user('admin', 'Unbound');
+        const invited = await orgUser('admin', 'Invited');
+        await Membership.create([
+          membership(inactive, 'admin', 'active'),
+          membership(teamOnly, 'admin', 'active', alphaTeam._id),
+          membership(invited, 'admin', 'invited')
+        ]);
+        const { status, data } = await api(platform, '/organizations/' + a._id);
+        assert.equal(status, 200);
+        const cases = [
+          [admin, true, true, 'active'],
+          [disabled, true, true, 'disabled'],
+          [disabledTeam, true, true, 'disabled'],
+          [inactive, false, true, 'active'],
+          [affiliation, true, false, null],
+          [teamOnly, true, false, null],
+          [invited, true, true, 'invited']
+        ];
+        for (const [actor, isActive, present, membershipStatus] of cases) {
+          const record = data.admins.records.find((item) => item._id === String(actor._id));
+          assert.deepEqual(record, {
+            _id: String(actor._id),
+            name: actor.name,
+            isActive,
+            hasDirectOrganizationMembership: present,
+            directOrganizationMembershipStatus: membershipStatus
+          });
+        }
+        assert.ok(!data.admins.records.some((item) => item._id === String(unbound._id)));
+        assert.equal((await api(disabled, '/organizations/' + a._id)).status, 403);
+        assert.equal((await api(teamOnly, '/organizations/' + a._id)).status, 403);
+        console.log('MEMBERSHIP_API_EVIDENCE: ' + JSON.stringify(data.admins));
+      }
+    );
+
+    await t.test('concurrent settings patches preserve both writes', async () => {
+      const updates = await Promise.all([
+        api(platform, '/settings', 'PUT', {
+          general: { platformName: 'Concurrent QA' }
+        }),
+        api(platform, '/settings', 'PUT', {
+          analytics: { refreshIntervalMinutes: 17 }
+        })
+      ]);
+      assert.deepEqual(
+        updates.map(({ status }) => status),
+        [200, 200]
+      );
+      const persisted = await PlatformSettings.findOne({
+        scope: 'global'
+      }).lean();
+      assert.equal(persisted.general.platformName, 'Concurrent QA');
+      assert.equal(persisted.analytics.refreshIntervalMinutes, 17);
+    });
+
+    await t.test(
+      'exhausted settings compare-and-swap returns sanitized 409',
+      async (testContext) => {
+        const before = await snapshot();
+        const conflicts = testContext.mock.method(PlatformSettings, 'findOneAndUpdate', () => ({
+          lean: async () => null
+        }));
+        const result = await api(platform, '/settings', 'PUT', {
+          general: { platformName: 'Conflict QA' }
+        });
+        assert.equal(result.status, 409);
+        assert.deepEqual(result.data, {
+          message: 'Settings changed concurrently. Please retry.'
+        });
+        assert.equal(conflicts.mock.callCount(), 5);
+        assert.deepEqual(await snapshot(), before);
+      }
+    );
+
+    await t.test('organization details are scoped, paginated and allowlisted', async () => {
+      await Team.insertMany(
+        Array.from({ length: 11 }, (_, index) => ({
+          name: 'Fixture team ' + index,
+          slug: 'fixture-team-' + index,
+          organizationId: a._id,
+          createdBy: platform._id
+        }))
+      );
+      const before = await snapshot();
+      const read = await api(platform, '/organizations/' + a._id + '?teamsPage=2');
+      assert.equal(read.status, 200);
+      assert.deepEqual(Object.keys(read.data).sort(), [
+        'admins',
+        'organization',
+        'recruiters',
+        'statistics',
+        'teams'
+      ]);
+      assert.equal(read.data.organization._id, String(a._id));
+      assert.equal(read.data.teams.total, 12);
+      assert.equal(read.data.teams.page, 2);
+      assert.equal(read.data.teams.records.length, 2);
+      assert.equal(read.data.admins.total, 7);
+      assert.equal(read.data.recruiters.total, 2);
+      assert.deepEqual(read.data.statistics, { openJobs: 0 });
+      assert.match(read.data.teams.records[0].name, /^Fixture team/);
+      assert.deepEqual(Object.keys(read.data.admins.records[0]).sort(), [
+        '_id',
+        'directOrganizationMembershipStatus',
+        'hasDirectOrganizationMembership',
+        'isActive',
+        'name'
+      ]);
+      assert.doesNotMatch(
+        JSON.stringify(read.data),
+        /BetaTeam|password|providerMetadata|5550101|@platform.test/
+      );
+      assert.equal((await api(platform, '/organizations/invalid')).status, 400);
+      assert.equal(
+        (await api(platform, '/organizations/' + new mongoose.Types.ObjectId())).status,
+        404
+      );
+      assert.equal((await api(platform, '/organizations/' + a._id + '?teamsPage=0')).status, 400);
+      assert.deepEqual(await snapshot(), before);
+    });
+
+    await t.test(
+      'platform audit visibility excludes tenant and archived records and projects safe details',
+      async () => {
+        const event = {
+          action: sentinel,
+          method: 'PATCH',
+          route: '/api/super-admin/organizations/' + a._id + '/suspend',
+          before: { secret: sentinel },
+          after: { secret: sentinel },
+          ipAddress: sentinel,
+          statusCode: 200
+        };
+        await AuditLog.insertMany([
+          { ...event, timestamp: new Date('2024-01-03T23:59:59Z') },
+          {
+            ...event,
+            timestamp: new Date('2024-01-03T01:00:00Z'),
+            statusCode: 403
+          },
+          {
+            ...event,
+            timestamp: new Date('2024-01-03T12:00:00Z'),
+            organizationId: a._id
+          },
+          {
+            ...event,
+            timestamp: new Date('2024-01-03T12:00:00Z'),
+            deleted: true
+          },
+          {
+            ...event,
+            timestamp: new Date('2024-01-03T12:00:00Z'),
+            route: '/api/admin/users'
+          },
+          {
+            ...event,
+            timestamp: new Date('2024-01-03T12:00:00Z'),
+            route: '/api/super-admin/unknown'
+          },
+          { ...event, timestamp: new Date('2024-01-04T00:00:00Z') }
+        ]);
+        const fixtureRange = '/activity-logs?dateFrom=2024-01-03&dateTo=2024-01-03&limit=1';
+        const first = await api(platform, fixtureRange);
+        assert.equal(first.status, 200);
+        assert.equal(first.data.total, 2);
+        assert.equal(first.data.totalPages, 2);
+        assert.equal(first.data.logs[0].statusCode, 200);
+        assert.deepEqual(Object.keys(first.data.logs[0]).sort(), [
+          '_id',
+          'action',
+          'method',
+          'statusCode',
+          'timestamp'
+        ]);
+        assert.equal(first.data.logs[0].action, 'Suspend organization');
+        assert.doesNotMatch(JSON.stringify(first.data), new RegExp(sentinel + '|' + a._id));
+        const second = await api(platform, fixtureRange + '&page=2');
+        assert.equal(second.data.logs[0].statusCode, 403);
+        const failed = await api(platform, fixtureRange + '&method=PATCH&outcome=failure');
+        assert.equal(failed.data.total, 1);
+        assert.equal((await api(platform, '/activity-logs?limit=101')).status, 400);
+        assert.equal((await api(platform, '/activity-logs?organizationId=' + a._id)).status, 400);
+      }
+    );
+
     await t.test('storage errors return sanitized 5xx', async (testContext) => {
       testContext.mock.method(Organization, 'find', () => {
         throw new Error(sentinel);
       });
       const failed = await api(platform, '/organizations');
       assert.equal(failed.status, 500);
-      assert.deepEqual(failed.data, { message: 'Failed to fetch organizations' });
+      assert.deepEqual(failed.data, {
+        message: 'Failed to fetch organizations'
+      });
     });
   }
 );

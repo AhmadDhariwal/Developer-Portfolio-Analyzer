@@ -1,0 +1,585 @@
+{
+  "head": "9fde4fa51cb17d8cce1ad90e0e14ae7928411da7",
+  "branch": "fix/super-admin",
+  "staged": [
+    "A\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/browser-evidence.json",
+    "A\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/API-ACCEPTANCE-EVIDENCE.json",
+    "A\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/browser-evidence.json",
+    "A\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/notification-rerun/integration-results.json",
+    "A\tfrontend/src/app/features/super-admin/super-admin.components.spec.ts"
+  ],
+  "files": [
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "sha256": "F597B8FABAA15BCE241181044BEC78CE9DBA162B1ED975F54C3B3F1DF36363DB"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/browser-evidence.json",
+      "sha256": "F2AED21AF74EB6EA4145F775502A09E8814A489B87A9DA484ED1A7EFD26B61C0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/API-ACCEPTANCE-EVIDENCE.json",
+      "sha256": "C05671A9320258DB2039BEB70CB81979F75974252FFC84069A13926755F6990F"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/browser-evidence.json",
+      "sha256": "092CA0B815DCE24D1D9AB5C8EEC0862C122D8E39673F21D20C33FA3561056EE0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/notification-rerun/integration-results.json",
+      "sha256": "E4D7EA8303D915B6E5E5CA49418E6C1648DC8011EC6F7BDE9BFF3799443AF86C"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.components.spec.ts",
+      "sha256": "65DACE3BCB46ED406789BC902D489293B48F469889624A9788B43523F76A465F"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/API-ACCEPTANCE-EVIDENCE.json",
+      "sha256": "BD43371D30959C3C8EF6B5404AA45F5390F9B7A409D9D6C06D7F89F2EBDE1DCB"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/BROWSER-ACCEPTANCE-REPORT.md",
+      "sha256": "4C5F95061E734D759EF43A21381433039938CC1C71690BA21C73E90E19237ED4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "C8B2916FE8E3750EBD53F88433CF52CE329CE05F829A7695E3FCF7496305CBF5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/SECURITY-ACCEPTANCE-MATRIX.json",
+      "sha256": "8262CD30B18AFFEAB662AB5CF7172EE441C29D61CB6508ED6A178241DCAD4A2B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-evidence.json",
+      "sha256": "C6B5B88EDB973A1845767211984B245C3CCCB0641857A8DCDF5B1CA8329BA1F0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-rerun.log",
+      "sha256": "FB57763D0E985E4AEB9C52E9F505069CE92DAB05DC70DA4B185935D772869910"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-final.log",
+      "sha256": "5416F66BECCCF9AE5F5D13A43CB49DB091FC8BF65ED36ABB18B29A9E0D672E75"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-isolated.log",
+      "sha256": "6E24368E1B44ACCF97F0AA3FC8CB9FECA9FBAC1995F9454A30BC77F150340E62"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular.log",
+      "sha256": "6ACD7F504EC10DD229E6AA4A3FA94513A874C11AF3271EE234CB5047CC16EA1A"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-evidence.json",
+      "sha256": "4B8CA2BAE1A9337E621A17E529DD48A4570EBC8742A96B10EF30BCBC3FA6D585"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-rerun.log",
+      "sha256": "920277109368091759998ED63649758928FB71677DA812B675E0D3A515E7017D"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend.log",
+      "sha256": "53C6CE052DA8BED2BF9F447944FBDDBFF870CC6250299310D0FC63A706FC4505"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance.log",
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/API-ACCEPTANCE-EVIDENCE.json",
+      "sha256": "BE6BCA96B737F4743845F5297C81A09A3A6AAF2C1F04811822D88DAA37CD9B9C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/browser-evidence.json",
+      "sha256": "D9412EAC2B2CFAFEA3AD7CC080158829D8F5D8CAB8F6BF6015C5C38C01FDA5C3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/activity-logs-route-result.png",
+      "sha256": "E5DEF77CEEA4F5F4995AB9FA85B19343AF2EB6F4776AFAA9C8B2C133672B9896"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/admin-accounts-desktop-light.png",
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/admins-mobile-dark.png",
+      "sha256": "069EAE501F73BFA9A58B5208B2156939E536EF776F91F0CFFFD614A3F8A5CE5E"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/after-logout.png",
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-desktop-dark.png",
+      "sha256": "20C28381DBD36A166BDC6702B06C9F62CC81E5B821DA899E522696BF39C26D8B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-desktop-light.png",
+      "sha256": "10746A0F38AEC05B76C8F79EF8F95D75979CEF2ED4B3BFAAC8D43116588C3CDA"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-loading.png",
+      "sha256": "91AC4D458EE23CFDB12F3B28C9A5F958A94E7226F7FD30B71ECFC507BDACE6E8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-mobile-dark.png",
+      "sha256": "7F8FCE987CF215DB1ABF7BEDC46C89B6BE2F63B2BF50306C2840013754AD2887"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-transport-error.png",
+      "sha256": "BF26C00CCDA7F8FB106938731E9AFFD6AC285A08D92D7D40A56C37274F7E8841"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-actions-mobile-light.png",
+      "sha256": "29B66C2F3834784FE451250CF05E12C42652378426C44EEC346B94952D81390A"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-desktop-light.png",
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-empty-desktop-light.png",
+      "sha256": "974C3A9A786740303016740139502FF71561427C58CC572E9A2EFF2D31FADA2C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-mobile-dark.png",
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-mobile-light.png",
+      "sha256": "6F12EB47CF888DC2ADB7AD79932ADA3D36DC37C4A1BC84DED6E19A8AB6636E37"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiter-team-controls-desktop-light.png",
+      "sha256": "424E5CC67B71F6025097CE61F2A63B82E540856F70E6E734E756CE99E2F199D4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiters-desktop-light.png",
+      "sha256": "BEFB5292EA48EBD1D7E96F67F7B2DB475108C43135614AFD11DC2E921E7AA1C6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiters-mobile-dark.png",
+      "sha256": "51FF3D6BF3068AE0DAC3D8AF6136A58506FD2156887832A1172BB85DB0DBD23D"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-desktop-light.png",
+      "sha256": "3BB0EC8AD1B25F8F6A2B00A7147A314146E700DC018E8754FCFDDCBEBB34C91B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-last-tab-mobile-dark.png",
+      "sha256": "2B85379BB6CE01EF30D2B83C248FE3FAB70D8610BD4FE205109645067ED449C4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-mobile-dark.png",
+      "sha256": "C607E7633A075260B35C8E1E9B29F279A5B5AA02A90B384DF87C36FA6E36E1F9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete.log",
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/API-ACCEPTANCE-EVIDENCE.json",
+      "sha256": "04C90DB452984D8925DAFFB80B151E458735E44A8AEE408F05CB672B0194CA30"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/activity-logs-route-result.png",
+      "sha256": "EC4F996765DC8588119EDD6F46483511E6A35234221D5D20C56BB00C919D7DBD"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/admin-accounts-desktop-light.png",
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/admins-mobile-dark.png",
+      "sha256": "069EAE501F73BFA9A58B5208B2156939E536EF776F91F0CFFFD614A3F8A5CE5E"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/after-logout.png",
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-desktop-dark.png",
+      "sha256": "F4793358DC19BC17B155D23DA6F76D66FA59BFD6DA6B557051B9C9CAFA32237E"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-desktop-light.png",
+      "sha256": "7AC39D6CB4DEFCAB5FA81471BB4C8212CB6A78EEA21824B9E0B3F1DBE8606E47"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-loading.png",
+      "sha256": "D5F0929AC86357B34A30F1C5DCAB53B67163A2DFF31AE6A9504CA3CF13FAFEC1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-mobile-dark.png",
+      "sha256": "B3026F6237AF5DD45C742035507D661A4BBC14A45DBBB37A1D5E33217D105279"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-transport-error.png",
+      "sha256": "BF26C00CCDA7F8FB106938731E9AFFD6AC285A08D92D7D40A56C37274F7E8841"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-desktop-light.png",
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-empty-desktop-light.png",
+      "sha256": "9FB6F2D57362A675BE71905E70689D8143A573D4A0B55AE89DA97AA5BC94F4DE"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-mobile-dark.png",
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-mobile-light.png",
+      "sha256": "6F12EB47CF888DC2ADB7AD79932ADA3D36DC37C4A1BC84DED6E19A8AB6636E37"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiter-team-controls-desktop-light.png",
+      "sha256": "7B349ED83C8A68F3A5CB5ED86BE3B31B5165E2DECACE1259AD6C4C112BF1D198"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiters-desktop-light.png",
+      "sha256": "1BAEAC1C0EBBB598CF1F812F3481F747B8B69160C3111620EEAA51F5EA7EBCCC"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiters-mobile-dark.png",
+      "sha256": "5C7AF46333D0802CA79E0B2AE6651C0DD94674E971CF1E45AA20E17C051AA0BE"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-desktop-light.png",
+      "sha256": "F06FEACCA542188FC3E95F2AC9313D7AF049487E12B28EBABAF64D442721CAB6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-last-tab-mobile-dark.png",
+      "sha256": "35B230D308E07F92532016FF1D52941D82BA372C39D6856389C4E6E032F3DA94"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-mobile-dark.png",
+      "sha256": "0947193340D27BCC972E9BBEAC903C3776D44FFD520A2E868A6CBEBA817BADC5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-evidence.json",
+      "sha256": "F5EF4E9D115643B8AB7C17BE20683FE82120D1AF27211FCCABEADE182ADDFDA8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final.log",
+      "sha256": "401196352BA55C75A6CEA37E034C5C22C333AF26AE098E8D7BE8769852FD0979"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/screenshots/dashboard-desktop-light.png",
+      "sha256": "126B4783EAA35ADB434C8CD919DACBF9853DD886EFD256BFBBE273A9C14DC893"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/screenshots/dashboard-loading.png",
+      "sha256": "12B7E847538CF1CECBDD52AD78105DA0D87708C98ECC1477C641D17EA0D5CB1C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified.log",
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/activity-logs-route-result.png",
+      "sha256": "2A9EEE2DCC3516631DDBCA6654F8D7DB4CC2DF6556F7CF0FD665C4D233947F47"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/admin-accounts-desktop-light.png",
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/admins-mobile-dark.png",
+      "sha256": "0C251FC7D896AAC1E6B2876B104FB8D949E85B7F39F3DE20C26A381E9910DAFC"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/after-logout.png",
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-desktop-light.png",
+      "sha256": "FA09AD476C7239A59092267492AC40A67EA91E3042D8BAECABDBE260AD8D8326"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-loading.png",
+      "sha256": "ED01047B430503E705E49169D4A001B6A67D2AD68DD9CE7F96461C0A8715F685"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-mobile-dark.png",
+      "sha256": "8DE6BE8964507D68402D5D45E1810378D335ECBE4B074D0ABE9395BB0817C27B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-transport-error.png",
+      "sha256": "BF26C00CCDA7F8FB106938731E9AFFD6AC285A08D92D7D40A56C37274F7E8841"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-desktop-light.png",
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-empty-desktop-light.png",
+      "sha256": "360D9935292C9CE9EEC66AC1BAECB9AB07AA7009B116770EB94EC6BB4C5E7439"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-mobile-dark.png",
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiter-team-controls-desktop-light.png",
+      "sha256": "7C1C5D240EBD8C4D3CB6DD42278CD8C2728EE4DBA6EE95AAE3A7659225EF8AEF"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiters-desktop-light.png",
+      "sha256": "FCF6071100BF600EAC2CC2C8AD8554BE544E8CFD515AA080CD22DA5C272ECFF0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiters-mobile-dark.png",
+      "sha256": "9A2FCFC64FDD362F7C072F9968BD49443DE3DCB6CBF844F104D52B3C26F19092"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/settings-desktop-light.png",
+      "sha256": "D40A3FA6DA4F859D5DAEDD75FCB83C24B92B10BEC0E40B3D2A2563F7082F5B66"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/settings-mobile-dark.png",
+      "sha256": "6E660AC167B7F59D680D6757C0B53A8D5AFF9B41C9E7C11D2411D2FEAE3C3966"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser.log",
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/build.log",
+      "sha256": "93019B6BC0B7477EFBC3D10F21353C7B84ABAF9168D45A13103F486448C3FAFF"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/file-inventory.json",
+      "sha256": "D1B83F2329BE1CDE9A00C10BFCE0F113D3AF03919DABF4D3666136D3AE917BBC"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/format-baseline.log",
+      "sha256": "C2DF9B9E8DD7812D25F93D8EA540089AD5A923A9795707503739CFB07B315A20"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-final.json",
+      "sha256": "A848E9E7A5B20CCC21733DE79B227D80A9354A20C0D0E568FB8B4C737C66EC29"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preflight.json",
+      "sha256": "ED8C4B07DC556EF4C95A70F7C9AFAEA470815DFEFAE4B33F82F705E294FBDFCC"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preservation-report.md",
+      "sha256": "CC71EBBBB7C625C54C98BD07D78BD0DC6DAA36AEAB5C1AD642A7E710216B70EC"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-whitespace.log",
+      "sha256": "A520882D19583CA3EC96B4FD435D5C2D7EF8B5171E2039DBE804A4551FBDE4EB"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/integration-results.json",
+      "sha256": "A2687E70C4506B907FEA62D301BA3938DF6BD434AABEF97B6656CC13C3E8A1DA"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/node-syntax.log",
+      "sha256": "21DBF3B116EC0D9ED19985A9B72BD43D668D7D0DB790769B2F3442D333846CF5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/platform-api-tests.log",
+      "sha256": "40D6C4E49B31C19D18FA90BE33333C7CCC42CC0D5F0BA7E2F0A00BDA919DDFD3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis-rerun.log",
+      "sha256": "62D6D3D667BA305ABC178AAB1EB000C4BF09909EC8F0D21534453BB6C20E2054"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis.log",
+      "sha256": "77FCE1FCA074E5FFD8C92E36ECDE8999B358799BFFE8E8360D21FAC01B3A4A4C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/retention-results.json",
+      "sha256": "4A892F7C63FE7CAB2EB6F2BA3FBDCFA9B0245BAE50D509BCDD159817139B953F"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/activity-logs-route-result.png",
+      "sha256": "1F1A574A533870F76CECFF88C2CFA830F958BFD8496ABBF786624E4B5C8C1568"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/admin-accounts-desktop-light.png",
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/admins-mobile-dark.png",
+      "sha256": "069EAE501F73BFA9A58B5208B2156939E536EF776F91F0CFFFD614A3F8A5CE5E"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/after-logout.png",
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/dashboard-desktop-light.png",
+      "sha256": "1FDC99A8EF14E8A047341BC0D4F7BEF6447D6FE0BEA880F2D82134E71CB5A12F"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/dashboard-mobile-dark.png",
+      "sha256": "14025E5C107F43F61B2A407C472154BDA808BBDFF220EB86889163466C288997"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-desktop-light.png",
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-empty-desktop-light.png",
+      "sha256": "974C3A9A786740303016740139502FF71561427C58CC572E9A2EFF2D31FADA2C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-mobile-dark.png",
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiter-team-controls-desktop-light.png",
+      "sha256": "C55DFFA0F5F8A66CB4ADFAD9CC2020CF689A591BE24D4FFD71C22416FD511405"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiters-desktop-light.png",
+      "sha256": "B1927959FC7D715737D78E83BE02A7080B8D46CEB4DA7935DC7CE3EF951CF375"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiters-mobile-dark.png",
+      "sha256": "7F2974E79A4567134FA4406485195383A4530DCD72CD86196EDCE6AF37265F73"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/settings-desktop-light.png",
+      "sha256": "C641D6803E3670966FE96117A8621171DFDEAFBF2D607922731F4BA4CB20D998"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/settings-mobile-dark.png",
+      "sha256": "D13B316AB7BC77F06E40F64AC9568E73224D7A748EE9264F24053DCF470469DC"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/super-admin-components.log",
+      "sha256": "8AA57FE403F69E6D16D90A68CFB63A4CDE17CC8575582F84A7D2ABEA8BA7213A"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/typescript.log",
+      "sha256": "78E1EEFDD5B61C51D0683723752D200301095922E4BB612EA6DD3EA448D410BF"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/verify-super-admin-browser.cjs",
+      "sha256": "56E12EDD85E8A0A7777D9FEFA5BFA603324E78522F02EC390DD4ED5BC952B69D"
+    }
+  ],
+  "status": [
+    " M backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "A  backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/browser-evidence.json",
+    "A  backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/API-ACCEPTANCE-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/browser-evidence.json",
+    "A  backend/verification/admin/p1.7b.1-independent-final-2026-11-29/notification-rerun/integration-results.json",
+    "A  frontend/src/app/features/super-admin/super-admin.components.spec.ts",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/API-ACCEPTANCE-EVIDENCE.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/BROWSER-ACCEPTANCE-REPORT.md",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/SECURITY-ACCEPTANCE-MATRIX.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-evidence.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-rerun.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-final.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-isolated.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-evidence.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-rerun.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/API-ACCEPTANCE-EVIDENCE.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/browser-evidence.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/activity-logs-route-result.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/admin-accounts-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/admins-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/after-logout.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-desktop-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-loading.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-transport-error.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-actions-mobile-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-empty-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-mobile-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiter-team-controls-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiters-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiters-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-last-tab-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/API-ACCEPTANCE-EVIDENCE.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/activity-logs-route-result.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/admin-accounts-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/admins-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/after-logout.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-desktop-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-loading.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-transport-error.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-empty-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-mobile-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiter-team-controls-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiters-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiters-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-last-tab-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-evidence.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/screenshots/dashboard-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/screenshots/dashboard-loading.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/activity-logs-route-result.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/admin-accounts-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/admins-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/after-logout.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-loading.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-transport-error.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-empty-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiter-team-controls-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiters-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiters-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/settings-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/settings-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/build.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/file-inventory.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/format-baseline.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-final.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preflight.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preservation-report.md",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-whitespace.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/integration-results.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/node-syntax.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/platform-api-tests.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis-rerun.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/retention-results.json",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/activity-logs-route-result.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/admin-accounts-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/admins-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/after-logout.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/dashboard-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/dashboard-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-empty-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiter-team-controls-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiters-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiters-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/settings-desktop-light.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/settings-mobile-dark.png",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/super-admin-components.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/typescript.log",
+    "?? backend/verification/admin/p1.7b.1-independent-final-2026-11-29/verify-super-admin-browser.cjs"
+  ]
+}

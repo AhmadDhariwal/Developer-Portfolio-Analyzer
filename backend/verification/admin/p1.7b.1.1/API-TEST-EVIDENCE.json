@@ -1,0 +1,36 @@
+{
+  "authorization": {
+    "unchangedDomainSnapshot": true,
+    "authenticatedDeniedStatus": 403,
+    "deniedActorCategories": 9,
+    "anonymousStatus": 401,
+    "negativeDispatches": 198,
+    "registeredOperations": 22
+  },
+  "revision": "9fde4fa51cb17d8cce1ad90e0e14ae7928411da7",
+  "browserEvidence": "browser-final/browser-evidence.json",
+  "platformSuite": {
+    "passed": 10,
+    "proof": "platform-api.log",
+    "skipped": 0,
+    "failed": 0
+  },
+  "platformActivity": {
+    "browserPage2Verified": true,
+    "tenantScopeParameterStatus": 400,
+    "overLimitStatus": 400,
+    "ok": 200,
+    "projection": ["_id", "action", "method", "statusCode", "timestamp"],
+    "archivedTenantUnknownAndOutsideDateExcluded": true
+  },
+  "database": "Disposable MongoDB replica set",
+  "organizationDetail": {
+    "malformed": 400,
+    "notFound": 404,
+    "verifiedPage": 2,
+    "verifiedTeamTotal": 12,
+    "crossOrganizationTeamExcluded": true,
+    "ok": 200,
+    "allowlisted": true
+  }
+}

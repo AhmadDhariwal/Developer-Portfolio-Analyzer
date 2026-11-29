@@ -1,0 +1,46 @@
+[
+  {
+    "file": "backend/src/modules/super-admin/controllers/platformReadController.js",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/tests/core/platformSettingsWorkers.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/tests/fixtures/platformSettingsWorker.js",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/tests/recruiter/applicationConcurrency.integration.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/scripts/platformColdStartProbe.cjs",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/scripts/diagnosePlatformColdStart.cjs",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/scripts/verifySuperAdminRemediation.cjs",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/scripts/verifySuperAdminMembershipBrowser.cjs",
+    "exitCode": 0
+  },
+  {
+    "file": "backend/src/scripts/verifySuperAdminRemediationPreservation.cjs",
+    "exitCode": 0
+  }
+]

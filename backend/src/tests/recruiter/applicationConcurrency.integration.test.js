@@ -23,7 +23,8 @@ test(
       evidence.cleanup = await fixture.stop();
       if (evidence.status === 'running') evidence.status = 'failed';
       fs.writeFileSync(
-        path.resolve(__dirname, '../../../verification/jobs-hub/p1.5b/concurrency-tests.json'),
+        process.env.APPLICATION_CONCURRENCY_EVIDENCE_FILE ||
+          path.resolve(__dirname, '../../../verification/jobs-hub/p1.5b/concurrency-tests.json'),
         JSON.stringify(evidence, null, 2) + '\n'
       );
     });

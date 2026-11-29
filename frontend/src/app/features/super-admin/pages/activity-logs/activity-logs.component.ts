@@ -2,10 +2,11 @@ import { Component, OnInit, ChangeDetectorRef, DestroyRef, inject } from '@angul
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { forkJoin } from 'rxjs';
+import { Observable, Subscription, forkJoin, map } from 'rxjs';
 import { ApiService } from '../../../../shared/services/api.service';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { SuperAdminService } from '../../shared/super-admin.service';
+import { readPlatformDirectory } from '../../shared/platform-directory-pages';
 import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 import {
   SearchableSelectComponent,
@@ -85,6 +86,8 @@ export class ActivityLogsComponent implements OnInit {
   selectedRole = '';
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
+  private teamRequest?: Subscription;
+  private actorRequest?: Subscription;
 
   constructor(
     private readonly apiService: ApiService,
@@ -215,7 +218,9 @@ export class ActivityLogsComponent implements OnInit {
           this.logs = Array.isArray(res?.logs) ? res.logs : [];
           this.total = Number(res?.total || 0);
           this.totalPages = Number(res?.totalPages || 1);
-          this.actorOptions = Array.isArray(res?.actorOptions) ? res.actorOptions : [];
+          if (!this.isSuperAdmin) {
+            this.actorOptions = Array.isArray(res?.actorOptions) ? res.actorOptions : [];
+          }
           this.actionOptions = Array.isArray(res?.actionOptions)
             ? res.actionOptions.map((value: unknown) => String(value || '')).filter(Boolean)
             : [];
@@ -226,7 +231,7 @@ export class ActivityLogsComponent implements OnInit {
         },
         error: () => {
           this.logs = [];
-          this.actorOptions = [];
+          if (!this.isSuperAdmin) this.actorOptions = [];
           this.selectedLog = null;
           this.loading = false;
           this.cdr.markForCheck();
@@ -237,19 +242,20 @@ export class ActivityLogsComponent implements OnInit {
 
   loadOrganizations(): void {
     if (this.isSuperAdmin) {
-      this.superAdminService
-        .getOrganizations({ page: '1', limit: '100' })
+      readPlatformDirectory<OrganizationItem>((params) =>
+        this.superAdminService
+          .getOrganizations(params)
+          .pipe(map((res) => ({ items: res.organizations ?? [], totalPages: res.totalPages }))),
+      )
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
-          next: (res) => {
+          next: (organizations) => {
             this.ensureDefaultDateRange();
-            this.organizations = Array.isArray(res?.organizations)
-              ? res.organizations.map((org: any) => ({
-                  _id: org._id,
-                  name: org.name,
-                  myRole: 'admin',
-                }))
-              : [];
+            this.organizations = organizations.map((org) => ({
+              _id: org._id,
+              name: org.name,
+              myRole: 'admin',
+            }));
             this.loadTeams();
             this.loadActorOptions();
             this.cdr.markForCheck();
@@ -332,25 +338,29 @@ export class ActivityLogsComponent implements OnInit {
   private loadTeams(): void {
     if (!this.isSuperAdmin) return;
 
-    const params: Record<string, string> = { page: '1', limit: '200' };
+    const params: Record<string, string> = {};
     if (this.selectedOrganizationId) {
       params['organizationId'] = this.selectedOrganizationId;
     }
 
-    this.superAdminService
-      .getTeams(params)
+    this.teamRequest?.unsubscribe();
+    this.teamRequest = readPlatformDirectory<TeamItem>(
+      (query) =>
+        this.superAdminService
+          .getTeams(query)
+          .pipe(map((res) => ({ items: res.teams ?? [], totalPages: res.totalPages }))),
+      params,
+    )
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (res) => {
-          this.teams = Array.isArray(res?.teams)
-            ? res.teams
-                .map((team: any) => ({
-                  _id: String(team._id || ''),
-                  name: String(team.name || 'Unnamed team'),
-                  organizationId: team.organizationId,
-                }))
-                .filter((team: TeamItem) => team._id)
-            : [];
+        next: (teams) => {
+          this.teams = teams
+            .map((team) => ({
+              _id: String(team._id || ''),
+              name: String(team.name || 'Unnamed team'),
+              organizationId: team.organizationId,
+            }))
+            .filter((team) => team._id);
 
           if (this.selectedTeamId && !this.teams.some((team) => team._id === this.selectedTeamId)) {
             this.selectedTeamId = '';
@@ -367,8 +377,9 @@ export class ActivityLogsComponent implements OnInit {
 
   private loadActorOptions(): void {
     if (!this.isSuperAdmin) return;
+    this.actorRequest?.unsubscribe();
 
-    const requests: any[] = [];
+    const requests: Observable<ActorOption[]>[] = [];
     const appendUsers = (items: any[] = [], fallbackRole = '') =>
       items
         .map((item) => ({
@@ -382,10 +393,7 @@ export class ActivityLogsComponent implements OnInit {
 
     const organizationId = this.selectedOrganizationId || '';
     const teamId = this.selectedTeamId || '';
-    const commonParams: Record<string, string> = {
-      page: '1',
-      limit: '200',
-    };
+    const commonParams: Record<string, string> = {};
     if (organizationId) {
       commonParams['organizationId'] = organizationId;
     }
@@ -394,13 +402,37 @@ export class ActivityLogsComponent implements OnInit {
     }
 
     if (!this.selectedRole || this.selectedRole === 'admin') {
-      requests.push(this.superAdminService.getAdmins(commonParams));
+      requests.push(
+        readPlatformDirectory(
+          (params) =>
+            this.superAdminService
+              .getAdmins(params)
+              .pipe(map((res) => ({ items: res.admins ?? [], totalPages: res.totalPages }))),
+          commonParams,
+        ).pipe(map((items) => appendUsers(items, 'admin'))),
+      );
     }
     if (!this.selectedRole || this.selectedRole === 'recruiter') {
-      requests.push(this.superAdminService.getRecruiters(commonParams));
+      requests.push(
+        readPlatformDirectory(
+          (params) =>
+            this.superAdminService
+              .getRecruiters(params)
+              .pipe(map((res) => ({ items: res.recruiters ?? [], totalPages: res.totalPages }))),
+          commonParams,
+        ).pipe(map((items) => appendUsers(items, 'recruiter'))),
+      );
     }
     if (!this.selectedRole || this.selectedRole === 'developer') {
-      requests.push(this.superAdminService.getDevelopers(commonParams));
+      requests.push(
+        readPlatformDirectory(
+          (params) =>
+            this.superAdminService
+              .getDevelopers(params)
+              .pipe(map((res) => ({ items: res.developers ?? [], totalPages: res.totalPages }))),
+          commonParams,
+        ).pipe(map((items) => appendUsers(items, 'developer'))),
+      );
     }
 
     if (!organizationId && !teamId && (!this.selectedRole || this.selectedRole === 'super_admin')) {
@@ -422,13 +454,12 @@ export class ActivityLogsComponent implements OnInit {
       return;
     }
 
-    forkJoin(requests)
+    this.actorRequest = forkJoin(requests)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (responses) => {
           const options = new Map<string, ActorOption>();
-          responses.forEach((res: any) => {
-            const list = appendUsers(res?.admins || res?.recruiters || res?.developers || []);
+          responses.forEach((list: ActorOption[]) => {
             list.forEach((item) => options.set(item._id, item));
           });
 

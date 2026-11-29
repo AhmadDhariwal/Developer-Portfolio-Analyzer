@@ -4,6 +4,10 @@ const { requirePlatformOperation } = require('../middleware/platformOperation');
 const { validatePlatformRequest } = require('../middleware/platformRequest');
 const { protect, authorizeRoles } = require('../../../core/middleware/authmiddleware');
 const {
+  getOrganizationDetail,
+  getPlatformActivityLogs
+} = require('../controllers/platformReadController');
+const {
   getAllOrganizations,
   suspendOrganization,
   activateOrganization,
@@ -38,6 +42,8 @@ operation('get', '/metrics', 'metrics.read', getPlatformMetrics);
 operation('get', '/dashboard', 'dashboard.read', getDashboard);
 operation('get', '/analytics', 'analytics.read', getAnalytics);
 operation('get', '/organizations', 'organizations.read', getAllOrganizations);
+operation('get', '/organizations/:id', 'organizations.detail', getOrganizationDetail);
+operation('get', '/activity-logs', 'activityLogs.read', getPlatformActivityLogs);
 operation('patch', '/organizations/:id/suspend', 'organizations.suspend', suspendOrganization);
 operation('patch', '/organizations/:id/activate', 'organizations.activate', activateOrganization);
 operation('get', '/admins', 'admins.read', getAllAdmins);

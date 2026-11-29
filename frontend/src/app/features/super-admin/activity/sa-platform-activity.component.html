@@ -1,0 +1,60 @@
+<div class="read-page">
+  <header>
+    <h1>Activity Logs</h1>
+    <p>Platform administration events. Dates are interpreted in UTC.</p>
+  </header>
+  <form class="activity-filters" (ngSubmit)="apply()">
+    <label
+      >Method
+      <select name="method" [(ngModel)]="filters.method">
+        <option value="">All methods</option>
+        @for (method of methods; track method) {
+          <option [value]="method">{{ method }}</option>
+        }
+      </select>
+    </label>
+    <label
+      >Outcome
+      <select name="outcome" [(ngModel)]="filters.outcome">
+        <option value="">All outcomes</option>
+        <option value="success">Successful</option>
+        <option value="failure">Failed or denied</option>
+      </select>
+    </label>
+    <label>From <input type="date" name="dateFrom" [(ngModel)]="filters.dateFrom" /></label>
+    <label>To <input type="date" name="dateTo" [(ngModel)]="filters.dateTo" /></label>
+    <button type="submit">Apply filters</button>
+    <button type="button" (click)="reset()">Reset</button>
+  </form>
+  @if (loading()) {
+    <p role="status">Loading activity logs…</p>
+  } @else if (error()) {
+    <div role="alert">{{ error() }}</div>
+    <button type="button" (click)="load()">Retry</button>
+  } @else if (page(); as result) {
+    @if (result.logs.length) {
+      <ul class="events" aria-label="Platform events">
+        @for (event of result.logs; track event._id) {
+          <li>
+            <strong>{{ event.action }}</strong>
+            <span>{{ event.method }} · HTTP {{ event.statusCode }}</span>
+            <time [attr.datetime]="event.timestamp"
+              >{{ event.timestamp | date: 'medium' : 'UTC' }} UTC</time
+            >
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>No platform activity matches these filters.</p>
+    }
+    @if (result.totalPages > 1) {
+      <sa-pager
+        [page]="result.page"
+        [totalPages]="result.totalPages"
+        [total]="result.total"
+        [pageSize]="limit"
+        (change)="load($event)"
+      />
+    }
+  }
+</div>

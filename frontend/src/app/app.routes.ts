@@ -10,7 +10,6 @@ import { SupportComponent } from './features/developer/pages/support/support.com
 import { CoursesComponent } from './features/developer/pages/courses/courses.component';
 import { JobsComponent } from './features/developer/pages/jobs/jobs.component';
 import { JobDetailsComponent } from './features/developer/pages/job-details/job-details.component';
-import { ActivityLogsComponent } from './features/super-admin/pages/activity-logs/activity-logs.component';
 import { AiVersionsComponent } from './features/super-admin/pages/ai-versions/ai-versions.component';
 import { TeamManagementComponent } from './features/super-admin/pages/team-management/team-management.component';
 import { AcceptInvitationComponent } from './features/public/pages/accept-invitation/accept-invitation.component';
@@ -61,6 +60,11 @@ export const routes: Routes = [
   { path: 'app/admin-console/overview', redirectTo: 'app/admin/organization', pathMatch: 'full' },
   { path: 'app/super-admin', redirectTo: 'app/super-admin/dashboard', pathMatch: 'full' },
   { path: 'app/super-admin/dashboard', redirectTo: 'super-admin/dashboard', pathMatch: 'full' },
+  {
+    path: 'app/settings/activity-logs',
+    redirectTo: 'super-admin/activity-logs',
+    pathMatch: 'full',
+  },
 
   // Auth pages (only when NOT logged in)
   { path: 'auth/login', component: Login, canActivate: [publicGuard] },
@@ -147,7 +151,6 @@ export const routes: Routes = [
           { path: '', component: SettingsPageComponent },
           { path: 'ai-versions', component: AiVersionsComponent },
           { path: 'user-management', component: TeamManagementComponent },
-          { path: 'activity-logs', component: ActivityLogsComponent },
         ],
       },
     ],

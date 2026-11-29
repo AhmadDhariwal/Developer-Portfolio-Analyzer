@@ -7,6 +7,8 @@ const grants = new Set([
   'dashboard.read',
   'analytics.read',
   'organizations.read',
+  'organizations.detail',
+  'activityLogs.read',
   'organizations.suspend',
   'organizations.activate',
   'admins.read',

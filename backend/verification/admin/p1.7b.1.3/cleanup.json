@@ -1,0 +1,14 @@
+[
+  {
+    "path": "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.3\\angular-cli-options.log",
+    "sha256": "57FB44E8FFE31B4063ADEFCB6EE5299675540226CA791CB7F4EB5DBC28ED9AEE",
+    "ownership": "Created by this task",
+    "reason": "Unused CLI help output or byte-identical diagnostic duplicate"
+  },
+  {
+    "path": "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.3\\redis-observe-worker-failure.log",
+    "sha256": "576F3064BF2E5BD25FA8327E0A3C6F012ECF500695F732DA032115E582CAA1B8",
+    "ownership": "Created by this task",
+    "reason": "Unused CLI help output or byte-identical diagnostic duplicate"
+  }
+]

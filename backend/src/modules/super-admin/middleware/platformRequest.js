@@ -19,6 +19,19 @@ const page = { page: range(10000), limit: range(100), search: text(120) };
 const people = { ...page, organizationId: id, teamId: id, active: bool };
 const queryRules = {
   'organizations.read': { ...page, suspended: bool },
+  'organizations.detail': {
+    teamsPage: page.page,
+    adminsPage: page.page,
+    recruitersPage: page.page
+  },
+  'activityLogs.read': {
+    page: page.page,
+    limit: page.limit,
+    method: oneOf('POST', 'PUT', 'PATCH', 'DELETE'),
+    outcome: oneOf('success', 'failure'),
+    dateFrom: date,
+    dateTo: date
+  },
   'admins.read': people,
   'developers.read': { ...people, careerStack: text(100), experienceLevel: text(100) },
   'recruiters.read': {

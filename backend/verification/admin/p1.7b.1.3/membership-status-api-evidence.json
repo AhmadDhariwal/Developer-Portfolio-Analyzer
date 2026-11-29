@@ -1,0 +1,56 @@
+{
+  "total": 7,
+  "page": 1,
+  "totalPages": 1,
+  "records": [
+    {
+      "_id": "6b0c68b7b097fa5318228ff4",
+      "name": "Affiliation",
+      "isActive": true,
+      "hasDirectOrganizationMembership": false,
+      "directOrganizationMembershipStatus": null
+    },
+    {
+      "_id": "6b0c68b7b097fa5318228ff2",
+      "name": "Direct",
+      "isActive": true,
+      "hasDirectOrganizationMembership": true,
+      "directOrganizationMembershipStatus": "active"
+    },
+    {
+      "_id": "6b0c68b7b097fa5318228ff6",
+      "name": "Disabled",
+      "isActive": true,
+      "hasDirectOrganizationMembership": true,
+      "directOrganizationMembershipStatus": "disabled"
+    },
+    {
+      "_id": "6b0c68b7b097fa5318228ff8",
+      "name": "DisabledTeam",
+      "isActive": true,
+      "hasDirectOrganizationMembership": true,
+      "directOrganizationMembershipStatus": "disabled"
+    },
+    {
+      "_id": "6b0c68c2b097fa5318229363",
+      "name": "InactiveMember",
+      "isActive": false,
+      "hasDirectOrganizationMembership": true,
+      "directOrganizationMembershipStatus": "active"
+    },
+    {
+      "_id": "6b0c68c2b097fa531822936a",
+      "name": "Invited",
+      "isActive": true,
+      "hasDirectOrganizationMembership": true,
+      "directOrganizationMembershipStatus": "invited"
+    },
+    {
+      "_id": "6b0c68c2b097fa5318229366",
+      "name": "TeamOnly",
+      "isActive": true,
+      "hasDirectOrganizationMembership": false,
+      "directOrganizationMembershipStatus": null
+    }
+  ]
+}

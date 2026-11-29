@@ -1,9 +1,7 @@
 const mongoose = require('mongoose');
 const settings = require('../../modules/super-admin/services/platformSettingsService');
 const redis = require('../../core/cache/redisCacheService');
-const {
-  validatePasswordAgainstPolicy
-} = require('../../modules/auth/utils/passwordPolicy');
+const { validatePasswordAgainstPolicy } = require('../../modules/auth/utils/passwordPolicy');
 const tokens = require('../../modules/auth/utils/authSessionToken');
 const jwt = require('jsonwebtoken');
 const otp = require('../../modules/auth/services/otpService');
@@ -15,8 +13,7 @@ process.on('message', async ({ id, op, uri, payload }) => {
   try {
     let result;
     if (op === 'connect') {
-      if (!/^mongodb:\/\/127\.0\.0\.1:\d+\//.test(uri))
-        throw Error('Loopback fixture required');
+      if (!/^mongodb:\/\/127\.0\.0\.1:\d+\//.test(uri)) throw Error('Loopback fixture required');
       await mongoose.connect(uri);
       await redis.initRedisCache({ silent: true });
       if (process.env.REDIS_URL && !redis.getRedisCacheClient())
@@ -41,9 +38,7 @@ process.on('message', async ({ id, op, uri, payload }) => {
       );
     } else if (op === 'policies') {
       process.env.JWT_SECRET = 'disposable-settings-policy-verification-key';
-      const token = jwt.decode(
-        tokens.sign({ _id: new mongoose.Types.ObjectId() })
-      );
+      const token = jwt.decode(tokens.sign({ _id: new mongoose.Types.ObjectId() }));
       const created = await otp.createOtp({
         userId: new mongoose.Types.ObjectId(),
         type: 'email'
@@ -67,3 +62,6 @@ process.on('message', async ({ id, op, uri, payload }) => {
     process.send({ id, error: error.message });
   }
 });
+
+// Startup readiness is separate from the deadline for an individual operation.
+process.send({ ready: true });

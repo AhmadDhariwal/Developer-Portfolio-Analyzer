@@ -1,0 +1,192 @@
+{
+  "backend": {
+    "log": "backend-regression.log",
+    "tests": 202,
+    "pass": 202,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "finalFocusedBackend": {
+    "log": "backend-final-focused.log",
+    "tests": 37,
+    "pass": 37,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "finalApplicationConcurrency": {
+    "log": "application-concurrency-final.log",
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "dedicatedRedis": {
+    "log": "redis-clean-1.log",
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "redisRepetitions": [
+    {
+      "log": "redis-clean-2.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "log": "redis-clean-3.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "coldStarts": [
+    {
+      "run": 1,
+      "elapsedMs": 31628,
+      "connectionErrors": 220,
+      "status": 503,
+      "startupBudgetMs": 60000
+    },
+    {
+      "run": 2,
+      "elapsedMs": 18745,
+      "connectionErrors": 135,
+      "status": 503,
+      "startupBudgetMs": 60000
+    },
+    {
+      "run": 3,
+      "elapsedMs": 12646,
+      "connectionErrors": 92,
+      "status": 503,
+      "startupBudgetMs": 60000
+    }
+  ],
+  "angular": {
+    "defaultRun": {
+      "log": "angular.log",
+      "tests": 937,
+      "passed": 935,
+      "failed": 2,
+      "files": 153
+    },
+    "controlledRun": {
+      "log": "angular-controlled.log",
+      "tests": 937,
+      "passed": 937,
+      "failed": 0,
+      "files": 153
+    },
+    "finalRun": {
+      "log": "angular-final.log",
+      "tests": 937,
+      "passed": 937,
+      "failed": 0,
+      "files": 153
+    },
+    "testDeadlinesChanged": false,
+    "runner": "scripts/super-admin-remediation.vitest.config.mjs"
+  },
+  "browser": {
+    "checks": [
+      {
+        "name": "Acceptance Active Direct",
+        "labels": [
+          "Active",
+          "Active"
+        ],
+        "accessibleStructure": "named section, list item, definition terms and descriptions"
+      },
+      {
+        "name": "Acceptance Disabled Direct",
+        "labels": [
+          "Active",
+          "Disabled"
+        ],
+        "accessibleStructure": "named section, list item, definition terms and descriptions"
+      },
+      {
+        "name": "Acceptance Inactive Direct",
+        "labels": [
+          "Inactive",
+          "Active"
+        ],
+        "accessibleStructure": "named section, list item, definition terms and descriptions"
+      },
+      {
+        "name": "Acceptance Affiliation Only",
+        "labels": [
+          "Active",
+          "No direct membership record (account affiliation only)"
+        ],
+        "accessibleStructure": "named section, list item, definition terms and descriptions"
+      },
+      {
+        "name": "Acceptance Team Only",
+        "labels": [
+          "Active",
+          "No direct membership record (account affiliation only)"
+        ],
+        "accessibleStructure": "named section, list item, definition terms and descriptions"
+      },
+      {
+        "name": "Acceptance Invited Direct",
+        "labels": [
+          "Active",
+          "Invited"
+        ],
+        "accessibleStructure": "named section, list item, definition terms and descriptions"
+      }
+    ],
+    "layouts": [
+      {
+        "width": 1440,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "clipped": 0,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "clipped": 0,
+        "theme": "dark"
+      },
+      {
+        "width": 390,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "clipped": 0,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "clipped": 0,
+        "theme": "dark"
+      }
+    ],
+    "screenshots": [
+      "screenshots/membership-1440-light.png",
+      "screenshots/membership-1440-dark.png",
+      "screenshots/membership-390-light.png",
+      "screenshots/membership-390-dark.png"
+    ],
+    "unexpectedErrors": [],
+    "accessibility": "- heading \"Admins (6)\" [level=2]\n- list:\n  - listitem:\n    - text: Acceptance Active Direct\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: Active\n  - listitem:\n    - text: Acceptance Affiliation Only\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: No direct membership record (account affiliation only)\n  - listitem:\n    - text: Acceptance Disabled Direct\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: Disabled\n  - listitem:\n    - text: Acceptance Inactive Direct\n    - term: Account\n    - definition: Inactive\n    - term: Direct organization membership\n    - definition: Active\n  - listitem:\n    - text: Acceptance Invited Direct\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: Invited\n  - listitem:\n    - text: Acceptance Team Only\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: No direct membership record (account affiliation only)",
+    "suspensionAndReactivation": true,
+    "passed": true
+  }
+}

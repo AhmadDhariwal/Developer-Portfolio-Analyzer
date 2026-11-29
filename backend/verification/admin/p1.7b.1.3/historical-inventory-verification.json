@@ -1,0 +1,2053 @@
+[
+  {
+    "inventory": "backend/verification/admin\\p1.6a.2\\file-inventory.json",
+    "total": 0,
+    "matched": 0,
+    "differences": []
+  },
+  {
+    "inventory": "backend/verification/admin\\final-stabilization-2026-11-29\\file-inventory.json",
+    "total": 233,
+    "matched": 39,
+    "differences": [
+      {
+        "path": "backend/verification/admin/final-acceptance/angular-build.log",
+        "expected": "edf16b6c2b80d7160a130090731501090dd61776a64303d49de4854c5a601256",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/angular-tests.log",
+        "expected": "4a35123cff2c2fe5fc502f635544771434e5e3667b2ac329689ee640a7c85e10",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/backend-admin-audit-notifications-tests.log",
+        "expected": "f09c01d88a41bc11dbaf801d93e4be3d5fa55ac7003cd73ba1e7ed449e3b0849",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/backend-recruiter-settings-tests.log",
+        "expected": "e648ddbece4c1ee8d79499719887456df43c0d2a6bfd4fd364f4a2441b8ba486",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/browser-verification.log",
+        "expected": "8bc24be2b4d7ebadaf52a8062bb65271abaa19d362925548d132158a5766ee2e",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/prettier-frontend.log",
+        "expected": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/activity-logs-1440-light.png",
+        "expected": "f1305f75bf26c87a7f74f062f7cc9d0905c7eec49a9062ed60810ae75966c7f5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-1440-dark.png",
+        "expected": "4ef2240c2d9e441fdbf2038118428b536eff28e3ca634ab0bae63a1672dd6ca5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-390-dark.png",
+        "expected": "0526350a2b12d025699310b28d0e5c7f63da81bcb2f2ccd7e1a62386a04bfd22",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "59a840d815066456f2b46b38ed875ca02f5d2e63ed923b2b4d808dba88bdc5f5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-single-team-org-1440-light.png",
+        "expected": "efffd987f5ec75cd3bbd29428906326792c71ed6cd28b5aecae9c447b0b60388",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "a0fec089062b48133f763ae38667572b84a3a50835fca9957d574f93fe0b1e6d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/developers-1440-light.png",
+        "expected": "7234b79859c29fb213a23690d339c55175c308faa3d5865e1eb3616edbf8fae2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/jobs-1440-light.png",
+        "expected": "4f291cc4e88a113b7eb76daba374cdf094485d0ec4dcd770e76f37095bcf6767",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-invitations-1440-light.png",
+        "expected": "29be7845d07e71a2237b8571c9fc884c4fef19db3e045ce563bbb55c400c7229",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-members-1440-light.png",
+        "expected": "4e70ca9b1d58d57d9fef4e5f739d3d8063564ee4a293bd82e669b9a79676f43b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-overview-1440-light.png",
+        "expected": "be21538a63706476c12461ebffc69d2d575d0ac8fcfe2dcd5321a2d3929acdf3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-overview-390-light.png",
+        "expected": "26c900b629a8e96d9d05cfc151a6b5972f7a9dd267530e4fc3727ae5c8e6fbe0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-policies-1440-light.png",
+        "expected": "3704d810aac6628fe7f50528568daaec0b258e28408514064c9d1a2be02dd989",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-settings-1440-light.png",
+        "expected": "1521314d0ccca2e1dfdd0653f620d3f3cfeba78fc0e5dd5f0abc7e4dc878e54b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-usage-1440-light.png",
+        "expected": "1efd13317f116c5a7e5051bd6c1248d8ba46c91d70351a7e458dc7a8e4a375af",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-1280-light.png",
+        "expected": "30e5a44f57acf0c7060aeaaa8f2164e000babba8eddec3b2a84346836c54e426",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-1440-dark.png",
+        "expected": "ae0da84d2410e169b79ce08a74cd7cbf6c7d878834cba856a824aa5dc397fd94",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-1440-light.png",
+        "expected": "648b69434a3554529ba8e93f1fe7294543b0374fdc6ff73f80a7f479a4f00399",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-390-light.png",
+        "expected": "b20107af90babc65e765344e6f3ac56aba03bd56742dc9f78c5822e865acbc6f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/recruiters-1440-light.png",
+        "expected": "3a3a1d1c5417d393ad5e32227594b79ca5889098e3202df4c8557ab898216447",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/teams-1440-light.png",
+        "expected": "9a9e084aa8823cf77073d15a316d2ee51141c2eba47455314cf665998920f7e3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/typescript.log",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/admin-backend-suite-escalated.log",
+        "expected": "da1bba8a368279abdec7080d4e333c9e5594fabe908868a2de3103b16b883053",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/admin-backend-suite.log",
+        "expected": "a41162c84d9d36b5c70b0b3e33d6f0017883fa87e58e6ce920cc2f9b3acd82d0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/admin-dashboard-kpi-focused.log",
+        "expected": "a5317e46d0a41c6fa199d181cbb30fd843588efcfb11a7f142064907fd84e57d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/admin-dashboard-kpi-rerun.log",
+        "expected": "e9a6d41fe5476f360c8a1625bccc1bd221ac4a7bccdf80f7c12d1504ddad8dfa",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/angular-full-suite-final.log",
+        "expected": "35462ae9aa5f69f6786b4b002a895f8864dff81151f9318a4c9860040223ae2f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/angular-full-suite.log",
+        "expected": "93f1f6f185be3f86591fa4f74ffd1e443bcfb0a8ee2b4231de006408b0636975",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/angular-production-build-final.log",
+        "expected": "1f69d9c5a0c7824347989b039c81756672240d2ae4518eb725ff71b77132811d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/angular-production-build.log",
+        "expected": "bfd806e97b257107b70d46f42759bd1983d5453aca4e05d8327e46aa644cbb42",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/activity-logs-1440-light.png",
+        "expected": "277d42d5f354978bf744af48b46c2d2b15c51c57119f355a06ee16764d9d4897",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-1440-dark.png",
+        "expected": "dfa7ac37a5ab3083db4a63bc98aa66b98ed59bd1f6d596bf36c0b184d3c612a9",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-1440-system.png",
+        "expected": "5e526f4f5a8897ca15bd59f0ad3935390e1b78f34dff637008ddef7b24ce505c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-390-dark.png",
+        "expected": "b1e2a714b798b6973e676ef09115c3df85bc52cdf272f920ecef66b0c5ab6b5a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "bea01091062ed61df6fb855ccc8acb737c391b665e340731fce68b0ad591cdef",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-error-state-1440-light.png",
+        "expected": "5babee9f460c8b232426c44adc4dcda84e93ad2cfeb78b7147d9f41eb036f0dc",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-mutations-propagated-1440-light.png",
+        "expected": "65523377913f5904ed79a74026d00a21519e0bf1a0f4fee91dedc1c87b7187e1",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-single-team-account-switch-1440-light.png",
+        "expected": "3d774a27146595aa1e9c84521a27d09db104d508b0044d8482bcb32581a5a7d8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "261de2b7b487cdcb1f6df79f7e7d79fd6d06868b1fc79d5f44b4be5614d57bd0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/developers-1440-light.png",
+        "expected": "014767468a44eba73492d07a35a11ae07a8568c145113e9ee142aa1cae484c7b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/jobs-1440-light.png",
+        "expected": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "8802463bf0c17a8afd7c7e04e9c562f69e325b581205a560eb1e467ab553f9a0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-invitations-1440-light.png",
+        "expected": "73a2e5d6fee5c715b817cfacdeeb3f1f833d73530dacfc4e5c68362fa3a7307d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-invitations-390-light.png",
+        "expected": "b77bf1cb145ce9f3289355dd5a0017f07c6ba193ac2dfb3fcb5657f763dfdb79",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-invitations-final-ledger-1440-light.png",
+        "expected": "29ede16c23748dbe453a27768a28e6194c4b801924e27ff3438e67814c9760ba",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-invitations-policy-restricted-1440-light.png",
+        "expected": "0c2ba2f4a23ce80075a71946ea42e8eb71ea253cd1863f40b2947c16aea86dc3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-members-1440-light.png",
+        "expected": "eb3c7e8ded2d6ceba862a546c11399c56c44de9bd738295dca2e6dab1c826e4d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-overview-1440-light.png",
+        "expected": "b6059b380e48ce003e22d07186efbc21e71f0cb48df4d3582f5ca59cb9418722",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-overview-390-light.png",
+        "expected": "036885bd3f1dc6eff6d3282e8a32faaec9a9d1b3380f70bef6f8581c4907d684",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-policies-1440-light.png",
+        "expected": "69d9d4691b3f7552b3bd8e8163e999497dcac0a1a0fb7843bd8ada1b1025c494",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-settings-1440-light.png",
+        "expected": "0f73fe061d115b040a02d6f8b425fec825b875e1c72f9706a3a5f50acbc6b5b8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/organization-usage-1440-light.png",
+        "expected": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/performance-1440-dark.png",
+        "expected": "eca1fc28fa185f1b9d1c2d7dce68ef5710886b893cff581b1dbd39b1711608e5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/performance-1440-light.png",
+        "expected": "4dacd9a72ae6cbec046bea70f408817fad373f0087effdab711af0ee32641c21",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/performance-390-light.png",
+        "expected": "aed959c84adbc3a4aee4c63a865bfed2bd4d495f6ed688058e1fdc964ad7483a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/recruiters-1440-light.png",
+        "expected": "4422c0ec7f35857b19d109136db52da86536dfc4017d9600007c6a7910da67fd",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+        "expected": "4ad14a22e4e2d4479e018f42452338b53e581331b16b63e0ace299aacdbb9301",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/team-drawer-390-light.png",
+        "expected": "4e91ecdb75265257a01f51e7f5f55f3f2de2d01147c1de063f0fa574f2eb3531",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/teams-1440-light.png",
+        "expected": "79dd80e04194671bc00a565bdfdf85380792afd9423e2eabd54b8c809515036a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-final-2026-11-29/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "99aa5d0e61501d26901e86916dd8bcf59a19450a96838053a267f1f6e4c4c6ec",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/activity-logs-1440-light.png",
+        "expected": "74b17a1a8595d62897c4ec0d61ee03678e012a957265bb3fdb8e53747d93f1b2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-1440-dark.png",
+        "expected": "ad07eaacebe8a41ef79ee65f98f1acd18a68ee1fe786bf4263705901370045ac",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-1440-system.png",
+        "expected": "c431e539b6c2c624777e45111ce688ec12f0a4bfa7be560ef23b2af2a94b0c92",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-390-dark.png",
+        "expected": "b2cc0b9bb251509cfa0d085827eaa21113d43f63633e7ff749e7f8446aa24203",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "99361a4033031e7fdcb8d94009af0379989cb2367ebb184cddb9252946ad7191",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-error-state-1440-light.png",
+        "expected": "57465319802d4aa971856a91fe72bbda906e0a90beb605362d58cbd1a13d7b62",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-mutations-propagated-1440-light.png",
+        "expected": "f39c56bf7303308ea6d28b3a3e849817ec3c319f5b9186d0211346139999820c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-single-team-account-switch-1440-light.png",
+        "expected": "e8f6bc435cb33ed2550bc61890a2919c9521d8ed99fe1f96336c05d7f5ef8ab6",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "5fb40987a334c555788261a83ab822714dd110df69bb3b6ad99f812b3d5b30ff",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/developers-1440-light.png",
+        "expected": "43159b916ca48e97d86befb78ab1a10662e6014661fa33109db1b74e438f1971",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/jobs-1440-light.png",
+        "expected": "48b3dfbacdccb6656e54673d539e83cbe97156c5a9a46ee7e530ce897f346c34",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "0c74bd2f10cda9903d8cd4782c9d868309d29a618c9485f511d7984ecefdcaf2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-invitations-1440-light.png",
+        "expected": "f98ec6b90c644a12805b630a07ad6e0c4c1cddf831a86289badc4cb0c38b0650",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-invitations-390-light.png",
+        "expected": "5201ebeb629dee37882cbf0b634b1e13e861056163c63a61e914cac34ce7dc3f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-invitations-final-ledger-1440-light.png",
+        "expected": "94a1f48f05aa84fc4f2682891c7a528273211853614fb3620936cc87955077f6",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-invitations-policy-restricted-1440-light.png",
+        "expected": "8cedae6f77b55aefbef2b6b6556b99a8f40141dad816ebf514fedbb43c6e6679",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-members-1440-light.png",
+        "expected": "eb3c7e8ded2d6ceba862a546c11399c56c44de9bd738295dca2e6dab1c826e4d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-overview-1440-light.png",
+        "expected": "6e37260bfd405754f02800042564e8ee41bba9113c87e3543ced6ec1b415766e",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-overview-390-light.png",
+        "expected": "20c4eb19ef7a1cc13b691dc02117f07d8554c38afd009b6a2a4afd0a0c81edba",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-policies-1440-light.png",
+        "expected": "99026105ee0b91cb01b82dfe33ee387a086d43fdd6c67305c8f4324cc233e8ab",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-settings-1440-light.png",
+        "expected": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/organization-usage-1440-light.png",
+        "expected": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/performance-1440-dark.png",
+        "expected": "f781731b4a90ff1e66d5e297fb9a733ec53306c59ca4f887725c949e21f92596",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/performance-1440-light.png",
+        "expected": "b0cfb116b9f85acfa5ea6228e994d877f83fc34aa563302b1d8e4d50e8a8d186",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/performance-390-light.png",
+        "expected": "aed959c84adbc3a4aee4c63a865bfed2bd4d495f6ed688058e1fdc964ad7483a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/recruiters-1440-light.png",
+        "expected": "587bc42b8105bec48ecea63b524731823773e50b527d7c2e9a565c12f1127e88",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+        "expected": "99cb9cf9a9c2304995da68b642d351db3a1c0d1a634d93acefb58ccf94171f62",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/team-drawer-390-light.png",
+        "expected": "4e91ecdb75265257a01f51e7f5f55f3f2de2d01147c1de063f0fa574f2eb3531",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/teams-1440-light.png",
+        "expected": "4c77d6ed65984f51398a55af699c482893f742e8dff1a8bb62867e9408194349",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-acceptance-rerun-2026-11-29/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "b76ca5776006e424ecf28d316d19c4c8de12b91a38932e187443410f2c2f5cd4",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/activity-logs-1440-light.png",
+        "expected": "bf9cdec00efb41da313b83d4c61c1c292b2cd211059d8f3c115c475559c15088",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-1440-dark.png",
+        "expected": "b298f680153157bd7f59527b95ea759021ad7f4a04c505a12fcf53af59b49f1d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-1440-system.png",
+        "expected": "c7317edadb0ef004672a47d3321c2f5b417cc6f8327ea5f94544438cf3e29a01",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-390-dark.png",
+        "expected": "ac0be9d46a751636e41fb541f0cc14bc015980474ce07b9f6478ff19c891575c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "f99d5b9ed0a96de8e385cab072a6f5e3fd80c622cb8bb8b78e393dd156725d17",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-error-state-1440-light.png",
+        "expected": "3c7ffd64a8157b52c2232191ec89b3e613a2441ed5c0c3f9081d87c9bca23462",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-mutations-propagated-1440-light.png",
+        "expected": "877eeb201f30270c010f259a9f31394fed43d86ac40a4b9e4a2121ef1254364e",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-single-team-account-switch-1440-light.png",
+        "expected": "3d774a27146595aa1e9c84521a27d09db104d508b0044d8482bcb32581a5a7d8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "87d5e48dfe90282f0da458aa1867ad9a695f38600617c5f12fdcb0b02364e48c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/developers-1440-light.png",
+        "expected": "43159b916ca48e97d86befb78ab1a10662e6014661fa33109db1b74e438f1971",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/jobs-1440-light.png",
+        "expected": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "265952cefcaaa87adbd21edcc74f13e6a38fbec66af57f0470a4d8f1c3697be2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-invitations-1440-light.png",
+        "expected": "d6d16c13668752c36b81b965bfee7f4a7cede12acd88805e786a7748e142412b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-invitations-390-light.png",
+        "expected": "035acd8866561013ecdfbf9cd7c109fee44d86b7a0a08c542e0ceb15a5c61cde",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-invitations-final-ledger-1440-light.png",
+        "expected": "74403ff67775796d6eae94b6061659fdc816045435959a602ef4d9112373af2f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-invitations-policy-restricted-1440-light.png",
+        "expected": "28f1bd1e8f83e9fccdd9eb630ad50def352bd924544e51f86144f32bc67b37f8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-members-1440-light.png",
+        "expected": "5b7abf92d86d6ea6ef371878adcdea6c7223f5c09904ad53dc36f2c100b368b7",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-overview-1440-light.png",
+        "expected": "03023f336ab6b4551bd6f5dee4ebb17afc6d359a42fa37f000ad06c193cfeb74",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-overview-390-light.png",
+        "expected": "3e738051a029e57f1bc8015be89ddd4a99a70699a45390fcb866ff535f1930ac",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-policies-1440-light.png",
+        "expected": "3c2dacf636596b04c951b075348dadee0cb99e732fc20394fd2c1385642441f1",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-settings-1440-light.png",
+        "expected": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/organization-usage-1440-light.png",
+        "expected": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/performance-1440-dark.png",
+        "expected": "91c04caa2f647dc1cf0eadf5a8b197f6b457d6b8a2ab8ccdd39a8affadf95315",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/performance-1440-light.png",
+        "expected": "646b1b0b0d619a64b4de4a2a32772606c723e06afcf54bcba515046f129988ff",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/performance-390-light.png",
+        "expected": "fb208f71687e2acdccf3ff751b881368ff44dfd258767e11e06e9bcc6e9d89e7",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/recruiters-1440-light.png",
+        "expected": "fd481d1174bc55f17da8a31cd791bd61caacf1d981bdf935eb43c49c83bd7b27",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+        "expected": "99cb9cf9a9c2304995da68b642d351db3a1c0d1a634d93acefb58ccf94171f62",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/team-drawer-390-light.png",
+        "expected": "e4d4b751744be3b6c923d4f9299ebb224dc2aa5cc63ad1adeba1f17a54cf96be",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/teams-1440-light.png",
+        "expected": "f5d46d81d0b931343599b15ff10c7a0733ee3d19238a8924ff558290987aaa86",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-confirmed-2026-11-29/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "0a84176745f56c1395655fc24c8a89efffb51f35a8edf625226c0656e56faf58",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/activity-logs-1440-light.png",
+        "expected": "4b0612e3366882964302881f4436a044b9c71b883619e8a5b941aff7eec31b90",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "c61c7fecfb1d2f887d138e83eb554ae4427ffce6ced8b7c51af58443c5c3f773",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "3b46b6247464960e5a4b69423bda10ea11d525a97bea5ad0d8b864aa7eb22e40",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/developers-1440-light.png",
+        "expected": "0737eabc052089f3fe6ce2d5911a5cbb6e87c18cd71548625b4d43130df36d3b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/jobs-1440-light.png",
+        "expected": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "249f7e6a71e62f741a2f940b97ed415393addfeb53287710e892c8e520a46c61",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/organization-invitations-1440-light.png",
+        "expected": "b44480c418c4e74f12129e296ed618457dac68dda75a8b0491825b0cb620b8c3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/organization-members-1440-light.png",
+        "expected": "eb3c7e8ded2d6ceba862a546c11399c56c44de9bd738295dca2e6dab1c826e4d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/organization-overview-1440-light.png",
+        "expected": "11838157b8a8dcd5c289f25b27f218159c8518bb121a98d437984785d82debcf",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/organization-settings-1440-light.png",
+        "expected": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/organization-usage-1440-light.png",
+        "expected": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/performance-1440-light.png",
+        "expected": "646b1b0b0d619a64b4de4a2a32772606c723e06afcf54bcba515046f129988ff",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/recruiters-1440-light.png",
+        "expected": "54899e42d3af372cb48dbd7418c6b828601fd1ee782520332c64c9f3bb565e1b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/teams-1440-light.png",
+        "expected": "d424233227bec224e76b15d0229a9e1d67b059175d0792e08c363bd4df68d0c2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/browser-post-css-final-2026-11-29/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "4d103d9a2fa27b98dce5d26b0715ed8e37816e28f08c6f22bc8c1b0644b0d74b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/git-preservation-status-final.log",
+        "expected": "9c51b2843dc250610e89944ce77cfc471480827190a086d43bcf02e2161ed301",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/git-preservation-status.log",
+        "expected": "cc4090306f2cc58a88f0c46d29485deb72b5b2ef2b95be767383f76a610d4e8c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/git-whitespace-check-final.log",
+        "expected": "f403597afe82bfea1f39c932a7243a287245b573bee5d1c2fab58a060e14cd0c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/git-whitespace-check.log",
+        "expected": "d3abc2cce27ee09d52f05ff81f2c2b78c8342bbca8b2a6a4ea7d5f63e02c3596",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/node-syntax-closure-final.log",
+        "expected": "96f2b5831200fc11a22b32a98e30834e311ae31125d9ca043f9f545fa1c0de57",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/node-syntax-final.log",
+        "expected": "e9a884b97aacf43f37b2a4800cc54e38af2cdfa439ff4df1e59d58461f567aab",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/node-syntax.log",
+        "expected": "e9a884b97aacf43f37b2a4800cc54e38af2cdfa439ff4df1e59d58461f567aab",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/notifications-audit-suite.log",
+        "expected": "b6c0b6d59bf3cd06f951c35af6e59164df74fb5524bef229d0dca8268cd040a0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-backend-baseline.log",
+        "expected": "5fdbd6c24fb1e73b37c6c36e7506614cddb277621ce9dd008db3aa177e8d9344",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-baseline-comparison.log",
+        "expected": "955aadbfa8a789bd0433c1fe8f0946890bc1cc93f120ab49a5f477ea496bfb36",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-final-checks.log",
+        "expected": "1b1a2410573ac56f4a577b11115205847e8dc0f023bff64013da31f3c40e5804",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-implementation-final.log",
+        "expected": "1b1a2410573ac56f4a577b11115205847e8dc0f023bff64013da31f3c40e5804",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-legacy-harness-baseline.log",
+        "expected": "3386facd47ef29f98333c9dca0a3268a51981012dbd7e16cc1d76e57e2893686",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-owned-backend-check.log",
+        "expected": "1b1a2410573ac56f4a577b11115205847e8dc0f023bff64013da31f3c40e5804",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/prettier-owned-check.log",
+        "expected": "1b1a2410573ac56f4a577b11115205847e8dc0f023bff64013da31f3c40e5804",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/real-stack-browser-closure-final.log",
+        "expected": "8041e6ac7d8c307eb00899b9de54ffaf54bc5bee6cabfd0d928355c962cc036c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/real-stack-browser-closure.log",
+        "expected": "205f3a40c360d0aebae0973db89ae52327f11e7d854e6e36bb90c5adde576eb4",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/real-stack-browser-final.log",
+        "expected": "a10a9a97d6b1c33709a1356e76eb508c21206d9fd462059e34a09a3a4430b5cb",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/real-stack-browser-post-css.log",
+        "expected": "44bff4760a74dfe8030b59b5081171149f8dc35f3562a37daeb299ae1d5c3377",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/real-stack-browser.log",
+        "expected": "78b5cd6f7019c5017864474e5c6f9a0e4758cdeff5f115699c13a6c338cca9e8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/recruiter-backend-suite.log",
+        "expected": "c96472e45928c927057fe77827b9a601b1ff916532e6be7180d07aa00f54b0c1",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/activity-logs-1440-light.png",
+        "expected": "4332c32b6a19e642ea7254fbd039738c463aa1eb3c61182599df0a6c239ddff2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-1440-dark.png",
+        "expected": "5453d383adbc7959fb604e7d570cb01eeaf632a082deb856767a44ba1f52db01",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-1440-system.png",
+        "expected": "c6e141762730b0537447e3001e8af93905086ace30f82e6200df9812d97ecfd0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-390-dark.png",
+        "expected": "25f0204c2fafa50bbf4ed945a086b7259882da55752c2133381f046a0ae271d5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "ba0568502b40380b2b244c7311494a8ec7ba907f493c59cc796f7a44d3d600b4",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-error-state-1440-light.png",
+        "expected": "6b6c26b093729221788fe802caaab5b14549a6fbcd5cdaaaa18df0263bdb8d76",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-mutations-propagated-1440-light.png",
+        "expected": "a22d023c81204a462e409d3d24746f9623454993faccedc83c7bcaf4c8cc32c2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-single-team-org-1440-light.png",
+        "expected": "7cf7de4019dd659012d23a6b1bc1e0792bdbf9955630f809859fcddbff6a3063",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "0717b6e9e49c97a5be4e739c0f684a7bc7590a1efe22f0a31842f010c821874d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/developers-1440-light.png",
+        "expected": "7ade32269fb14584592f1f3dd5e73c219f1f21175e495e5276fb69a870404df9",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/jobs-1440-light.png",
+        "expected": "e32ffb0abaee8bf9db05f32be20a5c727da7a974d2dfd97897fa3c5f7fbc0c45",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "85d810936865c27c305dfd0e60cf5a7ea32eed868f060dd0fab8799fbc328d4b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-invitations-1440-light.png",
+        "expected": "2cabfe5c7c736b65f03d7e7ab0b08ce47fd333ebcdc13956a848a91389d05bc0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-invitations-390-light.png",
+        "expected": "22c853ac013451a139c67474952c760a4d6860577cf2770e0bc6a0de12a92fe3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-invitations-final-ledger-1440-light.png",
+        "expected": "236528381c600c6c85e5e8ba9f4a8eeedcf06c7d3ae4ef5ddad969cbf469033d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-invitations-policy-restricted-1440-light.png",
+        "expected": "b6b6d0273c8aa1c35d08225006f79f6aaf754151284d0d082eb108612658ad4f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-members-1440-light.png",
+        "expected": "1f92410ec1f0977d0a18debf61020a26ce5170ca463a8bdac2ae1f55e4699a92",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-overview-1440-light.png",
+        "expected": "5a5d623a4fe051730cd6eed3b062eb4f9a6547687e928912dc330dad90851dca",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-overview-390-light.png",
+        "expected": "17d8aeb628b3c15af7372aa11429781b4551af0ad6c6bbbf2dfaa96a1ff4a9e6",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-policies-1440-light.png",
+        "expected": "5dd9fef195af3425e08e00fcf347c664ddf7348b2c49b9ff6f9f9afba20c0801",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-settings-1440-light.png",
+        "expected": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/organization-usage-1440-light.png",
+        "expected": "709b197532cf752dbc3cb62a4a35ce42bb25befba46b70e12494b78002254ee5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/performance-1440-dark.png",
+        "expected": "f781731b4a90ff1e66d5e297fb9a733ec53306c59ca4f887725c949e21f92596",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/performance-1440-light.png",
+        "expected": "1369112f95b34fbfd8344cb1d27c4cdae1ff59ee905c5553e582efbfd9415488",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/performance-390-light.png",
+        "expected": "aed959c84adbc3a4aee4c63a865bfed2bd4d495f6ed688058e1fdc964ad7483a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/recruiters-1440-light.png",
+        "expected": "bd819d5d24202f0d2517b669e70c8ae3b325326c5fa63fc1747904ed1a01b31d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+        "expected": "bcb7af4c9a89c60d6c266f6de9f101e8475fa0189e2d13d7378869d3d8512e11",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/team-drawer-390-light.png",
+        "expected": "e4d4b751744be3b6c923d4f9299ebb224dc2aa5cc63ad1adeba1f17a54cf96be",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/teams-1440-light.png",
+        "expected": "8aadfd8c6d77d19dc8c80a6f6411b7ba5a60de4358b89722f8a159b611b5dbc5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "b76ca5776006e424ecf28d316d19c4c8de12b91a38932e187443410f2c2f5cd4",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/typescript-app-final.log",
+        "expected": "78e1eefdd5b61c51d0683723752d200301095922e4bb612ea6dd3ea448d410bf",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-stabilization-2026-11-29/typescript-app.log",
+        "expected": "78e1eefdd5b61c51d0683723752d200301095922e4bb612ea6dd3ea448d410bf",
+        "actual": null
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.6c.3.1\\file-inventory.json",
+    "total": 43,
+    "matched": 1,
+    "differences": [
+      {
+        "path": "backend/src/core/middleware/orgMiddleware.js",
+        "expected": "fb4a27ab5c5076b52e3c748adf645f8409a133ad928f6db5c1de398c179efb8e",
+        "actual": "83ce82132ec921064ceea9f39fd668ae2684781fdeb60fcf48b657c775facfe4"
+      },
+      {
+        "path": "backend/src/modules/admin/controllers/jobController.js",
+        "expected": "c431f7520a83dc6002ce9c05837f6ccb477d084eb7e22f7bf3c13f1f14199bb7",
+        "actual": "7f22e0c2b713b8fa226c7d7095ef4de69788dd4b60a767bf490a8cd2ec697c41"
+      },
+      {
+        "path": "backend/src/modules/notifications/services/notificationService.js",
+        "expected": "7258ee2fb04b61e00c6dc991ec4fb004f63fc12c8b000605700e02dcd2399729",
+        "actual": "95fd4b9a057c3bb7c5ed4645b63bc7e2a4aab162bfd27524fba882f459a18e53"
+      },
+      {
+        "path": "frontend/src/app/app.routes.ts",
+        "expected": "8897287d45cd1ee1ad0e68fa4457726e1565733239c8932b432bb5e633ca5cea",
+        "actual": "80b358fba5b5e4ed2607024aeb83de1d705a7d97201af16f7c99f6c2816848cb"
+      },
+      {
+        "path": "frontend/src/app/features/admin/admin-routing.module.spec.ts",
+        "expected": "6e9c88a3972f32e0d2b366bfb43f1e7cfb987ada4cfb8fd37a1569e4cc442b24",
+        "actual": "6cb8f5c1115ac87d17cf27132aacf35c59a53bc57d43a7d31de30f8eb37380ae"
+      },
+      {
+        "path": "frontend/src/app/features/admin/guards/organization-admin.guard.ts",
+        "expected": "e6a377b7425c7db373c973289aa210b20e64dd9681e3d8956090dcaf13d04cb0",
+        "actual": "862baf74abb3df06ca0ac89007c337c0e5028871925ffb559f1966d83e4be1ae"
+      },
+      {
+        "path": "frontend/src/app/features/admin/styles/_organization-page.scss",
+        "expected": "e45ac166f0e5fae014e79737b47bc8528ad31db2d8081c46d4572fe26ccb8647",
+        "actual": "e1d734316345a6b226947fa97727f850dd0e873b7a8f40165200dea39f8063bd"
+      },
+      {
+        "path": "frontend/src/app/shared/utils/notification-navigation.spec.ts",
+        "expected": "3a4a6b2037b1379708dc8e7654598d3a4bc430e5ee769526dce61b95ab400fcb",
+        "actual": "4d086308060a32ec5f46e25c0faa5292e8b61cea95cae3252c144da4bfb57fb1"
+      },
+      {
+        "path": "frontend/src/app/shared/utils/notification-navigation.ts",
+        "expected": "9da6464cd846df861b2276de363dd61978756eb239af2c4d2d7ab7d39c73a576",
+        "actual": "3c25d9bac4d11a1e785d625b7a64148bcc8f3530b2cb4aa166b33f479d5f324c"
+      },
+      {
+        "path": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+        "expected": "adfbc616514c01a30f5f44636c20664abccb05695207a302be1916eeb61125b0",
+        "actual": "c34a33ac9f78b2cfee41493bff21c45dbeda41194b26308e4aea2c42ad85519d"
+      },
+      {
+        "path": "backend/src/tests/admin/adminJobErrors.test.js",
+        "expected": "257e9f9d8ce3b7124c0530664e23bfd4763d1de0a8336320628cedc6167baa4c",
+        "actual": "59dc8e95a0170d464752a0d921a6efefba34347851172b9ee47fe248316bff67"
+      },
+      {
+        "path": "backend/src/scripts/verifyAdminRemediationPreservation.js",
+        "expected": "2d35db3924443039030bd8aec0e4b91b09bec98599e3a92e7d6c5bb84105f461",
+        "actual": "92acaf01c79ba840e425bbf0b683381f76af5f09c961d75af3ecf78bb41a995e"
+      },
+      {
+        "path": "frontend/scripts/admin-remediation-harness.cjs",
+        "expected": "56d8d107871ffd8cefbf1f8e5ac8c9eca6d08c714f4751a800605d963a14bb17",
+        "actual": "7a9dbc39c2701b680b3a5233acf56c25e6d156bd371d96aaf950741c2dcd6b70"
+      },
+      {
+        "path": "frontend/scripts/verify-admin-remediation.cjs",
+        "expected": "7e4a7b10f2bd4acb434d50c969553c4a35d56bca8887d017da24e729390fa9cf",
+        "actual": "01dbc89539dd434cf0254602260cf3f6962bb676fdbd57c819b7696c5be1435e"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+        "expected": "a226853d8195caa8ef4b4699643d9c7656f7be24255e297914c450fefa6a726c",
+        "actual": "ce0a66769862ca1e612d80a473b5c1130c6230ba26942b04fd838d43985c6299"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/backend-tests.log",
+        "expected": "87afaf1a9632e3db2dd2912dc5119361537f5ae1180bf23767a2ab1bcb241d38",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/before-backend-evidence.json",
+        "expected": "926ff38b94c8482f2899b2b38581d8813ac79067baf434af55d40eb1c5a9d69d",
+        "actual": "782084912c7e2c3ce84bfcefe2327acfce3477062ea1887b426a4af5b686aa2c"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/before-backend-tests.log",
+        "expected": "0ee0bac2a8068f7cf03d70a8ce19bd77ebba3e140c75ec4f024a54024d94040f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/final-backend-tests.log",
+        "expected": "a34ee87ffbd605d793bafaba1114060723bfbf44d5d936c648be87a4f06a7b98",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/git-baseline.json",
+        "expected": "0ea4c45e4e0869bb8b3b7222f6590bed72770d812ef9d4a7eba974a4668b789b",
+        "actual": "b9e03dfd10b2cbc3d6e7c7eb645f8caa9fcceece9c9a7d7d13f2c047dbed0ee5"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/git-whitespace.log",
+        "expected": "25a941d2f8c7b9b90fc995681ee63fe8a02b1fb43e6be5a8ed904906736b5122",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/IMPLEMENTATION-REPORT.md",
+        "expected": "b41a13cc7e3b8ff9cd1fb2f9fb65d63ddfafca1f3c67ee0953505159ad67c24f",
+        "actual": "72c2f1cac6071d56483fbb96b4ae4d38d6a045ea408ea737f7f09c33c5b423ee"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/integration-results.json",
+        "expected": "968a1770e9787dfb5ef3315ff8e0e04ec89476bae2143cc57adc60af9e463310",
+        "actual": "d7d2f2b3f3d17a21b0eb29a1225b3a7d7874ce7e97bc0a391b09e5bccdd25b10"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/preservation.log",
+        "expected": "1115f68d298a902c36b6251d44b64040b188b6dacd602481743ff1fc5e6f71cf",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/prettier.log",
+        "expected": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/raw-audit-inspection.json",
+        "expected": "de6ec84fd822df91400712d773e107c27d374c2ac5fb9bd9a9f9fb10f545e11e",
+        "actual": "33b9ba40f692b120b2e7b3fb79bc1985fa9765f7a262aea71a74ccb5155f222d"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/regression-tests.log",
+        "expected": "de6aeab725cbe0b556d4c158ad1e3aa206f7dace99d687289fe1633cb3fee6ff",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/syntax.log",
+        "expected": "0661277c67f76c3c0caa91849efccf74ff38c5031861c20cdfc354b0ba49826c",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/angular-build.log",
+        "expected": "8f87e0f06f19a0b29ec70bd82fcc7ced2c473af8333c60ce56d15b06ca12f73f",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/angular-tests.log",
+        "expected": "6396a9dffe03f00a31fa1e776a0ab3f94f2b75483cbeacfdb5a10ca368229d8e",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/browser-evidence.json",
+        "expected": "6a8dab8e3b8f1f7ce6bf04aa2325fd688f65ae27aa67eb5befb0cb56a4e97583",
+        "actual": "308735c52befd5fe9dfbdb1ddb59e8966ab71d27c66a2816c04c1927e645c836"
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/browser-tests.log",
+        "expected": "d0b11860ab614e4c45b6d9e1f51b4770a4801b03f799fa3fd7aad6b49187f4e0",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/prettier.log",
+        "expected": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/1024x768-system-organization.png",
+        "expected": "2df70065720d759900b029aabd389a3d68c0751cb87a8713396f1044061e901b",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/1440x900-dark-organization.png",
+        "expected": "397f58085d6c823b9bdc43749125f1f946ff2a87f561c3a4927af6cf3a491515",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/1440x900-light-organization.png",
+        "expected": "be1d2246d2ddcda2212382b8518e61a19817973b33c9c153f2071824cb6ee201",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/320x640-light-organization.png",
+        "expected": "92eeb6eec0483d341db24fc5e0c6991da7a27ed95bd69772fcacbfdd66f79e61",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/390x844-dark-organization.png",
+        "expected": "bcdc8ebeed4b0e53b9f9c7b98faa85e02b60a942fea9ba7a3b1253c492ca32f9",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/390x844-light-organization.png",
+        "expected": "0755115842fe47dab12309131aad15e6d08c5c3b0a9d7eb625d49b009acbb2ac",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/screenshots/768x1024-light-organization.png",
+        "expected": "609cfe86c727bf0fa2a40b4ac169a14930461384e1eab284f33f0471f2057c10",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/typescript.log",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": null
+      },
+      {
+        "path": "frontend/verification/admin/p1.6c.3.1/VERIFICATION-REPORT.md",
+        "expected": "1eba2e27c247f8b9d912a4c1fbaecf79b11298339b2f8d3434d95a1af1ffa41f",
+        "actual": "2ca504138db802669429602b8d4e7ff9a8ccdb12771a26205f384329cd8278ff"
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\final-acceptance\\file-inventory.json",
+    "total": 64,
+    "matched": 31,
+    "differences": [
+      {
+        "path": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+        "expected": "b77fba6ed5aa6ca5fe75c376440704bef5334b2efa1101f95075088545b2d806",
+        "actual": "72647741d08f26718b1b166bb4b9a7d26a88b372eed35ea5fe1402669e67f4db"
+      },
+      {
+        "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+        "expected": "dc687d6c6a75e3a189341be80c1d8cfc93d0403d90b0180a2d12087c802dac20",
+        "actual": "723f61ae05f9fca770146ff307887f3653ae26b324b470a8e496c2f730a25182"
+      },
+      {
+        "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+        "expected": "91de4f294aa959d8a8e22f8a5c04c59ec28aeace290f2a3b59224c11c8278c6c",
+        "actual": "a295efafd7e99c18f2883d4ef0f6491e37648e1373705f1de1d033e927f61912"
+      },
+      {
+        "path": "backend/src/modules/super-admin/routes/super-admin.routes.js",
+        "expected": "e21f412f64340b8a3ab808266cf0435cb41954f0316059e643a7ee6746b4aac1",
+        "actual": "4fc594aeba6e078c0a40c8407b52623a874cc5f50e81efaf98ad24671a8ded84"
+      },
+      {
+        "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "expected": "9479078fc2773c909729f5c1daf53cff7e6f4666ca2174a90ddca95377373ce4",
+        "actual": "7d0def94fb82a0189a13c1ba64fb4157c1aef30f4f14ade41792bbe9918396b7"
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/angular-build.log",
+        "expected": "edf16b6c2b80d7160a130090731501090dd61776a64303d49de4854c5a601256",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/angular-tests.log",
+        "expected": "4a35123cff2c2fe5fc502f635544771434e5e3667b2ac329689ee640a7c85e10",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/backend-admin-audit-notifications-tests.log",
+        "expected": "f09c01d88a41bc11dbaf801d93e4be3d5fa55ac7003cd73ba1e7ed449e3b0849",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/backend-recruiter-settings-tests.log",
+        "expected": "e648ddbece4c1ee8d79499719887456df43c0d2a6bfd4fd364f4a2441b8ba486",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/browser-verification.log",
+        "expected": "8bc24be2b4d7ebadaf52a8062bb65271abaa19d362925548d132158a5766ee2e",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/prettier-frontend.log",
+        "expected": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/activity-logs-1440-light.png",
+        "expected": "f1305f75bf26c87a7f74f062f7cc9d0905c7eec49a9062ed60810ae75966c7f5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-1440-dark.png",
+        "expected": "4ef2240c2d9e441fdbf2038118428b536eff28e3ca634ab0bae63a1672dd6ca5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-390-dark.png",
+        "expected": "0526350a2b12d025699310b28d0e5c7f63da81bcb2f2ccd7e1a62386a04bfd22",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "59a840d815066456f2b46b38ed875ca02f5d2e63ed923b2b4d808dba88bdc5f5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-single-team-org-1440-light.png",
+        "expected": "efffd987f5ec75cd3bbd29428906326792c71ed6cd28b5aecae9c447b0b60388",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "a0fec089062b48133f763ae38667572b84a3a50835fca9957d574f93fe0b1e6d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/developers-1440-light.png",
+        "expected": "7234b79859c29fb213a23690d339c55175c308faa3d5865e1eb3616edbf8fae2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/jobs-1440-light.png",
+        "expected": "4f291cc4e88a113b7eb76daba374cdf094485d0ec4dcd770e76f37095bcf6767",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-invitations-1440-light.png",
+        "expected": "29be7845d07e71a2237b8571c9fc884c4fef19db3e045ce563bbb55c400c7229",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-members-1440-light.png",
+        "expected": "4e70ca9b1d58d57d9fef4e5f739d3d8063564ee4a293bd82e669b9a79676f43b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-overview-1440-light.png",
+        "expected": "be21538a63706476c12461ebffc69d2d575d0ac8fcfe2dcd5321a2d3929acdf3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-overview-390-light.png",
+        "expected": "26c900b629a8e96d9d05cfc151a6b5972f7a9dd267530e4fc3727ae5c8e6fbe0",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-policies-1440-light.png",
+        "expected": "3704d810aac6628fe7f50528568daaec0b258e28408514064c9d1a2be02dd989",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-settings-1440-light.png",
+        "expected": "1521314d0ccca2e1dfdd0653f620d3f3cfeba78fc0e5dd5f0abc7e4dc878e54b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/organization-usage-1440-light.png",
+        "expected": "1efd13317f116c5a7e5051bd6c1248d8ba46c91d70351a7e458dc7a8e4a375af",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-1280-light.png",
+        "expected": "30e5a44f57acf0c7060aeaaa8f2164e000babba8eddec3b2a84346836c54e426",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-1440-dark.png",
+        "expected": "ae0da84d2410e169b79ce08a74cd7cbf6c7d878834cba856a824aa5dc397fd94",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-1440-light.png",
+        "expected": "648b69434a3554529ba8e93f1fe7294543b0374fdc6ff73f80a7f479a4f00399",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/performance-390-light.png",
+        "expected": "b20107af90babc65e765344e6f3ac56aba03bd56742dc9f78c5822e865acbc6f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/recruiters-1440-light.png",
+        "expected": "3a3a1d1c5417d393ad5e32227594b79ca5889098e3202df4c8557ab898216447",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/screenshots/teams-1440-light.png",
+        "expected": "9a9e084aa8823cf77073d15a316d2ee51141c2eba47455314cf665998920f7e3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/final-acceptance/typescript.log",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": null
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\skill-gap-parity-2026-11-29\\file-inventory.json",
+    "total": 97,
+    "matched": 18,
+    "differences": [
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-build-final.log",
+        "expected": "5f6094f47936c6a618d36b41a001dd2745d9b1ea36910c8707be14697676c1e7",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-build.log",
+        "expected": "ce40d7e4de97b4d32bc470729dce2c6b07f873fc74d8b72d1e910554e1b38ed6",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-performance-focused-final.log",
+        "expected": "f1193d188e074f33074a38812204cc3eb13f0b3e08eeabd7fc91624e9a464da8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-performance-focused-rerun.log",
+        "expected": "f489183bae56b4ce5c1fc04f45c90d9aa45abae5f154134c220ea74fb80327b2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-performance-focused.log",
+        "expected": "4d4aafae0bfdbda99e200f21814aa96999beb5a4f8c1472a16d13eaab2186cae",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-tests-final.log",
+        "expected": "ee2d36c6cb36077338661649fdf69fb39ac3f6ee9111a837297d5ded92c64aba",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-tests-rerun.log",
+        "expected": "f3ba0b4420a024a55a9a7270fa90f663f814e2ac4646e9b1882f7094a32fb1f5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/angular-tests.log",
+        "expected": "90fc85a6266e602972990d69795ce768e5fee00ed4f84a18a602201585a07995",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/backend-regressions.log",
+        "expected": "62c28158e240695c7c89e48f5fc11d6d92e31ae66ba1236571453605a23789ea",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/core-isolated-rerun.log",
+        "expected": "501f5b43081d09a0543aeb64949bc2bc7cc2a6a6e59cfdf52d08775b1e29cf9b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/core-settings-disposable-redis.log",
+        "expected": "65a89fc1b991fd7a3672ede8ecb1aadbb247af2583a222b4b3c7d4a8ae5fb2bf",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/current-projection-replay.log",
+        "expected": "252226615d5c93bd0fc5cb471440cdb0e2a56091d245a29d3c9693da105be182",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed.log",
+        "expected": "5cc348d807e54952cf066b9ec13fe7be5f26caa5b48fe891f1148a27830cea2e",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/activity-logs-1440-light.png",
+        "expected": "3e042fb74529a5387ff3b2495a69cf165ea32888f17fd0f4003ea2559aebab77",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-1440-dark.png",
+        "expected": "54bfa3c6d7ba070d77031c2a8ccf198ea9f2d16ea250ba5b7bdde0e1db2a609d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-1440-system.png",
+        "expected": "07f31ab1fbd4d26370a2e440a11269b4debc3d4768b6e4a48bba4fea6cce02b6",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-390-dark.png",
+        "expected": "06752abb6c31fdb02d33a8e45aae78ea639dd95a1734410f19c34e3e483b849f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "441dc0452b60d3aae4758f179bc52ce93f975ee4ad9e1fa38236b42431936ca7",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-error-state-1440-light.png",
+        "expected": "8353fca6893f6ea6e47fac2ceabc71ef8ef6cbf4362d037a029783b5216e455a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-mutations-propagated-1440-light.png",
+        "expected": "b50d654456dc3371bb82c3928eb9db305e28f9a6d8db60b420b52adab244d560",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-single-team-account-switch-1440-light.png",
+        "expected": "3d774a27146595aa1e9c84521a27d09db104d508b0044d8482bcb32581a5a7d8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "8140e9f88c4d61d9ca7527c08c41f2d5174375e73bcffb65a19fc78aa822c226",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/developers-1440-light.png",
+        "expected": "43159b916ca48e97d86befb78ab1a10662e6014661fa33109db1b74e438f1971",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/jobs-1440-light.png",
+        "expected": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "bf34f4712bcff4eec39e2a4b1b2d3e5488efe37b7b9e647ec22d2b42543451a9",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-1440-light.png",
+        "expected": "8f21bf71408f1f181330dc0125f69f06977c25fa97c3381157c6196d6248d5a2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-390-light.png",
+        "expected": "46cc518ece8a994be3923dc4e0349077bf96050362b9bfa7fa86092b4fe05cb5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-final-ledger-1440-light.png",
+        "expected": "b06e53dd1d6a9536ee7e5c6392aa6695808ab169e479c4355a89c44301422c6f",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-invitations-policy-restricted-1440-light.png",
+        "expected": "eaee084bdd11302c7a464fcb584f8b8f27f1bb9f6832ac6009e050d95982b207",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-members-1440-light.png",
+        "expected": "eb3c7e8ded2d6ceba862a546c11399c56c44de9bd738295dca2e6dab1c826e4d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-overview-1440-light.png",
+        "expected": "aef7b61ead4fddea7a3374ba3671296c58875151365cba43ff6e31344be354e3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-overview-390-light.png",
+        "expected": "20ee67127d2339640511d1ba87e0e46ed0cea4737e1a0e1b32d4e8e5af870517",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-policies-1440-light.png",
+        "expected": "99026105ee0b91cb01b82dfe33ee387a086d43fdd6c67305c8f4324cc233e8ab",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-settings-1440-light.png",
+        "expected": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/organization-usage-1440-light.png",
+        "expected": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/performance-1440-dark.png",
+        "expected": "91c04caa2f647dc1cf0eadf5a8b197f6b457d6b8a2ab8ccdd39a8affadf95315",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/performance-1440-light.png",
+        "expected": "646b1b0b0d619a64b4de4a2a32772606c723e06afcf54bcba515046f129988ff",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/performance-390-light.png",
+        "expected": "fb208f71687e2acdccf3ff751b881368ff44dfd258767e11e06e9bcc6e9d89e7",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/recruiters-1440-light.png",
+        "expected": "a533e3c219b792993f24b2d293720ba97d9e843b63d92543b8d887512f09a939",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+        "expected": "9ecd73d2dc1bebb9d71c74a1fd599b36508dcd84953948db914f95bbfe64b2d3",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/team-drawer-390-light.png",
+        "expected": "e4d4b751744be3b6c923d4f9299ebb224dc2aa5cc63ad1adeba1f17a54cf96be",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/teams-1440-light.png",
+        "expected": "1b91c152831cb2e48bf4479d7637d03fff827d5e2929b66aba623df641d3d58a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-confirmed/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "0a84176745f56c1395655fc24c8a89efffb51f35a8edf625226c0656e56faf58",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final.log",
+        "expected": "f46cc1c8a293e0986b9dcdc076fc4b2b3ef77e02718c8d230c6a9963fc546939",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/activity-logs-1440-light.png",
+        "expected": "7f37ea4a740d125a8c0db542f12c7341a205ea622cb5e682795e5d955b21b06c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-1440-dark.png",
+        "expected": "acf6985939c1ddb6cdf08d9f22da04e5592ab8c84bed8fa4b145261c2b050f34",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-1440-system.png",
+        "expected": "f6f65a447078985000a30f774c8eccf6c4a117464b93eefde1c522749abb90c8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-390-dark.png",
+        "expected": "48496bc6f7b7d29a542041d573d25bd8c46945b616ee12e126a8957e639c81fd",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-all-teams-1440-light.png",
+        "expected": "fd84ab4fcf1b10cb777f0c65e40c494ee954f6f6e59644cbe0973e60e8f2bbdd",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-error-state-1440-light.png",
+        "expected": "98e4d60d98e2db82f8824af8219272202dc017550a4d8140dc6a180d632cbc84",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-mutations-propagated-1440-light.png",
+        "expected": "ce2849a61627228fbfa08d9bc00757c85123fe6f7b18b748e4fac9ab5054c0f1",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-single-team-account-switch-1440-light.png",
+        "expected": "3d774a27146595aa1e9c84521a27d09db104d508b0044d8482bcb32581a5a7d8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/dashboard-team-zero-pending-1440-light.png",
+        "expected": "c6c61c01674e7982a767cf63ca474f32637bd749772822ee689319aa0277aa31",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/developers-1440-light.png",
+        "expected": "43159b916ca48e97d86befb78ab1a10662e6014661fa33109db1b74e438f1971",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/jobs-1440-light.png",
+        "expected": "44b1b238d73bbec51e81946182c083309ce1218e5365fa2d7841c029fa112bef",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/jobs-created-edited-empty-state-1440-light.png",
+        "expected": "ce5106687547a504ef375ba1db560ffd4a7a8ea35ae582bd170fd3d2de579bbb",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-1440-light.png",
+        "expected": "0d76939fe2ec73f4599bd7239d2084c8aefad89ef48d578ec37754ebbadc2fe5",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-390-light.png",
+        "expected": "495d1d3befea710985cad30ab3447128bc6eb8c378e16925093aa96a6b27311a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-final-ledger-1440-light.png",
+        "expected": "36db8c30567956d146890bddca014fe1c099f2911f481079bfe371dae650b39b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-invitations-policy-restricted-1440-light.png",
+        "expected": "d8391616a6e4b8acd909d68753af5c7b955408a61b43d7583863d6f884a406c6",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-members-1440-light.png",
+        "expected": "5b7abf92d86d6ea6ef371878adcdea6c7223f5c09904ad53dc36f2c100b368b7",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-overview-1440-light.png",
+        "expected": "2e9dd0926693a2414ee329fa75309c65737a8022c92f103158992bfc843d4903",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-overview-390-light.png",
+        "expected": "ba12afc3a0f973a3f55fc3144b8df5c8ddb4dd529a423c3b341370fe5e5c4aa4",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-policies-1440-light.png",
+        "expected": "99026105ee0b91cb01b82dfe33ee387a086d43fdd6c67305c8f4324cc233e8ab",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-settings-1440-light.png",
+        "expected": "aa482995184185f965265de16beb2e25ce581675825977faa23bb42efaff6019",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/organization-usage-1440-light.png",
+        "expected": "bcd544fe25669a86e52a51bf78f9e7cbe2187d9795e7986c0323fbc221220920",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/performance-1440-dark.png",
+        "expected": "ed5da18627edbdb8cb462bfa3f59d852ac3599a5a81da1c8794bdfcbb6ebb894",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/performance-1440-light.png",
+        "expected": "bc787515bc2ef54d7f3a3799cab73424810100bec82fd8e508022122b4f4ff83",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/performance-390-light.png",
+        "expected": "90b3639e6c1a26d4254fdc831e7650b3700d8a685f95dc3e475a1867b78498ca",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/recruiters-1440-light.png",
+        "expected": "51160be9f0c446674e57b898973114c8c3e1658f4339244c25de1c8e5731a594",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/super-admin-org-suspended-reactivated-1440-light.png",
+        "expected": "99cb9cf9a9c2304995da68b642d351db3a1c0d1a634d93acefb58ccf94171f62",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/team-drawer-390-light.png",
+        "expected": "e4d4b751744be3b6c923d4f9299ebb224dc2aa5cc63ad1adeba1f17a54cf96be",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/teams-1440-light.png",
+        "expected": "25a63423b210437773b032b949d06d427c1efbd920261e719a0e462bc1133539",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser-final/screenshots/teams-created-through-ui-1440-light.png",
+        "expected": "0a84176745f56c1395655fc24c8a89efffb51f35a8edf625226c0656e56faf58",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/fixture-browser.log",
+        "expected": "59aa37fa5df121d26619b8141fcb446a7de721f8301373927000097da7bef481",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/git-whitespace.log",
+        "expected": "b2f50d6d29a17b81df9dc675a1e11e110f8f87a613086c61d0f6b9437125e174",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/historical-projection-replay.log",
+        "expected": "a6eded220fcc5b07eb71871e08f74d1193cc6867718072b72db1a91c10f09a99",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/recruiter-disposable-redis.log",
+        "expected": "01a85c519299a7559b7e097461afbe93905fb109caec17ed604f8a85599b361a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/skill-gap-parity-2026-11-29/typescript-final.log",
+        "expected": "78e1eefdd5b61c51d0683723752d200301095922e4bb612ea6dd3ea448d410bf",
+        "actual": null
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.6c.1\\file-inventory.json",
+    "total": 0,
+    "matched": 0,
+    "differences": []
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.7b.1.2\\file-inventory.json",
+    "total": 51,
+    "matched": 51,
+    "differences": []
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.7b.1-independent-final-2026-11-29\\file-inventory.json",
+    "total": 113,
+    "matched": 112,
+    "differences": [
+      {
+        "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "expected": "f597b8fabaa15bce241181044bec78ce9dba162b1ed975f54c3b3f1df36363db",
+        "actual": "7d0def94fb82a0189a13c1ba64fb4157c1aef30f4f14ade41792bbe9918396b7"
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.7b-final-closure-2026-11-29\\file-inventory.json",
+    "total": 45,
+    "matched": 20,
+    "differences": [
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/angular-admin-focused.log",
+        "expected": "df71b13f238a8b16246097198ec1022a94fed6aeb5cefd7d5856823428a19509",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/angular-build.log",
+        "expected": "9b73abe098d97ab504266f669cd1bb8a1f84fed039c40d289087d653e6957302",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/angular-tests.log",
+        "expected": "3a3b04ad1a287f548e725bd18ad0e8f1eaf34de90312672251cc2d60d84726f8",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-admin-audit-core.log",
+        "expected": "f491195ef66c76351e0e977d15bdcca7df0986e964cd63183e094d6b3ea7cb84",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-disposable-redis.log",
+        "expected": "bd2d040c5510f93715ba73e3fcdcf1c08d8ddfd3aceaa1f82b4f9ddbd484241d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-recruiter.log",
+        "expected": "8a4a058693da1c7d8a52a0d2de53ea8c9fe8a0c18a244ee693d6580aa0d5e37e",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/cache-freshness-redis.log",
+        "expected": "490ed4f4179b55ea969aa8b478b3ccbebcf4ce5db9a15ab350dde8b4539c89be",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/git-whitespace.log",
+        "expected": "b0a6f904090900e3bfcdeea50759806e1094ea594d5e9d192ea19dfb85ce6c2a",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/performance-browser.log",
+        "expected": "cfb9b4681018f7e61ed5b0d5e8863789917e558e5179e4472cea4cbfc0e56419",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/prettier-final.log",
+        "expected": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/prettier-frontend.log",
+        "expected": "fbdd37869c73ce85afb11ffefa058e0181874c073fdfee7d7a4b5086b7ea3b1b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-1440-dark.png",
+        "expected": "dd51a8af50971b7c3bcaf4f83188789b79c4a67faa6adbf7240bde64fbaf5c53",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-390-dark.png",
+        "expected": "edb6a4fe2291170bc4daef4e6e378fb27050eb38d2f08060adef20c80f78a6fd",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-390-light.png",
+        "expected": "ff4a01a8f32e4361dfd304d5fdaf0a02ba152e7ca60bf0b93c540d75add834ff",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-error-1440-light.png",
+        "expected": "201c09668d4bab924f21c53e48da34a136fb3a59732e2883797181588fc738b1",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-loading-1440-light.png",
+        "expected": "7ebd719f9adacce7284359dc5952806696b324624bc3ad445284f9f8de75ff35",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-org-empty-1440-light.png",
+        "expected": "19ce213f70969de6b98d018ac4d7472d9ab737307670beabf4e9918ad59da217",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-populated-1280-light.png",
+        "expected": "cde97066a2a999dd298ed9ac3503a676e17a700a0a4bbc8eba844ca23d9f030d",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-populated-1440-light.png",
+        "expected": "9ca747301a085f6dfe9a7a82d6533569ed8228448a924cb7fd61f975350a190b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-recovered-1440-light.png",
+        "expected": "c716f82cdfda086c75f130e1fd245c18972ac185949131575785ff0ea520e9c2",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-single-team-1440-light.png",
+        "expected": "b96386c5a577f7bef5647090abf62268acb8924b359d4b1180a7baa58f49cfc1",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-stale-protected-1440-light.png",
+        "expected": "60c4af41b61d734abbbf14bba5580e308975b62693a82243780ab3e2a111286c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-team-empty-1440-light.png",
+        "expected": "c3a62d5659916c82b56f8006a345d589dd32dbcbb3251dd2e8eaa6254caa6eab",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-team-populated-1440-light.png",
+        "expected": "38c2351a1a5bbb924e5774a4cb01c826a91b1b38d0b12788f15f73905c5830df",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/typescript.log",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": null
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.7b.1\\file-inventory.json",
+    "total": 50,
+    "matched": 39,
+    "differences": [
+      {
+        "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+        "expected": "dc687d6c6a75e3a189341be80c1d8cfc93d0403d90b0180a2d12087c802dac20",
+        "actual": "723f61ae05f9fca770146ff307887f3653ae26b324b470a8e496c2f730a25182"
+      },
+      {
+        "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+        "expected": "91de4f294aa959d8a8e22f8a5c04c59ec28aeace290f2a3b59224c11c8278c6c",
+        "actual": "a295efafd7e99c18f2883d4ef0f6491e37648e1373705f1de1d033e927f61912"
+      },
+      {
+        "path": "backend/src/modules/super-admin/routes/super-admin.routes.js",
+        "expected": "e21f412f64340b8a3ab808266cf0435cb41954f0316059e643a7ee6746b4aac1",
+        "actual": "4fc594aeba6e078c0a40c8407b52623a874cc5f50e81efaf98ad24671a8ded84"
+      },
+      {
+        "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "expected": "9479078fc2773c909729f5c1daf53cff7e6f4666ca2174a90ddca95377373ce4",
+        "actual": "7d0def94fb82a0189a13c1ba64fb4157c1aef30f4f14ade41792bbe9918396b7"
+      },
+      {
+        "path": "backend/verification/admin/p1.7b.1/affected-regression-rerun.log",
+        "expected": "c2974d77ca9e304d41b6a030f9d321a0a4ff05e4986dfef9f955fe50d9f416ac",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b.1/platform-api-tests.log",
+        "expected": "7689081e5dd6589c40345148d66b4e30c26106cba1f549a6f17f34d246a6ea2b",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.7b.1/tenant-regressions.log",
+        "expected": "3a3dd2ee72c13b3c29783025b0799358eac696ca5a5b93e64d672b054ef6e82b",
+        "actual": null
+      },
+      {
+        "path": "backend/src/scripts/seedExpandedTestingData.js",
+        "expected": "815b8608e4ddce12de0223e2154718cff8529c0c7d70d635399ba3611d1aeb84",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+        "expected": "d224fd0dae71e99c70b6fa0b74ef9133df98e8bd4afbfd9f2d20476594a5b4e6",
+        "actual": "ce0a66769862ca1e612d80a473b5c1130c6230ba26942b04fd838d43985c6299"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+        "expected": "d9b84151e83871e7375af190843c7465a4c4210909186b480337ef22bc4c2c46",
+        "actual": "53cf6783142bdcd67b5c8346c0d631668b02d0fbb45408273618d1eb0e1398cc"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+        "expected": "0ee88e5fe8dd5d3bf5d2b93cbbfd1cee94e8ee01e1276d9158efd047801cfcb7",
+        "actual": "d392957857bd5904c9ecd007526302113c81dcfef859d78586990cec6350cf2f"
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.7a\\FILE-INVENTORY.json",
+    "total": 30,
+    "matched": 26,
+    "differences": [
+      {
+        "path": "backend/src/scripts/seedExpandedTestingData.js",
+        "expected": "8f1d6cc3406e2a534a3a402e13b73d3115484bdd3cf93c473716b091d0d8555c",
+        "actual": null
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+        "expected": "d224fd0dae71e99c70b6fa0b74ef9133df98e8bd4afbfd9f2d20476594a5b4e6",
+        "actual": "ce0a66769862ca1e612d80a473b5c1130c6230ba26942b04fd838d43985c6299"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+        "expected": "d9b84151e83871e7375af190843c7465a4c4210909186b480337ef22bc4c2c46",
+        "actual": "53cf6783142bdcd67b5c8346c0d631668b02d0fbb45408273618d1eb0e1398cc"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+        "expected": "0ee88e5fe8dd5d3bf5d2b93cbbfd1cee94e8ee01e1276d9158efd047801cfcb7",
+        "actual": "d392957857bd5904c9ecd007526302113c81dcfef859d78586990cec6350cf2f"
+      }
+    ]
+  },
+  {
+    "inventory": "backend/verification/admin\\p1.7b.1.1\\file-inventory.json",
+    "total": 60,
+    "matched": 55,
+    "differences": [
+      {
+        "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+        "expected": "c046262d8f06749799344f33d553a40c195f6934c38937336b5ec92d11fce49f",
+        "actual": "2b5b5a88539ed795b18554f3ac4800f32efe0de7319055a1dc66b02ac75d3339"
+      },
+      {
+        "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "expected": "54facd0e0cfc722a3eb690b56e31a69d8146b831d34fef9cb8704a50d248efe6",
+        "actual": "7d0def94fb82a0189a13c1ba64fb4157c1aef30f4f14ade41792bbe9918396b7"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+        "expected": "dcc620f8f5bf11d8c6ac1d9d6e41088e789e2c15c7c11a664df8e56a546e80f5",
+        "actual": "db6fb1766e5ddd930041e5ecf63e432a7360cc5e53928f3c01ca15922dcd4508"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/platform-read.spec.ts",
+        "expected": "f58ad4144ff05686f641f410bee10c6c5cfd9d3c6651da651a72e5aa11278e28",
+        "actual": "75eb8e28375d1b70762a4d154ca70e94d89f042de6fb1302482ff9fdd516627d"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+        "expected": "c6716a10d6217fcdb21471e4c8000059181355ddaab3ebfabf7c715fd4cb9103",
+        "actual": "b3081f5d4a27851b7edb05a8697960ae5db28bd2de0137ce6033ae4dba3d6821"
+      }
+    ]
+  }
+]
