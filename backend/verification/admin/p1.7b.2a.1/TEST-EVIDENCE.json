@@ -1,0 +1,136 @@
+{
+  "acceptanceSlice": "P1.7B.2A.1",
+  "verifiedSlice": "P1.7B.2A",
+  "verdict": "PASS",
+  "generatedAt": "2026-11-30T10:50:00.000Z",
+  "git": {
+    "requestedBranch": "fix/super-admin",
+    "confirmedBranch": "fix/superadmin",
+    "head": "18fd8f32ba03781aa7bab3ba39f7bc9ebe56a54b",
+    "remoteRef": "origin/fix/super-admin",
+    "remoteHead": "10fb6e96d5d445fadb82ff86a2f676c76e7b76a5",
+    "headTree": "2abf5d05e691003193811054efd838f31d66d7ea",
+    "treeMatchesRemote": true,
+    "target": "not applicable"
+  },
+  "verificationChecklist": {
+    "1_existingJwtBeforeDeactivation": {
+      "status": "PASS",
+      "evidence": "Verified across Admin, Recruiter, and Developer accounts via real POST /api/auth/login (sessionRevision: 0) and real protected, tenant, and optional-auth routes returning HTTP 200 prior to deactivation."
+    },
+    "2_accessDenialAfterDeactivation": {
+      "status": "PASS",
+      "evidence": "Deactivation via both PATCH /api/super-admin/users/:id/toggle-active and PATCH /api/super-admin/users/:id ({ isActive: false }) returns 401 on pre-deactivation JWTs, 403 on current-revision JWTs, 403 on valid-password login, 401 on wrong-password login, and denies optionalProtect (401) and attachOptionalUser (authenticated: false)."
+    },
+    "3_oldJwtInvalidAfterReactivation": {
+      "status": "PASS",
+      "evidence": "After reactivation via both toggle-active and PATCH /api/super-admin/users/:id ({ isActive: true }), pre-deactivation JWTs (sessionRevision: 0) remain rejected with HTTP 401 across all protected and optional-auth routes, including across multi-cycle deactivations (0 -> 1 -> 2)."
+    },
+    "4_newLoginSucceedsAfterReactivation": {
+      "status": "PASS",
+      "evidence": "Fresh POST /api/auth/login after reactivation succeeds with HTTP 200, issues a JWT carrying the persisted sessionRevision claim (1 or 2) without leaking sessionRevision in response bodies, and restores expected role access."
+    },
+    "5_sessionRevisionChangesCorrectly": {
+      "status": "PASS",
+      "evidence": "Deactivation increments sessionRevision by +1; reactivation retains it unchanged; idempotent active/inactive writes do not increment; role, organizationId, email, and password changes each increment by +1; combined sensitive changes in one PATCH increment once (+1); profile-only and identical authority updates leave sessionRevision unchanged; legacy revision-zero accounts increment cleanly to 1; concurrent authority changes fail closed with HTTP 409."
+    },
+    "6_accountStatePersistsInMongoDB": {
+      "status": "PASS",
+      "evidence": "Direct MongoDB User document reads confirm isActive and sessionRevision persist across deactivation, reactivation, sensitive updates, legacy upgrades, and 409 concurrency fencing without mutating production databases."
+    },
+    "7_rolePermissionsRemainCorrect": {
+      "status": "PASS",
+      "evidence": "Verified Admin (/api/admin/overview, /api/admin-console/overview 200; /api/recruiter/* and /api/super-admin/* 403), Recruiter (/api/recruiter/dashboard, /api/recruiter-hub/jobs 200; /api/admin/* and /api/super-admin/* 403), Developer (/api/dashboard/summary, /api/profile/me 200; /api/admin/*, /api/recruiter/*, /api/super-admin/* 403), and Super Admin (/api/super-admin/* 200 including super-admin alias; tenant-exclusive /api/admin/* and /api/recruiter/* 403; self/peer Super Admin modification 403; inactive Super Admin 403)."
+    },
+    "8_noUnintendedMembershipOrOrgChanges": {
+      "status": "PASS",
+      "evidence": "Organization documents remain 100% identical across all operations. Membership documents remain 100% identical (including updatedAt) on toggle-active across active, affiliation-only, and disabled-membership accounts. UpdateUser preserves all Membership authority/status/role/org/team/createdAt fields identically while Mongoose timestamps:true updates updatedAt on existing matching direct rows when organizationId is non-null (pre-existing behavior outside P1.7B.2A)."
+    }
+  },
+  "suites": {
+    "batch1_focusedLifecycleAndAuth": {
+      "log": "backend/verification/admin/p1.7b.2a.1/focused-lifecycle-auth.log",
+      "files": [
+        "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+        "backend/src/tests/profile/profileAccountSecurity.test.js",
+        "backend/src/tests/core/platformSettingsSession.integration.test.js",
+        "backend/src/tests/admin/superAdminApiSecurity.integration.test.js"
+      ],
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 50980.4025
+    },
+    "batch2_affectedRegressions": {
+      "log": "backend/verification/admin/p1.7b.2a.1/affected-regressions.log",
+      "files": [
+        "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+        "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+        "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+        "backend/src/tests/admin/organizationGovernance.integration.test.js",
+        "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+        "backend/src/tests/core/tenantAudit.integration.test.js",
+        "backend/src/tests/recruiter/recruiterHttp.integration.test.js"
+      ],
+      "tests": 74,
+      "pass": 74,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 191850.616
+    },
+    "independentApiAcceptance": {
+      "script": "backend/verification/admin/p1.7b.2a.1/run-independent-lifecycle-acceptance.cjs",
+      "log": "backend/verification/admin/p1.7b.2a.1/independent-api.log",
+      "evidenceFile": "backend/verification/admin/p1.7b.2a.1/independent-api-evidence.json",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 45694.9113,
+      "testCaseDurationMs": 39082.5439,
+      "noteOnEarlierDiagnosticRuns": "Initial run task-135 failed on a script assertion assuming developer->recruiter without organizationId could access /api/recruiter/dashboard (correctly 403). Run task-155 hit a transient 503 from integrationMongoGovernanceService 2000ms transaction timeout under host load; uncontended runs task-171 (30860.2921ms) and post-Prettier task-181 (39082.5439ms) passed cleanly."
+    },
+    "totals": {
+      "tests": 105,
+      "pass": 105,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "staticChecks": {
+    "nodeSyntax": {
+      "backend/src/modules/super-admin/controllers/superAdminController.js": 0,
+      "backend/src/tests/admin/accountSessionLifecycle.integration.test.js": 0,
+      "backend/verification/admin/p1.7b.2a.1/run-independent-lifecycle-acceptance.cjs": 0
+    },
+    "prettier": {
+      "executable": "frontend/node_modules/prettier/bin/prettier.cjs",
+      "options": "--single-quote --trailing-comma none --print-width 100 --end-of-line auto",
+      "p17b2aReadOnlyCheckExit": 0,
+      "verifierScriptWriteAndCheckExit": 0
+    },
+    "gitWhitespace": {
+      "gitDiffCheckBackendExit": 0,
+      "gitDiffCheckAllExit": 0,
+      "gitDiffCachedCheckExit": 0
+    }
+  },
+  "omittedChecks": {
+    "frontendAndBrowser": "Unnecessary because P1.7B.2A introduced zero frontend changes (git diff --stat 80a50d53..18fd8f32 -- frontend is empty).",
+    "redis": "Unnecessary because account lifecycle and session revision verification rely strictly on MongoDB and JWT validation."
+  },
+  "preservation": {
+    "applicationSourceModified": false,
+    "productionDatabaseUsed": false,
+    "disposableMongoOnly": true,
+    "baselineFilesVerifiedCount": 37,
+    "baselineFilesMismatchedCount": 0,
+    "externalMidRunFrontendEditsObserved": 4,
+    "externalMidRunFrontendEditsPreserved": true
+  }
+}

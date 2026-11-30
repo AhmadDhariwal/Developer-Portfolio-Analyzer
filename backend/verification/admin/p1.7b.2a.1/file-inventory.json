@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-11-30T10:50:33.098Z",
+  "requestedBranch": "fix/super-admin",
+  "confirmedBranch": "fix/superadmin",
+  "head": "18fd8f32ba03781aa7bab3ba39f7bc9ebe56a54b",
+  "remoteRef": "origin/fix/super-admin",
+  "remoteHead": "10fb6e96d5d445fadb82ff86a2f676c76e7b76a5",
+  "scope": "P1.7B.2A.1 independent account lifecycle acceptance artifacts; excludes file-inventory.json itself.",
+  "inventoryExcludesItself": true,
+  "modifiedApplicationSource": [],
+  "addedApplicationSource": [],
+  "auditedP17b2aFiles": [
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "bytes": 36456,
+      "sha256": "7ab51814b8383acddfec84375807488042ec93674d4ab52c4c440bd09376c19c"
+    },
+    {
+      "path": "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+      "bytes": 11705,
+      "sha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151"
+    }
+  ],
+  "artifacts": [
+    "backend/verification/admin/p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7b.2a.1/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2a.1/affected-regressions.log",
+    "backend/verification/admin/p1.7b.2a.1/external-worktree-snapshot.json",
+    "backend/verification/admin/p1.7b.2a.1/focused-lifecycle-auth.log",
+    "backend/verification/admin/p1.7b.2a.1/git-final.json",
+    "backend/verification/admin/p1.7b.2a.1/git-preflight.json",
+    "backend/verification/admin/p1.7b.2a.1/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2a.1/independent-api-evidence.json",
+    "backend/verification/admin/p1.7b.2a.1/independent-api.log",
+    "backend/verification/admin/p1.7b.2a.1/raw-audit-inspection.json",
+    "backend/verification/admin/p1.7b.2a.1/remediation-evidence/backend-evidence.json",
+    "backend/verification/admin/p1.7b.2a.1/run-independent-lifecycle-acceptance.cjs"
+  ],
+  "moved": [],
+  "deletedTaskTemporaryFiles": [],
+  "deletedSourceOrHistoricalFiles": [],
+  "totalArtifactFiles": 13,
+  "files": [
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 12744,
+      "sha256": "712de2566190fec5e5b44e92c855499d6e09ad0428222f7f7ff0e711285c8a88"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/TEST-EVIDENCE.json",
+      "bytes": 7741,
+      "sha256": "e928d91bc315ae2432e4df61c61abe9991aa3f6488210dc848c98070cb25a3f6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/affected-regressions.log",
+      "bytes": 31140,
+      "sha256": "8471b7c11a0491da28fdfa7434514e0695a641562738ccac9018e7e27785ecfe"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/external-worktree-snapshot.json",
+      "bytes": 968,
+      "sha256": "de79fd78a5b81d18141d6383931e9a75fc3836da0bc1639fc250c27a8689d44d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/focused-lifecycle-auth.log",
+      "bytes": 14154,
+      "sha256": "0f19aa8183d595969be9ecd592dc82b90872847bf399f0473dacd96c8a7f4840"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/git-final.json",
+      "bytes": 873,
+      "sha256": "e9b33ff60e847e57cb854fc4d291dd89d25277acbfa89c2b3733f8f95f748e54"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/git-preflight.json",
+      "bytes": 7196,
+      "sha256": "d2c58072a5b57da4592d4694446e3cdb9293ac0c3921eff80220efdc82c128d0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/git-preservation-report.md",
+      "bytes": 4376,
+      "sha256": "9eda858b465cf72c93b1d03d429798a8dabc32af26bf4be487c6b9af1799962a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/independent-api-evidence.json",
+      "bytes": 11329,
+      "sha256": "636f9def4928896c7cfd5c95583d54a1fb591af6bce46b6fff8aca074b1d568c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/independent-api.log",
+      "bytes": 2464,
+      "sha256": "8d4e9df887c67e0cc18fe21e3cd0d325c33feb11a9693f339c5abb92498edc33"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/raw-audit-inspection.json",
+      "bytes": 2508,
+      "sha256": "3b3598e13ffc7939ed7bb30f73b9457e91e8438516a23fee911be7baaffba162"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/remediation-evidence/backend-evidence.json",
+      "bytes": 83083,
+      "sha256": "00f25b68dab0d1e1c0f27e214e050130b2e51005b4f8fddadebbe054ddcf1e5d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/run-independent-lifecycle-acceptance.cjs",
+      "bytes": 42820,
+      "sha256": "164608b503eea059932aa5e18332608ede98c2fdd667dff6e05e7ba20bfc4cb2"
+    }
+  ]
+}

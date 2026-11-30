@@ -1,0 +1,2202 @@
+{
+  "executedAt": "2026-11-30T10:38:31.293Z",
+  "policy7": {
+    "disabledDenials": {
+      "adminInviteRecruiter": 403,
+      "adminInviteCompat": 403,
+      "tenantCreateAdmin": 403,
+      "tenantCreateMgr": 403,
+      "resendBlocked": 403,
+      "acceptIdBlocked": 403,
+      "acceptTokenBlocked": 403,
+      "authAcceptBlocked": 403,
+      "tenantOnboardMemberBlocked": 403,
+      "tenantOnboardRecruiterRoleMismatchExplanation": {
+        "status": 400,
+        "data": {
+          "message": "Invitation is no longer pending or has expired."
+        },
+        "setCookie": null
+      }
+    },
+    "preservedDuringDisable": {
+      "adminRevoke": 200,
+      "adminExpire": 200,
+      "tenantRevoke": 200,
+      "directProvision": 201
+    },
+    "afterReenable": {
+      "createAfterReenable": 201,
+      "resendAfterReenable": 200,
+      "acceptIdOk": 200,
+      "acceptTokenOk": 200,
+      "authAcceptOk": 200,
+      "tenantOnboardOk": 200
+    },
+    "expiredRejections": {
+      "acceptId": 400,
+      "acceptToken": 400,
+      "authAccept": 400,
+      "tenantOnboard": 400
+    },
+    "revokedRejections": {
+      "acceptId": 400,
+      "acceptToken": 400,
+      "authAccept": 400,
+      "tenantOnboard": 400
+    },
+    "capacityEnforcement": {
+      "activeRecruitersAtLimit": 8,
+      "capCreateDenied": 400,
+      "capAuthDenied": 400,
+      "capTenantAcceptDenied": 400
+    }
+  },
+  "p16c11Preservation": {
+    "inviterDirectMembershipStatus": "disabled",
+    "inviterTeamMembershipStatus": "active (admin)",
+    "phases": [
+      {
+        "phase": "beforePolicyToggle",
+        "statuses": {
+          "tenantAcceptById": 403,
+          "tenantAcceptByToken": 403,
+          "authAcceptInvite": 403,
+          "tenantOnboard": 403
+        },
+        "jwtMinted": 0
+      },
+      {
+        "phase": "policyDisabled",
+        "statuses": {
+          "tenantAcceptById": 403,
+          "tenantAcceptByToken": 403,
+          "authAcceptInvite": 403,
+          "tenantOnboard": 403
+        },
+        "jwtMinted": 0
+      },
+      {
+        "phase": "policyReenabled",
+        "statuses": {
+          "tenantAcceptById": 403,
+          "tenantAcceptByToken": 403,
+          "authAcceptInvite": 403,
+          "tenantOnboard": 403
+        },
+        "jwtMinted": 0
+      }
+    ],
+    "positiveControlStatus": 200,
+    "positiveControlJwtMinted": 1
+  },
+  "policy8": {
+    "enabled": {
+      "orgManagerTeamCreate": 201,
+      "orgManagerRoleUpdate": 200,
+      "teamManagerTeamCreate": 403
+    },
+    "disabled": {
+      "orgManagerTeamCreate": 403,
+      "orgManagerOrgRoleUpdate": 403,
+      "orgManagerTeamRoleUpdate": 403,
+      "teamManagerTeamCreate": 403,
+      "teamManagerRoleUpdate": 403,
+      "teamAdminRoleUpdate": 403,
+      "adminConsoleTeamRecovery": 201,
+      "adminTenantTeamRecovery": 201,
+      "adminRoleRecovery": 200,
+      "teamSharedDashboardRead": 200,
+      "orgBGovernancePolicy": true,
+      "orgBManagerTeamCreate": 201
+    },
+    "reenabled": {
+      "orgManagerTeamCreate": 201,
+      "orgManagerRoleUpdate": 200,
+      "disabledOrgManagerTeamCreate": 403,
+      "teamManagerTeamCreate": 403
+    }
+  },
+  "legacyAdminAuthorization": {
+    "matrixResults": [
+      {
+        "actor": "exactOwnerAdmin",
+        "accountRole": "admin",
+        "directMembership": "active (admin)",
+        "affiliation": "orgA",
+        "isOwner": true,
+        "teamMembership": "none",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "mutated industry=Probe-exactOwnerAdmin",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 200,
+            "message": "Organization preferences updated.",
+            "dbEffect": "mutated description=Pref-exactOwnerAdmin",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 201,
+            "message": null,
+            "dbEffect": "CREATED team 6b0d52342708108275e6493b (existed=true)",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED team description",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED team isActive=false",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 404,
+            "message": "Team not found.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 200,
+            "message": "Team deleted successfully.",
+            "dbEffect": "DELETED team",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 201,
+            "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
+            "dbEffect": "CREATED invitation 6b0d52342708108275e649a2",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 200,
+            "message": "Invitation resend attempted but email was not sent automatically.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 201,
+            "message": "Recruiter created successfully.",
+            "dbEffect": "CREATED recruiter account 6b0d52342708108275e649c5",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED recruiter isActive=false",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 200,
+            "message": "Invitation revoked successfully.",
+            "dbEffect": "MUTATED invitation status=revoked",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 200,
+            "message": "Invitation deleted successfully.",
+            "dbEffect": "DELETED invitation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 201,
+            "message": null,
+            "dbEffect": "CREATED job 6b0d52342708108275e649f7",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED job status=closed",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 200,
+            "message": "Job deleted successfully.",
+            "dbEffect": "DELETED job",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 200,
+            "message": "Audit log archived.",
+            "dbEffect": "MUTATED audit deleted=true",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "activeDirectAdmin",
+        "accountRole": "admin",
+        "directMembership": "active (admin)",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "none",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "mutated industry=Probe-activeDirectAdmin",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 200,
+            "message": "Organization preferences updated.",
+            "dbEffect": "mutated description=Pref-activeDirectAdmin",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 201,
+            "message": null,
+            "dbEffect": "CREATED team 6b0d52352708108275e64afb (existed=true)",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED team description",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED team isActive=false",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 404,
+            "message": "Team not found.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 200,
+            "message": "Team deleted successfully.",
+            "dbEffect": "DELETED team",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 201,
+            "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
+            "dbEffect": "CREATED invitation 6b0d52362708108275e64b62",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 200,
+            "message": "Invitation resend attempted but email was not sent automatically.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 201,
+            "message": "Recruiter created successfully.",
+            "dbEffect": "CREATED recruiter account 6b0d52362708108275e64b85",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED recruiter isActive=false",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 200,
+            "message": "Invitation revoked successfully.",
+            "dbEffect": "MUTATED invitation status=revoked",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 200,
+            "message": "Invitation deleted successfully.",
+            "dbEffect": "DELETED invitation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 201,
+            "message": null,
+            "dbEffect": "CREATED job 6b0d52362708108275e64bb7",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED job status=closed",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 200,
+            "message": "Job deleted successfully.",
+            "dbEffect": "DELETED job",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 200,
+            "message": "Audit log archived.",
+            "dbEffect": "MUTATED audit deleted=true",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "affiliationOnlyAdmin",
+        "accountRole": "admin",
+        "directMembership": "none",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "none",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 403,
+            "message": "Organization ownership or active organization Admin membership required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 403,
+            "message": "Organization ownership or active organization Admin membership required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 403,
+            "message": "Organization ownership or active organization Admin membership required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 403,
+            "message": "Organization ownership or active organization Admin membership required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Organization ownership or active organization Admin membership required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 201,
+            "message": null,
+            "dbEffect": "CREATED team 6b0d52372708108275e64caa (existed=true)",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED team description",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED team isActive=false",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 404,
+            "message": "Team not found.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 200,
+            "message": "Team deleted successfully.",
+            "dbEffect": "DELETED team",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 201,
+            "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
+            "dbEffect": "CREATED invitation 6b0d52382708108275e64d10",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 200,
+            "message": "Invitation resend attempted but email was not sent automatically.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 201,
+            "message": "Recruiter created successfully.",
+            "dbEffect": "CREATED recruiter account 6b0d52382708108275e64d32",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED recruiter isActive=false",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 200,
+            "message": "Invitation revoked successfully.",
+            "dbEffect": "MUTATED invitation status=revoked",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 200,
+            "message": "Invitation deleted successfully.",
+            "dbEffect": "DELETED invitation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 201,
+            "message": null,
+            "dbEffect": "CREATED job 6b0d52382708108275e64d63",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "MUTATED job status=closed",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 200,
+            "message": "Job deleted successfully.",
+            "dbEffect": "DELETED job",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 403,
+            "message": "You do not have access to this organization logs.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 403,
+            "message": "You do not have access to this organization logs.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "disabledDirectAdmin",
+        "accountRole": "admin",
+        "directMembership": "disabled (admin)",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "none",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 403,
+            "message": "You do not have access to this organization logs.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 403,
+            "message": "You do not have access to this organization logs.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "disabledDirectAdminWithActiveTeamAdmin",
+        "accountRole": "admin",
+        "directMembership": "disabled (admin)",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "active (admin on teamA1)",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 403,
+            "message": "Organization context is required for this resource.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 403,
+            "message": "You do not have access to this organization logs.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 403,
+            "message": "You do not have access to this organization logs.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": true,
+            "denialAuditOnly": true,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "directOrgManager",
+        "accountRole": "developer",
+        "directMembership": "active (manager)",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "none",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 403,
+            "message": "Managers cannot delete admin activity logs.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "recruiterTeamAdmin",
+        "accountRole": "recruiter",
+        "directMembership": "active (member)",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "active (admin on teamA1)",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 403,
+            "message": "You can only delete your own activity logs.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          }
+        }
+      },
+      {
+        "actor": "superAdmin",
+        "accountRole": "super_admin",
+        "directMembership": "none",
+        "affiliation": "orgA",
+        "isOwner": false,
+        "teamMembership": "none",
+        "probes": {
+          "GET /api/admin-console/governance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/governance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/members": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/invitations": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/capabilities": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/preferences": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/overview": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/teams": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/analytics": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/activity": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin-console/performance": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin-console/teams/:id/active": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin-console/teams/:id/recruiters": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin-console/teams/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/overview": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/recruiters": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/admin/jobs": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invite-recruiter": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/invitations/:id/resend": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no DB write",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/recruiters/direct": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/recruiters/:id/revoke": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/invitations/:id/revoke": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/invitations/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "POST /api/admin/jobs": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "PATCH /api/admin/jobs/:id/close": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/admin/jobs/:id": {
+            "status": 403,
+            "message": "Forbidden: organization Admin account role required.",
+            "dbEffect": "no mutation",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "GET /api/audit-logs": {
+            "status": 200,
+            "message": null,
+            "dbEffect": "read-only",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          },
+          "DELETE /api/audit-logs/:id": {
+            "status": 200,
+            "message": "Audit log archived.",
+            "dbEffect": "MUTATED audit deleted=true",
+            "persistedStateUnchanged": null,
+            "denialAuditOnly": null,
+            "noTokenOrCookie": true
+          }
+        }
+      }
+    ]
+  },
+  "telemetry": {
+    "emailAttemptCount": 8,
+    "auditWriteErrors": []
+  },
+  "authorityBoundaries": {
+    "forgedClaimsIgnored": true,
+    "inactiveDenied": true,
+    "revokedOwnerCannotFallback": true,
+    "invitedDenied": true,
+    "membershipOnlySupported": true,
+    "suspendedCannotFallback": true,
+    "crossOrganizationDenied": true,
+    "invalidJobInput": 400
+  }
+}
