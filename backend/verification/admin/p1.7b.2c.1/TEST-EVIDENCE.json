@@ -1,0 +1,82 @@
+{
+  "acceptanceSlice": "P1.7B.2C.1",
+  "targetSlice": "P1.7B.2C",
+  "verdict": "PASS",
+  "branch": "fix/superadmin",
+  "headCommit": "caa089af98a1389cee3d2875ab298380a2d104ed",
+  "headTree": "92e43508615a4d64a7f955f8081f38c27cb023b1",
+  "environment": {
+    "productionDatabaseUsed": false,
+    "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+    "redisUrl": "",
+    "nodeEnv": "test",
+    "publicImageStorageRoot": "disposable-tmpdir-per-run"
+  },
+  "summary": {
+    "totalExecutedTests": 144,
+    "passed": 144,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "p17b2cPriorAuthorRunner": {
+      "source": "backend/verification/admin/p1.7b.2c/TEST-EVIDENCE.json",
+      "tests": 105,
+      "pass": 105,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 82738.6462
+    }
+  },
+  "suites": [
+    {
+      "name": "Affected Deletion, Ownership, Membership, Invitation and Session-Security Suites",
+      "command": "REDIS_URL='' NODE_ENV=test ADMIN_AUDIT_VERIFICATION_OUTPUT=backend/verification/admin/p1.7b.2c.1/raw-audit-inspection.json node --test --test-concurrency=1 --test-reporter=spec backend/src/tests/admin/accountDeletionContinuity.integration.test.js backend/src/tests/admin/accountMembershipReconciliation.integration.test.js backend/src/tests/admin/accountSessionLifecycle.integration.test.js backend/src/tests/admin/superAdminApiSecurity.integration.test.js backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js backend/src/tests/admin/organizationGovernance.integration.test.js backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js backend/src/tests/profile/profileAccountSecurity.test.js",
+      "logFile": "backend/verification/admin/p1.7b.2c.1/focused-suites.log",
+      "tests": 137,
+      "pass": 137,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 138442.321
+    },
+    {
+      "name": "Independent Live HTTP, Rollback, Concurrency, Self-Service Deletion & Non-Regression Suite",
+      "command": "node --test --test-reporter=spec backend/verification/admin/p1.7b.2c.1/run-independent-deletion-acceptance.cjs",
+      "script": "backend/verification/admin/p1.7b.2c.1/run-independent-deletion-acceptance.cjs",
+      "evidenceFile": "backend/verification/admin/p1.7b.2c.1/independent-deletion-evidence.json",
+      "logFile": "backend/verification/admin/p1.7b.2c.1/independent-deletion.log",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 20977.7914,
+      "testBodyDurationMs": 19691.575,
+      "generatedAt": "2026-11-30T14:01:57.094Z",
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 400,
+        "productionDataUsed": false
+      }
+    }
+  ],
+  "verificationChecklist": {
+    "1_atomicDeletionAndCleanupCommit": "PASS",
+    "2_injectedFailuresRestoreAllDocuments": "PASS",
+    "3_ownershipAndAdminContinuityProtected": "PASS",
+    "4_concurrentOperationsPreventOrphanedAuthority": "PASS",
+    "5_deletedAccountsCannotAuthenticateOrUseOldJwts": "PASS",
+    "6_superAdminAccountProtectionIntact": "PASS",
+    "7_historicalAndPrivateApplicationRetentionIntact": "PASS",
+    "8_priorP17b2aAndP17b2bBehaviorUnchanged": "PASS"
+  },
+  "omittedScope": {
+    "excluded": [
+      "Unrelated Recruiter HTTP/shared-job/evaluation/concurrency suites (beyond targeted P1.7B.2B check inside independent verifier)",
+      "Full Redis integration tests (REDIS_URL unset intentionally)",
+      "Angular frontend tests, production build and browser Playwright UI runs",
+      "Full-application regression suites outside deletion, ownership, membership, invitation and session security"
+    ],
+    "rationale": "P1.7B.2C modifies only backend account deletion, continuity, reconciliation and Super Admin delete controller paths."
+  }
+}

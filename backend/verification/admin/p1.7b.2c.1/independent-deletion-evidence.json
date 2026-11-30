@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-11-30T14:01:57.094Z",
+  "productionDatabaseUsed": false,
+  "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+  "platformDeletionAndAuthBlock": {
+    "deleteStatus": 200,
+    "repeatedDeleteStatus": 404,
+    "oldJwtAfterDeletionStatus": 401,
+    "postDeleteLoginStatus": 401,
+    "targetMembershipsRemaining": 0,
+    "pendingRecruiterInviteStatus": "revoked",
+    "historicalInvitesPreserved": true,
+    "retainedRecordsByteIdentical": true,
+    "bystanderDataPreserved": true,
+    "missingOrgStaleMembershipCleaned": true
+  },
+  "injectedRollbacks": [
+    {
+      "stage": "membership_deleteMany",
+      "deleteStatus": 500,
+      "allCollectionsRestored": true,
+      "oldJwtStillValid": 200,
+      "loginStillWorks": 200
+    },
+    {
+      "stage": "invitation_updateMany",
+      "deleteStatus": 500,
+      "allCollectionsRestored": true,
+      "oldJwtStillValid": 200,
+      "loginStillWorks": 200
+    },
+    {
+      "stage": "user_deleteOne",
+      "deleteStatus": 500,
+      "allCollectionsRestored": true,
+      "oldJwtStillValid": 200,
+      "loginStillWorks": 200
+    }
+  ],
+  "ownershipAndAdminContinuity": {
+    "ownerProtected": [
+      {
+        "label": "platform_delete",
+        "suspended": false,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "patch_deactivate",
+        "suspended": false,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "toggle_deactivate",
+        "suspended": false,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "self_service_delete",
+        "suspended": false,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "platform_delete",
+        "suspended": true,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "patch_deactivate",
+        "suspended": true,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "toggle_deactivate",
+        "suspended": true,
+        "status": 409,
+        "preserved": true
+      },
+      {
+        "label": "self_service_delete",
+        "suspended": true,
+        "status": 409,
+        "preserved": true
+      }
+    ],
+    "continuityProtected": {
+      "soleActiveDirectBlocked409": true,
+      "inactiveAndTeamOnlyInsufficient": true,
+      "withSurvivingDirectAdminDeactivateStatus": 200,
+      "withSurvivingDirectAdminDeleteStatus": 200
+    }
+  },
+  "concurrencyCases": {
+    "adminConsoleAssignmentVsDeletion": [
+      {
+        "deleteStatus": 200,
+        "assignStatus": 201
+      },
+      {
+        "deleteStatus": 200,
+        "assignStatus": 201
+      },
+      {
+        "deleteStatus": 200,
+        "assignStatus": 201
+      }
+    ],
+    "orgCreationVsDeletion": [
+      {
+        "deleteStatus": 200,
+        "createOrgStatus": 409,
+        "invariantHeld": true
+      },
+      {
+        "deleteStatus": 200,
+        "createOrgStatus": 409,
+        "invariantHeld": true
+      },
+      {
+        "deleteStatus": 200,
+        "createOrgStatus": 409,
+        "invariantHeld": true
+      }
+    ],
+    "recipientAcceptanceVsDeletion": [
+      {
+        "deleteStatus": 409,
+        "acceptStatus": 200,
+        "orphanMemberships": 0
+      },
+      {
+        "deleteStatus": 409,
+        "acceptStatus": 200,
+        "orphanMemberships": 0
+      }
+    ],
+    "competingAdminDeletions": [200, 409],
+    "staleSnapshotRejectedStatus": 409
+  },
+  "superAdminProtection": {
+    "selfAndPeerProtectedStatus": 403,
+    "preserved": true
+  },
+  "selfServiceHttpDeletion": {
+    "status": 200,
+    "userDeleted": true,
+    "membershipsDeleted": true,
+    "analysisDeleted": true,
+    "jobRetainedAndClosed": true,
+    "applicationAndAuditByteIdentical": true,
+    "oldJwtStatusAfterDelete": 401,
+    "loginAfterDeleteStatus": 401
+  },
+  "priorP17b2aAnd2bContracts": {
+    "deactivateSessionRevoked": 401,
+    "reactivateOldJwtRemainsInvalid": 401,
+    "freshLoginAfterReactivation": 200,
+    "moveOldJwtInvalidated": 401,
+    "sourceActiveMembershipsAfterMove": 0,
+    "movedDisabledDirectLegacyDashboardStatus": 403,
+    "movedDisabledDirectHubStatus": 403
+  },
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 400,
+    "productionDataUsed": false
+  }
+}
