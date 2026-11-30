@@ -12,6 +12,11 @@ const {
 } = require('../../recruiter/services/hub/recruiterReportingService');
 const { requireObjectId } = require('../../recruiter/utils/recruiterValidation');
 const bcrypt = require('bcryptjs');
+const {
+  createAccount,
+  updateAccount,
+  assignRecruiterTeam
+} = require('../services/accountReconciliationService');
 const { validatePasswordAgainstPolicy } = require('../../auth/utils/passwordPolicy');
 
 const parsePage = (q) => ({
@@ -511,42 +516,13 @@ const getRecruiterAnalytics = async (req, res) => {
 // ── POST /recruiters/:id/teams ───────────────────────────────────────────────
 const assignTeamToRecruiter = async (req, res) => {
   try {
-    const recruiterId = req.params.id;
-    const { teamId } = req.body;
-    const scope = await recruiterTeamScope(recruiterId, teamId);
-    if (!scope) return res.status(404).json({ message: 'Recruiter or team not found in scope.' });
-    const { recruiter, team } = scope;
-    if (
-      recruiter.isActive === false ||
-      team.isActive === false ||
-      !(await Organization.exists({ _id: team.organizationId, isSuspended: { $ne: true } })) ||
-      (await Membership.exists({
-        userId: recruiterId,
-        organizationId: team.organizationId,
-        teamId: null,
-        status: { $ne: 'active' }
-      }))
-    ) {
-      return res.status(403).json({ message: 'Team assignment is unavailable.' });
-    }
-
-    // Retain the legacy idempotent response for an existing active grant.
-    const exist = await Membership.findOne({
-      organizationId: team.organizationId,
-      userId: recruiterId,
-      teamId,
-      status: 'active'
-    }).lean();
-    if (exist) return res.json({ message: 'Already assigned', membership: dto.membership(exist) });
-    const membership = await Membership.create({
-      organizationId: team.organizationId,
-      teamId,
-      userId: recruiterId,
-      role: 'member',
-      status: 'active'
+    const result = await assignRecruiterTeam(req.params.id, req.body.teamId);
+    return res.status(result.existing ? 200 : 201).json({
+      ...(result.existing ? { message: 'Already assigned' } : {}),
+      membership: dto.membership(result.membership)
     });
-    res.status(201).json({ membership: dto.membership(membership) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     if (err.code === 11000)
       return res.status(409).json({ message: 'The record conflicts with existing data.' });
     if (err.name === 'ValidationError')
@@ -679,17 +655,6 @@ const getAllTeams = async (req, res) => {
 };
 
 // ── PATCH /users/:id/toggle-active ───────────────────────────────────────────
-// Fence the account state used to decide session invalidation. Legacy accounts
-// without a revision have the same revision-zero semantics as existing JWTs.
-const accountSessionFilter = (user) => ({
-  _id: user._id,
-  role: user.role,
-  isActive: user.isActive === false ? false : { $ne: false },
-  ...(Number(user.sessionRevision || 0) === 0
-    ? { $or: [{ sessionRevision: 0 }, { sessionRevision: { $exists: false } }] }
-    : { sessionRevision: user.sessionRevision })
-});
-
 const toggleUserActive = async (req, res) => {
   try {
     const user = await User.findById(req.params.id)
@@ -699,19 +664,16 @@ const toggleUserActive = async (req, res) => {
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot deactivate super admin.' });
     const deactivating = user.isActive !== false;
-    const updated = await User.findOneAndUpdate(
-      accountSessionFilter(user),
-      {
-        $set: { isActive: !deactivating },
-        ...(deactivating ? { $inc: { sessionRevision: 1 } } : {})
-      },
-      { returnDocument: 'after' }
-    )
-      .select(dto.directoryProjection)
-      .lean();
-    if (!updated) return res.status(409).json({ message: 'Account changed. Please retry.' });
+    const updated = await updateAccount({
+      before: user,
+      update: { isActive: !deactivating },
+      invalidatesSessions: deactivating,
+      projection: dto.directoryProjection,
+      populateOrganization: false
+    });
     res.json({ user: dto.account(updated) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to toggle user status' });
   }
 };
@@ -756,9 +718,6 @@ const createUser = async (req, res) => {
 
     if (!name) return res.status(400).json({ message: 'Name is required.' });
     if (!email) return res.status(400).json({ message: 'Email is required.' });
-    if (organizationId && !(await Organization.exists({ _id: organizationId }))) {
-      return res.status(404).json({ message: 'Organization not found.' });
-    }
     const passwordPolicy = validatePasswordAgainstPolicy(password);
     if (!passwordPolicy.valid) return res.status(400).json({ message: passwordPolicy.message });
 
@@ -767,43 +726,24 @@ const createUser = async (req, res) => {
 
     const hashed = await bcrypt.hash(password, 10);
 
-    const user = await User.create({
-      name,
-      email,
-      password: hashed,
-      role,
-      isVerified: true,
-      isActive: true,
-      organizationId: organizationId || null,
-      careerStack: req.body.careerStack || undefined,
-      experienceLevel: req.body.experienceLevel || undefined
-    });
+    const created = await createAccount(
+      {
+        name,
+        email,
+        password: hashed,
+        role,
+        isVerified: true,
+        isActive: true,
+        organizationId: organizationId || null,
+        careerStack: req.body.careerStack || undefined,
+        experienceLevel: req.body.experienceLevel || undefined
+      },
+      dto.directoryProjection
+    );
 
-    // Best-effort membership for org-scoped access and filtering
-    if (organizationId) {
-      const membershipRole = role === 'admin' ? 'admin' : 'member';
-      await Membership.updateOne(
-        { organizationId, userId: user._id, teamId: null },
-        {
-          $setOnInsert: {
-            organizationId,
-            userId: user._id,
-            teamId: null,
-            role: membershipRole,
-            status: 'active',
-            invitedBy: req.user?._id || null
-          }
-        },
-        { upsert: true }
-      );
-    }
-
-    const created = await User.findById(user._id)
-      .select(dto.directoryProjection)
-      .populate('organizationId', 'name')
-      .lean();
     return res.status(201).json({ user: dto.account(created) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     if (err.code === 11000)
       return res.status(409).json({ message: 'The record conflicts with existing data.' });
     if (err.name === 'ValidationError')
@@ -849,9 +789,6 @@ const updateUser = async (req, res) => {
 
     const nextOrgId =
       req.body.organizationId === undefined ? user.organizationId : req.body.organizationId || null;
-    if (req.body.organizationId && !(await Organization.exists({ _id: nextOrgId }))) {
-      return res.status(404).json({ message: 'Organization not found.' });
-    }
     update.organizationId = nextOrgId;
 
     if (req.body.password) {
@@ -873,38 +810,16 @@ const updateUser = async (req, res) => {
       String(nextOrgId || '') !== String(user.organizationId || '') ||
       (update.email !== undefined && update.email !== user.email) ||
       update.password !== undefined;
-    const updated = await User.findOneAndUpdate(
-      accountSessionFilter(user),
-      { $set: update, ...(invalidatesSessions ? { $inc: { sessionRevision: 1 } } : {}) },
-      { returnDocument: 'after' }
-    )
-      .select(dto.directoryProjection)
-      .populate('organizationId', 'name')
-      .lean();
-    if (!updated) return res.status(409).json({ message: 'Account changed. Please retry.' });
-
-    // Best-effort membership sync if org is set
-    if (nextOrgId) {
-      const effectiveRole = String(updated.role || user.role);
-      const membershipRole = effectiveRole === 'admin' ? 'admin' : 'member';
-      await Membership.updateOne(
-        { organizationId: nextOrgId, userId: updated._id, teamId: null },
-        {
-          $setOnInsert: {
-            organizationId: nextOrgId,
-            userId: updated._id,
-            teamId: null,
-            role: membershipRole,
-            status: 'active',
-            invitedBy: req.user?._id || null
-          }
-        },
-        { upsert: true }
-      );
-    }
+    const updated = await updateAccount({
+      before: user,
+      update,
+      invalidatesSessions,
+      projection: dto.directoryProjection
+    });
 
     return res.json({ user: dto.account(updated) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     if (err.code === 11000)
       return res.status(409).json({ message: 'The record conflicts with existing data.' });
     if (err.name === 'ValidationError')

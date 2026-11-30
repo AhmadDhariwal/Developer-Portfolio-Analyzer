@@ -1,0 +1,118 @@
+{
+  "scope": "Changed source files only; after task-owned temporary log cleanup.",
+  "syntax": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/admin/services/teamCapacityService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/controllers/superAdminController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/accountReconciliationService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/scripts/verifyAccountMembershipReconciliation.cjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "prettier": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/modules/admin/services/teamCapacityService.js",
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "backend/src/scripts/verifyAccountMembershipReconciliation.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!",
+    "stderr": ""
+  },
+  "whitespace": [
+    {
+      "command": ["git", "diff", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/modules/admin/services/teamCapacityService.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/src/modules/super-admin/controllers/superAdminController.js', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "command": ["git", "diff", "--cached", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "frontend": "No frontend source changed by this task; Angular/browser/production build skipped.",
+  "redis": "Unaffected; tests skipped.",
+  "passed": true,
+  "newSourceWhitespace": [
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "exitCode": 1,
+      "passed": true,
+      "note": "Exit 1 is expected for a new-file no-index diff; no whitespace diagnostics.",
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/modules/super-admin/services/accountReconciliationService.js', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "exitCode": 1,
+      "passed": true,
+      "note": "Exit 1 is expected for a new-file no-index diff; no whitespace diagnostics.",
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/tests/admin/accountMembershipReconciliation.integration.test.js', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "path": "backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+      "exitCode": 1,
+      "passed": true,
+      "note": "Exit 1 is expected for a new-file no-index diff; no whitespace diagnostics.",
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/scripts/verifyAccountMembershipReconciliation.cjs', LF will be replaced by CRLF the next time Git touches it"
+    }
+  ]
+}

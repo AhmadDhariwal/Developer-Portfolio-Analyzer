@@ -1,0 +1,116 @@
+{
+  "source": "TEST-EVIDENCE.json",
+  "testExitCode": 0,
+  "summary": {
+    "tests": 112,
+    "suites": 0,
+    "pass": 112,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 60610.643
+  },
+  "transactions": [
+    {
+      "case": "ownership protection",
+      "rejectedChanges": 4,
+      "status": 409,
+      "atomicRollback": true
+    },
+    {
+      "case": "injected reconciliation failure",
+      "failureAfterMembershipWrite": 1,
+      "status": 500,
+      "allWritesRolledBack": true,
+      "originalSession": 200
+    },
+    {
+      "case": "create persistence failure",
+      "status": 500,
+      "destinationFenceRolledBack": true,
+      "partialAccounts": 0
+    },
+    {
+      "case": "capacity",
+      "rejectedEntryPaths": 5,
+      "concurrentEntrants": [200, 400],
+      "finalUsage": 1,
+      "limit": 1
+    },
+    {
+      "case": "platform recruiter policy",
+      "status": 403,
+      "admissionRolledBack": true
+    },
+    {
+      "case": "assignment",
+      "concurrentStatuses": [201, 200],
+      "duplicateRows": 0,
+      "createdRole": "member",
+      "disabledTeam": 409,
+      "disabledDirect": 403,
+      "crossTenant": 404
+    },
+    {
+      "case": "assignment versus move",
+      "assignment": 404,
+      "movement": 200,
+      "oldActiveGrants": 0
+    },
+    {
+      "case": "assignment versus move",
+      "assignment": 404,
+      "movement": 200,
+      "oldActiveGrants": 0
+    },
+    {
+      "case": "assignment versus move",
+      "assignment": 201,
+      "movement": 200,
+      "oldActiveGrants": 0
+    },
+    {
+      "case": "assignment versus move",
+      "assignment": 201,
+      "movement": 200,
+      "oldActiveGrants": 0
+    },
+    {
+      "case": "concurrent membership revocation",
+      "transactionRetried": true,
+      "explicitDisableRetained": true,
+      "activeTeamsDisabled": true,
+      "revision": 1
+    },
+    {
+      "case": "explicit promotion versus account transition",
+      "status": 200,
+      "finalRole": "member",
+      "serialization": "explicit later promotion allowed; earlier promotion attenuated"
+    },
+    {
+      "case": "assignment after stale membership read",
+      "assignment": 201,
+      "transactionRetried": true,
+      "newObsoleteGrant": "disabled",
+      "revision": 1
+    },
+    {
+      "case": "concurrent ownership change",
+      "status": 409,
+      "externallyCommittedOwnerPreserved": true,
+      "revision": 0
+    },
+    {
+      "case": "tenant authority after move",
+      "staleActorFence": 403
+    }
+  ],
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 195,
+    "productionDataUsed": false
+  },
+  "atomicity": "Account, organization/team/membership fences, reconciled grants and session revision share the MongoDB transaction. Injected persistence failures compare raw records with the original snapshot."
+}

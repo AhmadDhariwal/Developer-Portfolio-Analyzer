@@ -19,7 +19,11 @@ const isDuplicateOrganizationTeamSlug = (error) =>
     Object.prototype.hasOwnProperty.call(error.keyValue || {}, 'slug') ||
     /index: organizationId_1_slug_1\b/.test(error.message || ''));
 
-const bumpOrganizationCapacityFence = async (organizationId, session) => {
+const bumpOrganizationCapacityFence = async (
+  organizationId,
+  session,
+  { allowUnavailable = false } = {}
+) => {
   const organizationObjectId = new mongoose.Types.ObjectId(String(organizationId));
   const organization = await Organization.findById(organizationObjectId)
     .select('isSuspended updatedAt')
@@ -27,11 +31,16 @@ const bumpOrganizationCapacityFence = async (organizationId, session) => {
     .lean();
 
   if (!organization || organization.isSuspended === true) {
-    const status = organization ? 403 : 404;
-    const message = organization
-      ? 'Organization access is unavailable.'
-      : 'Organization not found.';
-    throw Object.assign(new Error(message), { status, statusCode: status });
+    // Reconciliation may revoke old grants even after a source tenant is removed
+    // or suspended. Destination admission always retains the strict default.
+    if (allowUnavailable && !organization) return organizationObjectId;
+    if (!allowUnavailable) {
+      const status = organization ? 403 : 404;
+      const message = organization
+        ? 'Organization access is unavailable.'
+        : 'Organization not found.';
+      throw Object.assign(new Error(message), { status, statusCode: status });
+    }
   }
 
   // Advance an existing organization timestamp as the shared transaction write.
@@ -40,7 +49,7 @@ const bumpOrganizationCapacityFence = async (organizationId, session) => {
   const previousTimestamp = Number.isFinite(candidateTimestamp) ? candidateTimestamp : 0;
   const nextTimestamp = new Date(Math.max(Date.now(), previousTimestamp + 1));
   const organizationWrite = await Organization.collection.updateOne(
-    { _id: organizationObjectId, isSuspended: { $ne: true } },
+    { _id: organizationObjectId, ...(allowUnavailable ? {} : { isSuspended: { $ne: true } }) },
     { $set: { updatedAt: nextTimestamp } },
     { session }
   );
