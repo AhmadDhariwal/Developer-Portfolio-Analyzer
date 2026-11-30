@@ -156,7 +156,9 @@ const auditLogMiddleware = (req, res, next) => {
   res.on('finish', async () => {
     try {
       if (
-        (req.recruiterAuditRecorded || req.organizationGovernanceAuditRecorded) &&
+        (req.recruiterAuditRecorded ||
+          req.organizationGovernanceAuditRecorded ||
+          req.platformAuditRecorded) &&
         res.statusCode < 400
       )
         return;

@@ -8,6 +8,7 @@ const {
   createRecruiterLimitError
 } = require('../../admin/services/teamCapacityService');
 const { platformInSession, fail } = require('../../admin/services/organizationGovernanceService');
+const { recordPlatformAudit, accountState, membershipState } = require('./platformAuditService');
 const {
   fenceAccountAuthority,
   assertAccountContinuity
@@ -104,7 +105,8 @@ async function updateAccount({
   update,
   invalidatesSessions,
   projection,
-  populateOrganization = true
+  populateOrganization = true,
+  audit
 }) {
   return mongoose.connection.transaction(async (session) => {
     const current = await User.findOne(accountSessionFilter(before)).session(session).lean();
@@ -154,15 +156,34 @@ async function updateAccount({
     const updated = await query.lean();
     if (!updated) throw fail(409, 'Account changed. Please retry.');
     if (reconcile) await reconcileMemberships(current, after, memberships, session);
+    await recordPlatformAudit(audit, session, {
+      targetType: 'account',
+      targetId: current._id,
+      organizationId: after.organizationId || current.organizationId,
+      before: accountState(current),
+      after: {
+        ...accountState(after), securityChanged: invalidatesSessions,
+        profileChanged: Object.keys(update).some((key) =>
+          !['role', 'organizationId', 'isActive', 'password', 'email'].includes(key) && current[key] !== update[key])
+      }
+    });
     return updated;
   });
 }
 
-async function createAccount(values, projection) {
+async function createAccount(values, projection, audit) {
   return mongoose.connection.transaction(async (session) => {
     if (values.organizationId) await bumpOrganizationCapacityFence(values.organizationId, session);
     await assertCapacity(null, values, session);
     const [user] = await User.create([values], { session });
+    await recordPlatformAudit(audit, session, {
+      targetType: 'account',
+      targetId: user._id,
+      organizationId: user.organizationId,
+      before: accountState(null),
+      after: accountState(user),
+      statusCode: 201
+    });
     // Affiliation is not a direct organization or team grant. Missing rows stay
     // missing, including the established affiliation-only Admin compatibility.
     return User.findById(user._id)
@@ -173,7 +194,7 @@ async function createAccount(values, projection) {
   });
 }
 
-async function assignRecruiterTeam(recruiterId, teamId) {
+async function assignRecruiterTeam(recruiterId, teamId, audit) {
   return mongoose.connection.transaction(async (session) => {
     const team = await Team.findById(teamId).session(session).lean();
     if (!team) throw fail(404, 'Recruiter or team not found in scope.');
@@ -202,6 +223,15 @@ async function assignRecruiterTeam(recruiterId, teamId) {
     if (existing) {
       if (existing.status !== 'active')
         throw fail(409, 'Team membership requires explicit activation.');
+      await recordPlatformAudit(audit, session, {
+        targetType: 'team_assignment',
+        targetId: team._id,
+        accountId: recruiter._id,
+        organizationId: team.organizationId,
+        teamId: team._id,
+        before: membershipState(existing),
+        after: membershipState(existing)
+      });
       return { membership: existing, existing: true };
     }
     await bumpOrganizationCapacityFence(team.organizationId, session);
@@ -229,6 +259,16 @@ async function assignRecruiterTeam(recruiterId, teamId) {
       [{ ...filter, role: 'member', status: 'active' }],
       { session }
     );
+    await recordPlatformAudit(audit, session, {
+      targetType: 'team_assignment',
+      targetId: team._id,
+      accountId: recruiter._id,
+      organizationId: team.organizationId,
+      teamId: team._id,
+      before: membershipState(null),
+      after: membershipState(membership),
+      statusCode: 201
+    });
     return { membership, existing: false };
   });
 }

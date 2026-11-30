@@ -9,8 +9,9 @@ const {
   pendingRecruiterInvitations
 } = require('../../admin/services/accountContinuityService');
 const { fail } = require('../../admin/services/organizationGovernanceService');
+const { recordPlatformAudit, accountState } = require('./platformAuditService');
 
-async function deleteAccount(before) {
+async function deleteAccount(before, audit) {
   // Retain the platform deletion inventory. The self-service cascade has a
   // different retention contract and is deliberately not substituted here.
   await persistence.deleteAccount(before._id, async (session) => {
@@ -27,6 +28,13 @@ async function deleteAccount(before) {
     );
     const removed = await User.deleteOne(accountSessionFilter(user), { session });
     if (!removed.deletedCount) throw fail(409, 'Account changed. Please retry.');
+    await recordPlatformAudit(audit, session, {
+      targetType: 'account',
+      targetId: user._id,
+      organizationId: user.organizationId,
+      before: accountState(user),
+      after: accountState(null)
+    });
   });
 }
 

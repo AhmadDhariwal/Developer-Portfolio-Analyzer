@@ -939,8 +939,16 @@ test(
           statusCode: 200
         });
         const models = [Job, Application, Invitation, AuditLog];
+        const retainedAuditIds = await AuditLog.distinct('_id');
         const snapshot = () =>
-          Promise.all(models.map((model) => model.collection.find({}).sort({ _id: 1 }).toArray()));
+          Promise.all(
+            models.map((model) =>
+              model.collection
+                .find(model === AuditLog ? { _id: { $in: retainedAuditIds } } : {})
+                .sort({ _id: 1 })
+                .toArray()
+            )
+          );
         const before = await snapshot();
         await Organization.updateOne({ _id: source._id }, { isSuspended: true });
         assert.equal(

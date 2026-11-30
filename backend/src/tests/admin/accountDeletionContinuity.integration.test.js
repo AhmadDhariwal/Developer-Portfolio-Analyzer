@@ -210,9 +210,15 @@ test(
           fixture: 'platform contract does not cascade personal data'
         });
         const retainedModels = [Job, Application, Audit, Analysis];
+        const retainedAuditIds = await Audit.distinct('_id');
         const retained = () =>
           Promise.all(
-            retainedModels.map((Model) => Model.collection.find({}).sort({ _id: 1 }).toArray())
+            retainedModels.map((Model) =>
+              Model.collection
+                .find(Model === Audit ? { _id: { $in: retainedAuditIds } } : {})
+                .sort({ _id: 1 })
+                .toArray()
+            )
           );
         const before = await retained();
         const historicalInvites = await Invitation.collection

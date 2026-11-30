@@ -13,6 +13,7 @@ const Team = require('../models/team');
 const Membership = require('../models/membership');
 const Invitation = require('../models/invitation');
 const AuditLog = require('../models/auditLog');
+const { tenantAuditBoundary } = require('../../../core/observability/platformAuditEvents');
 const Organization = require('../models/organization');
 const Job = require('../../recruiter/models/Job');
 const { normalizeSlug } = require('../services/tenantService');
@@ -243,7 +244,7 @@ const getConsoleActivity = async (req, res) => {
     const limit = Math.max(1, Math.min(50, Number.parseInt(String(req.query.limit || '25'), 10)));
     const skip = (page - 1) * limit;
 
-    const filter = { organizationId: orgId, deleted: { $ne: true } };
+    const filter = { organizationId: orgId, deleted: { $ne: true }, ...tenantAuditBoundary() };
 
     const [logs, total] = await Promise.all([
       AuditLog.find(filter)

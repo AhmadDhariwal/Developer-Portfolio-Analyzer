@@ -35,6 +35,11 @@ const requirePlatformOperation = (operation) => (req, res, next) => {
   ) {
     return res.status(403).json({ message: 'Platform operation is not permitted.' });
   }
+  req.platformAuditContext = Object.freeze({
+    operation,
+    actorId: String(req.user._id),
+    sessionRevision: Number(req.user.sessionRevision || 0)
+  });
   return next();
 };
 

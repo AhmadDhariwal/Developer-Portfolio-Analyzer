@@ -168,7 +168,10 @@ test(
     const snapshot = () =>
       Promise.all(
         [User, Organization, Team, Membership, PlatformSettings].map((model) =>
-          model.collection.find({}).sort({ _id: 1 }).toArray()
+          model.collection
+            .find({}, model === User ? { projection: { governanceAccessRevision: 0 } } : {})
+            .sort({ _id: 1 })
+            .toArray()
         )
       );
 
@@ -315,6 +318,12 @@ test(
       const logs = await AuditLog.find({}).lean();
       assert.ok(logs.some((log) => log.statusCode === 403));
       for (const log of logs) {
+        if (log.action === 'PLATFORM_RECRUITER_TEAM_ASSIGNED') {
+          assert.deepEqual(log.before.state, log.after.state);
+          assert.equal(String(log.organizationId), String(a._id));
+          assert.equal(String(log.teamId), String(alphaTeam._id));
+          continue;
+        }
         assert.equal(log.before, null);
         assert.equal(log.after, null);
         assert.equal(log.organizationId, null);

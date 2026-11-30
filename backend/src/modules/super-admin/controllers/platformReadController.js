@@ -81,23 +81,7 @@ const getOrganizationDetail = async (req, res) => {
   }
 };
 
-// Platform mutation audits share storage with tenant audits. Match only recognized
-// mutation routes with no tenant scope and emit a static event label, never the raw URL.
-const platformEvents = [
-  ['PATCH', '/organizations/[a-f0-9]{24}/suspend', 'Suspend organization'],
-  ['PATCH', '/organizations/[a-f0-9]{24}/activate', 'Reactivate organization'],
-  ['POST', '/recruiters/[a-f0-9]{24}/teams', 'Assign recruiter team'],
-  ['DELETE', '/recruiters/[a-f0-9]{24}/teams/[a-f0-9]{24}', 'Remove recruiter team'],
-  ['POST', '/users', 'Create account'],
-  ['PATCH', '/users/[a-f0-9]{24}', 'Update account'],
-  ['PATCH', '/users/[a-f0-9]{24}/toggle-active', 'Change account status'],
-  ['DELETE', '/users/[a-f0-9]{24}', 'Delete account'],
-  ['PUT', '/settings', 'Update platform settings']
-].map(([method, route, action]) => ({
-  method,
-  route: new RegExp('^/api/super-admin' + route + '/?$', 'i'),
-  action
-}));
+const { platformEvents } = require('../../../core/observability/platformAuditEvents');
 
 const getPlatformActivityLogs = async (req, res) => {
   try {
@@ -106,10 +90,17 @@ const getPlatformActivityLogs = async (req, res) => {
     const limit = Number(req.query.limit ?? 20);
     const events = platformEvents.filter((event) => !method || event.method === method);
     const filter = {
-      organizationId: null,
-      teamId: null,
       deleted: { $ne: true },
-      $or: events.map(({ method, route }) => ({ method, route }))
+      $or: [
+        {
+          organizationId: null,
+          teamId: null,
+          $or: events.map(({ method, route }) => ({ method, route }))
+        },
+        ...events
+          .filter((event) => event.action)
+          .map(({ action, method, route }) => ({ action, method, route }))
+      ]
     };
     if (outcome) filter.statusCode = outcome === 'success' ? { $lt: 400 } : { $gte: 400 };
     if (dateFrom || dateTo) {
@@ -132,7 +123,7 @@ const getPlatformActivityLogs = async (req, res) => {
     return res.json({
       logs: records.map(({ _id, method, route, statusCode, timestamp }) => ({
         _id: String(_id),
-        action: events.find((event) => event.method === method && event.route.test(route)).action,
+        action: events.find((event) => event.method === method && event.route.test(route)).label,
         method,
         statusCode,
         timestamp

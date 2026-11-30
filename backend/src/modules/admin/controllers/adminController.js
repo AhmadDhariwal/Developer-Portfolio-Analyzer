@@ -4,6 +4,7 @@ const Job = require('../../recruiter/models/Job');
 const Invitation = require('../models/invitation');
 const Team = require('../models/team');
 const AuditLog = require('../models/auditLog');
+const { tenantAuditBoundary } = require('../../../core/observability/platformAuditEvents');
 const { escapeRegex } = require('../../../core/utils/validation');
 
 const DEVELOPER_ROLE_VALUES = ['developer', 'user'];
@@ -171,7 +172,10 @@ const buildDeveloperAggregatePipeline = (options = {}) => {
         },
         resumeScore: { $ifNull: ['$resumeAnalysis.atsScore', 0] },
         lastAnalyzedAt: {
-          $ifNull: ['$resumeAnalysis.analyzedAt', { $ifNull: ['$analysis.updatedAt', '$analysis.createdAt'] }]
+          $ifNull: [
+            '$resumeAnalysis.analyzedAt',
+            { $ifNull: ['$analysis.updatedAt', '$analysis.createdAt'] }
+          ]
         },
         publicSkillNames: {
           $map: {
@@ -302,7 +306,11 @@ const buildDeveloperAggregatePipeline = (options = {}) => {
           ]
         },
         publicProfileSlug: {
-          $cond: [{ $gt: [{ $strLenCP: { $ifNull: ['$publicProfile.slug', ''] } }, 0] }, '$publicProfile.slug', null]
+          $cond: [
+            { $gt: [{ $strLenCP: { $ifNull: ['$publicProfile.slug', ''] } }, 0] },
+            '$publicProfile.slug',
+            null
+          ]
         },
         headline: 1,
         summary: 1,
@@ -381,7 +389,12 @@ const getOrganizationOverview = async (req, res) => {
         expiresAt: { $gt: new Date() }
       }),
       Team.countDocuments({ organizationId, isActive: { $ne: false } }),
-      AuditLog.find({ organizationId, deleted: { $ne: true }, timestamp: { $gte: since } })
+      AuditLog.find({
+        organizationId,
+        deleted: { $ne: true },
+        timestamp: { $gte: since },
+        ...tenantAuditBoundary()
+      })
         .sort({ timestamp: -1 })
         .limit(5)
         .populate('actor', 'name email role')

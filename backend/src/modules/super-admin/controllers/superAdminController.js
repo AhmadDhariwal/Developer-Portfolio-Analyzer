@@ -12,6 +12,7 @@ const {
 } = require('../../recruiter/services/hub/recruiterReportingService');
 const { requireObjectId } = require('../../recruiter/utils/recruiterValidation');
 const bcrypt = require('bcryptjs');
+const lifecycle = require('../services/platformLifecycleService');
 const {
   createAccount,
   updateAccount,
@@ -44,18 +45,6 @@ const findTeamMemberIds = async ({ teamId, organizationId }) => {
   }).distinct('userId');
 };
 
-const recruiterTeamScope = async (recruiterId, teamId) => {
-  const team = await Team.findById(teamId).select('organizationId isActive').lean();
-  if (!team) return null;
-  const recruiter = await User.findOne({
-    _id: recruiterId,
-    role: 'recruiter',
-    organizationId: team.organizationId
-  })
-    .select('isActive')
-    .lean();
-  return recruiter ? { recruiter, team } : null;
-};
 const intersectIdSets = (currentIds = null, nextIds = []) => {
   const normalizedNextIds = (nextIds || []).map((value) => String(value || '')).filter(Boolean);
   if (!currentIds) return normalizedNextIds;
@@ -339,28 +328,30 @@ const getAllOrganizations = async (req, res) => {
 
 const suspendOrganization = async (req, res) => {
   try {
-    const org = await Organization.findByIdAndUpdate(
+    const org = await lifecycle.setOrganizationSuspended(
       req.params.id,
-      { isSuspended: true },
-      { returnDocument: 'after' }
-    ).lean();
-    if (!org) return res.status(404).json({ message: 'Organization not found.' });
+      true,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ organization: dto.organization(org) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to suspend organization' });
   }
 };
 
 const activateOrganization = async (req, res) => {
   try {
-    const org = await Organization.findByIdAndUpdate(
+    const org = await lifecycle.setOrganizationSuspended(
       req.params.id,
-      { isSuspended: false },
-      { returnDocument: 'after' }
-    ).lean();
-    if (!org) return res.status(404).json({ message: 'Organization not found.' });
+      false,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ organization: dto.organization(org) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to activate organization' });
   }
 };
@@ -516,7 +507,12 @@ const getRecruiterAnalytics = async (req, res) => {
 // ── POST /recruiters/:id/teams ───────────────────────────────────────────────
 const assignTeamToRecruiter = async (req, res) => {
   try {
-    const result = await assignRecruiterTeam(req.params.id, req.body.teamId);
+    const result = await assignRecruiterTeam(
+      req.params.id,
+      req.body.teamId,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     return res.status(result.existing ? 200 : 201).json({
       ...(result.existing ? { message: 'Already assigned' } : {}),
       membership: dto.membership(result.membership)
@@ -534,17 +530,11 @@ const assignTeamToRecruiter = async (req, res) => {
 // ── DELETE /recruiters/:id/teams/:teamId ───────────────────────────────────
 const removeRecruiterTeam = async (req, res) => {
   try {
-    const recruiterId = req.params.id;
-    const teamId = req.params.teamId;
-    const scope = await recruiterTeamScope(recruiterId, teamId);
-    if (!scope) return res.status(404).json({ message: 'Recruiter or team not found in scope.' });
-    await Membership.deleteOne({
-      userId: recruiterId,
-      teamId,
-      organizationId: scope.team.organizationId
-    });
+    await lifecycle.removeRecruiterTeam(req.params.id, req.params.teamId, req.platformAuditContext);
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ success: true });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to remove recruiter from team' });
   }
 };
@@ -559,7 +549,11 @@ const deleteUser = async (req, res) => {
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot delete super admin.' });
 
-    await require('../services/accountDeletionService').deleteAccount(user);
+    await require('../services/accountDeletionService').deleteAccount(
+      user,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
 
     return res.json({ message: 'User deleted successfully.' });
   } catch (err) {
@@ -661,8 +655,10 @@ const toggleUserActive = async (req, res) => {
       update: { isActive: !deactivating },
       invalidatesSessions: deactivating,
       projection: dto.directoryProjection,
-      populateOrganization: false
+      populateOrganization: false,
+      audit: req.platformAuditContext
     });
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ user: dto.account(updated) });
   } catch (err) {
     if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
@@ -730,8 +726,10 @@ const createUser = async (req, res) => {
         careerStack: req.body.careerStack || undefined,
         experienceLevel: req.body.experienceLevel || undefined
       },
-      dto.directoryProjection
+      dto.directoryProjection,
+      req.platformAuditContext
     );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
 
     return res.status(201).json({ user: dto.account(created) });
   } catch (err) {
@@ -806,8 +804,10 @@ const updateUser = async (req, res) => {
       before: user,
       update,
       invalidatesSessions,
-      projection: dto.directoryProjection
+      projection: dto.directoryProjection,
+      audit: req.platformAuditContext
     });
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
 
     return res.json({ user: dto.account(updated) });
   } catch (err) {
