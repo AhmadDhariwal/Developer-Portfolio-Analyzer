@@ -1,0 +1,69 @@
+{
+  "slice": "P1.7B.2B.2",
+  "files": [
+    {
+      "path": "backend/src/core/middleware/orgMiddleware.js",
+      "change": "modified source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\core\\middleware\\orgMiddleware.js",
+      "sha256": "d209c2441cb6c4ffa8630f02662c0bcc6670264618f54d599350e33a2fa7f0bc"
+    },
+    {
+      "path": "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+      "change": "added focused integration test",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\tests\\recruiter\\recruiterOrganizationAuthorization.integration.test.js",
+      "sha256": "5eaf312fd603e467efdca5d79578e736f9e6ec78d5fbdabd95156dc8ec7acf6b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/CHECKS.json",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\CHECKS.json",
+      "sha256": "0b103d9fe74018d56ebd713d78be64f32a60bfe530e9703249913be069bc7744"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/IMPLEMENTATION-REPORT.md",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\IMPLEMENTATION-REPORT.md",
+      "sha256": "60e0ed4f05061e292f6de761bb6336ee096981ab618a722a96ecdf469e7a904a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/TEST-EVIDENCE.json",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\TEST-EVIDENCE.json",
+      "sha256": "e7e104357c0878d5d35e7153e6b5f5324277bcba0b8ef90ff26879c0ade0845f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/file-inventory.json",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\file-inventory.json",
+      "sha256": null
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/focused-tests.tap",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\focused-tests.tap",
+      "sha256": "8f9615b09b54364765893ba7e5ef3af89a9d84fc9f02edb412f7be3e8d41c671"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/git-final.json",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\git-final.json",
+      "sha256": "0fadd7103b4d5df2af48749cd5a285ff4d231fd8e5e20a4bfc642bf9a453ec45"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/git-preflight.json",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\git-preflight.json",
+      "sha256": "b98b55620d15d45fe5e1b3093daf0a3594bdf7641ebde85d126353378629e144"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/git-preservation-report.md",
+      "change": "retained task verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b.2\\git-preservation-report.md",
+      "sha256": "c502f81da76d218449abcda69da2c617c5adb5464f4ec904adde673db18fb1be"
+    }
+  ],
+  "moved": [],
+  "deleted": [],
+  "selfHash": "Omitted to avoid self-reference.",
+  "preExistingUserFiles": "Excluded from task inventory; exact preservation hashes retained separately."
+}

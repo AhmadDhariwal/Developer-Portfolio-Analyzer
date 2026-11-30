@@ -1,0 +1,144 @@
+{
+  "acceptanceSlice": "P1.7B.2B.3",
+  "targetCorrection": "P1.7B.2B.2",
+  "targetAcceptance": "P1.7B.2B",
+  "verdict": "PASS",
+  "recommendsClosureOf": "P1.7B.2B",
+  "previousConditionResolved": true,
+  "previousConditionDetails": "P1.7B.2B.1 returned CONDITIONAL PASS solely because pre-existing orgMiddleware.js (lines 12-18) only checked direct Membership status for role === 'admin', allowing disabled/invited direct Recruiters to reach legacy GET /api/recruiter/dashboard with HTTP 200. P1.7B.2B.2 extends the direct-row check to role === 'recruiter' while preserving admin-only membershipRole direct assignment. All 10 affected /api/recruiter/* legacy routes and /api/recruiter-hub/* routes now enforce 403 consistently.",
+  "branch": "fix/superadmin",
+  "headCommit": "db145fa470bd17cb78893a6bf4b2d07e814ec027",
+  "headTree": "f37e15ceb5bbcf890a8066b17d08e77157523580",
+  "environment": {
+    "productionDatabaseUsed": false,
+    "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+    "redisUrl": "",
+    "nodeEnv": "test",
+    "recruiterSummaryCacheTtlSeconds": "0"
+  },
+  "summary": {
+    "totalExecutedTests": 61,
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "p17b2b2PriorAuthorRun": {
+      "source": "backend/verification/admin/p1.7b.2b.2/TEST-EVIDENCE.json",
+      "tests": 92,
+      "pass": 92,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 78593.1538
+    }
+  },
+  "suites": [
+    {
+      "name": "Directly Affected Middleware, Recruiter Authorization, and Membership Reconciliation Suites",
+      "command": "REDIS_URL='' NODE_ENV=test RECRUITER_SUMMARY_CACHE_TTL_SECONDS=0 node --test --test-concurrency=1 --test-reporter=spec backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js backend/src/tests/recruiter/recruiterHttp.integration.test.js backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "logFile": "backend/verification/admin/p1.7b.2b.3/focused-existing-tests.log",
+      "tests": 55,
+      "pass": 55,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 62563.7219
+    },
+    {
+      "name": "Independent Focused HTTP, Middleware Fallback, Move & Mutation Verification Probe",
+      "command": "node --test --test-reporter=spec backend/verification/admin/p1.7b.2b.3/run-focused-independent-auth-acceptance.cjs",
+      "script": "backend/verification/admin/p1.7b.2b.3/run-focused-independent-auth-acceptance.cjs",
+      "evidenceFile": "backend/verification/admin/p1.7b.2b.3/independent-auth-evidence.json",
+      "logFile": "backend/verification/admin/p1.7b.2b.3/independent-auth.log",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 17654.4906,
+      "testBodyDurationMs": 16065.845,
+      "generatedAt": "2026-11-30T12:58:28.755Z",
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 240,
+        "productionDataUsed": false
+      }
+    }
+  ],
+  "independentProbeHighlights": {
+    "disabledAndInvitedDirectLegacyAndHub": {
+      "legacyEndpointsCheckedPerDeniedState": 10,
+      "hubEndpointsCheckedPerDeniedState": 8,
+      "disabledStatus": 403,
+      "invitedStatus": 403,
+      "disabledWithActiveTeamStatus": 403,
+      "invitedWithActiveTeamStatus": 403,
+      "zeroDbMutationsOnDeniedRequests": true
+    },
+    "missingAndActiveDirectCompatibility": {
+      "missingDirectGetStatus": 200,
+      "activeDirectGetStatus": 200,
+      "missingDirectLegacyCrud": { "createStatus": 201, "updateStatus": 200, "deleteStatus": 200 },
+      "activeDirectLegacyCrud": { "createStatus": 201, "updateStatus": 200, "deleteStatus": 200 },
+      "membershipsAuthorityUnchanged": true
+    },
+    "membershipFallbackWithMissingOrganizationId": {
+      "disabledDirectWithActiveTeam": {
+        "deniedStatus": 403,
+        "organizationIdUnchangedNull": true,
+        "zeroDbMutations": true
+      },
+      "invitedDirectWithActiveTeam": {
+        "deniedStatus": 403,
+        "organizationIdUnchangedNull": true,
+        "zeroDbMutations": true
+      },
+      "missingDirectWithActiveTeam": {
+        "legacyStatus": 200,
+        "hubStatus": 200,
+        "membershipRolePreserved": "manager",
+        "membershipsAuthorityUnchanged": true
+      }
+    },
+    "organizationMoves": {
+      "destinationStatesTested": ["missing", "active", "disabled", "invited"],
+      "allPreMoveTokensStatus": 401,
+      "allSourceActiveMembershipsRemaining": 0,
+      "missingOrActiveDestLegacyAndHubStatus": 200,
+      "disabledOrInvitedDestLegacyAndHubStatus": 403,
+      "deniedMoveZeroDbMutations": true
+    },
+    "existingRolesUnchanged": {
+      "suspendedActiveRecruiterStatus": 403,
+      "adminMissingOverviewStatus": 200,
+      "adminMissingGovernanceStatus": 403,
+      "adminActiveOverviewAndGovernanceStatus": 200,
+      "adminDisabledOrInvitedStatus": 403,
+      "adminRecruiterRouteStatus": 403,
+      "developerGenericContextStatus": 200,
+      "developerTenantRoutesStatus": 403,
+      "superAdminGenericContextStatus": 200,
+      "superAdminGenericContextOrgId": null,
+      "superAdminTenantRoutesStatus": 403
+    }
+  },
+  "excludedScope": {
+    "excluded": [
+      "Re-running the full 168-test P1.7B.2B.1 acceptance suite",
+      "Full Redis-backed integration suites",
+      "Frontend Angular unit tests, builds and browser Playwright runs"
+    ],
+    "rationale": "P1.7B.2B.2 modifies only 2 lines in orgMiddleware.js (role === 'admin' || role === 'recruiter') plus a new Recruiter authorization integration test. No new cross-module dependencies, Redis behavior or frontend changes exist."
+  },
+  "diagnosticRunsDuringProbeAuthoring": [
+    {
+      "taskId": "task-480",
+      "cause": "Wrong model import path (models/application instead of models/jobApplication) before t.after registration.",
+      "resolution": "Fixed import to jobApplication and moved t.after hook above startMongo()."
+    },
+    {
+      "taskId": "task-495",
+      "cause": "Authorized Recruiter Hub reads and legacy job writes increment established internal transaction fences (recruiterJobAccessRevision) on Membership without altering authority fields; verifier compared raw documents instead of authority fields on authorized paths.",
+      "resolution": "Compared authority fields (organizationId, userId, teamId, role, status, invitedBy, joinedAt) on authorized requests while retaining full-collection snapshot checks on all denied requests."
+    }
+  ]
+}

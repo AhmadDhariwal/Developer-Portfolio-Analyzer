@@ -9,12 +9,12 @@ const Organization = require('../../modules/admin/models/organization');
 const organizationContext = async (userId, organizationId, role, membershipRole = null) => {
   const organization = await Organization.findById(organizationId).select('isSuspended').lean();
   if (!organization || organization.isSuspended === true) return null;
-  if (role === 'admin') {
+  if (role === 'admin' || role === 'recruiter') {
     const direct = await Membership.findOne({ userId, organizationId, teamId: null })
       .select('status role')
       .lean();
     if (direct && direct.status !== 'active') return null;
-    membershipRole = direct?.role || null;
+    if (role === 'admin') membershipRole = direct?.role || null;
   }
   return { organizationId: String(organizationId), role, membershipRole };
 };
