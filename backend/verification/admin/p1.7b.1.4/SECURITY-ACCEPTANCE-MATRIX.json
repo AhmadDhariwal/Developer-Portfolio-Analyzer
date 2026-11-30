@@ -1,0 +1,3419 @@
+{
+  "startedAt": "2026-11-29T20:25:29.995Z",
+  "branch": "fix/super-admin",
+  "head": "ffbf683779ebab33e96a58a9ffd719d7d16716f0",
+  "productionDatabaseUsed": false,
+  "disposableReplicaSet": true,
+  "registeredOperations": [
+    {
+      "method": "GET",
+      "path": "/metrics",
+      "operation": "metrics.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "operation": "dashboard.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/analytics",
+      "operation": "analytics.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/organizations",
+      "operation": "organizations.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/:id",
+      "operation": "organizations.detail",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/activity-logs",
+      "operation": "activityLogs.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "PATCH",
+      "path": "/organizations/:id/suspend",
+      "operation": "organizations.suspend",
+      "middlewareCount": 3
+    },
+    {
+      "method": "PATCH",
+      "path": "/organizations/:id/activate",
+      "operation": "organizations.activate",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/admins",
+      "operation": "admins.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/recruiters",
+      "operation": "recruiters.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/developers",
+      "operation": "developers.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/teams",
+      "operation": "teams.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/recruiters/:id/analytics",
+      "operation": "recruiters.analytics",
+      "middlewareCount": 3
+    },
+    {
+      "method": "POST",
+      "path": "/recruiters/:id/teams",
+      "operation": "recruiters.assignTeam",
+      "middlewareCount": 3
+    },
+    {
+      "method": "DELETE",
+      "path": "/recruiters/:id/teams/:teamId",
+      "operation": "recruiters.removeTeam",
+      "middlewareCount": 3
+    },
+    {
+      "method": "PATCH",
+      "path": "/users/:id/toggle-active",
+      "operation": "users.toggleActive",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/users/:id",
+      "operation": "users.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "operation": "users.create",
+      "middlewareCount": 3
+    },
+    {
+      "method": "PATCH",
+      "path": "/users/:id",
+      "operation": "users.update",
+      "middlewareCount": 3
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/:id",
+      "operation": "users.delete",
+      "middlewareCount": 3
+    },
+    {
+      "method": "GET",
+      "path": "/settings",
+      "operation": "settings.read",
+      "middlewareCount": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/settings",
+      "operation": "settings.update",
+      "middlewareCount": 3
+    }
+  ],
+  "actorCategories": [
+    {
+      "id": "unauthenticated",
+      "expectedStatus": 401
+    },
+    {
+      "id": "invalid_signature_jwt",
+      "expectedStatus": 401
+    },
+    {
+      "id": "stale_session_revision_jwt",
+      "expectedStatus": 401
+    },
+    {
+      "id": "inactive_super_admin",
+      "expectedStatus": 403
+    },
+    {
+      "id": "direct_org_admin",
+      "expectedStatus": 403
+    },
+    {
+      "id": "affiliation_only_admin",
+      "expectedStatus": 403
+    },
+    {
+      "id": "disabled_direct_admin",
+      "expectedStatus": 403
+    },
+    {
+      "id": "disabled_direct_active_team_admin",
+      "expectedStatus": 403
+    },
+    {
+      "id": "suspended_org_admin",
+      "expectedStatus": 403
+    },
+    {
+      "id": "recruiter",
+      "expectedStatus": 403
+    },
+    {
+      "id": "developer",
+      "expectedStatus": 403
+    }
+  ],
+  "matrixSummary": {
+    "totalOperations": 22,
+    "positiveSuperAdminChecks": 22,
+    "positiveSuperAdminPassed": 22,
+    "deniedDispatchesTotal": 242,
+    "deniedDispatchesPassed": 242,
+    "unexpectedSetCookieHeaders": 0,
+    "forgedAuthorityLeaks": 0,
+    "preDeniedSnapshotHashMatch": true,
+    "privacyFindingsCount": 0
+  },
+  "positiveOperations": [
+    {
+      "operation": "metrics.read",
+      "method": "GET",
+      "path": "/metrics",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "dashboard.read",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "analytics.read",
+      "method": "GET",
+      "path": "/analytics",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "organizations.read",
+      "method": "GET",
+      "path": "/organizations",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "organizations.detail",
+      "method": "GET",
+      "path": "/organizations/:id",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "activityLogs.read",
+      "method": "GET",
+      "path": "/activity-logs",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "organizations.suspend",
+      "method": "PATCH",
+      "path": "/organizations/:id/suspend",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "organizations.activate",
+      "method": "PATCH",
+      "path": "/organizations/:id/activate",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "admins.read",
+      "method": "GET",
+      "path": "/admins",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "recruiters.read",
+      "method": "GET",
+      "path": "/recruiters",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "developers.read",
+      "method": "GET",
+      "path": "/developers",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "teams.read",
+      "method": "GET",
+      "path": "/teams",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "recruiters.analytics",
+      "method": "GET",
+      "path": "/recruiters/:id/analytics",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "recruiters.assignTeam",
+      "method": "POST",
+      "path": "/recruiters/:id/teams",
+      "status": 201,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "recruiters.removeTeam",
+      "method": "DELETE",
+      "path": "/recruiters/:id/teams/:teamId",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "users.toggleActive",
+      "method": "PATCH",
+      "path": "/users/:id/toggle-active",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "users.read",
+      "method": "GET",
+      "path": "/users/:id",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "users.create",
+      "method": "POST",
+      "path": "/users",
+      "status": 201,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "users.update",
+      "method": "PATCH",
+      "path": "/users/:id",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "users.delete",
+      "method": "DELETE",
+      "path": "/users/:id",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "settings.read",
+      "method": "GET",
+      "path": "/settings",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    },
+    {
+      "operation": "settings.update",
+      "method": "PUT",
+      "path": "/settings",
+      "status": 200,
+      "hasSetCookie": false,
+      "passed": true
+    }
+  ],
+  "deniedMatrix": {
+    "unauthenticated": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "invalid_signature_jwt": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "stale_session_revision_jwt": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "inactive_super_admin": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "direct_org_admin": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "affiliation_only_admin": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "disabled_direct_admin": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "disabled_direct_active_team_admin": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "suspended_org_admin": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "recruiter": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ],
+    "developer": [
+      {
+        "operation": "metrics.read",
+        "method": "GET",
+        "path": "/metrics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "dashboard.read",
+        "method": "GET",
+        "path": "/dashboard",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "analytics.read",
+        "method": "GET",
+        "path": "/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.read",
+        "method": "GET",
+        "path": "/organizations",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.detail",
+        "method": "GET",
+        "path": "/organizations/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "activityLogs.read",
+        "method": "GET",
+        "path": "/activity-logs",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.suspend",
+        "method": "PATCH",
+        "path": "/organizations/:id/suspend",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "organizations.activate",
+        "method": "PATCH",
+        "path": "/organizations/:id/activate",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "admins.read",
+        "method": "GET",
+        "path": "/admins",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.read",
+        "method": "GET",
+        "path": "/recruiters",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "developers.read",
+        "method": "GET",
+        "path": "/developers",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "teams.read",
+        "method": "GET",
+        "path": "/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.analytics",
+        "method": "GET",
+        "path": "/recruiters/:id/analytics",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.assignTeam",
+        "method": "POST",
+        "path": "/recruiters/:id/teams",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "recruiters.removeTeam",
+        "method": "DELETE",
+        "path": "/recruiters/:id/teams/:teamId",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.toggleActive",
+        "method": "PATCH",
+        "path": "/users/:id/toggle-active",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.read",
+        "method": "GET",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.create",
+        "method": "POST",
+        "path": "/users",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.update",
+        "method": "PATCH",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "users.delete",
+        "method": "DELETE",
+        "path": "/users/:id",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.read",
+        "method": "GET",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      },
+      {
+        "operation": "settings.update",
+        "method": "PUT",
+        "path": "/settings",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "bodyKeys": [
+          "message"
+        ],
+        "hasSetCookie": false,
+        "passed": true
+      }
+    ]
+  },
+  "extraSecurityChecks": {
+    "normalizedSuperAdminReadStatus": 200,
+    "peerSuperAdminUpdateStatus": 403,
+    "peerSuperAdminToggleStatus": 403,
+    "peerSuperAdminDeleteStatus": 403,
+    "unexpectedQueryStatus": 400,
+    "unexpectedBodyStatus": 400,
+    "peerUnchanged": true
+  },
+  "tenantRolePreservation": {
+    "directOrgAdminOverviewStatus": 200,
+    "directOrgAdminGovernanceStatus": 200,
+    "affiliationOnlyAdminOverviewStatus": 200,
+    "affiliationOnlyAdminGovernanceStatus": 403,
+    "disabledDirectAdminOverviewStatus": 403,
+    "disabledDirectAdminGovernanceStatus": 403,
+    "disabledDirectActiveTeamAdminOverviewStatus": 403,
+    "disabledDirectActiveTeamAdminGovernanceStatus": 403,
+    "suspendedOrgAdminOverviewStatus": 403,
+    "suspendedOrgAdminGovernanceStatus": 403,
+    "activeRecruiterDashboardStatus": 200,
+    "activeRecruiterDashboardBody": {
+      "stats": {
+        "totalCandidates": 0,
+        "averageScore": 0,
+        "totalJobs": 0,
+        "openJobs": 0,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "totalRecruiters": 2
+      },
+      "topCandidates": [],
+      "recentJobs": [],
+      "charts": {
+        "scoreDistribution": [
+          {
+            "range": "0–20",
+            "count": 0
+          },
+          {
+            "range": "21–40",
+            "count": 0
+          },
+          {
+            "range": "41–60",
+            "count": 0
+          },
+          {
+            "range": "61–80",
+            "count": 0
+          },
+          {
+            "range": "81–100",
+            "count": 0
+          }
+        ],
+        "stackBreakdown": [],
+        "experienceDistribution": [
+          {
+            "range": "0–1",
+            "count": 0
+          },
+          {
+            "range": "2–3",
+            "count": 0
+          },
+          {
+            "range": "4–6",
+            "count": 0
+          },
+          {
+            "range": "7–10",
+            "count": 0
+          },
+          {
+            "range": "10+",
+            "count": 0
+          }
+        ],
+        "jobsOverTime": [
+          {
+            "month": "Jun 26",
+            "count": 0
+          },
+          {
+            "month": "Jul 26",
+            "count": 0
+          },
+          {
+            "month": "Aug 26",
+            "count": 0
+          },
+          {
+            "month": "Sep 26",
+            "count": 0
+          },
+          {
+            "month": "Oct 26",
+            "count": 0
+          },
+          {
+            "month": "Nov 26",
+            "count": 0
+          }
+        ],
+        "topSkillsDemand": [],
+        "supplyDemand": []
+      }
+    },
+    "activeRecruiterBlockedFromAdminStatus": 403,
+    "activeDeveloperSummaryStatus": 200,
+    "activeDeveloperBlockedFromRecruiterStatus": 403
+  },
+  "privacyFindings": [],
+  "finishedAt": "2026-11-29T20:25:38.852Z"
+}

@@ -1,0 +1,416 @@
+{
+  "generatedAt": "2026-11-29T09:18:41.137Z",
+  "branch": "fix/super-admin",
+  "head": "84139a8d0893cce5d4b8f2ce30890373c188986c",
+  "seedScriptExists": false,
+  "modifiedSourceCurrentTask": [
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.ts",
+      "exists": true,
+      "sizeBytes": 25654,
+      "sha256": "b3246e15dc7d980bf64f21191f99dc46b4e807ab774194a6c2f3b9197f9e179a"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.html",
+      "exists": true,
+      "sizeBytes": 35907,
+      "sha256": "8683c3ea387a6d195c27e4adb18bbda622017b1105c4f2badd65f94232b8b66c"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.spec.ts",
+      "exists": true,
+      "sizeBytes": 20106,
+      "sha256": "e3de23fd5d46dfbdad64c297c8fb8756b43fc29d415ce955ff9e91ce43bd75fc"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.scss",
+      "exists": true,
+      "sizeBytes": 18780,
+      "sha256": "450cb63767518a54440a432343c83b8e2f0b6f8ce82c449d5e7a577daadcf928"
+    }
+  ],
+  "preservedPreviousStabilizationSource": [
+    {
+      "path": "backend/src/modules/recruiter/services/matching/matchingService.js",
+      "exists": true,
+      "sizeBytes": 34847,
+      "sha256": "e8daaddde7729b96eb2c45f3c28d88875b707a5e5e566829126d41443c177cb8"
+    },
+    {
+      "path": "backend/src/tests/recruiter/candidateAssessment.test.js",
+      "exists": true,
+      "sizeBytes": 4896,
+      "sha256": "9e8dd4ec146349c46a51459aad82bb66583b915c498c8c2882600aece9c840e1"
+    },
+    {
+      "path": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+      "exists": true,
+      "sizeBytes": 43361,
+      "sha256": "b77fba6ed5aa6ca5fe75c376440704bef5334b2efa1101f95075088545b2d806"
+    }
+  ],
+  "preservedP17b1BaselineFiles": [
+    {
+      "path": "backend/index.js",
+      "exists": true,
+      "sizeBytes": 15677,
+      "sha256": "8c15bfa312d940ee12eb6033c51d7fac6ea46a3b71d2d2b719006e3a8dce61c5"
+    },
+    {
+      "path": "backend/src/core/middleware/auditLogMiddleware.js",
+      "exists": true,
+      "sizeBytes": 6337,
+      "sha256": "614383d3520225f99ab6eb1f554cb8d60e6c40bb1759e862b6eede7b3ccc53d5"
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/matching/matchingService.js",
+      "exists": true,
+      "sizeBytes": 34847,
+      "sha256": "e8daaddde7729b96eb2c45f3c28d88875b707a5e5e566829126d41443c177cb8"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "exists": true,
+      "sizeBytes": 34181,
+      "sha256": "370d67ef109769485622f7058a90d730b43a134eaf7b222169caa6f330c4715e"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminSettingsController.js",
+      "exists": true,
+      "sizeBytes": 985,
+      "sha256": "388deb50473eda12abff926591303f2e85df492bf5266351b80c91af23959edb"
+    },
+    {
+      "path": "backend/src/modules/super-admin/dto/platformResponses.js",
+      "exists": true,
+      "sizeBytes": 2357,
+      "sha256": "f3b5ec0f796d9ec952f61a47994010aa6ad29ae71811f81e2ee93414eabe22a9"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "exists": true,
+      "sizeBytes": 1028,
+      "sha256": "dc687d6c6a75e3a189341be80c1d8cfc93d0403d90b0180a2d12087c802dac20"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+      "exists": true,
+      "sizeBytes": 4041,
+      "sha256": "91de4f294aa959d8a8e22f8a5c04c59ec28aeace290f2a3b59224c11c8278c6c"
+    },
+    {
+      "path": "backend/src/modules/super-admin/routes/super-admin.routes.js",
+      "exists": true,
+      "sizeBytes": 3001,
+      "sha256": "e21f412f64340b8a3ab808266cf0435cb41954f0316059e643a7ee6746b4aac1"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformSettingsService.js",
+      "exists": true,
+      "sizeBytes": 19824,
+      "sha256": "267199722a722efe0fb43a0328bf1b5fab50301e8d14d229ec27ec4a825658ac"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/superAdminAnalyticsService.js",
+      "exists": true,
+      "sizeBytes": 26999,
+      "sha256": "c40bb424141334ba56362fffbab7a00641d7c4db5f8a138c9f03c98a937bd7df"
+    },
+    {
+      "path": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+      "exists": true,
+      "sizeBytes": 43361,
+      "sha256": "b77fba6ed5aa6ca5fe75c376440704bef5334b2efa1101f95075088545b2d806"
+    },
+    {
+      "path": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "exists": true,
+      "sizeBytes": 72740,
+      "sha256": "c34a33ac9f78b2cfee41493bff21c45dbeda41194b26308e4aea2c42ad85519d"
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "exists": true,
+      "sizeBytes": 12710,
+      "sha256": "9479078fc2773c909729f5c1daf53cff7e6f4666ca2174a90ddca95377373ce4"
+    },
+    {
+      "path": "backend/src/tests/recruiter/candidateAssessment.test.js",
+      "exists": true,
+      "sizeBytes": 4896,
+      "sha256": "9e8dd4ec146349c46a51459aad82bb66583b915c498c8c2882600aece9c840e1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/IMPLEMENTATION-REPORT.md",
+      "exists": true,
+      "sizeBytes": 15231,
+      "sha256": "979cfcb73204c04f5349567d8a01468318a29676d63b181711beec5e2c9192b4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/admin-audit-evidence.json",
+      "exists": true,
+      "sizeBytes": 2508,
+      "sha256": "9f268e7c7e7ac00200e7f5026d8d35699c3bc23bf2d5250ae6a891534fb9afe7"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/backend-evidence.json",
+      "exists": true,
+      "sizeBytes": 83083,
+      "sha256": "3412f985369dd499e6c38ba00b882936a4dbad7d00cddb8031ad8d61c653b82f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/file-inventory.json",
+      "exists": true,
+      "sizeBytes": 20344,
+      "sha256": "f48d3a47053c215acefca6d49bad41c164e0558e7425d0ab0ecb1565e67f5408"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "exists": true,
+      "sizeBytes": 19367,
+      "sha256": "1e91658512a9af90bc76d18c816334edfc02fa9698fcec0e8b76bef35aafc5fa"
+    }
+  ],
+  "verificationArtifacts": [
+    {
+      "path": "backend/verification/admin/final-acceptance/angular-build.log",
+      "exists": true,
+      "sizeBytes": 4358,
+      "sha256": "edf16b6c2b80d7160a130090731501090dd61776a64303d49de4854c5a601256"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/angular-tests.log",
+      "exists": true,
+      "sizeBytes": 325366,
+      "sha256": "4a35123cff2c2fe5fc502f635544771434e5e3667b2ac329689ee640a7c85e10"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/backend-admin-audit-notifications-tests.log",
+      "exists": true,
+      "sizeBytes": 22883,
+      "sha256": "f09c01d88a41bc11dbaf801d93e4be3d5fa55ac7003cd73ba1e7ed449e3b0849"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/backend-batch1-summary.json",
+      "exists": true,
+      "sizeBytes": 3000,
+      "sha256": "44bdb10d8c483d68ede601b7b6fa877b61a6e6893be894590e67ecf140079ee1"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/backend-batch2-summary.json",
+      "exists": true,
+      "sizeBytes": 3102,
+      "sha256": "16d79b10bb06063f74c7542078a3ed93e53c1f7d821589821a3eff410f2bd1ac"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/backend-recruiter-settings-tests.log",
+      "exists": true,
+      "sizeBytes": 20317,
+      "sha256": "e648ddbece4c1ee8d79499719887456df43c0d2a6bfd4fd364f4a2441b8ba486"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/browser-verification.log",
+      "exists": true,
+      "sizeBytes": 18792,
+      "sha256": "8bc24be2b4d7ebadaf52a8062bb65271abaa19d362925548d132158a5766ee2e"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/FINAL-ADMIN-ACCEPTANCE-REPORT.md",
+      "exists": true,
+      "sizeBytes": 18336,
+      "sha256": "60b8643b460420a5d3a264c289e1baeeddfa1af2809719f9c660566209f0ebdd"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/git-preservation-report.json",
+      "exists": true,
+      "sizeBytes": 7348,
+      "sha256": "a127dd22d1c0fea9d9ea82cbeeca38251d37e6ca926382cb4ad49cc7fc4c0ee4"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/IMPLEMENTATION-REPORT.md",
+      "exists": true,
+      "sizeBytes": 11092,
+      "sha256": "ba5feea9c93b36ea8302c5e8dbc8b9b623eacce02e63ee04c7250fd6827392ef"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/live-mongo-verification.json",
+      "exists": true,
+      "sizeBytes": 60693,
+      "sha256": "e218792b13ccb5ef98657a53ad700434ff93f045de763126c00288f73ab2df2b"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/notifications-evidence/integration-results.json",
+      "exists": true,
+      "sizeBytes": 1481,
+      "sha256": "98a5db43090da5f567923d60516c57f27d968c214b0d5de56b5e38e739331f34"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/notifications-evidence/retention-results.json",
+      "exists": true,
+      "sizeBytes": 1113,
+      "sha256": "34e7d068c430aefb5b7220e3582023d9f9470bf130f6e67a1e5322fd02693b23"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/prettier-frontend.log",
+      "exists": true,
+      "sizeBytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/raw-audit-inspection.json",
+      "exists": true,
+      "sizeBytes": 2508,
+      "sha256": "65fc7595bea5bc70d65d8b29a187e34716c7755782ce54426840f9b878f31d96"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/real-stack-browser-evidence.json",
+      "exists": true,
+      "sizeBytes": 8426,
+      "sha256": "3fcdda6b3dca5c87dca5e067bbb39b0ec624089828ad8a01fcc03632243130d4"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/remediation-evidence/backend-evidence.json",
+      "exists": true,
+      "sizeBytes": 83083,
+      "sha256": "9f5a618890ca48c277969191f2d62d343f46d7640941c6f36b16a7e1c67ad187"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/activity-logs-1440-light.png",
+      "exists": true,
+      "sizeBytes": 157026,
+      "sha256": "f1305f75bf26c87a7f74f062f7cc9d0905c7eec49a9062ed60810ae75966c7f5"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-1440-dark.png",
+      "exists": true,
+      "sizeBytes": 433329,
+      "sha256": "4ef2240c2d9e441fdbf2038118428b536eff28e3ca634ab0bae63a1672dd6ca5"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-390-dark.png",
+      "exists": true,
+      "sizeBytes": 420598,
+      "sha256": "0526350a2b12d025699310b28d0e5c7f63da81bcb2f2ccd7e1a62386a04bfd22"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-all-teams-1440-light.png",
+      "exists": true,
+      "sizeBytes": 413297,
+      "sha256": "59a840d815066456f2b46b38ed875ca02f5d2e63ed923b2b4d808dba88bdc5f5"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-single-team-org-1440-light.png",
+      "exists": true,
+      "sizeBytes": 327913,
+      "sha256": "efffd987f5ec75cd3bbd29428906326792c71ed6cd28b5aecae9c447b0b60388"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/dashboard-team-zero-pending-1440-light.png",
+      "exists": true,
+      "sizeBytes": 337835,
+      "sha256": "a0fec089062b48133f763ae38667572b84a3a50835fca9957d574f93fe0b1e6d"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/developers-1440-light.png",
+      "exists": true,
+      "sizeBytes": 129073,
+      "sha256": "7234b79859c29fb213a23690d339c55175c308faa3d5865e1eb3616edbf8fae2"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/jobs-1440-light.png",
+      "exists": true,
+      "sizeBytes": 184474,
+      "sha256": "4f291cc4e88a113b7eb76daba374cdf094485d0ec4dcd770e76f37095bcf6767"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-invitations-1440-light.png",
+      "exists": true,
+      "sizeBytes": 102442,
+      "sha256": "29be7845d07e71a2237b8571c9fc884c4fef19db3e045ce563bbb55c400c7229"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-members-1440-light.png",
+      "exists": true,
+      "sizeBytes": 97387,
+      "sha256": "4e70ca9b1d58d57d9fef4e5f739d3d8063564ee4a293bd82e669b9a79676f43b"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-overview-1440-light.png",
+      "exists": true,
+      "sizeBytes": 263185,
+      "sha256": "be21538a63706476c12461ebffc69d2d575d0ac8fcfe2dcd5321a2d3929acdf3"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-overview-390-light.png",
+      "exists": true,
+      "sizeBytes": 24529,
+      "sha256": "26c900b629a8e96d9d05cfc151a6b5972f7a9dd267530e4fc3727ae5c8e6fbe0"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-policies-1440-light.png",
+      "exists": true,
+      "sizeBytes": 373000,
+      "sha256": "3704d810aac6628fe7f50528568daaec0b258e28408514064c9d1a2be02dd989"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-settings-1440-light.png",
+      "exists": true,
+      "sizeBytes": 177857,
+      "sha256": "1521314d0ccca2e1dfdd0653f620d3f3cfeba78fc0e5dd5f0abc7e4dc878e54b"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/organization-usage-1440-light.png",
+      "exists": true,
+      "sizeBytes": 93589,
+      "sha256": "1efd13317f116c5a7e5051bd6c1248d8ba46c91d70351a7e458dc7a8e4a375af"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/performance-1280-light.png",
+      "exists": true,
+      "sizeBytes": 159881,
+      "sha256": "30e5a44f57acf0c7060aeaaa8f2164e000babba8eddec3b2a84346836c54e426"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/performance-1440-dark.png",
+      "exists": true,
+      "sizeBytes": 161267,
+      "sha256": "ae0da84d2410e169b79ce08a74cd7cbf6c7d878834cba856a824aa5dc397fd94"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/performance-1440-light.png",
+      "exists": true,
+      "sizeBytes": 160921,
+      "sha256": "648b69434a3554529ba8e93f1fe7294543b0374fdc6ff73f80a7f479a4f00399"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/performance-390-light.png",
+      "exists": true,
+      "sizeBytes": 146443,
+      "sha256": "b20107af90babc65e765344e6f3ac56aba03bd56742dc9f78c5822e865acbc6f"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/recruiters-1440-light.png",
+      "exists": true,
+      "sizeBytes": 199828,
+      "sha256": "3a3a1d1c5417d393ad5e32227594b79ca5889098e3202df4c8557ab898216447"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/screenshots/teams-1440-light.png",
+      "exists": true,
+      "sizeBytes": 112291,
+      "sha256": "9a9e084aa8823cf77073d15a316d2ee51141c2eba47455314cf665998920f7e3"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/typescript.log",
+      "exists": true,
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/verification/admin/final-acceptance/verify-admin-real-stack.cjs",
+      "exists": true,
+      "sizeBytes": 43310,
+      "sha256": "452662359a3a807f72064fe4d63118bb07d10767da8efd7b08dbe6bf3f0a8c5a"
+    }
+  ]
+}

@@ -9,22 +9,26 @@ import { SaAnalyticsComponent } from './analytics/sa-analytics.component';
 import { SaSupportComponent } from './support/sa-support.component';
 import { SaUserDetailsComponent } from './user-details/sa-user-details.component';
 import { SuperAdminSettingsComponent } from './settings/super-admin-settings.component';
+import { SaOrganizationDetailComponent } from './organizations/sa-organization-detail.component';
+import { SaPlatformActivityComponent } from './activity/sa-platform-activity.component';
 
 export const SUPER_ADMIN_ROUTES: Routes = [
   {
     path: '',
     component: SaShellComponent,
     children: [
-      { path: '',             redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard',    component: SuperAdminDashboardComponent },
-      { path: 'organizations',component: SaOrganizationsComponent },
-      { path: 'admins',       component: SaAdminsComponent },
-      { path: 'recruiters',   component: SaRecruitersComponent },
-      { path: 'developers',   component: SaDevelopersComponent },
-      { path: 'analytics',    component: SaAnalyticsComponent },
-      { path: 'support',      component: SaSupportComponent },
-      { path: 'users/:id',    component: SaUserDetailsComponent },
-      { path: 'settings',     component: SuperAdminSettingsComponent },
-    ]
-  }
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: SuperAdminDashboardComponent },
+      { path: 'organizations', component: SaOrganizationsComponent },
+      { path: 'organizations/:id', component: SaOrganizationDetailComponent },
+      { path: 'activity-logs', component: SaPlatformActivityComponent },
+      { path: 'admins', component: SaAdminsComponent },
+      { path: 'recruiters', component: SaRecruitersComponent },
+      { path: 'developers', component: SaDevelopersComponent },
+      { path: 'analytics', component: SaAnalyticsComponent },
+      { path: 'support', component: SaSupportComponent },
+      { path: 'users/:id', component: SaUserDetailsComponent },
+      { path: 'settings', component: SuperAdminSettingsComponent },
+    ],
+  },
 ];

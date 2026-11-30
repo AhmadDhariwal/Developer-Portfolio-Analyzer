@@ -1657,7 +1657,8 @@ test(
         fs.writeFileSync(
           path.join(
             root,
-            'backend/verification/admin/p1.6c.3.1',
+            process.env.DPA_ADMIN_REMEDIATION_EVIDENCE_DIR ||
+              'backend/verification/admin/p1.6c.3.1',
             process.env.DPA_REPRODUCE ? 'before-backend-evidence.json' : 'backend-evidence.json'
           ),
           JSON.stringify(evidence, null, 2) + '\n'
@@ -1810,7 +1811,7 @@ test(
     fs.writeFileSync(
       path.join(
         root,
-        'backend/verification/admin/p1.6c.3.1',
+        process.env.DPA_ADMIN_REMEDIATION_EVIDENCE_DIR || 'backend/verification/admin/p1.6c.3.1',
         process.env.DPA_REPRODUCE ? 'before-backend-evidence.json' : 'backend-evidence.json'
       ),
       JSON.stringify(evidence, null, 2) + '\n'

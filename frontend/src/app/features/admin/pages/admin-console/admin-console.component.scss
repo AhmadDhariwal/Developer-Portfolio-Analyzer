@@ -1199,11 +1199,12 @@ select.oc-input {
 }
 
 .oc-action-text {
-  font-size: 12.5px;
-  max-width: 220px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .oc-route-cell {

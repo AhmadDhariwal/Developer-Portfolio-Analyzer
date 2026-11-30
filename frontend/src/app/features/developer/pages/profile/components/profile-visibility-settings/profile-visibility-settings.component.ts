@@ -13,6 +13,7 @@ export class ProfileVisibilitySettingsComponent {
   @Input({ required: true }) profile!: UserProfile;
   @Input({ required: true }) isTogglingVisibility!: boolean;
   @Input({ required: true }) visibilityMessage!: string;
+  @Input() visibilityMessageIsError = false;
   @Output() toggleVisibilityIntent = new EventEmitter<void>();
   toggleVisibility(): void {
     this.toggleVisibilityIntent.emit();

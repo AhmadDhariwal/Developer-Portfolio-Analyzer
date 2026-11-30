@@ -1,0 +1,34 @@
+[
+  {
+    "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+    "sha256": "C046262D8F06749799344F33D553A40C195F6934C38937336B5EC92D11FCE49F"
+  },
+  {
+    "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "sha256": "54FACD0E0CFC722A3EB690B56E31A69D8146B831D34FEF9CB8704A50D248EFE6"
+  },
+  {
+    "path": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+    "sha256": "B77FBA6ED5AA6CA5FE75C376440704BEF5334B2EFA1101F95075088545B2D806"
+  },
+  {
+    "path": "backend/src/tests/core/platformSettingsWorkers.test.js",
+    "sha256": "66C8F940FF8E191188E2101DBBE9EA23EDF3377D3AD39DD01EE125C43E587950"
+  },
+  {
+    "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+    "sha256": "DCC620F8F5BF11D8C6AC1D9D6E41088E789E2C15C7C11A664DF8E56A546E80F5"
+  },
+  {
+    "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+    "sha256": "C6716A10D6217FCDB21471E4C8000059181355DDAAB3EBFABF7C715FD4CB9103"
+  },
+  {
+    "path": "frontend/src/app/features/super-admin/platform-read.spec.ts",
+    "sha256": "F58AD4144FF05686F641F410BEE10C6C5CFD9D3C6651DA651A72E5AA11278E28"
+  },
+  {
+    "path": "backend/src/tests/recruiter/applicationConcurrency.integration.test.js",
+    "sha256": "565CEAB6DF55329C09397BAB5C15B74D91E0A95150319A0991C52A6445F8AD5A"
+  }
+]

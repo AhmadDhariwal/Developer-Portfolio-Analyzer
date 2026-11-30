@@ -20,6 +20,7 @@ import {
 } from '../../services/admin-hiring.service';
 import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
 import { AdminStatCardComponent } from '../../components/admin-stat-card/admin-stat-card.component';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 
 type Tab = 'overview' | 'teams' | 'recruiters' | 'invitations' | 'activity' | 'preferences';
 type DataTab = Exclude<Tab, 'activity'>;
@@ -40,6 +41,7 @@ interface TabState {
   styleUrl: './admin-console.component.scss',
 })
 export class AdminConsolePageComponent implements OnInit {
+  readonly formatAction = formatAuditActionLabel;
   activeTab: Tab = 'overview';
   loading = false;
   error = '';

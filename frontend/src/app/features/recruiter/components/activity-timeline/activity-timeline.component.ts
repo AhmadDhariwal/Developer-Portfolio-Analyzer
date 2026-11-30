@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 
 @Component({
   selector: 'app-activity-timeline',
@@ -13,12 +14,7 @@ export class ActivityTimelineComponent {
   @Input() items: any[] = [];
 
   labelFor(action: string): string {
-    const value = String(action || '')
-      .replace(/RECRUITER_/g, '')
-      .replaceAll('_', ' ')
-      .trim();
-    if (!value) return 'Activity';
-    return value.toLowerCase().replace(/\b\w/g, (char) => char.toUpperCase());
+    return formatAuditActionLabel(action, { stripRecruiterPrefix: true, emptyLabel: 'Activity' });
   }
 
   toneFor(action: string): 'ai' | 'shortlist' | 'job' | 'default' {

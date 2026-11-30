@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "Acceptance Active Direct",
+      "labels": [
+        "Active",
+        "Active"
+      ],
+      "accessibleStructure": "named section, list item, definition terms and descriptions"
+    },
+    {
+      "name": "Acceptance Disabled Direct",
+      "labels": [
+        "Active",
+        "Disabled"
+      ],
+      "accessibleStructure": "named section, list item, definition terms and descriptions"
+    },
+    {
+      "name": "Acceptance Inactive Direct",
+      "labels": [
+        "Inactive",
+        "Active"
+      ],
+      "accessibleStructure": "named section, list item, definition terms and descriptions"
+    },
+    {
+      "name": "Acceptance Affiliation Only",
+      "labels": [
+        "Active",
+        "No direct membership record (account affiliation only)"
+      ],
+      "accessibleStructure": "named section, list item, definition terms and descriptions"
+    },
+    {
+      "name": "Acceptance Team Only",
+      "labels": [
+        "Active",
+        "No direct membership record (account affiliation only)"
+      ],
+      "accessibleStructure": "named section, list item, definition terms and descriptions"
+    },
+    {
+      "name": "Acceptance Invited Direct",
+      "labels": [
+        "Active",
+        "Invited"
+      ],
+      "accessibleStructure": "named section, list item, definition terms and descriptions"
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "clipped": 0,
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "clipped": 0,
+      "theme": "dark"
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "clipped": 0,
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "clipped": 0,
+      "theme": "dark"
+    }
+  ],
+  "screenshots": [
+    "screenshots/membership-1440-light.png",
+    "screenshots/membership-1440-dark.png",
+    "screenshots/membership-390-light.png",
+    "screenshots/membership-390-dark.png"
+  ],
+  "unexpectedErrors": [],
+  "accessibility": "- heading \"Admins (6)\" [level=2]\n- list:\n  - listitem:\n    - text: Acceptance Active Direct\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: Active\n  - listitem:\n    - text: Acceptance Affiliation Only\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: No direct membership record (account affiliation only)\n  - listitem:\n    - text: Acceptance Disabled Direct\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: Disabled\n  - listitem:\n    - text: Acceptance Inactive Direct\n    - term: Account\n    - definition: Inactive\n    - term: Direct organization membership\n    - definition: Active\n  - listitem:\n    - text: Acceptance Invited Direct\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: Invited\n  - listitem:\n    - text: Acceptance Team Only\n    - term: Account\n    - definition: Active\n    - term: Direct organization membership\n    - definition: No direct membership record (account affiliation only)",
+  "suspensionAndReactivation": true,
+  "passed": true
+}

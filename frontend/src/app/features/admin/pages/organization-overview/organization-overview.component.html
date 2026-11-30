@@ -204,11 +204,7 @@
           <div class="activity-list">
             @for (log of activity(); track log._id) {
               <div class="activity-item">
-                <strong>{{
-                  log.action === 'ORGANIZATION_CONFIGURATION_UPDATED'
-                    ? 'Organization configuration updated'
-                    : log.action
-                }}</strong>
+                <strong [title]="log.action">{{ formatAction(log.action) }}</strong>
                 <p>
                   {{ log.actor?.name || 'System or unavailable actor' }} ·
                   {{ log.timestamp | date: 'medium' }}

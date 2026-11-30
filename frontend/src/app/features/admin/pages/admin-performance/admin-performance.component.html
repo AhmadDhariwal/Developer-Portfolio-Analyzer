@@ -358,7 +358,7 @@
       <div class="ps-row">
         <app-admin-chart
           title="Skill Gap Trends"
-          subtitle="High-demand capabilities in open requisitions"
+          subtitle="Missing skills recorded in candidate analyses"
           mode="horizontal-bar"
           tone="sky"
           [height]="205"
@@ -971,7 +971,7 @@
         >
           <div class="ps-detail-item" *ngFor="let item of recruiter.recentActivity">
             <div class="ps-detail-item__main">
-              <span>{{ item.action }}</span>
+              <span [title]="item.action">{{ formatAction(item.action) }}</span>
               <span class="ps-meta">{{ item.method }} {{ item.route }}</span>
             </div>
             <span class="ps-meta">{{ item.timestamp | date: 'short' }}</span>
@@ -1050,7 +1050,7 @@
         <div class="ps-detail-list" *ngIf="team.recentActions?.length; else teamActivityEmpty">
           <div class="ps-detail-item" *ngFor="let item of team.recentActions">
             <div class="ps-detail-item__main">
-              <span>{{ item.action }}</span>
+              <span [title]="item.action">{{ formatAction(item.action) }}</span>
               <span class="ps-meta">{{ item.method }} {{ item.route }}</span>
             </div>
             <span class="ps-meta">{{ item.timestamp | date: 'short' }}</span>

@@ -115,4 +115,44 @@ describe('AdminActivityLogsComponent', () => {
     expect(element.querySelector('.pager-info')?.textContent).toContain('No pages');
     expect(component.loading).toBe(false);
   });
+
+  it('formats enum and route audit actions into readable labels while preserving filter values', () => {
+    apiSpy.getAuditLogs.mockReturnValueOnce(
+      of({
+        logs: [
+          {
+            _id: 'log-cfg',
+            action: 'ORGANIZATION_CONFIGURATION_UPDATED',
+            actionCategory: 'organization',
+            method: 'PATCH',
+            route: '/api/admin-console/governance',
+            statusCode: 200,
+            timestamp: '2026-11-28T10:00:00.000Z',
+          },
+        ],
+        total: 1,
+        limit: 20,
+        totalPages: 1,
+        actionOptions: ['ORGANIZATION_CONFIGURATION_UPDATED', 'PUT /api/super-admin/settings'],
+        actorOptions: [],
+      }),
+    );
+
+    component.fetchLogs(1);
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent || '';
+    expect(text).toContain('Organization Configuration Updated');
+    expect(text).not.toContain('ORGANIZATION_CONFIGURATION_UPDATED');
+    expect(component.actionSelectOptions).toEqual([
+      {
+        value: 'ORGANIZATION_CONFIGURATION_UPDATED',
+        label: 'Organization Configuration Updated',
+      },
+      {
+        value: 'PUT /api/super-admin/settings',
+        label: 'Platform Settings Updated',
+      },
+    ]);
+  });
 });

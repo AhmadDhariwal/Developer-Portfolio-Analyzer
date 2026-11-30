@@ -1,0 +1,838 @@
+{
+  "verdict": "BLOCKED",
+  "historicalUtc": "2026-11-29T07:01:55.311Z",
+  "historicalEvidence": "../final-stabilization-2026-11-29/aianalyzer-readonly-verification.json",
+  "freshCountsUtc": "2026-11-29T09:50:59.42Z",
+  "freshCountsEvidence": "source-counts.json",
+  "sourceCounts": {
+    "organizations": 16,
+    "teams": 50,
+    "memberships": 406,
+    "users": 263,
+    "auditlogs": 2740,
+    "candidates": 45,
+    "analyses": 197,
+    "resumeanalyses": 217,
+    "publicprofiles": 178,
+    "careersprints": 237,
+    "weeklyreports": 494,
+    "platformsettings": 1
+  },
+  "restoredCounts": null,
+  "sourceCredentialVerified": false,
+  "historicalProjectionRevision": "174c66edb585ebd5ce61b185043c5d2d5546ead3",
+  "currentProjectionRevision": "84139a8d0893cce5d4b8f2ce30890373c188986c",
+  "comparisonNotes": "Historical 30-day API comparisons are separate from current all-time raw event counts. Null denotes unavailable evidence.",
+  "organizations": [
+    {
+      "organizationId": "6a30e660288567c12b4f2d16",
+      "name": "AetherWorks Labs",
+      "historicalScopeCounts": {
+        "recruiters": 5,
+        "teams": 2
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 24,
+      "historicalInWindowResolvedAnalysisEvents": 24,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 18
+        },
+        {
+          "skill": "Deployment",
+          "count": 18
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 18
+        },
+        {
+          "skill": "API Versioning",
+          "count": 16
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 16
+        },
+        {
+          "skill": "Documentation",
+          "count": 15
+        },
+        {
+          "skill": "Accessibility",
+          "count": 11
+        },
+        {
+          "skill": "AWS",
+          "count": 8
+        },
+        {
+          "skill": "System Design",
+          "count": 5
+        },
+        {
+          "skill": "Monitoring and Observability",
+          "count": 5
+        },
+        {
+          "skill": "CI/CD",
+          "count": 5
+        },
+        {
+          "skill": "Testing",
+          "count": 3
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "a95165ecd1a4cbd9b8385eac",
+      "name": "Aurelia Cloud Tech",
+      "historicalScopeCounts": {
+        "recruiters": 1,
+        "teams": 2
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 0,
+      "historicalInWindowResolvedAnalysisEvents": 0,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 0,
+      "historicalResult": "matched in historical snapshot",
+      "rootCause": null,
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69bf9751f3b0acf1d6de8366",
+      "name": "Beer",
+      "historicalScopeCounts": {
+        "recruiters": 0,
+        "teams": 0
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 0,
+      "historicalInWindowResolvedAnalysisEvents": null,
+      "historicalPerformanceHttpStatus": null,
+      "historicalMongoExpectedGroups": null,
+      "historicalApiActualGroups": null,
+      "historicalGroupCountDifference": null,
+      "historicalResult": "no eligible historical API principal",
+      "rootCause": null,
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69d1fa6074e593fe951186c9",
+      "name": "CloudBridge Labs",
+      "historicalScopeCounts": {
+        "recruiters": 4,
+        "teams": 4
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 28,
+      "historicalInWindowResolvedAnalysisEvents": 24,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 21
+        },
+        {
+          "skill": "API Versioning",
+          "count": 20
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 20
+        },
+        {
+          "skill": "Deployment",
+          "count": 19
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 19
+        },
+        {
+          "skill": "Accessibility",
+          "count": 13
+        },
+        {
+          "skill": "Documentation",
+          "count": 12
+        },
+        {
+          "skill": "CI/CD",
+          "count": 11
+        },
+        {
+          "skill": "AWS",
+          "count": 6
+        },
+        {
+          "skill": "Monitoring and Observability",
+          "count": 6
+        },
+        {
+          "skill": "Docker",
+          "count": 5
+        },
+        {
+          "skill": "REST APIs",
+          "count": 5
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "6a192b604419026021eb2de8",
+      "name": "DataSphere AI",
+      "historicalScopeCounts": {
+        "recruiters": 3,
+        "teams": 3
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 18,
+      "historicalInWindowResolvedAnalysisEvents": 18,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "API Versioning",
+          "count": 11
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 11
+        },
+        {
+          "skill": "Cloud Basics",
+          "count": 11
+        },
+        {
+          "skill": "Accessibility",
+          "count": 9
+        },
+        {
+          "skill": "Deployment",
+          "count": 8
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 8
+        },
+        {
+          "skill": "AWS",
+          "count": 5
+        },
+        {
+          "skill": "Documentation",
+          "count": 5
+        },
+        {
+          "skill": "GraphQL Federation",
+          "count": 4
+        },
+        {
+          "skill": "Testing",
+          "count": 4
+        },
+        {
+          "skill": "System Design",
+          "count": 3
+        },
+        {
+          "skill": "Monitoring and Observability",
+          "count": 3
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69ba3f6019fff133eaf7473d",
+      "name": "Finora Systems",
+      "historicalScopeCounts": {
+        "recruiters": 5,
+        "teams": 5
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 28,
+      "historicalInWindowResolvedAnalysisEvents": 24,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 20
+        },
+        {
+          "skill": "Deployment",
+          "count": 19
+        },
+        {
+          "skill": "API Versioning",
+          "count": 18
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 18
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 16
+        },
+        {
+          "skill": "AWS",
+          "count": 12
+        },
+        {
+          "skill": "Accessibility",
+          "count": 10
+        },
+        {
+          "skill": "Documentation",
+          "count": 10
+        },
+        {
+          "skill": "CI/CD",
+          "count": 8
+        },
+        {
+          "skill": "Testing",
+          "count": 7
+        },
+        {
+          "skill": "Node.js",
+          "count": 4
+        },
+        {
+          "skill": "Jest",
+          "count": 4
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "2dd415bad2de87cab41a78df",
+      "name": "Kinetix Robotics",
+      "historicalScopeCounts": {
+        "recruiters": 1,
+        "teams": 2
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 0,
+      "historicalInWindowResolvedAnalysisEvents": 0,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 0,
+      "historicalResult": "matched in historical snapshot",
+      "rootCause": null,
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "6a48a160109abac769b38a4c",
+      "name": "LaunchStack",
+      "historicalScopeCounts": {
+        "recruiters": 2,
+        "teams": 2
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 6,
+      "historicalInWindowResolvedAnalysisEvents": 6,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "API Versioning",
+          "count": 5
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 5
+        },
+        {
+          "skill": "Cloud Basics",
+          "count": 5
+        },
+        {
+          "skill": "Deployment",
+          "count": 5
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 5
+        },
+        {
+          "skill": "Documentation",
+          "count": 4
+        },
+        {
+          "skill": "Node.js",
+          "count": 3
+        },
+        {
+          "skill": "Performance Optimization",
+          "count": 2
+        },
+        {
+          "skill": "AWS",
+          "count": 2
+        },
+        {
+          "skill": "Accessibility",
+          "count": 2
+        },
+        {
+          "skill": "GraphQL Federation",
+          "count": 1
+        },
+        {
+          "skill": "MongoDB",
+          "count": 1
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69be90b3d0d5ccaac6844490",
+      "name": "Mail Org 563254",
+      "historicalScopeCounts": {
+        "recruiters": 0,
+        "teams": 1
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 0,
+      "historicalInWindowResolvedAnalysisEvents": null,
+      "historicalPerformanceHttpStatus": null,
+      "historicalMongoExpectedGroups": null,
+      "historicalApiActualGroups": null,
+      "historicalGroupCountDifference": null,
+      "historicalResult": "no eligible historical API principal",
+      "rootCause": null,
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69e9b5604e1b457caf12a0e6",
+      "name": "MediCore Solutions",
+      "historicalScopeCounts": {
+        "recruiters": 4,
+        "teams": 3
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 24,
+      "historicalInWindowResolvedAnalysisEvents": 24,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 19
+        },
+        {
+          "skill": "API Versioning",
+          "count": 18
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 18
+        },
+        {
+          "skill": "Deployment",
+          "count": 17
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 17
+        },
+        {
+          "skill": "Documentation",
+          "count": 11
+        },
+        {
+          "skill": "Accessibility",
+          "count": 10
+        },
+        {
+          "skill": "AWS",
+          "count": 7
+        },
+        {
+          "skill": "CI/CD",
+          "count": 7
+        },
+        {
+          "skill": "Node.js",
+          "count": 6
+        },
+        {
+          "skill": "Docker",
+          "count": 3
+        },
+        {
+          "skill": "Monitoring and Observability",
+          "count": 3
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "698ac960a5580458523b61b1",
+      "name": "Nexora Technologies",
+      "historicalScopeCounts": {
+        "recruiters": 6,
+        "teams": 8
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 36,
+      "historicalInWindowResolvedAnalysisEvents": 30,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 23
+        },
+        {
+          "skill": "Deployment",
+          "count": 22
+        },
+        {
+          "skill": "API Versioning",
+          "count": 21
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 21
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 21
+        },
+        {
+          "skill": "AWS",
+          "count": 14
+        },
+        {
+          "skill": "Documentation",
+          "count": 13
+        },
+        {
+          "skill": "Accessibility",
+          "count": 10
+        },
+        {
+          "skill": "CI/CD",
+          "count": 6
+        },
+        {
+          "skill": "Monitoring and Observability",
+          "count": 5
+        },
+        {
+          "skill": "Docker",
+          "count": 5
+        },
+        {
+          "skill": "Testing",
+          "count": 4
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "6a01706022fdcc7c61654907",
+      "name": "PixelForge Studio",
+      "historicalScopeCounts": {
+        "recruiters": 3,
+        "teams": 3
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 18,
+      "historicalInWindowResolvedAnalysisEvents": 18,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 15
+        },
+        {
+          "skill": "Deployment",
+          "count": 15
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 14
+        },
+        {
+          "skill": "API Versioning",
+          "count": 13
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 13
+        },
+        {
+          "skill": "Accessibility",
+          "count": 8
+        },
+        {
+          "skill": "AWS",
+          "count": 7
+        },
+        {
+          "skill": "Documentation",
+          "count": 7
+        },
+        {
+          "skill": "Testing",
+          "count": 5
+        },
+        {
+          "skill": "Node.js",
+          "count": 4
+        },
+        {
+          "skill": "Docker",
+          "count": 4
+        },
+        {
+          "skill": "Redis",
+          "count": 3
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69be859b8b994b3f25de2d55",
+      "name": "Team Org 723657",
+      "historicalScopeCounts": {
+        "recruiters": 0,
+        "teams": 1
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 0,
+      "historicalInWindowResolvedAnalysisEvents": null,
+      "historicalPerformanceHttpStatus": null,
+      "historicalMongoExpectedGroups": null,
+      "historicalApiActualGroups": null,
+      "historicalGroupCountDifference": null,
+      "historicalResult": "no eligible historical API principal",
+      "rootCause": null,
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "6a605c60653af1ff3269cf0e",
+      "name": "Vanguard Legacy Corp",
+      "historicalScopeCounts": {
+        "recruiters": 3,
+        "teams": 2
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 0,
+      "historicalInWindowResolvedAnalysisEvents": null,
+      "historicalPerformanceHttpStatus": 403,
+      "historicalMongoExpectedGroups": null,
+      "historicalApiActualGroups": null,
+      "historicalGroupCountDifference": null,
+      "historicalResult": "historical expected suspension denial",
+      "rootCause": null,
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69a28460e5661225f731f21e",
+      "name": "Vertex Digital",
+      "historicalScopeCounts": {
+        "recruiters": 5,
+        "teams": 6
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 28,
+      "historicalInWindowResolvedAnalysisEvents": 24,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "Cloud Basics",
+          "count": 21
+        },
+        {
+          "skill": "API Versioning",
+          "count": 20
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 20
+        },
+        {
+          "skill": "Deployment",
+          "count": 20
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 18
+        },
+        {
+          "skill": "Accessibility",
+          "count": 13
+        },
+        {
+          "skill": "Documentation",
+          "count": 10
+        },
+        {
+          "skill": "AWS",
+          "count": 9
+        },
+        {
+          "skill": "CI/CD",
+          "count": 9
+        },
+        {
+          "skill": "Testing",
+          "count": 5
+        },
+        {
+          "skill": "Node.js",
+          "count": 3
+        },
+        {
+          "skill": "Docker",
+          "count": 3
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    },
+    {
+      "organizationId": "69be8916c7d458c7654858ec",
+      "name": "icommunix",
+      "historicalScopeCounts": {
+        "recruiters": 6,
+        "teams": 6
+      },
+      "freshRawCandidateAnalysisAuditEventsAllTime": 18,
+      "historicalInWindowResolvedAnalysisEvents": 15,
+      "historicalPerformanceHttpStatus": 200,
+      "historicalMongoExpectedGroups": [
+        {
+          "skill": "CI/CD",
+          "count": 7
+        },
+        {
+          "skill": "Cloud Basics",
+          "count": 7
+        },
+        {
+          "skill": "Deployment",
+          "count": 6
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 6
+        },
+        {
+          "skill": "API Versioning",
+          "count": 5
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 5
+        },
+        {
+          "skill": "Node.js",
+          "count": 4
+        },
+        {
+          "skill": "GraphQL Federation",
+          "count": 3
+        },
+        {
+          "skill": "Documentation",
+          "count": 3
+        },
+        {
+          "skill": "Docker",
+          "count": 3
+        },
+        {
+          "skill": "Accessibility",
+          "count": 3
+        },
+        {
+          "skill": "Kubernetes",
+          "count": 2
+        }
+      ],
+      "historicalApiActualGroups": [],
+      "historicalGroupCountDifference": 12,
+      "historicalResult": "historical mismatch",
+      "rootCause": "Historical projection omission reproduced on fixtures. Attribution to the historical API PID is unverified.",
+      "currentClonedApiGroups": null,
+      "currentLiveApiGroups": null,
+      "finalResult": "BLOCKED: no credentialed source clone or verified active API revision"
+    }
+  ],
+  "fixtureReplay": {
+    "expectedGroups": [
+      {
+        "skill": "Kubernetes",
+        "count": 2
+      },
+      {
+        "skill": "System Design",
+        "count": 1
+      }
+    ],
+    "currentLog": "current-projection-replay.log",
+    "currentApiMatchesExpected": true,
+    "historicalApiGroups": [],
+    "historicalLog": "historical-projection-replay.log"
+  }
+}

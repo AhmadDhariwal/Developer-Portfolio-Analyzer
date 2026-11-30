@@ -1,0 +1,132 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "fixtureDatabase": "dpa_final_admin_acceptance_2026_11_29_browser",
+  "expressPid": 23048,
+  "checks": [
+    "organization-independent-directory-pages-open-job-parity-and-empty",
+    "organization-navigation-loading-and-scoped-data",
+    "suspension-reactivation-and-refresh",
+    "organization-error-and-retry",
+    "activity-loading-error-and-retry",
+    "audit-filters-discard-stale-request",
+    "canonical-and-legacy-navigation-history-pagination-filters-and-empty",
+    "responsive-desktop-mobile-light-dark",
+    "unauthenticated-and-tenant-admin-redirect-and-tenant-audit-render"
+  ],
+  "screenshots": [
+    "screenshots/organization-loading.png",
+    "screenshots/organization-details-desktop-light.png",
+    "screenshots/organization-disabled-membership-presentation.png",
+    "screenshots/organization-independent-directory-page-2.png",
+    "screenshots/organization-empty-directories.png",
+    "screenshots/organization-transport-failure.png",
+    "screenshots/platform-activity-desktop-light.png",
+    "screenshots/platform-activity-loading.png",
+    "screenshots/platform-activity-transport-failure.png",
+    "screenshots/platform-activity-filter-empty.png",
+    "screenshots/organization-1440-dark.png",
+    "screenshots/activity-1440-dark.png",
+    "screenshots/organization-390-dark.png",
+    "screenshots/activity-390-dark.png",
+    "screenshots/organization-390-light.png",
+    "screenshots/activity-390-light.png"
+  ],
+  "unexpectedErrors": [],
+  "layouts": [
+    {
+      "name": "organization",
+      "width": 1440,
+      "theme": "dark",
+      "viewport": 1440,
+      "page": 1440,
+      "content": 1180,
+      "contentScroll": 1180,
+      "clippedControls": 0
+    },
+    {
+      "name": "activity",
+      "width": 1440,
+      "theme": "dark",
+      "viewport": 1440,
+      "page": 1440,
+      "content": 1180,
+      "contentScroll": 1180,
+      "clippedControls": 0
+    },
+    {
+      "name": "organization",
+      "width": 390,
+      "theme": "dark",
+      "viewport": 390,
+      "page": 390,
+      "content": 390,
+      "contentScroll": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "activity",
+      "width": 390,
+      "theme": "dark",
+      "viewport": 390,
+      "page": 390,
+      "content": 390,
+      "contentScroll": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "organization",
+      "width": 390,
+      "theme": "light",
+      "viewport": 390,
+      "page": 390,
+      "content": 390,
+      "contentScroll": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "activity",
+      "width": 390,
+      "theme": "light",
+      "viewport": 390,
+      "page": 390,
+      "content": 390,
+      "contentScroll": 390,
+      "clippedControls": 0
+    }
+  ],
+  "positiveApiOperations": 28,
+  "affiliationPresentation": {
+    "directMembershipStatus": "disabled",
+    "platformAccountActive": true,
+    "uiText": "Independent admins 00 Active",
+    "distinguishesAccountFromMembership": false
+  },
+  "organizationParity": {
+    "expectedOpenJobs": 1,
+    "apiOpenJobs": 1,
+    "directoryTotals": {
+      "teams": 14,
+      "admins": 13,
+      "recruiters": 14
+    },
+    "pageRequests": [
+      {
+        "teamsPage": "2"
+      },
+      {
+        "teamsPage": "2",
+        "adminsPage": "2"
+      },
+      {
+        "teamsPage": "2",
+        "adminsPage": "2",
+        "recruitersPage": "2"
+      }
+    ]
+  },
+  "invitationBaseline": {
+    "revocationStatus": 200,
+    "persistedStatus": "revoked"
+  },
+  "passed": true
+}

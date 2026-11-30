@@ -143,6 +143,20 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
     return Number(this.performance?.summary?.organizationPerformanceScore || 0);
   }
 
+  get pendingInvitationsDisplay(): string {
+    const scopedPending =
+      this.finiteNonNegative(this.performance?.summary?.pendingInvitations) ??
+      this.finiteNonNegative(this.performance?.hiringAnalytics?.invitationFunnel?.pending);
+    if (scopedPending !== null) {
+      return String(scopedPending);
+    }
+    if (this.selectedTeamId) {
+      return '—';
+    }
+    const overviewPending = this.finiteNonNegative(this.overview?.pendingInvitationsCount);
+    return overviewPending !== null ? String(overviewPending) : '—';
+  }
+
   get showInitialSkeleton(): boolean {
     return this.loading && !this.initialized;
   }
@@ -285,7 +299,7 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
           if (!this.configApplied) {
             this.selectedDays = this.dashboardConfig.preferredDateRangeDays || 30;
-            this.selectedTeamId = this.dashboardConfig.defaultTeamId || '';
+            this.selectedTeamId = '';
             this.configApplied = true;
           }
 
@@ -372,7 +386,7 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
   resetFilters(): void {
     this.selectedDays = this.dashboardConfig.preferredDateRangeDays || 30;
-    this.selectedTeamId = this.dashboardConfig.defaultTeamId || '';
+    this.selectedTeamId = '';
     this.selectedRecruiterId = '';
     this.selectedStack = '';
     this.selectedJobStatus = '';
@@ -564,10 +578,15 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
   private normalizeSelectedFilters(data: PerformanceData): boolean {
     let changed = false;
+    const teams = data?.filters?.teams;
+    const recruiters = data?.filters?.recruiters;
+    const stacks = data?.filters?.stacks;
+    const jobStatuses = data?.filters?.jobStatuses;
 
     if (
       this.selectedTeamId &&
-      !data.filters.teams.some((team) => team._id === this.selectedTeamId)
+      Array.isArray(teams) &&
+      !teams.some((team) => team._id === this.selectedTeamId)
     ) {
       this.selectedTeamId = '';
       changed = true;
@@ -575,20 +594,22 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
     if (
       this.selectedRecruiterId &&
-      !data.filters.recruiters.some((recruiter) => recruiter._id === this.selectedRecruiterId)
+      Array.isArray(recruiters) &&
+      !recruiters.some((recruiter) => recruiter._id === this.selectedRecruiterId)
     ) {
       this.selectedRecruiterId = '';
       changed = true;
     }
 
-    if (this.selectedStack && !data.filters.stacks.includes(this.selectedStack)) {
+    if (this.selectedStack && Array.isArray(stacks) && !stacks.includes(this.selectedStack)) {
       this.selectedStack = '';
       changed = true;
     }
 
     if (
       this.selectedJobStatus &&
-      !(data.filters.jobStatuses || []).includes(this.selectedJobStatus)
+      Array.isArray(jobStatuses) &&
+      !jobStatuses.includes(this.selectedJobStatus)
     ) {
       this.selectedJobStatus = '';
       changed = true;
@@ -860,6 +881,10 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
   private chartToken(name: string): string {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  private finiteNonNegative(value: unknown): number | null {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
   }
 
   private chartValue(value?: number): number {

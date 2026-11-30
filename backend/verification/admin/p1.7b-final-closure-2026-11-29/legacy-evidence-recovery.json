@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-11-29T12:36:23.621Z",
+  "recoveredCount": 6,
+  "recoveredFiles": [
+    {
+      "path": "backend/verification/admin/p1.6a.2/raw-audit-inspection.json",
+      "runGeneratedSha256": "2758910DAB1CF32C63929AB83417B7AA7AC44F86FE33922C02FB5D17DFFCE7F4",
+      "restoredOriginalSha256": "6FAFB33D9984EE3A483658959D0CACAD832CF1A6039BD4650FC8029FAC6AC436"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "runGeneratedSha256": "8F0567CCB0EF555CBDD50F3C42BE480D7260D22A9077FC747B100892B483A79F",
+      "restoredOriginalSha256": "CE0A66769862CA1E612D80A473B5C1130C6230BA26942B04FD838D43985C6299"
+    },
+    {
+      "path": "backend/verification/jobs-hub/p1.4b-workflow-tests.json",
+      "runGeneratedSha256": "52285C0E674C0C36A16D15EE66F60596EF17BDF2520A2293768FADEB3F986F4D",
+      "restoredOriginalSha256": "294D436750146D0AAF86007FBAA1A716F32C8E6CC57D9E49DF801FDB75AD02EA"
+    },
+    {
+      "path": "backend/verification/jobs-hub/p1.5b/concurrency-tests.json",
+      "runGeneratedSha256": "D82231C3937924079790FEE9997177E33B6D0B9612909ACBB91C09955CE6D215",
+      "restoredOriginalSha256": "570F39CF6A521FC8AD987D7F4F47BBE1315518EE093F24B28332B84D71473621"
+    },
+    {
+      "path": "backend/verification/notifications/integration-results.json",
+      "runGeneratedSha256": "74C72BA3B222E1C093A68E9377B26B8A6AF1E966D9AC99CF64CAC0232B4F75B0",
+      "restoredOriginalSha256": "0392A069C5F7D06F5A722F98941857430E051167FAFF07F48D10F896E6213001"
+    },
+    {
+      "path": "backend/verification/architecture/request-flow-governance-results.json",
+      "runGeneratedSha256": "F08A5D1CE72AFB9606768AF2B0DEF911C254447B8171EC73277DBAC3D23675D6",
+      "restoredOriginalSha256": "D6662B72CC22715009291D78F85667924A96CA9E39C2E5DFFBA123675BD89D50"
+    }
+  ]
+}

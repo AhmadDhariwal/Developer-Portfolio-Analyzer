@@ -1,0 +1,89 @@
+<div class="read-page">
+  <a routerLink="/super-admin/organizations">Back to organizations</a>
+  @if (loading()) {
+    <p role="status">Loading organization details…</p>
+  } @else if (error()) {
+    <div role="alert">{{ error() }}</div>
+    <button type="button" (click)="refresh()">Retry</button>
+  } @else if (detail(); as data) {
+    <header>
+      <h1>{{ data.organization.name }}</h1>
+      <p>{{ data.organization.isSuspended ? 'Suspended' : 'Active' }}</p>
+      @if (data.organization.description) {
+        <p>{{ data.organization.description }}</p>
+      }
+      <dl class="facts">
+        <div>
+          <dt>Slug</dt>
+          <dd>{{ data.organization.slug }}</dd>
+        </div>
+        <div>
+          <dt>Industry</dt>
+          <dd>{{ data.organization.industry || 'Unspecified' }}</dd>
+        </div>
+        <div>
+          <dt>Created</dt>
+          <dd>{{ data.organization.createdAt | date: 'mediumDate' }}</dd>
+        </div>
+        <div>
+          <dt>Open jobs</dt>
+          <dd>{{ data.statistics.openJobs }}</dd>
+        </div>
+      </dl>
+      <button type="button" (click)="toggleSuspension()" [disabled]="saving()">
+        {{ data.organization.isSuspended ? 'Reactivate' : 'Suspend' }}
+      </button>
+      @if (mutationError()) {
+        <p role="alert">{{ mutationError() }}</p>
+      }
+    </header>
+    <div class="directory-grid">
+      @for (directory of directories; track directory.key) {
+        <section>
+          @let result = data[directory.key];
+          <h2>{{ directory.label }} ({{ result.total }})</h2>
+          @if (result.records.length) {
+            <ul>
+              @for (record of result.records; track record._id) {
+                <li>
+                  {{ record.name }}
+                  @if (directory.key === 'admins') {
+                    <dl>
+                      <div>
+                        <dt>Account</dt>
+                        <dd>{{ record.isActive ? 'Active' : 'Inactive' }}</dd>
+                      </div>
+                      <div>
+                        <dt>Direct organization membership</dt>
+                        <dd>
+                          @if (record.hasDirectOrganizationMembership) {
+                            {{ record.directOrganizationMembershipStatus | titlecase }}
+                          } @else {
+                            No direct membership record (account affiliation only)
+                          }
+                        </dd>
+                      </div>
+                    </dl>
+                  } @else {
+                    <span>{{ record.isActive ? 'Active' : 'Inactive' }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p>No {{ directory.label | lowercase }} on this page.</p>
+          }
+          @if (result.totalPages > 1) {
+            <sa-pager
+              [page]="result.page"
+              [totalPages]="result.totalPages"
+              [total]="result.total"
+              [pageSize]="10"
+              (change)="setPage(directory.key, $event)"
+            />
+          }
+        </section>
+      }
+    </div>
+  }
+</div>

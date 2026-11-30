@@ -12,29 +12,69 @@
       <option value="true">Suspended</option>
     </select>
     <button class="primary" (click)="load(1)">Search</button>
-    <button class="ghost" (click)="search=''; suspended=''; load(1)">Reset</button>
+    <button class="ghost" (click)="search = ''; suspended = ''; load(1)">Reset</button>
   </div>
 
   <div class="sa-full-table">
-    <div class="sa-table-head"><strong>{{ total }} organizations</strong></div>
+    <div class="sa-table-head">
+      <strong>{{ total }} organizations</strong>
+    </div>
     <div *ngIf="loading" class="sa-state">Loading...</div>
     <table *ngIf="!loading && organizations.length > 0">
-      <thead><tr><th>Name</th><th>Slug</th><th>Owner</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Owner</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
       <tbody>
         <tr *ngFor="let org of organizations">
-          <td>{{ org.name }}</td>
+          <td>
+            <a class="sa-link" [routerLink]="[org._id]">{{ org.name }}</a>
+          </td>
           <td>{{ org.slug }}</td>
           <td>{{ org.ownerId?.name || '—' }}</td>
-          <td><span class="badge" [class.badge--red]="org.isSuspended" [class.badge--green]="!org.isSuspended">{{ org.isSuspended ? 'Suspended' : 'Active' }}</span></td>
-          <td>{{ org.createdAt | date:'mediumDate' }}</td>
           <td>
-            <button *ngIf="!org.isSuspended" class="action-btn action-btn--danger" (click)="toggleSuspend(org)">Suspend</button>
-            <button *ngIf="org.isSuspended" class="action-btn action-btn--success" (click)="toggleSuspend(org)">Activate</button>
+            <span
+              class="badge"
+              [class.badge--red]="org.isSuspended"
+              [class.badge--green]="!org.isSuspended"
+              >{{ org.isSuspended ? 'Suspended' : 'Active' }}</span
+            >
+          </td>
+          <td>{{ org.createdAt | date: 'mediumDate' }}</td>
+          <td>
+            <button
+              *ngIf="!org.isSuspended"
+              class="action-btn action-btn--danger"
+              (click)="toggleSuspend(org)"
+            >
+              Suspend
+            </button>
+            <button
+              *ngIf="org.isSuspended"
+              class="action-btn action-btn--success"
+              (click)="toggleSuspend(org)"
+            >
+              Activate
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
-    <div *ngIf="!loading && organizations.length === 0" class="sa-empty">No organizations found.</div>
-    <sa-pager [page]="page" [totalPages]="totalPages" [total]="total" [pageSize]="pageSize" (change)="load($event)" />
+    <div *ngIf="!loading && organizations.length === 0" class="sa-empty">
+      No organizations found.
+    </div>
+    <sa-pager
+      [page]="page"
+      [totalPages]="totalPages"
+      [total]="total"
+      [pageSize]="pageSize"
+      (change)="load($event)"
+    />
   </div>
 </div>

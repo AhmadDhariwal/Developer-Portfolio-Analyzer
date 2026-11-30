@@ -10,6 +10,7 @@ import {
 } from '../../components/admin-chart/admin-chart.component';
 import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
 import { AdminStatCardComponent } from '../../components/admin-stat-card/admin-stat-card.component';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 import {
   AdminPerformanceService,
   PerformanceComparison,
@@ -48,6 +49,7 @@ interface FilterState {
   styleUrls: ['./admin-performance.component.scss'],
 })
 export class AdminPerformanceComponent implements OnInit, OnDestroy {
+  readonly formatAction = formatAuditActionLabel;
   loading = false;
   error = '';
   data: PerformanceData | null = null;

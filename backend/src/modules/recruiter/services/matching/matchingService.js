@@ -91,6 +91,7 @@ const sanitizePublicCandidate = (candidate = {}) => ({
   assessmentEvidence: candidate.assessmentEvidence,
   skills: Array.isArray(candidate.skills) ? candidate.skills : [],
   skillScores: Array.isArray(candidate.skillScores) ? candidate.skillScores : [],
+  skillGaps: Array.isArray(candidate.skillGaps) ? candidate.skillGaps : [],
   projects: Array.isArray(candidate.projects)
     ? candidate.projects.map((project) => ({
         title: project?.title || '',

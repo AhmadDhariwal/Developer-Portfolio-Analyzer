@@ -1,0 +1,10 @@
+[
+  {
+    "name": "redis-observe",
+    "args": [
+      "backend/src/scripts/diagnosePlatformColdStart.cjs"
+    ],
+    "code": 1,
+    "elapsedMs": 34111
+  }
+]

@@ -123,7 +123,9 @@ const auditLogMiddleware = (req, res, next) => {
   if (!MUTATION_METHODS.has(req.method)) return next();
   if (!req.originalUrl.startsWith('/api/')) return next();
   const isRecruiterRoute = /^\/api\/recruiter(?:-hub)?(?:\/|\?|$)/.test(req.originalUrl);
+  const isPlatformRoute = /^\/api\/super-admin(?:\/|\?|$)/i.test(req.originalUrl);
   const omitPayload =
+    isPlatformRoute ||
     /^\/api\/admin-console\/(?:governance|preferences)(?:\/|\?|$)/i.test(req.originalUrl) ||
     isRecruiterRoute ||
     /^\/api\/(?:auth|integrations)(?:\/|\?|$)/i.test(req.originalUrl) ||
@@ -160,13 +162,15 @@ const auditLogMiddleware = (req, res, next) => {
         return;
       const loggedRoute = requestLogPath(req);
       const action = `${req.method} ${loggedRoute}`;
-      const { organizationId, teamId } = isRecruiterRoute
-        ? { organizationId: firstValidObjectId(req.organizationId), teamId: null }
-        : req.method === 'POST' &&
-            req.originalUrl.split('?')[0] === '/api/tenant/organizations' &&
-            res.statusCode === 201
-          ? { organizationId: firstValidObjectId(responseBody?.organization?._id), teamId: null }
-          : await resolveScope(req);
+      const { organizationId, teamId } = isPlatformRoute
+        ? { organizationId: null, teamId: null }
+        : isRecruiterRoute
+          ? { organizationId: firstValidObjectId(req.organizationId), teamId: null }
+          : req.method === 'POST' &&
+              req.originalUrl.split('?')[0] === '/api/tenant/organizations' &&
+              res.statusCode === 201
+            ? { organizationId: firstValidObjectId(responseBody?.organization?._id), teamId: null }
+            : await resolveScope(req);
       await AuditLog.create({
         actor,
         organizationId,

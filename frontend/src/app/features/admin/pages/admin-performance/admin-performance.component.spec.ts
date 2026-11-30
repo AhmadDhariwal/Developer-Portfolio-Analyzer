@@ -168,6 +168,12 @@ describe('AdminPerformanceComponent', () => {
     expect(text).toContain('Hiring Close Rate');
   });
 
+  it('describes the Skill Gap Trends as candidate analysis data', () => {
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Missing skills recorded in candidate analyses',
+    );
+  });
+
   it('shows an error banner when loading performance data fails', () => {
     svcSpy.getPerformance.mockReturnValueOnce(throwError(() => new Error('Network error')));
     queryParamMap$.next(convertToParamMap({ days: '14' }));

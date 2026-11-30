@@ -615,12 +615,14 @@ tr {
 }
 
 .action-text {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 220px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 // ── Status code ───────────────────────────────────────────────────────────
@@ -894,10 +896,6 @@ tr {
 @media (max-width: 768px) {
   .filters-row {
     grid-template-columns: 1fr;
-  }
-
-  .action-text {
-    max-width: 160px;
   }
 
   .quick-search__input {

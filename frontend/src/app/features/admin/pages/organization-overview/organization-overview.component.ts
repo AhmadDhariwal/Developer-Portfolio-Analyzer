@@ -9,6 +9,7 @@ import { OrganizationShellComponent } from '../../components/organization-shell/
 import { OrganizationConfigurationStore } from '../../services/organization-configuration.store';
 import { ORGANIZATION_POLICIES } from '../../utils/organization-policy-catalog';
 import { organizationUrlError } from '../../utils/organization-settings-validation';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 import {
   ActivityLog,
   AdminConsoleService,
@@ -24,6 +25,7 @@ import {
 })
 export class OrganizationOverviewComponent {
   readonly store = inject(OrganizationConfigurationStore);
+  readonly formatAction = formatAuditActionLabel;
   private readonly console = inject(AdminConsoleService);
   private readonly destroy = inject(DestroyRef);
 

@@ -1,0 +1,17 @@
+[
+  {
+    "path": "backend/verification/admin/p1.6a.2/raw-audit-inspection.json",
+    "runGeneratedSha256": "a2edb64117afacfb4b72815c4dbf785efe2c9c0f0fe10300eddad77a4d3f621c",
+    "verifiedOriginalSha256": "6fafb33d9984ee3a483658959d0cacad832cf1a6039bd4650fc8029fac6ac436"
+  },
+  {
+    "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+    "runGeneratedSha256": "d82b553788e458b230e77ef85bde4ffa6e81e794ac0abbef044fa34cf3a848d2",
+    "verifiedOriginalSha256": "ce0a66769862ca1e612d80a473b5c1130c6230ba26942b04fd838d43985c6299"
+  },
+  {
+    "path": "backend/verification/architecture/request-flow-governance-results.json",
+    "runGeneratedSha256": "32c2bc1ecef151c0356c611900a63694ac39def4f4a6e4f376d4fdd622765d52",
+    "verifiedOriginalSha256": "d6662b72cc22715009291d78f85667924a96ca9e39c2e5dffba123675bd89d50"
+  }
+]

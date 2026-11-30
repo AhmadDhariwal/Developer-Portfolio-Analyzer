@@ -1,0 +1,10 @@
+[
+  {
+    "name": "redis-original",
+    "args": [
+      "backend/src/scripts/diagnosePlatformColdStart.cjs"
+    ],
+    "code": 1,
+    "elapsedMs": 77304
+  }
+]

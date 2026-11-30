@@ -1,0 +1,362 @@
+{
+  "phase": "P1.7B.1",
+  "date": "2026-11-29",
+  "timezone": "Asia/Karachi",
+  "branch": "fix/super-admin",
+  "head": "2a49e431ed40130ed6f42858f582d84fe264374a",
+  "targetBranch": null,
+  "modifiedExisting": [
+    "backend/index.js",
+    "backend/src/core/middleware/auditLogMiddleware.js",
+    "backend/src/modules/super-admin/controllers/superAdminController.js",
+    "backend/src/modules/super-admin/controllers/superAdminSettingsController.js",
+    "backend/src/modules/super-admin/routes/super-admin.routes.js",
+    "backend/src/modules/super-admin/services/platformSettingsService.js",
+    "backend/src/modules/super-admin/services/superAdminAnalyticsService.js",
+    "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+    "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts"
+  ],
+  "added": [
+    "backend/src/modules/super-admin/dto/platformResponses.js",
+    "backend/src/modules/super-admin/middleware/platformOperation.js",
+    "backend/src/modules/super-admin/middleware/platformRequest.js",
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "backend/verification/admin/p1.7b.1/admin-audit-evidence.json",
+    "backend/verification/admin/p1.7b.1/affected-regression-rerun.log",
+    "backend/verification/admin/p1.7b.1/backend-evidence.json",
+    "backend/verification/admin/p1.7b.1/file-inventory.json",
+    "backend/verification/admin/p1.7b.1/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.7b.1/platform-api-tests.log",
+    "backend/verification/admin/p1.7b.1/tenant-regressions.log"
+  ],
+  "moved": [],
+  "deleted": [],
+  "files": [
+    {
+      "path": "backend/index.js",
+      "sha256": "8c15bfa312d940ee12eb6033c51d7fac6ea46a3b71d2d2b719006e3a8dce61c5"
+    },
+    {
+      "path": "backend/src/core/middleware/auditLogMiddleware.js",
+      "sha256": "614383d3520225f99ab6eb1f554cb8d60e6c40bb1759e862b6eede7b3ccc53d5"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "sha256": "370d67ef109769485622f7058a90d730b43a134eaf7b222169caa6f330c4715e"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminSettingsController.js",
+      "sha256": "388deb50473eda12abff926591303f2e85df492bf5266351b80c91af23959edb"
+    },
+    {
+      "path": "backend/src/modules/super-admin/dto/platformResponses.js",
+      "sha256": "f3b5ec0f796d9ec952f61a47994010aa6ad29ae71811f81e2ee93414eabe22a9"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "sha256": "dc687d6c6a75e3a189341be80c1d8cfc93d0403d90b0180a2d12087c802dac20"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+      "sha256": "91de4f294aa959d8a8e22f8a5c04c59ec28aeace290f2a3b59224c11c8278c6c"
+    },
+    {
+      "path": "backend/src/modules/super-admin/routes/super-admin.routes.js",
+      "sha256": "e21f412f64340b8a3ab808266cf0435cb41954f0316059e643a7ee6746b4aac1"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformSettingsService.js",
+      "sha256": "267199722a722efe0fb43a0328bf1b5fab50301e8d14d229ec27ec4a825658ac"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/superAdminAnalyticsService.js",
+      "sha256": "c40bb424141334ba56362fffbab7a00641d7c4db5f8a138c9f03c98a937bd7df"
+    },
+    {
+      "path": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "sha256": "c34a33ac9f78b2cfee41493bff21c45dbeda41194b26308e4aea2c42ad85519d"
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "sha256": "9479078fc2773c909729f5c1daf53cff7e6f4666ca2174a90ddca95377373ce4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/admin-audit-evidence.json",
+      "sha256": "9f268e7c7e7ac00200e7f5026d8d35699c3bc23bf2d5250ae6a891534fb9afe7"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/affected-regression-rerun.log",
+      "sha256": "c2974d77ca9e304d41b6a030f9d321a0a4ff05e4986dfef9f955fe50d9f416ac"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/backend-evidence.json",
+      "sha256": "3412f985369dd499e6c38ba00b882936a4dbad7d00cddb8031ad8d61c653b82f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/IMPLEMENTATION-REPORT.md",
+      "sha256": "979cfcb73204c04f5349567d8a01468318a29676d63b181711beec5e2c9192b4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/platform-api-tests.log",
+      "sha256": "7689081e5dd6589c40345148d66b4e30c26106cba1f549a6f17f34d246a6ea2b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1/tenant-regressions.log",
+      "sha256": "3a3dd2ee72c13b3c29783025b0799358eac696ca5a5b93e64d672b054ef6e82b"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "sha256": "1e91658512a9af90bc76d18c816334edfc02fa9698fcec0e8b76bef35aafc5fa"
+    }
+  ],
+  "preflight": {
+    "files": [
+      {
+        "path": "backend/src/modules/profile/profilecontroller.js",
+        "sha256": "1F5AF08242AF8DE00BF180887EE5CB4FC269ECDC17428B9F15DB072FDA2CA4E1"
+      },
+      {
+        "path": "backend/src/scripts/seedExpandedTestingData.js",
+        "sha256": "815B8608E4DDCE12DE0223E2154718CFF8529C0C7D70D635399BA3611D1AEB84"
+      },
+      {
+        "path": "backend/src/tests/profile/profileSettingsProduction.test.js",
+        "sha256": "A5493AA5F49A07421CDD930780CA6BCE011180ABAFCD841EC39348C76920D938"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+        "sha256": "D224FD0DAE71E99C70B6FA0B74EF9133DF98E8BD4AFBFD9F2D20476594A5B4E6"
+      },
+      {
+        "path": "backend/verification/admin/p1.7a/FILE-INVENTORY.json",
+        "sha256": "3F15F7CDE1C5F6EE9330008010F25AFAF6A42E4B500070530ED9B737ED863419"
+      },
+      {
+        "path": "backend/verification/admin/p1.7a/IMPLEMENTATION-ROADMAP.md",
+        "sha256": "76DDD29709434EC7018CD1358249D531637F452B9651C2A34D2FCE3A460E0EE1"
+      },
+      {
+        "path": "backend/verification/admin/p1.7a/SUPER-ADMIN-ARCHITECTURE.md",
+        "sha256": "C589E8E5A1CC86F3429E36141E4BDF91BA1F200DD63E654EEBFA728A6B868E3D"
+      },
+      {
+        "path": "backend/verification/architecture/request-flow-governance-results.json",
+        "sha256": "D6662B72CC22715009291D78F85667924A96CA9E39C2E5DFFBA123675BD89D50"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.html",
+        "sha256": "54C011E690469ADB385CB8DA22F7A2FF4880C4E4D470115E1861193B6137EAFA"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts",
+        "sha256": "C9CF4AF890C1AD7951F5B42551A04EB9970FD0B4ACE40A475E33DF89659C551C"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.ts",
+        "sha256": "5FA7E0C2EE61EEF5926DF666BBACEB2765DDE125FA727A395E8DF2335E88CF72"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.html",
+        "sha256": "025C6D9497792C1F788800FCEF6015492D1D2D84202BB90B187DC338858D8966"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.scss",
+        "sha256": "183610FA176C8024AAAA4A62D7BACC82DAABCA99051FA890DC4C36928F9407B4"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+        "sha256": "F5B12382C9F796CC192568D463FC90D991B7E5DC506954121C9687AC8E143099"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+        "sha256": "D9B84151E83871E7375AF190843C7465A4C4210909186B480337EF22BC4C2C46"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+        "sha256": "425DE28AC40DC39455D801CF8367419FA33686429E42479D1DADE89913A41469"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.html",
+        "sha256": "7B7FA7E968C83D6EF29158E0289CCE848DBA6ECA61469E9A09F74D9DE43C3A47"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.ts",
+        "sha256": "5D79522939909A7D934B9C313D17654EABEA6660F08C51E98CD9D2F328DE3579"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.html",
+        "sha256": "211DD695752D98EE953F2DE4429A7DED59CD220EBC563694BDF1CBD0BDD96C35"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.scss",
+        "sha256": "F04CE26923F13710781C83E97A8391349603534D749611CA2ECA57E0BF29174A"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.spec.ts",
+        "sha256": "6718D810731EEDE935BFA55032EF24F3B7D8683570190CE61F7E66B640175F0B"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.ts",
+        "sha256": "FC45B5CD5C96CD7C666A0B87500487EAC7FC577E7683695511D5122668768A66"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/profile.component.html",
+        "sha256": "0BA829FAEC6CC57E2AAC37853B785D6126F315170A69465AEE37E6E6A1EEFCE7"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/profile.component.ts",
+        "sha256": "B8E120906712D083F9CE5737431E738A2D5E0BBBABA4577FDC0E282AF62293B8"
+      },
+      {
+        "path": "frontend/src/app/features/recruiter/components/activity-timeline/activity-timeline.component.ts",
+        "sha256": "D8FF00CEC6753F727B640D8424E694FCD19AFAA7BC76EC40AEB39F51C3F8D771"
+      },
+      {
+        "path": "frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+        "sha256": "29AA6F241386F93AD434113E7E3EE98A6803F8E739370ACF4A0891FC3F1B4244"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.html",
+        "sha256": "F9EFBD31271845E34A750A6A9899E1FBD127CE09FF101F4CB5D1CBBE2BC35567"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+        "sha256": "0EE88E5FE8DD5D3BF5D2B93CBBFD1CEE94E8EE01E1276D9158EFD047801CFCB7"
+      },
+      {
+        "path": "frontend/src/app/shared/styles/_activity-logs-shared.scss",
+        "sha256": "84E1D44B75AF53871219134B4E755CDF57C7D165B609FFCFEB14C9036D288C7C"
+      },
+      {
+        "path": "frontend/src/app/shared/utils/audit-action.utils.spec.ts",
+        "sha256": "E2BD8BBE7604479D0ACA72CF6C17BE905568818A3C1035E41CF4BFEE145B405C"
+      },
+      {
+        "path": "frontend/src/app/shared/utils/audit-action.utils.ts",
+        "sha256": "6687280BE140659E6951FA5C555D8A4809AD6C265C2FEB364613A0D5C298D4D3"
+      }
+    ],
+    "status": [
+      "M  backend/src/modules/profile/profilecontroller.js",
+      "A  backend/src/scripts/seedExpandedTestingData.js",
+      "M  backend/src/tests/profile/profileSettingsProduction.test.js",
+      "M  backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "A  backend/verification/admin/p1.7a/FILE-INVENTORY.json",
+      "A  backend/verification/admin/p1.7a/IMPLEMENTATION-ROADMAP.md",
+      "A  backend/verification/admin/p1.7a/SUPER-ADMIN-ARCHITECTURE.md",
+      "M  backend/verification/architecture/request-flow-governance-results.json",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.html",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.scss",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.html",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.scss",
+      "A  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.spec.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.ts",
+      "M  frontend/src/app/features/recruiter/components/activity-timeline/activity-timeline.component.ts",
+      "M  frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.html",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/shared/styles/_activity-logs-shared.scss",
+      "A  frontend/src/app/shared/utils/audit-action.utils.spec.ts",
+      "A  frontend/src/app/shared/utils/audit-action.utils.ts"
+    ],
+    "unstaged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged": "38582af4da676a13bb4abcc7ab56b60227e851c781e3157dcb86a6ddb01dfa5b",
+    "index": "9bc3d9b1f21966c6d8a3d76fa6b58f8842c04581c7a15d597e71ed524a4c242c"
+  },
+  "preservation": {
+    "preflightIndexMatchedP17A": false,
+    "finalIndexSha256": "dc7b3c37109a5e897917e545fc0c9e0b48fdf9e35d4cc48fbaa1c5856e9cb007",
+    "finalStagedDiffSha256": "f4df2e746f510c00c097e96efde18e1a3450abce3bd0468927c1ff1cffeb2d9d",
+    "indexUnchanged": false,
+    "stagedAtStart": 31,
+    "stagedAtEnd": 30,
+    "stagedAddedOutsideTask": [],
+    "stagedRemovedOutsideTask": ["backend/src/scripts/seedExpandedTestingData.js"],
+    "preExistingByteMatches": 30,
+    "missingPreExistingFiles": ["backend/src/scripts/seedExpandedTestingData.js"],
+    "changedPreExistingFiles": [],
+    "unrelatedUnstagedTrackedPaths": [
+      "backend/src/modules/recruiter/services/matching/matchingService.js",
+      "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+      "backend/src/tests/recruiter/candidateAssessment.test.js"
+    ],
+    "taskPathsStaged": [],
+    "finalStatus": [
+      " M backend/index.js",
+      " M backend/src/core/middleware/auditLogMiddleware.js",
+      "M  backend/src/modules/profile/profilecontroller.js",
+      " M backend/src/modules/recruiter/services/matching/matchingService.js",
+      " M backend/src/modules/super-admin/controllers/superAdminController.js",
+      " M backend/src/modules/super-admin/controllers/superAdminSettingsController.js",
+      " M backend/src/modules/super-admin/routes/super-admin.routes.js",
+      " M backend/src/modules/super-admin/services/platformSettingsService.js",
+      " M backend/src/modules/super-admin/services/superAdminAnalyticsService.js",
+      " M backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+      " M backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "M  backend/src/tests/profile/profileSettingsProduction.test.js",
+      " M backend/src/tests/recruiter/candidateAssessment.test.js",
+      "M  backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "A  backend/verification/admin/p1.7a/FILE-INVENTORY.json",
+      "A  backend/verification/admin/p1.7a/IMPLEMENTATION-ROADMAP.md",
+      "A  backend/verification/admin/p1.7a/SUPER-ADMIN-ARCHITECTURE.md",
+      "M  backend/verification/architecture/request-flow-governance-results.json",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.html",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.scss",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.html",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.scss",
+      "A  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.spec.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.ts",
+      "M  frontend/src/app/features/recruiter/components/activity-timeline/activity-timeline.component.ts",
+      "M  frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+      " M frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.html",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/shared/styles/_activity-logs-shared.scss",
+      "A  frontend/src/app/shared/utils/audit-action.utils.spec.ts",
+      "A  frontend/src/app/shared/utils/audit-action.utils.ts",
+      "?? backend/src/modules/super-admin/dto/",
+      "?? backend/src/modules/super-admin/middleware/",
+      "?? backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "?? backend/verification/admin/p1.7b.1/"
+    ],
+    "note": "The first preflight showed the seed script staged and modified in the worktree. At hash capture, the seed script was staged-only and the three P1.7A documents had become staged. The seed script later disappeared from the index and worktree. P1.7B.1 did not mutate these paths or the index."
+  },
+  "validation": {
+    "platformAndAuditTestsPassed": 7,
+    "tenantRegressionTestsPassed": 82,
+    "overlappingAffectedRerunPassed": 32,
+    "angularTestsPassed": 911,
+    "angularSpecFiles": 151,
+    "typeScript": "passed",
+    "productionBuild": "passed with three budget warnings",
+    "javascriptSyntaxFilesPassed": 12,
+    "prettier": "write and check on explicit paths",
+    "gitWhitespace": "worktree and index passed",
+    "productionDataUsed": false
+  },
+  "cleanup": {
+    "taskOwnedTemporaryFilesRetained": [],
+    "repositoryFilesDeletedByTask": [],
+    "note": "Disposable MongoDB lifecycle is managed by the repository fixture. Outside-scope concurrent files and fixture directories are left as-is."
+  }
+}

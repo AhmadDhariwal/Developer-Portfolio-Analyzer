@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, forkJoin } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { OrganizationDetail, PlatformActivityPage } from './platform-read.models';
 
 @Injectable({ providedIn: 'root' })
 export class SuperAdminService {
@@ -16,7 +17,7 @@ export class SuperAdminService {
   getDashboardBundle(params: Record<string, string> = {}): Observable<any> {
     return forkJoin({
       dashboard: this.getDashboard(),
-      analytics: this.getAnalytics(params)
+      analytics: this.getAnalytics(params),
     });
   }
 
@@ -30,6 +31,20 @@ export class SuperAdminService {
 
   getOrganizations(params: Record<string, string> = {}): Observable<any> {
     return this.http.get(`${this.base}/organizations`, { params });
+  }
+
+  getOrganizationDetail(
+    id: string,
+    params: Record<string, number> = {},
+  ): Observable<OrganizationDetail> {
+    return this.http.get<OrganizationDetail>(
+      `${this.base}/organizations/${encodeURIComponent(id)}`,
+      { params },
+    );
+  }
+
+  getPlatformActivity(params: Record<string, string | number>): Observable<PlatformActivityPage> {
+    return this.http.get<PlatformActivityPage>(`${this.base}/activity-logs`, { params });
   }
 
   suspendOrganization(id: string): Observable<any> {

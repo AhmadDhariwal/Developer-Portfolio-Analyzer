@@ -1,0 +1,293 @@
+{
+  "startedAt": "2026-11-29T20:12:32.198Z",
+  "branch": "fix/super-admin",
+  "head": "ffbf683779ebab33e96a58a9ffd719d7d16716f0",
+  "sharedRedisBefore": {
+    "reachable": true,
+    "ping": "PONG",
+    "dbSize": 38
+  },
+  "sharedRedisAfter": {
+    "reachable": true,
+    "ping": "PONG",
+    "dbSize": 38
+  },
+  "sharedRedisUntouched": true,
+  "groups": {
+    "admin_and_super_admin": {
+      "disposableRedisPort": null,
+      "logFile": "regression-logs/admin-and-super-admin.log",
+      "totalFiles": 7,
+      "passedFiles": 7,
+      "failedFiles": [],
+      "results": [
+        {
+          "file": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 12292
+        },
+        {
+          "file": "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 11948
+        },
+        {
+          "file": "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 16000
+        },
+        {
+          "file": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 34727
+        },
+        {
+          "file": "backend/src/tests/admin/adminJobErrors.test.js",
+          "exitCode": 0,
+          "durationMs": 2228
+        },
+        {
+          "file": "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 9485
+        },
+        {
+          "file": "backend/src/tests/admin/organizationGovernance.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 12529
+        }
+      ]
+    },
+    "core_platform_audit_cache": {
+      "disposableRedisPort": 53704,
+      "logFile": "regression-logs/core-platform-audit-cache.log",
+      "totalFiles": 8,
+      "passedFiles": 8,
+      "failedFiles": [],
+      "results": [
+        {
+          "file": "backend/src/tests/core/platformSettingsSession.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 4786
+        },
+        {
+          "file": "backend/src/tests/core/tenantAudit.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 7965
+        },
+        {
+          "file": "backend/src/tests/core/auditLogSerialization.test.js",
+          "exitCode": 0,
+          "durationMs": 2100
+        },
+        {
+          "file": "backend/src/tests/core/requestFlowGovernance.test.js",
+          "exitCode": 0,
+          "durationMs": 13869
+        },
+        {
+          "file": "backend/src/tests/core/applicationEvaluationRequestLogging.test.js",
+          "exitCode": 0,
+          "durationMs": 196
+        },
+        {
+          "file": "backend/src/tests/core/boundedCaches.test.js",
+          "exitCode": 0,
+          "durationMs": 2515
+        },
+        {
+          "file": "backend/src/tests/core/cacheFreshness.test.js",
+          "exitCode": 0,
+          "durationMs": 914
+        },
+        {
+          "file": "backend/src/tests/core/redisConnectionProbe.test.js",
+          "exitCode": 0,
+          "durationMs": 1983
+        }
+      ]
+    },
+    "support": {
+      "disposableRedisPort": 54409,
+      "logFile": "regression-logs/support.log",
+      "totalFiles": 3,
+      "passedFiles": 3,
+      "failedFiles": [],
+      "results": [
+        {
+          "file": "backend/src/tests/support/supportAdminAuthority.test.js",
+          "exitCode": 0,
+          "durationMs": 2387
+        },
+        {
+          "file": "backend/src/tests/support/supportAdmission.test.js",
+          "exitCode": 0,
+          "durationMs": 7547
+        },
+        {
+          "file": "backend/src/tests/support/supportRedisFallback.test.js",
+          "exitCode": 0,
+          "durationMs": 6180
+        }
+      ]
+    },
+    "notifications": {
+      "disposableRedisPort": null,
+      "logFile": "regression-logs/notifications.log",
+      "totalFiles": 3,
+      "passedFiles": 3,
+      "failedFiles": [],
+      "results": [
+        {
+          "file": "backend/src/tests/notifications/notificationsProduction.test.js",
+          "exitCode": 0,
+          "durationMs": 30167
+        },
+        {
+          "file": "backend/src/tests/notifications/notificationsRequestLogging.test.js",
+          "exitCode": 0,
+          "durationMs": 659
+        },
+        {
+          "file": "backend/src/tests/notifications/notificationsRetention.test.js",
+          "exitCode": 0,
+          "durationMs": 15930
+        }
+      ]
+    },
+    "recruiter": {
+      "disposableRedisPort": 59035,
+      "logFile": "regression-logs/recruiter.log",
+      "totalFiles": 16,
+      "passedFiles": 16,
+      "failedFiles": [],
+      "results": [
+        {
+          "file": "backend/src/tests/recruiter/aiCompatibilityPaths.test.js",
+          "exitCode": 0,
+          "durationMs": 425
+        },
+        {
+          "file": "backend/src/tests/recruiter/applicationConcurrency.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 19585
+        },
+        {
+          "file": "backend/src/tests/recruiter/applicationIntegrity.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 18623
+        },
+        {
+          "file": "backend/src/tests/recruiter/applicationShortlists.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 21400
+        },
+        {
+          "file": "backend/src/tests/recruiter/applicationWorkflow.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 19582
+        },
+        {
+          "file": "backend/src/tests/recruiter/candidateAnalytics.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 55988
+        },
+        {
+          "file": "backend/src/tests/recruiter/candidateAssessment.test.js",
+          "exitCode": 0,
+          "durationMs": 3461
+        },
+        {
+          "file": "backend/src/tests/recruiter/candidateDiscovery.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 23885
+        },
+        {
+          "file": "backend/src/tests/recruiter/candidateDiscoveryQuery.test.js",
+          "exitCode": 0,
+          "durationMs": 2021
+        },
+        {
+          "file": "backend/src/tests/recruiter/recruiterAcceptance.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 20060
+        },
+        {
+          "file": "backend/src/tests/recruiter/recruiterHttp.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 9079
+        },
+        {
+          "file": "backend/src/tests/recruiter/recruiterRankingEngine.test.js",
+          "exitCode": 0,
+          "durationMs": 339
+        },
+        {
+          "file": "backend/src/tests/recruiter/recruiterSummaryCache.test.js",
+          "exitCode": 0,
+          "durationMs": 1688
+        },
+        {
+          "file": "backend/src/tests/recruiter/recruiterSummaryRedis.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 372
+        },
+        {
+          "file": "backend/src/tests/recruiter/teamEvaluations.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 17389
+        },
+        {
+          "file": "backend/src/tests/recruiter/teamSharedJobs.integration.test.js",
+          "exitCode": 0,
+          "durationMs": 14263
+        }
+      ]
+    }
+  },
+  "recoveredLegacyFiles": [
+    {
+      "rel": "backend/verification/admin/p1.6a.2/raw-audit-inspection.json",
+      "baselineHash": "6FAFB33D9984EE3A483658959D0CACAD832CF1A6039BD4650FC8029FAC6AC436",
+      "producedHash": "1362C30B4F60696A19D08282C303FED1257AE9E3DE9CF859A3A9EAF37858EE3D",
+      "restored": true
+    },
+    {
+      "rel": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "baselineHash": "CE0A66769862CA1E612D80A473B5C1130C6230BA26942B04FD838D43985C6299",
+      "producedHash": "5D9288D99A24D4DAFBB41DD86837CC75C014F32912FD41B1F553B8F2FD943510",
+      "restored": true
+    },
+    {
+      "rel": "backend/verification/architecture/request-flow-governance-results.json",
+      "baselineHash": "D6662B72CC22715009291D78F85667924A96CA9E39C2E5DFFBA123675BD89D50",
+      "producedHash": "0FE9F136FB8663D2A75C15CF3F9D163695AB97EFC72FEAE44EA97C4E6BB2B668",
+      "restored": true
+    },
+    {
+      "rel": "backend/verification/notifications/integration-results.json",
+      "baselineHash": "0392A069C5F7D06F5A722F98941857430E051167FAFF07F48D10F896E6213001",
+      "producedHash": "386BE0544F75D09BE6DF3C709F69C488887ACF522265AABA6646086A79E0FB27",
+      "restored": true
+    },
+    {
+      "rel": "backend/verification/notifications/retention-results.json",
+      "baselineHash": "4A892F7C63FE7CAB2EB6F2BA3FBDCFA9B0245BAE50D509BCDD159817139B953F",
+      "producedHash": "34E7D068C430AEFB5B7220E3582023D9F9470BF130F6E67A1E5322FD02693B23",
+      "restored": true
+    },
+    {
+      "rel": "backend/verification/jobs-hub/p1.4b-workflow-tests.json",
+      "baselineHash": "294D436750146D0AAF86007FBAA1A716F32C8E6CC57D9E49DF801FDB75AD02EA",
+      "producedHash": "8DE14405A086E32DEADF23A7CB3AE9EA74C31FDDA37F0D76072C7D297B23FA66",
+      "restored": true
+    },
+    {
+      "rel": "backend/verification/jobs-hub/p1.5b/concurrency-tests.json",
+      "baselineHash": "570F39CF6A521FC8AD987D7F4F47BBE1315518EE093F24B28332B84D71473621",
+      "producedHash": "274F64755D7D0B6463486863307E2377C90D79660BC82EC9B6E33278CCF1A1C6",
+      "restored": true
+    }
+  ],
+  "finishedAt": "2026-11-29T20:19:41.830Z"
+}

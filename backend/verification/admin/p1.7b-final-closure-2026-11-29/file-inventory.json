@@ -1,0 +1,236 @@
+{
+  "generatedUtc": "2026-11-29T12:48:49.015Z",
+  "branch": "fix/super-admin",
+  "head": "84139a8d0893cce5d4b8f2ce30890373c188986c",
+  "scope": "All artifacts in backend/verification/admin/p1.7b-final-closure-2026-11-29/ (excluding file-inventory.json) plus referenced application files.",
+  "referencedApplicationFiles": [
+    {
+      "path": "backend/src/modules/recruiter/services/matching/matchingService.js",
+      "bytes": 34847,
+      "sha256": "E8DAADDDE7729B96EB2C45F3C28D88875B707A5E5E566829126D41443C177CB8"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.ts",
+      "bytes": 25654,
+      "sha256": "B3246E15DC7D980BF64F21191F99DC46B4E807AB774194A6C2F3B9197F9E179A"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.html",
+      "bytes": 35907,
+      "sha256": "8683C3EA387A6D195C27E4ADB18BBDA622017B1105C4F2BADD65F94232B8B66C"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.spec.ts",
+      "bytes": 20106,
+      "sha256": "E3DE23FD5D46DFBDAD64C297C8FB8756B43FC29D415CE955FF9E91CE43BD75FC"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "bytes": 39972,
+      "sha256": "53CF6783142BDCD67B5C8346C0D631668B02D0FBB45408273618D1EB0E1398CC"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.scss",
+      "bytes": 18780,
+      "sha256": "450CB63767518A54440A432343C83B8E2F0B6F8CE82C449D5E7A577DAADCF928"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.spec.ts",
+      "bytes": 5783,
+      "sha256": "80CCE66496B1FE2F79F6EB46D2D685E34CAED2D7CF854F0D330561926FB572DE"
+    }
+  ],
+  "closureArtifactsCount": 38,
+  "closureArtifacts": [
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/angular-admin-focused.log",
+      "bytes": 13896,
+      "sha256": "DF71B13F238A8B16246097198EC1022A94FED6AEB5CEFD7D5856823428A19509"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/angular-build.log",
+      "bytes": 4786,
+      "sha256": "9B73ABE098D97AB504266F669CD1BB8A1F84FED039C40D289087D653E6957302"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/angular-tests.log",
+      "bytes": 312828,
+      "sha256": "3A3B04AD1A287F548E725BD18AD0E8F1EAF34DE90312672251CC2D60D84726F8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-admin-audit-core.log",
+      "bytes": 31056,
+      "sha256": "F491195EF66C76351E0E977D15BDCCA7DF0986E964CD63183E094D6B3EA7CB84"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-disposable-redis.log",
+      "bytes": 5228,
+      "sha256": "BD2D040C5510F93715BA73E3FCDCF1C08D8DDFD3ACEAA1F82B4F9DDBD484241D"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-recruiter.log",
+      "bytes": 21649,
+      "sha256": "8A4A058693DA1C7D8A52A0D2DE53EA8C9FE8A0C18A244EE693D6580AA0D5E37E"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/backend-regression-summary.json",
+      "bytes": 3892,
+      "sha256": "FF88C568E62154BE41C676E603A20E8BFB39F8F6A6CF2840AF449B9FCBB29D20"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/cache-freshness-redis.log",
+      "bytes": 305,
+      "sha256": "490ED4F4179B55EA969AA8B478B3CCBEBCF4CE5DB9A15AB350DDE8B4539C89BE"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/FINAL-ADMIN-ACCEPTANCE-REPORT.md",
+      "bytes": 12282,
+      "sha256": "75A79D6E034DCF6CB3EE231DCA54F42D9606FE0010D6383501D8B809B568636B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/git-final.json",
+      "bytes": 468,
+      "sha256": "1CEFA2D66B1B2E90A636C45C3D500BB359ACEBB9AADBE52C039A84752FF06369"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/git-preservation-report.md",
+      "bytes": 2331,
+      "sha256": "21D4B367A58B459A00D227F33DB354B550D9BAF7BEACBB9D34BEDFC3E7DC9B57"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/git-whitespace.log",
+      "bytes": 4414,
+      "sha256": "B0A6F904090900E3BFCDEEA50759806E1094EA594D5E9D192EA19DFB85CE6C2A"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/IMPLEMENTATION-REPORT.md",
+      "bytes": 4207,
+      "sha256": "5CB53A28ED6308B8D51D6800414321A156EE1E18C11B591FCD154828953C9DA1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/legacy-evidence-recovery.json",
+      "bytes": 1812,
+      "sha256": "EBAF25DC1266BAA224B3B18AAFD47669DDFD07DAE1BDDB5642CDF8481FB93227"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/local-listener-evidence.json",
+      "bytes": 390,
+      "sha256": "A76B1B64785E871DA1E8E08687F6C1B952F85E3F854FF07EB37A5EDAC1E8B29A"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/performance-browser-evidence.json",
+      "bytes": 5734,
+      "sha256": "B2B819F2EF7B949B885ECCAFD6D1E9774B97CC080B954647F94569435843FBC8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/performance-browser.log",
+      "bytes": 13210,
+      "sha256": "CFB9B4681018F7E61ED5B0D5E8863789917E558E5179E4472CEA4CBFC0E56419"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/prettier-final.log",
+      "bytes": 66,
+      "sha256": "17AA973D3F004560237D9A95171210B0671DEFF23D61628EECF7322FF5938F20"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/prettier-frontend.log",
+      "bytes": 138,
+      "sha256": "FBDD37869C73CE85AFB11FFEFA058E0181874C073FDFEE7D7A4B5086B7EA3B1B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/run-backend-and-redis.cjs",
+      "bytes": 9783,
+      "sha256": "FE09726338CCC8E6AFE1EC5989DAA418DA3A965CF36C03CB67D888F24933A1F5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-1440-dark.png",
+      "bytes": 161551,
+      "sha256": "DD51A8AF50971B7C3BCAF4F83188789B79C4A67FAA6ADBF7240BDE64FBAF5C53"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-390-dark.png",
+      "bytes": 146465,
+      "sha256": "EDB6A4FE2291170BC4DAEF4E6E378FB27050EB38D2F08060ADEF20C80F78A6FD"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-390-light.png",
+      "bytes": 145196,
+      "sha256": "FF4A01A8F32E4361DFD304D5FDAF0A02BA152E7CA60BF0B93C540D75ADD834FF"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-error-1440-light.png",
+      "bytes": 166062,
+      "sha256": "201C09668D4BAB924F21C53E48DA34A136FB3A59732E2883797181588FC738B1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-loading-1440-light.png",
+      "bytes": 162065,
+      "sha256": "7EBD719F9ADACCE7284359DC5952806696B324624BC3AD445284F9F8DE75FF35"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-org-empty-1440-light.png",
+      "bytes": 164919,
+      "sha256": "19CE213F70969DE6B98D018AC4D7472D9AB737307670BEABF4E9918AD59DA217"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-populated-1280-light.png",
+      "bytes": 191061,
+      "sha256": "CDE97066A2A999DD298ED9AC3503A676E17A700A0A4BBC8EBA844CA23D9F030D"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-populated-1440-light.png",
+      "bytes": 199590,
+      "sha256": "9CA747301A085F6DFE9A7A82D6533569ED8228448A924CB7FD61F975350A190B"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-recovered-1440-light.png",
+      "bytes": 161126,
+      "sha256": "C716F82CDFDA086C75F130E1FD245C18972AC185949131575785FF0EA520E9C2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-single-team-1440-light.png",
+      "bytes": 183918,
+      "sha256": "B96386C5A577F7BEF5647090ABF62268ACB8924B359D4B1180A7BAA58F49CFC1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-stale-protected-1440-light.png",
+      "bytes": 174899,
+      "sha256": "60C4AF41B61D734ABBBF14BBA5580E308975B62693A82243780AB3E2A111286C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-team-empty-1440-light.png",
+      "bytes": 179317,
+      "sha256": "C3A62D5659916C82B56F8006A345D589DD32DBCBB3251DD2E8EAA6254CAA6EAB"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-team-populated-1440-light.png",
+      "bytes": 189314,
+      "sha256": "38C2351A1A5BBB924E5774A4CB01C826A91B1B38D0B12788F15F73905C5830DF"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/SKILL-GAP-TRENDS-DATA-PARITY.json",
+      "bytes": 26136,
+      "sha256": "B0F7E48451722B38779E300E9FC5BA564A89D7DE15FDD6277E7F1D968EF20812"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/SKILL-GAP-TRENDS-ROOT-CAUSE-REPORT.md",
+      "bytes": 7495,
+      "sha256": "50AFD766EEEF28E8F5B7E9490F2811AC7E3B5222ED23AC21A8E5C2EC8291189C"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/source-counts.json",
+      "bytes": 3057,
+      "sha256": "09121A1EF45795D00C12372205FE4A51FF8C0496EF76510D8BBDD3C40EE51131"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/typescript.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b-final-closure-2026-11-29/verify-performance-and-admin.cjs",
+      "bytes": 42816,
+      "sha256": "29A2B602D84A7770FDCC316048D23801726B415DE154565F437B0B1AA545FD28"
+    }
+  ]
+}

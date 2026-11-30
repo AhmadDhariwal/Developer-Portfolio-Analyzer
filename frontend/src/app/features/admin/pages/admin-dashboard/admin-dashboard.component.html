@@ -127,9 +127,7 @@
         </div>
         <div class="overview-band__item">
           <span class="overview-band__label">Pending Invitations</span>
-          <span class="overview-band__value">{{
-            performance.summary.pendingInvitations || overview.pendingInvitationsCount
-          }}</span>
+          <span class="overview-band__value">{{ pendingInvitationsDisplay }}</span>
         </div>
         <div class="overview-band__item">
           <span class="overview-band__label">Recent Activity</span>
@@ -170,11 +168,11 @@
 
       <app-admin-stat-card
         label="Jobs"
-        [value]="performance.summary.totalJobs || performance.hiringAnalytics.total"
+        [value]="performance.summary.totalJobs ?? performance.hiringAnalytics.total"
         [hint]="
-          (performance.summary.openJobs || performance.hiringAnalytics.open) +
+          (performance.summary.openJobs ?? performance.hiringAnalytics.open) +
           ' open / ' +
-          (performance.summary.closedJobs || performance.hiringAnalytics.closed) +
+          (performance.summary.closedJobs ?? performance.hiringAnalytics.closed) +
           ' closed'
         "
         tone="sky"
@@ -193,8 +191,8 @@
 
       <app-admin-stat-card
         label="Candidates Analyzed"
-        [value]="performance.candidateAnalytics?.candidatesAnalyzed || 0"
-        [hint]="(performance.candidateAnalytics?.aiEnhancedCandidates || 0) + ' AI-enhanced'"
+        [value]="performance.candidateAnalytics?.candidatesAnalyzed ?? 0"
+        [hint]="(performance.candidateAnalytics?.aiEnhancedCandidates ?? 0) + ' AI-enhanced'"
         tone="indigo"
         [interactive]="true"
         (cardClick)="openPerformanceView()"
@@ -203,10 +201,10 @@
       <app-admin-stat-card
         label="Matches Generated"
         [value]="
-          performance.summary.matchesGenerated || performance.aiEffectiveness?.matchCalls || 0
+          performance.summary.matchesGenerated ?? performance.aiEffectiveness?.matchCalls ?? 0
         "
         [hint]="
-          (performance.summary.aiRankUsage || performance.aiEffectiveness?.aiRankCalls || 0) +
+          (performance.summary.aiRankUsage ?? performance.aiEffectiveness?.aiRankCalls ?? 0) +
           ' AI rank calls'
         "
         tone="amber"

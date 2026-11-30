@@ -5,7 +5,8 @@ const getPlatformSettings = async (req, res) => {
     const settings = await getSettings();
     return res.json({ settings });
   } catch (error) {
-    return res.status(500).json({ message: 'Failed to load platform settings', error: error?.message });
+    const status = error.status === 503 ? 503 : 500;
+    return res.status(status).json({ message: 'Failed to load platform settings.' });
   }
 };
 
@@ -14,7 +15,11 @@ const updatePlatformSettings = async (req, res) => {
     const settings = await updateSettings(req.body || {}, req.user?._id || null);
     return res.json({ message: 'Settings updated successfully.', settings });
   } catch (error) {
-    return res.status(500).json({ message: 'Failed to update platform settings', error: error?.message });
+    if (error.status === 409) {
+      return res.status(409).json({ message: 'Settings changed concurrently. Please retry.' });
+    }
+    const status = error.status === 503 ? 503 : 500;
+    return res.status(status).json({ message: 'Failed to update platform settings.' });
   }
 };
 
@@ -22,4 +27,3 @@ module.exports = {
   getPlatformSettings,
   updatePlatformSettings
 };
-

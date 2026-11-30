@@ -172,7 +172,6 @@ const collectUserIds = async (filters = {}) => {
       $project: {
         _id: 1,
         name: 1,
-        email: 1,
         role: 1,
         careerStack: 1,
         score: 1,
@@ -265,7 +264,7 @@ const getMetricRegistrySnapshot = async () => {
 const mapRecentOrganization = (org) => ({
   id: org._id,
   title: org.name,
-  meta: org.ownerId?.name || org.ownerId?.email || 'No owner assigned',
+  meta: org.ownerId?.name || 'No owner assigned',
   status: org.isSuspended ? 'Suspended' : 'Active',
   createdAt: org.createdAt,
   tone: org.isSuspended ? 'red' : 'green'
@@ -273,7 +272,7 @@ const mapRecentOrganization = (org) => ({
 
 const mapRecentInvite = (invite) => ({
   id: invite._id,
-  title: invite.email,
+  title: invite.name || 'Recruiter invitation',
   meta: `${invite.organizationId?.name || 'Organization'} - ${invite.role || 'member'}`,
   status: invite.status || 'pending',
   createdAt: invite.createdAt,
@@ -483,7 +482,6 @@ const getPlatformAnalyticsData = async (query = {}) => {
         $project: {
           _id: 1,
           name: '$user.name',
-          email: '$user.email',
           careerStack: '$user.careerStack',
           githubScore: 1,
           readinessScore: 1,
@@ -570,7 +568,13 @@ const getPlatformAnalyticsData = async (query = {}) => {
   const activeUsers = activeScopedUsers.length;
   const activeAdmins = adminUsers.filter((user) => user.isActive !== false).length;
   const topDevelopers = mostActiveDevelopers.map((entry) => ({
-    ...entry,
+    _id: entry._id,
+    name: entry.name,
+    careerStack: entry.careerStack,
+    githubScore: entry.githubScore,
+    readinessScore: entry.readinessScore,
+    score: entry.score,
+    createdAt: entry.createdAt,
     profileCompletion: getProfileCompletion(entry)
   }));
   const stackLabels = topStacks.map((entry) => entry._id || 'Unspecified');
@@ -596,7 +600,13 @@ const getPlatformAnalyticsData = async (query = {}) => {
     const jobs = Number(jobRow?.totalJobs || 0);
     const openJobs = Number(jobRow?.openJobs || 0);
     return {
-      ...organization,
+      _id: organization._id,
+      name: organization.name,
+      isSuspended: organization.isSuspended,
+      createdAt: organization.createdAt,
+      memberCount: organization.memberCount,
+      adminCount: organization.adminCount,
+      teamCount: organization.teamCount,
       productivityScore: Math.max(
         0,
         Math.round(

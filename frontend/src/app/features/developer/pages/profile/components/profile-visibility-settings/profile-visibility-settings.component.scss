@@ -287,8 +287,28 @@
   gap: 6px;
 }
 
+.visibility-alert--error {
+  font-size: 13px;
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
 :host-context([data-theme='dark']) .visibility-success {
   color: #34d399;
+}
+
+:host-context([data-theme='dark']) .visibility-alert--error {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.3);
 }
 
 @keyframes pulse-glow {

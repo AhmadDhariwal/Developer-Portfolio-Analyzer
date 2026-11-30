@@ -16,6 +16,7 @@ import { AuthService } from '../../../../shared/services/auth.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
 import { organizationAuditSummary } from '../../utils/organization-audit';
+import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 import { AdminConsoleService, ConsoleTeam } from '../admin-console/admin-console.service';
 
 interface AuditActor {
@@ -86,6 +87,7 @@ const SENSITIVE_KEY_PATTERNS = [
 export class AdminActivityLogsComponent implements OnInit {
   private readonly route = inject(ActivatedRoute, { optional: true });
   readonly governanceSummary = organizationAuditSummary;
+  readonly formatAction = formatAuditActionLabel;
   logs: AuditLogItem[] = [];
   filteredLogs: AuditLogItem[] = [];
   selectedLog: AuditLogItem | null = null;
@@ -185,7 +187,7 @@ export class AdminActivityLogsComponent implements OnInit {
     if (this.action) {
       filters.push({
         type: 'Action',
-        label: this.action,
+        label: this.formatAction(this.action),
         clear: () => {
           this.action = '';
           this.applyFilters();
@@ -273,7 +275,9 @@ export class AdminActivityLogsComponent implements OnInit {
   pendingArchiveLog: AuditLogItem | null = null;
 
   get archiveConfirmMessage(): string {
-    const action = this.pendingArchiveLog?.action || 'this activity entry';
+    const action = this.pendingArchiveLog?.action
+      ? this.formatAction(this.pendingArchiveLog.action)
+      : 'this activity entry';
     return `Archive activity log entry "${action}"? Archived logs remain retained in audit storage for compliance.`;
   }
 
@@ -430,7 +434,7 @@ export class AdminActivityLogsComponent implements OnInit {
   get actionSelectOptions(): SearchableSelectOption[] {
     return this.actionOptions.map((action) => ({
       value: action,
-      label: action,
+      label: this.formatAction(action),
     }));
   }
 
@@ -459,6 +463,7 @@ export class AdminActivityLogsComponent implements OnInit {
       (log) =>
         this.fmtActor(log.actor).toLowerCase().includes(query) ||
         (log.action || '').toLowerCase().includes(query) ||
+        this.formatAction(log.action).toLowerCase().includes(query) ||
         (log.actionCategory || '').toLowerCase().includes(query) ||
         (log.method || '').toLowerCase().includes(query) ||
         (log.route || '').toLowerCase().includes(query) ||
@@ -638,7 +643,7 @@ export class AdminActivityLogsComponent implements OnInit {
         log.timestamp,
         this.fmtActor(log.actor),
         log.method,
-        log.action,
+        this.formatAction(log.action),
         log.route,
         String(log.statusCode),
         log.ipAddress || '',

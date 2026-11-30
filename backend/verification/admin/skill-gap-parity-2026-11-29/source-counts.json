@@ -1,0 +1,106 @@
+{
+  "capturedUtc": "2026-11-29T09:50:59.420Z",
+  "replicaSet": "rs0",
+  "database": "aianalyzer",
+  "readOnlyOperations": true,
+  "sourceCredentialVerified": false,
+  "authenticatedPrincipals": 0,
+  "privilegeCount": 0,
+  "restored": false,
+  "collections": {
+    "organizations": 16,
+    "teams": 50,
+    "memberships": 406,
+    "users": 263,
+    "auditlogs": 2740,
+    "candidates": 45,
+    "analyses": 197,
+    "resumeanalyses": 217,
+    "publicprofiles": 178,
+    "careersprints": 237,
+    "weeklyreports": 494,
+    "platformsettings": 1
+  },
+  "organizations": [
+    {
+      "organizationId": "2dd415bad2de87cab41a78df",
+      "name": "Kinetix Robotics",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 0
+    },
+    {
+      "organizationId": "698ac960a5580458523b61b1",
+      "name": "Nexora Technologies",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 36
+    },
+    {
+      "organizationId": "69a28460e5661225f731f21e",
+      "name": "Vertex Digital",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 28
+    },
+    {
+      "organizationId": "69ba3f6019fff133eaf7473d",
+      "name": "Finora Systems",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 28
+    },
+    {
+      "organizationId": "69be859b8b994b3f25de2d55",
+      "name": "Team Org 723657",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 0
+    },
+    {
+      "organizationId": "69be8916c7d458c7654858ec",
+      "name": "icommunix",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 18
+    },
+    {
+      "organizationId": "69be90b3d0d5ccaac6844490",
+      "name": "Mail Org 563254",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 0
+    },
+    {
+      "organizationId": "69bf9751f3b0acf1d6de8366",
+      "name": "Beer",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 0
+    },
+    {
+      "organizationId": "69d1fa6074e593fe951186c9",
+      "name": "CloudBridge Labs",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 28
+    },
+    {
+      "organizationId": "69e9b5604e1b457caf12a0e6",
+      "name": "MediCore Solutions",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 24
+    },
+    {
+      "organizationId": "6a01706022fdcc7c61654907",
+      "name": "PixelForge Studio",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 18
+    },
+    {
+      "organizationId": "6a192b604419026021eb2de8",
+      "name": "DataSphere AI",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 18
+    },
+    {
+      "organizationId": "6a30e660288567c12b4f2d16",
+      "name": "AetherWorks Labs",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 24
+    },
+    {
+      "organizationId": "6a48a160109abac769b38a4c",
+      "name": "LaunchStack",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 6
+    },
+    {
+      "organizationId": "6a605c60653af1ff3269cf0e",
+      "name": "Vanguard Legacy Corp",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 0
+    },
+    {
+      "organizationId": "a95165ecd1a4cbd9b8385eac",
+      "name": "Aurelia Cloud Tech",
+      "nonDeletedCandidateAnalysisAuditEventsAllTime": 0
+    }
+  ]
+}

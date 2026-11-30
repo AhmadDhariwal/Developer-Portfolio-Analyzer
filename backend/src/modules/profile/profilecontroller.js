@@ -5,7 +5,7 @@ const Analysis = require('../skill-gap/models/analysis');
 const ResumeFile = require('../resume/models/resumeFile');
 const ResumeAnalysis = require('../resume/models/resumeAnalysis');
 const bcrypt = require('bcryptjs');
-const { getDeveloperSettingsSync } = require('../super-admin/services/platformSettingsService');
+const platformSettingsService = require('../super-admin/services/platformSettingsService');
 const { invalidateNewsSignalCache } = require('../news/services/newsService');
 const { invalidatePublicProfileCacheForUser } = require('../public-portfolio/services/publicProfileService');
 const { invalidateDashboardSummaryCache } = require('../dashboard/dashboardcontroller');
@@ -32,6 +32,16 @@ const profileTimingEnabled = () =>
   String(process.env.PROFILE_TIMING || '') === '1' &&
   String(process.env.NODE_ENV || '').toLowerCase() !== 'production';
 const elapsedMs = (startedAt) => Math.round((performance.now() - startedAt) * 100) / 100;
+
+const readFreshDeveloperSettings = async () => {
+  if (typeof platformSettingsService.getSettings === 'function') {
+    const settings = await platformSettingsService.getSettings({ forceRefresh: true });
+    if (settings?.developer) return settings.developer;
+  }
+  return typeof platformSettingsService.getDeveloperSettingsSync === 'function'
+    ? platformSettingsService.getDeveloperSettingsSync() || {}
+    : {};
+};
 
 const buildProfileHash = developerContext.buildProfileHash;
 
@@ -347,7 +357,7 @@ const updateProfile = async (req, res) => {
     const user = await User.findById(req.user._id);
     if (!user) return res.status(404).json({ message: 'User not found.' });
     const previousProfileHash = buildProfileHash(user);
-    const developerSettings = getDeveloperSettingsSync();
+    const developerSettings = await readFreshDeveloperSettings();
 
     let hasChanges = false;
 
@@ -366,7 +376,8 @@ const updateProfile = async (req, res) => {
       const normalizedGithub = sanitizeGithubUsername(githubUsername);
       if (
         !normalizedGithub &&
-        (user.role !== 'recruiter' || developerSettings.githubRequirement !== false)
+        user.role !== 'recruiter' &&
+        developerSettings.githubRequirement !== false
       ) {
         return res.status(400).json({ message: 'GitHub username cannot be empty.' });
       }
@@ -861,7 +872,7 @@ const updateProfileVisibility = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
     if (!user) return res.status(404).json({ message: 'User not found.' });
-    const developerSettings = getDeveloperSettingsSync();
+    const developerSettings = await readFreshDeveloperSettings();
 
     // Admins are not part of the talent pool — block them from enabling visibility.
     if (!['developer', 'recruiter'].includes(user.role)) {

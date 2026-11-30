@@ -1,0 +1,1493 @@
+{
+  "capturedUtc": "2026-11-29T18:53:12.766Z",
+  "branch": "fix/super-admin",
+  "head": "ffbf683779ebab33e96a58a9ffd719d7d16716f0",
+  "headSummary": [
+    "ffbf6837 Fix the Admin functionality and super-admin",
+    " .../SECURITY-ACCEPTANCE-MATRIX.json                | 931 +++++++++++++++++++++",
+    " .../API-ACCEPTANCE-EVIDENCE.json                   | 395 +++++++++",
+    " .../browser-acceptance/browser-evidence.json       | 141 ++++",
+    " .../browser-complete/API-ACCEPTANCE-EVIDENCE.json  | 395 +++++++++",
+    " .../browser-complete/browser-evidence.json         | 137 +++",
+    " .../browser-verified/API-ACCEPTANCE-EVIDENCE.json  | 395 +++++++++",
+    " .../browser-verified/browser-evidence.json         | 130 +++",
+    " .../notification-rerun/integration-results.json    |  39 +",
+    " .../retention-results.json                         |  35 +",
+    " .../verify-super-admin-browser.cjs                 | 521 ++++++++++++",
+    " .../super-admin/super-admin.components.spec.ts     |  93 ++",
+    " 11 files changed, 3212 insertions(+)",
+    ""
+  ],
+  "stagedCount": 81,
+  "stagedPaths": [
+    "backend/src/modules/super-admin/controllers/platformReadController.js",
+    "backend/src/modules/super-admin/middleware/platformOperation.js",
+    "backend/src/modules/super-admin/middleware/platformRequest.js",
+    "backend/src/modules/super-admin/routes/super-admin.routes.js",
+    "backend/src/scripts/diagnosePlatformColdStart.cjs",
+    "backend/src/scripts/platformColdStartProbe.cjs",
+    "backend/src/scripts/verifySuperAdminMembershipBrowser.cjs",
+    "backend/src/scripts/verifySuperAdminRemediation.cjs",
+    "backend/src/scripts/verifySuperAdminRemediationPreservation.cjs",
+    "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "backend/src/tests/core/platformSettingsWorkers.test.js",
+    "backend/src/tests/fixtures/platformSettingsWorker.js",
+    "backend/src/tests/recruiter/applicationConcurrency.integration.test.js",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/API-ACCEPTANCE-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/BROWSER-ACCEPTANCE-REPORT.md",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-evidence.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-evidence.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-evidence.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/file-inventory.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-final.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preflight.json",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/integration-results.json",
+    "backend/verification/admin/p1.7b.1.2/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7b.1.2/SECURITY-ACCEPTANCE-MATRIX.json",
+    "backend/verification/admin/p1.7b.1.2/browser/API-ACCEPTANCE-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.1.2/browser/browser-evidence.json",
+    "backend/verification/admin/p1.7b.1.2/git-final.json",
+    "backend/verification/admin/p1.7b.1.2/git-preflight.json",
+    "backend/verification/admin/p1.7b.1.2/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.1.2/historical-inventory-verification.json",
+    "backend/verification/admin/p1.7b.1.2/legacy-pagination.test.cjs",
+    "backend/verification/admin/p1.7b.1.2/notifications/integration-results.json",
+    "backend/verification/admin/p1.7b.1.2/notifications/retention-results.json",
+    "backend/verification/admin/p1.7b.1.2/raw-audit-evidence.json",
+    "backend/verification/admin/p1.7b.1.2/verify-browser.cjs",
+    "backend/verification/admin/p1.7b.1.3/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.7b.1.3/application-concurrency-final.json",
+    "backend/verification/admin/p1.7b.1.3/backend-results.json",
+    "backend/verification/admin/p1.7b.1.3/browser/membership-api-evidence.json",
+    "backend/verification/admin/p1.7b.1.3/browser/membership-ui-evidence.json",
+    "backend/verification/admin/p1.7b.1.3/cleanup.json",
+    "backend/verification/admin/p1.7b.1.3/file-inventory.json",
+    "backend/verification/admin/p1.7b.1.3/fixture-preflight.json",
+    "backend/verification/admin/p1.7b.1.3/git-final.json",
+    "backend/verification/admin/p1.7b.1.3/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.1.3/historical-inventory-verification.json",
+    "backend/verification/admin/p1.7b.1.3/invitation-concurrency-evidence.json",
+    "backend/verification/admin/p1.7b.1.3/legacy-test-evidence-recovery.json",
+    "backend/verification/admin/p1.7b.1.3/membership-status-api-evidence.json",
+    "backend/verification/admin/p1.7b.1.3/node-syntax.json",
+    "backend/verification/admin/p1.7b.1.3/observe-results.json",
+    "backend/verification/admin/p1.7b.1.3/original-results.json",
+    "backend/verification/admin/p1.7b.1.3/preservation-baseline.json",
+    "backend/verification/admin/p1.7b.1.3/recovered-run-backend-evidence.json",
+    "backend/verification/admin/p1.7b.1.3/recovered-run-concurrency-tests.json",
+    "backend/verification/admin/p1.7b.1.3/recovered-run-integration-results.json",
+    "backend/verification/admin/p1.7b.1.3/recovered-run-p1.4b-workflow-tests.json",
+    "backend/verification/admin/p1.7b.1.3/recovered-run-raw-audit-inspection.json",
+    "backend/verification/admin/p1.7b.1.3/recovered-run-request-flow-governance-results.json",
+    "backend/verification/admin/p1.7b.1.3/redis-settings-results.json",
+    "backend/verification/admin/p1.7b.1.3/regression-results.json",
+    "backend/verification/admin/p1.7b.1.3/source-preflight.json",
+    "frontend/scripts/super-admin-remediation.vitest.config.mjs",
+    "frontend/src/app/app.routes.ts",
+    "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.html",
+    "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.ts",
+    "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+    "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.ts",
+    "frontend/src/app/features/super-admin/organizations/sa-organizations.component.html",
+    "frontend/src/app/features/super-admin/organizations/sa-organizations.component.ts",
+    "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+    "frontend/src/app/features/super-admin/platform-read.spec.ts",
+    "frontend/src/app/features/super-admin/sa-shell.component.ts",
+    "frontend/src/app/features/super-admin/shared/platform-directory-pages.ts",
+    "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+    "frontend/src/app/features/super-admin/shared/platform-read.scss",
+    "frontend/src/app/features/super-admin/shared/super-admin.service.ts",
+    "frontend/src/app/features/super-admin/super-admin.routes.ts"
+  ],
+  "unstagedOnlyPaths": [],
+  "stagedAndUnstagedPaths": [],
+  "untrackedEntries": [
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-rerun.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-final.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-isolated.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-rerun.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/build.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/format-baseline.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-whitespace.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/node-syntax.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/platform-api-tests.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis-rerun.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/super-admin-components.log",
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/typescript.log",
+    "backend/verification/admin/p1.7b.1.1/",
+    "backend/verification/admin/p1.7b.1.2/API-ACCEPTANCE-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.1.2/BROWSER-ACCEPTANCE-REPORT.md",
+    "backend/verification/admin/p1.7b.1.2/angular.log",
+    "backend/verification/admin/p1.7b.1.2/audit.log",
+    "backend/verification/admin/p1.7b.1.2/backend-evidence.json",
+    "backend/verification/admin/p1.7b.1.2/browser.log",
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/",
+    "backend/verification/admin/p1.7b.1.2/build.log",
+    "backend/verification/admin/p1.7b.1.2/diagnose-cold-start.cjs",
+    "backend/verification/admin/p1.7b.1.2/exercise-platform-api.cjs",
+    "backend/verification/admin/p1.7b.1.2/file-inventory.json",
+    "backend/verification/admin/p1.7b.1.2/format-baseline.log",
+    "backend/verification/admin/p1.7b.1.2/git-whitespace.log",
+    "backend/verification/admin/p1.7b.1.2/governance.log",
+    "backend/verification/admin/p1.7b.1.2/legacy-pagination.log",
+    "backend/verification/admin/p1.7b.1.2/node-syntax.log",
+    "backend/verification/admin/p1.7b.1.2/platform.log",
+    "backend/verification/admin/p1.7b.1.2/prettier-backend.log",
+    "backend/verification/admin/p1.7b.1.2/prettier-frontend.log",
+    "backend/verification/admin/p1.7b.1.2/recruiter.log",
+    "backend/verification/admin/p1.7b.1.2/redis-cold-start-diagnostic.log",
+    "backend/verification/admin/p1.7b.1.2/redis.log",
+    "backend/verification/admin/p1.7b.1.2/tenant.log",
+    "backend/verification/admin/p1.7b.1.2/typescript.log",
+    "backend/verification/admin/p1.7b.1.3/angular-controlled.log",
+    "backend/verification/admin/p1.7b.1.3/angular-final.log",
+    "backend/verification/admin/p1.7b.1.3/angular.log",
+    "backend/verification/admin/p1.7b.1.3/application-concurrency-final.log",
+    "backend/verification/admin/p1.7b.1.3/backend-final-focused.log",
+    "backend/verification/admin/p1.7b.1.3/backend-regression.log",
+    "backend/verification/admin/p1.7b.1.3/browser.log",
+    "backend/verification/admin/p1.7b.1.3/browser/screenshots/",
+    "backend/verification/admin/p1.7b.1.3/build-final.log",
+    "backend/verification/admin/p1.7b.1.3/build.log",
+    "backend/verification/admin/p1.7b.1.3/evidence-recovery-additional.log",
+    "backend/verification/admin/p1.7b.1.3/evidence-recovery-retry.log",
+    "backend/verification/admin/p1.7b.1.3/evidence-recovery.log",
+    "backend/verification/admin/p1.7b.1.3/focused-backend-local.log",
+    "backend/verification/admin/p1.7b.1.3/focused-backend.log",
+    "backend/verification/admin/p1.7b.1.3/git-index-whitespace.log",
+    "backend/verification/admin/p1.7b.1.3/git-whitespace.log",
+    "backend/verification/admin/p1.7b.1.3/observe-second-launch.log",
+    "backend/verification/admin/p1.7b.1.3/original-platformSettingsWorkers.test.js.txt",
+    "backend/verification/admin/p1.7b.1.3/preservation-capture.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-backend-check.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-backend-write.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-frontend-check.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-frontend-write.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-output-destinations-write.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-preservation-check.log",
+    "backend/verification/admin/p1.7b.1.3/prettier-preservation-write.log",
+    "backend/verification/admin/p1.7b.1.3/redis-clean-1.log",
+    "backend/verification/admin/p1.7b.1.3/redis-clean-2.log",
+    "backend/verification/admin/p1.7b.1.3/redis-clean-3.log",
+    "backend/verification/admin/p1.7b.1.3/redis-observe.log",
+    "backend/verification/admin/p1.7b.1.3/redis-original.log",
+    "backend/verification/admin/p1.7b.1.3/redis-settings-launch.log",
+    "backend/verification/admin/p1.7b.1.3/report-format-check.log",
+    "backend/verification/admin/p1.7b.1.3/report-format-write.log",
+    "backend/verification/admin/p1.7b.1.3/typescript-final.log",
+    "backend/verification/admin/p1.7b.1.3/typescript.log"
+  ],
+  "indexEntriesRaw": [
+    "100644 312862ce291a6ba0b71d47128e62efc9995b6497 0\tbackend/src/modules/super-admin/controllers/platformReadController.js",
+    "100644 2ffd0dd67d0a5830b1837bd7261e0ec9f68994db 0\tbackend/src/modules/super-admin/middleware/platformOperation.js",
+    "100644 7e793143765677c8d5ab41020caf17f0545de343 0\tbackend/src/modules/super-admin/middleware/platformRequest.js",
+    "100644 fda37acb6546518e2fa2bc7eb9a5b1645a896340 0\tbackend/src/modules/super-admin/routes/super-admin.routes.js",
+    "100644 0877e1a49e49b847df03a645080b77f07d35af70 0\tbackend/src/scripts/diagnosePlatformColdStart.cjs",
+    "100644 027c9c2918345c90e0f61048289c23fb13d0d051 0\tbackend/src/scripts/platformColdStartProbe.cjs",
+    "100644 14702631014472e5ebab3afb747bba594eca3d65 0\tbackend/src/scripts/verifySuperAdminMembershipBrowser.cjs",
+    "100644 419ad859f14aadd1901d06e2ab48af1b5dc9a4a1 0\tbackend/src/scripts/verifySuperAdminRemediation.cjs",
+    "100644 b181e638069d338811ece36782a2a64dc9a859d7 0\tbackend/src/scripts/verifySuperAdminRemediationPreservation.cjs",
+    "100644 b7169312f06f30427cf9276ca74c7ec9b289321b 0\tbackend/src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+    "100644 da17f0206e9a14eda924340ab3cae4470cdea6a9 0\tbackend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "100644 482de421cbd036d3ac63ad12d9940471cd092cac 0\tbackend/src/tests/core/platformSettingsWorkers.test.js",
+    "100644 00ea68e8d071d2d818f2dcf677419dd5aceb714e 0\tbackend/src/tests/fixtures/platformSettingsWorker.js",
+    "100644 92b81ba47f3511d3417d3b5dafc16e7ac17ff9fe 0\tbackend/src/tests/recruiter/applicationConcurrency.integration.test.js",
+    "100644 8f0c0e0a3855c68020eb28ab84378e023a3a6671 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/API-ACCEPTANCE-EVIDENCE.json",
+    "100644 5b77fa451cef3433366273da3d711fac9b7c8da2 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/BROWSER-ACCEPTANCE-REPORT.md",
+    "100644 a2ea98f29511660193433c40d4aefdfa9e91ed90 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "100644 b442b46f3db0e99cc79029d1a0406364c2ddf969 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-evidence.json",
+    "100644 d73cb85384347db814dc1863a7c50b113d1cc25c 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-evidence.json",
+    "100644 178bfaa722c2f883593b3d692656b7d87392e6b8 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-evidence.json",
+    "100644 167e0439c537036feb4d0f8393a1b2b8df2f526b 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/file-inventory.json",
+    "100644 b2172ae7fa9dcfcd705a15d3f7726cde8fca0b5b 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-final.json",
+    "100644 99b302b16dbe70e7935ed47a7803995f69100408 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preflight.json",
+    "100644 27b78a3d69ec5fb55e79754c59d2bd6210e3ef70 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preservation-report.md",
+    "100644 6cb199a21d566810d61cb615a3a839fc13b9b733 0\tbackend/verification/admin/p1.7b.1-independent-final-2026-11-29/integration-results.json",
+    "100644 3912fed8a1c98441450e5547d4880acfe7c895ee 0\tbackend/verification/admin/p1.7b.1.2/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "100644 3a8726eec12fbb657f0c2463f6b137604c046d9a 0\tbackend/verification/admin/p1.7b.1.2/SECURITY-ACCEPTANCE-MATRIX.json",
+    "100644 216990e2a1ecfb8b36ec52a31bca4545fe823980 0\tbackend/verification/admin/p1.7b.1.2/browser/API-ACCEPTANCE-EVIDENCE.json",
+    "100644 9ba2ff2eb29b45a967248b2a8f3f92948066f6a5 0\tbackend/verification/admin/p1.7b.1.2/browser/browser-evidence.json",
+    "100644 46dd5d5316368bda127012f80360639e82f508eb 0\tbackend/verification/admin/p1.7b.1.2/git-final.json",
+    "100644 58a30f1a443fe334a552c80c7afced7e287cbfa3 0\tbackend/verification/admin/p1.7b.1.2/git-preflight.json",
+    "100644 6ff82dc0d81f96cd25867095dac49716d89fb39e 0\tbackend/verification/admin/p1.7b.1.2/git-preservation-report.md",
+    "100644 1d63ac7b7237d5362950cc17bcaa7a07d3cece2b 0\tbackend/verification/admin/p1.7b.1.2/historical-inventory-verification.json",
+    "100644 83e2d8a3d31161f0ec4071be6720f7af878b233c 0\tbackend/verification/admin/p1.7b.1.2/legacy-pagination.test.cjs",
+    "100644 4021ea43d97e71cdb782732d229aa525c0ebf65f 0\tbackend/verification/admin/p1.7b.1.2/notifications/integration-results.json",
+    "100644 2abe2ad6adbbf02e1aad955d006ca13f85b9d2cf 0\tbackend/verification/admin/p1.7b.1.2/notifications/retention-results.json",
+    "100644 0c861478048b19818043e3b88400d0d0e352cc98 0\tbackend/verification/admin/p1.7b.1.2/raw-audit-evidence.json",
+    "100644 1cf3239ac20c7c194bd7788aa3e13a0132e22b0b 0\tbackend/verification/admin/p1.7b.1.2/verify-browser.cjs",
+    "100644 3e46d1e6320720e162a1d887ba3067b9605343d1 0\tbackend/verification/admin/p1.7b.1.3/IMPLEMENTATION-REPORT.md",
+    "100644 4195108f94a4224e53df8ebb624a29bdeffcd3b1 0\tbackend/verification/admin/p1.7b.1.3/application-concurrency-final.json",
+    "100644 80769253a9d747726634f2473fdfa37cf8caa27c 0\tbackend/verification/admin/p1.7b.1.3/backend-results.json",
+    "100644 29143ac8f598ef674d57c424a4aedb32c20d3143 0\tbackend/verification/admin/p1.7b.1.3/browser/membership-api-evidence.json",
+    "100644 2568882afa7df24fc643d3dd3d7658b1d8ad7f8c 0\tbackend/verification/admin/p1.7b.1.3/browser/membership-ui-evidence.json",
+    "100644 44b28bca416cbc76fa655935d3befab71858952e 0\tbackend/verification/admin/p1.7b.1.3/cleanup.json",
+    "100644 5d4cd5fac8da2c918d730710bc40dd3ec89bdc21 0\tbackend/verification/admin/p1.7b.1.3/file-inventory.json",
+    "100644 77d6c117a70d3ad2060531b156a09f419cad9bfb 0\tbackend/verification/admin/p1.7b.1.3/fixture-preflight.json",
+    "100644 725cafcf5370e2cc78d6b8f8ba02ee793cf573b4 0\tbackend/verification/admin/p1.7b.1.3/git-final.json",
+    "100644 4401381c07999590cd3982854f14cf1977b50690 0\tbackend/verification/admin/p1.7b.1.3/git-preservation-report.md",
+    "100644 e7ee855a15048be26ae000e9c3ea76a725678498 0\tbackend/verification/admin/p1.7b.1.3/historical-inventory-verification.json",
+    "100644 621b07a95ba44bccd22b7e1fa873dbc99a0aa7cf 0\tbackend/verification/admin/p1.7b.1.3/invitation-concurrency-evidence.json",
+    "100644 aa80cd6b4af076344c3431608759ca7d91232a42 0\tbackend/verification/admin/p1.7b.1.3/legacy-test-evidence-recovery.json",
+    "100644 7854c5046853c02af693d38fae8701adbdef525b 0\tbackend/verification/admin/p1.7b.1.3/membership-status-api-evidence.json",
+    "100644 cbfe9854125b36472cd10b7ffff22f0371286c2b 0\tbackend/verification/admin/p1.7b.1.3/node-syntax.json",
+    "100644 d0a92b513ebfa163fc1046f381d0bcc7a59b0836 0\tbackend/verification/admin/p1.7b.1.3/observe-results.json",
+    "100644 9578341bf1dbb991f6d47fdbebb2bcd106b3d9ac 0\tbackend/verification/admin/p1.7b.1.3/original-results.json",
+    "100644 25f854ca108cf7519d9cf4b0a200d35fa5239ee6 0\tbackend/verification/admin/p1.7b.1.3/preservation-baseline.json",
+    "100644 c511bc99ef627bc04688c1abe3d2428761e1ba7e 0\tbackend/verification/admin/p1.7b.1.3/recovered-run-backend-evidence.json",
+    "100644 3277c7798b87cabe8f70b7d13efc37e34b89e153 0\tbackend/verification/admin/p1.7b.1.3/recovered-run-concurrency-tests.json",
+    "100644 091e1c8adc23696741e4eb5fe6594c0e71bcb514 0\tbackend/verification/admin/p1.7b.1.3/recovered-run-integration-results.json",
+    "100644 619b59213c6bc892a2536cbec764be919b5b603e 0\tbackend/verification/admin/p1.7b.1.3/recovered-run-p1.4b-workflow-tests.json",
+    "100644 e08d125a2e8ba7fc16cfd981f767e5f5a5436ba6 0\tbackend/verification/admin/p1.7b.1.3/recovered-run-raw-audit-inspection.json",
+    "100644 6dc3a3c9f1363cf35851d0545300093c7f3a9988 0\tbackend/verification/admin/p1.7b.1.3/recovered-run-request-flow-governance-results.json",
+    "100644 80aab168675b7430a637745a1802bc2a19a7a401 0\tbackend/verification/admin/p1.7b.1.3/redis-settings-results.json",
+    "100644 3df40beb2da003cf30cd650a72c5b2362170f3c7 0\tbackend/verification/admin/p1.7b.1.3/regression-results.json",
+    "100644 ea8611ac4c8197b40123419c9b691258dea65d3b 0\tbackend/verification/admin/p1.7b.1.3/source-preflight.json",
+    "100644 531cda4efa088b72dfe39b900a1612d78b0c4668 0\tfrontend/scripts/super-admin-remediation.vitest.config.mjs",
+    "100644 f8ac2bf2d205c30f83c8cb22ff1128fa6d07e042 0\tfrontend/src/app/app.routes.ts",
+    "100644 39b5c48a333bcf06f99a775298d97b91c7605ff0 0\tfrontend/src/app/features/super-admin/activity/sa-platform-activity.component.html",
+    "100644 e258633d7ac8d332f1ddc212696a5f73a4336540 0\tfrontend/src/app/features/super-admin/activity/sa-platform-activity.component.ts",
+    "100644 af9fdd15c27e6848e1bfb6dc4e5a70dad3a0889f 0\tfrontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+    "100644 52a35f9800b0799c4abf4e9e1c5d23e849f2edca 0\tfrontend/src/app/features/super-admin/organizations/sa-organization-detail.component.ts",
+    "100644 7e48e2efb4d772e2593becda6de72b9c1b9da7aa 0\tfrontend/src/app/features/super-admin/organizations/sa-organizations.component.html",
+    "100644 6a93c344fff1d64094233486b619567a3aafd05d 0\tfrontend/src/app/features/super-admin/organizations/sa-organizations.component.ts",
+    "100644 8c4c9ec4ae837974385bfcaebcb947bd3bd1a797 0\tfrontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+    "100644 ce2376ebc626e30c54d97fcf94c765cb69a636b2 0\tfrontend/src/app/features/super-admin/platform-read.spec.ts",
+    "100644 01be04706d7b8ae7faeadb0aae8d70d83f51a687 0\tfrontend/src/app/features/super-admin/sa-shell.component.ts",
+    "100644 e36d13072052105ae0b8a6006fa78431f3d10c10 0\tfrontend/src/app/features/super-admin/shared/platform-directory-pages.ts",
+    "100644 993b09360a1886ba5b7d76775827c0d3572f992a 0\tfrontend/src/app/features/super-admin/shared/platform-read.models.ts",
+    "100644 42546a5cd6af07e039c991e4a6ae83089350b2d1 0\tfrontend/src/app/features/super-admin/shared/platform-read.scss",
+    "100644 0f378650aebc930e5df07c4e3b0d715c4c8cf06b 0\tfrontend/src/app/features/super-admin/shared/super-admin.service.ts",
+    "100644 1a9029a1a785494f5bdbc5f17826e872f0d9cd22 0\tfrontend/src/app/features/super-admin/super-admin.routes.ts"
+  ],
+  "p17b13InventoryTotal": 81,
+  "p17b13InventoryMatched": 81,
+  "p17b13InventoryMismatches": [],
+  "watchedBaselineCount": 302,
+  "baselineSnapshot": {
+    "backend/src/modules/super-admin/controllers/platformReadController.js": {
+      "bytes": 5806,
+      "sha256": "2B5B5A88539ED795B18554F3AC4800F32EFE0DE7319055A1DC66B02AC75D3339"
+    },
+    "backend/src/modules/super-admin/middleware/platformOperation.js": {
+      "bytes": 1077,
+      "sha256": "723F61AE05F9FCA770146FF307887F3653AE26B324B470A8E496C2F730A25182"
+    },
+    "backend/src/modules/super-admin/middleware/platformRequest.js": {
+      "bytes": 4363,
+      "sha256": "A295EFAFD7E99C18F2883D4EF0F6491E37648E1373705F1DE1D033E927F61912"
+    },
+    "backend/src/modules/super-admin/routes/super-admin.routes.js": {
+      "bytes": 3283,
+      "sha256": "4FC594AEBA6E078C0A40C8407B52623A874CC5F50E81EFAF98AD24671A8DED84"
+    },
+    "backend/src/scripts/diagnosePlatformColdStart.cjs": {
+      "bytes": 1501,
+      "sha256": "7EE6B170B82632FB81D97DAAC9A955A2C1866867C07B95E0F4667A9CBCBA700E"
+    },
+    "backend/src/scripts/platformColdStartProbe.cjs": {
+      "bytes": 1360,
+      "sha256": "3172184566929575D9A9260A4B6A5CD42F7E85ABDEBE6D72EA166E39E2215CE7"
+    },
+    "backend/src/scripts/verifySuperAdminMembershipBrowser.cjs": {
+      "bytes": 7826,
+      "sha256": "CE1B00AFB12DE6B3BF43770A87F22495AB117C0F943F18C9EEF98743DBAEE9ED"
+    },
+    "backend/src/scripts/verifySuperAdminRemediation.cjs": {
+      "bytes": 6321,
+      "sha256": "D74DF0247675653FCC09029AE4F4114C6200504E51A62DA359269C83CC0176F2"
+    },
+    "backend/src/scripts/verifySuperAdminRemediationPreservation.cjs": {
+      "bytes": 13460,
+      "sha256": "CF73C2B7F85BAF3995080987AB0D7D2638DAB53C6D9824EF871D7672D514C1D1"
+    },
+    "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js": {
+      "bytes": 49802,
+      "sha256": "72647741D08F26718B1B166BB4B9A7D26A88B372EED35EA5FE1402669E67F4DB"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "bytes": 21312,
+      "sha256": "7D0DEF94FB82A0189A13C1BA64FB4157C1AEF30F4F14ADE41792BBE9918396B7"
+    },
+    "backend/src/tests/core/platformSettingsWorkers.test.js": {
+      "bytes": 8939,
+      "sha256": "61ECD7CCDD655C45FCE8FC256671B7C019842CA21B681F0BC6761B3CE8AE5FCE"
+    },
+    "backend/src/tests/fixtures/platformSettingsWorker.js": {
+      "bytes": 2700,
+      "sha256": "9E200309447FDAA7B4CEDDF21AE8D24E3094F196E51AE73755EC835BA2A572A7"
+    },
+    "backend/src/tests/recruiter/applicationConcurrency.integration.test.js": {
+      "bytes": 10483,
+      "sha256": "51C17FC4506A8BDF6C7EEC37478726916C9699927D424BC17FB242CA2D652DF8"
+    },
+    "backend/verification/admin/p1.6a.2/raw-audit-inspection.json": {
+      "bytes": 2508,
+      "sha256": "6FAFB33D9984EE3A483658959D0CACAD832CF1A6039BD4650FC8029FAC6AC436"
+    },
+    "backend/verification/admin/p1.6c.3.1/backend-evidence.json": {
+      "bytes": 83083,
+      "sha256": "CE0A66769862CA1E612D80A473B5C1130C6230BA26942B04FD838D43985C6299"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/API-ACCEPTANCE-EVIDENCE.json": {
+      "bytes": 7241,
+      "sha256": "BD43371D30959C3C8EF6B5404AA45F5390F9B7A409D9D6C06D7F89F2EBDE1DCB"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/BROWSER-ACCEPTANCE-REPORT.md": {
+      "bytes": 2598,
+      "sha256": "4C5F95061E734D759EF43A21381433039938CC1C71690BA21C73E90E19237ED4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/FINAL-INDEPENDENT-ACCEPTANCE.md": {
+      "bytes": 6341,
+      "sha256": "C8B2916FE8E3750EBD53F88433CF52CE329CE05F829A7695E3FCF7496305CBF5"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-evidence.json": {
+      "bytes": 2508,
+      "sha256": "C6B5B88EDB973A1845767211984B245C3CCCB0641857A8DCDF5B1CA8329BA1F0"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/admin-audit-rerun.log": {
+      "bytes": 2103,
+      "sha256": "FB57763D0E985E4AEB9C52E9F505069CE92DAB05DC70DA4B185935D772869910"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-final.log": {
+      "bytes": 130633,
+      "sha256": "5416F66BECCCF9AE5F5D13A43CB49DB091FC8BF65ED36ABB18B29A9E0D672E75"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular-isolated.log": {
+      "bytes": 121935,
+      "sha256": "6E24368E1B44ACCF97F0AA3FC8CB9FECA9FBAC1995F9454A30BC77F150340E62"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/angular.log": {
+      "bytes": 172866,
+      "sha256": "6ACD7F504EC10DD229E6AA4A3FA94513A874C11AF3271EE234CB5047CC16EA1A"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-evidence.json": {
+      "bytes": 83083,
+      "sha256": "4B8CA2BAE1A9337E621A17E529DD48A4570EBC8742A96B10EF30BCBC3FA6D585"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend-rerun.log": {
+      "bytes": 7690,
+      "sha256": "920277109368091759998ED63649758928FB71677DA812B675E0D3A515E7017D"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/backend.log": {
+      "bytes": 30722,
+      "sha256": "53C6CE052DA8BED2BF9F447944FBDDBFF870CC6250299310D0FC63A706FC4505"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance.log": {
+      "bytes": 380,
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/activity-logs-route-result.png": {
+      "bytes": 65265,
+      "sha256": "E5DEF77CEEA4F5F4995AB9FA85B19343AF2EB6F4776AFAA9C8B2C133672B9896"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/admin-accounts-desktop-light.png": {
+      "bytes": 59596,
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/admins-mobile-dark.png": {
+      "bytes": 39068,
+      "sha256": "069EAE501F73BFA9A58B5208B2156939E536EF776F91F0CFFFD614A3F8A5CE5E"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/after-logout.png": {
+      "bytes": 64248,
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-desktop-dark.png": {
+      "bytes": 71943,
+      "sha256": "20C28381DBD36A166BDC6702B06C9F62CC81E5B821DA899E522696BF39C26D8B"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-desktop-light.png": {
+      "bytes": 65261,
+      "sha256": "10746A0F38AEC05B76C8F79EF8F95D75979CEF2ED4B3BFAAC8D43116588C3CDA"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-loading.png": {
+      "bytes": 65264,
+      "sha256": "91AC4D458EE23CFDB12F3B28C9A5F958A94E7226F7FD30B71ECFC507BDACE6E8"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-mobile-dark.png": {
+      "bytes": 72588,
+      "sha256": "7F8FCE987CF215DB1ABF7BEDC46C89B6BE2F63B2BF50306C2840013754AD2887"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/dashboard-transport-error.png": {
+      "bytes": 36883,
+      "sha256": "BF26C00CCDA7F8FB106938731E9AFFD6AC285A08D92D7D40A56C37274F7E8841"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-actions-mobile-light.png": {
+      "bytes": 20566,
+      "sha256": "29B66C2F3834784FE451250CF05E12C42652378426C44EEC346B94952D81390A"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-desktop-light.png": {
+      "bytes": 52463,
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-empty-desktop-light.png": {
+      "bytes": 36416,
+      "sha256": "974C3A9A786740303016740139502FF71561427C58CC572E9A2EFF2D31FADA2C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-mobile-dark.png": {
+      "bytes": 44804,
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/organizations-mobile-light.png": {
+      "bytes": 40646,
+      "sha256": "6F12EB47CF888DC2ADB7AD79932ADA3D36DC37C4A1BC84DED6E19A8AB6636E37"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiter-team-controls-desktop-light.png": {
+      "bytes": 150832,
+      "sha256": "424E5CC67B71F6025097CE61F2A63B82E540856F70E6E734E756CE99E2F199D4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiters-desktop-light.png": {
+      "bytes": 118195,
+      "sha256": "BEFB5292EA48EBD1D7E96F67F7B2DB475108C43135614AFD11DC2E921E7AA1C6"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/recruiters-mobile-dark.png": {
+      "bytes": 117633,
+      "sha256": "51FF3D6BF3068AE0DAC3D8AF6136A58506FD2156887832A1172BB85DB0DBD23D"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-desktop-light.png": {
+      "bytes": 276455,
+      "sha256": "3BB0EC8AD1B25F8F6A2B00A7147A314146E700DC018E8754FCFDDCBEBB34C91B"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-last-tab-mobile-dark.png": {
+      "bytes": 129914,
+      "sha256": "2B85379BB6CE01EF30D2B83C248FE3FAB70D8610BD4FE205109645067ED449C4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-acceptance/screenshots/settings-mobile-dark.png": {
+      "bytes": 180249,
+      "sha256": "C607E7633A075260B35C8E1E9B29F279A5B5AA02A90B384DF87C36FA6E36E1F9"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete.log": {
+      "bytes": 380,
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/activity-logs-route-result.png": {
+      "bytes": 65303,
+      "sha256": "EC4F996765DC8588119EDD6F46483511E6A35234221D5D20C56BB00C919D7DBD"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/admin-accounts-desktop-light.png": {
+      "bytes": 59596,
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/admins-mobile-dark.png": {
+      "bytes": 39068,
+      "sha256": "069EAE501F73BFA9A58B5208B2156939E536EF776F91F0CFFFD614A3F8A5CE5E"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/after-logout.png": {
+      "bytes": 64248,
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-desktop-dark.png": {
+      "bytes": 71994,
+      "sha256": "F4793358DC19BC17B155D23DA6F76D66FA59BFD6DA6B557051B9C9CAFA32237E"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-desktop-light.png": {
+      "bytes": 65154,
+      "sha256": "7AC39D6CB4DEFCAB5FA81471BB4C8212CB6A78EEA21824B9E0B3F1DBE8606E47"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-loading.png": {
+      "bytes": 65332,
+      "sha256": "D5F0929AC86357B34A30F1C5DCAB53B67163A2DFF31AE6A9504CA3CF13FAFEC1"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-mobile-dark.png": {
+      "bytes": 72587,
+      "sha256": "B3026F6237AF5DD45C742035507D661A4BBC14A45DBBB37A1D5E33217D105279"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/dashboard-transport-error.png": {
+      "bytes": 36883,
+      "sha256": "BF26C00CCDA7F8FB106938731E9AFFD6AC285A08D92D7D40A56C37274F7E8841"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-desktop-light.png": {
+      "bytes": 52463,
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-empty-desktop-light.png": {
+      "bytes": 36400,
+      "sha256": "9FB6F2D57362A675BE71905E70689D8143A573D4A0B55AE89DA97AA5BC94F4DE"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-mobile-dark.png": {
+      "bytes": 44804,
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/organizations-mobile-light.png": {
+      "bytes": 40646,
+      "sha256": "6F12EB47CF888DC2ADB7AD79932ADA3D36DC37C4A1BC84DED6E19A8AB6636E37"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiter-team-controls-desktop-light.png": {
+      "bytes": 150779,
+      "sha256": "7B349ED83C8A68F3A5CB5ED86BE3B31B5165E2DECACE1259AD6C4C112BF1D198"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiters-desktop-light.png": {
+      "bytes": 118364,
+      "sha256": "1BAEAC1C0EBBB598CF1F812F3481F747B8B69160C3111620EEAA51F5EA7EBCCC"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/recruiters-mobile-dark.png": {
+      "bytes": 117664,
+      "sha256": "5C7AF46333D0802CA79E0B2AE6651C0DD94674E971CF1E45AA20E17C051AA0BE"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-desktop-light.png": {
+      "bytes": 277652,
+      "sha256": "F06FEACCA542188FC3E95F2AC9313D7AF049487E12B28EBABAF64D442721CAB6"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-last-tab-mobile-dark.png": {
+      "bytes": 129906,
+      "sha256": "35B230D308E07F92532016FF1D52941D82BA372C39D6856389C4E6E032F3DA94"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-complete/screenshots/settings-mobile-dark.png": {
+      "bytes": 143064,
+      "sha256": "0947193340D27BCC972E9BBEAC903C3776D44FFD520A2E868A6CBEBA817BADC5"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-evidence.json": {
+      "bytes": 3966,
+      "sha256": "F5EF4E9D115643B8AB7C17BE20683FE82120D1AF27211FCCABEADE182ADDFDA8"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final.log": {
+      "bytes": 731,
+      "sha256": "401196352BA55C75A6CEA37E034C5C22C333AF26AE098E8D7BE8769852FD0979"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/screenshots/dashboard-desktop-light.png": {
+      "bytes": 65123,
+      "sha256": "126B4783EAA35ADB434C8CD919DACBF9853DD886EFD256BFBBE273A9C14DC893"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-final/screenshots/dashboard-loading.png": {
+      "bytes": 65272,
+      "sha256": "12B7E847538CF1CECBDD52AD78105DA0D87708C98ECC1477C641D17EA0D5CB1C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified.log": {
+      "bytes": 380,
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/activity-logs-route-result.png": {
+      "bytes": 65290,
+      "sha256": "2A9EEE2DCC3516631DDBCA6654F8D7DB4CC2DF6556F7CF0FD665C4D233947F47"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/admin-accounts-desktop-light.png": {
+      "bytes": 59596,
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/admins-mobile-dark.png": {
+      "bytes": 47985,
+      "sha256": "0C251FC7D896AAC1E6B2876B104FB8D949E85B7F39F3DE20C26A381E9910DAFC"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/after-logout.png": {
+      "bytes": 64248,
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-desktop-light.png": {
+      "bytes": 65123,
+      "sha256": "FA09AD476C7239A59092267492AC40A67EA91E3042D8BAECABDBE260AD8D8326"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-loading.png": {
+      "bytes": 65324,
+      "sha256": "ED01047B430503E705E49169D4A001B6A67D2AD68DD9CE7F96461C0A8715F685"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-mobile-dark.png": {
+      "bytes": 72453,
+      "sha256": "8DE6BE8964507D68402D5D45E1810378D335ECBE4B074D0ABE9395BB0817C27B"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/dashboard-transport-error.png": {
+      "bytes": 36883,
+      "sha256": "BF26C00CCDA7F8FB106938731E9AFFD6AC285A08D92D7D40A56C37274F7E8841"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-desktop-light.png": {
+      "bytes": 52463,
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-empty-desktop-light.png": {
+      "bytes": 36410,
+      "sha256": "360D9935292C9CE9EEC66AC1BAECB9AB07AA7009B116770EB94EC6BB4C5E7439"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/organizations-mobile-dark.png": {
+      "bytes": 44804,
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiter-team-controls-desktop-light.png": {
+      "bytes": 137367,
+      "sha256": "7C1C5D240EBD8C4D3CB6DD42278CD8C2728EE4DBA6EE95AAE3A7659225EF8AEF"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiters-desktop-light.png": {
+      "bytes": 118122,
+      "sha256": "FCF6071100BF600EAC2CC2C8AD8554BE544E8CFD515AA080CD22DA5C272ECFF0"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/recruiters-mobile-dark.png": {
+      "bytes": 118717,
+      "sha256": "9A2FCFC64FDD362F7C072F9968BD49443DE3DCB6CBF844F104D52B3C26F19092"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/settings-desktop-light.png": {
+      "bytes": 276390,
+      "sha256": "D40A3FA6DA4F859D5DAEDD75FCB83C24B92B10BEC0E40B3D2A2563F7082F5B66"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser-verified/screenshots/settings-mobile-dark.png": {
+      "bytes": 164536,
+      "sha256": "6E660AC167B7F59D680D6757C0B53A8D5AFF9B41C9E7C11D2411D2FEAE3C3966"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/browser.log": {
+      "bytes": 380,
+      "sha256": "85756C7B4CA6036B5149E0ADE498E5E7D757DD501C6DB83BD012181CE055600C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/build.log": {
+      "bytes": 1854,
+      "sha256": "93019B6BC0B7477EFBC3D10F21353C7B84ABAF9168D45A13103F486448C3FAFF"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/file-inventory.json": {
+      "bytes": 27586,
+      "sha256": "D1B83F2329BE1CDE9A00C10BFCE0F113D3AF03919DABF4D3666136D3AE917BBC"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/format-baseline.log": {
+      "bytes": 319,
+      "sha256": "C2DF9B9E8DD7812D25F93D8EA540089AD5A923A9795707503739CFB07B315A20"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-final.json": {
+      "bytes": 13538,
+      "sha256": "A848E9E7A5B20CCC21733DE79B227D80A9354A20C0D0E568FB8B4C737C66EC29"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preflight.json": {
+      "bytes": 2497157,
+      "sha256": "ED8C4B07DC556EF4C95A70F7C9AFAEA470815DFEFAE4B33F82F705E294FBDFCC"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-preservation-report.md": {
+      "bytes": 909,
+      "sha256": "CC71EBBBB7C625C54C98BD07D78BD0DC6DAA36AEAB5C1AD642A7E710216B70EC"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/git-whitespace.log": {
+      "bytes": 188,
+      "sha256": "A520882D19583CA3EC96B4FD435D5C2D7EF8B5171E2039DBE804A4551FBDE4EB"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/integration-results.json": {
+      "bytes": 220,
+      "sha256": "A2687E70C4506B907FEA62D301BA3938DF6BD434AABEF97B6656CC13C3E8A1DA"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/node-syntax.log": {
+      "bytes": 1623,
+      "sha256": "21DBF3B116EC0D9ED19985A9B72BD43D668D7D0DB790769B2F3442D333846CF5"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/platform-api-tests.log": {
+      "bytes": 1933,
+      "sha256": "40D6C4E49B31C19D18FA90BE33333C7CCC42CC0D5F0BA7E2F0A00BDA919DDFD3"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis-rerun.log": {
+      "bytes": 675,
+      "sha256": "62D6D3D667BA305ABC178AAB1EB000C4BF09909EC8F0D21534453BB6C20E2054"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/redis.log": {
+      "bytes": 3520,
+      "sha256": "77FCE1FCA074E5FFD8C92E36ECDE8999B358799BFFE8E8360D21FAC01B3A4A4C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/activity-logs-route-result.png": {
+      "bytes": 65304,
+      "sha256": "1F1A574A533870F76CECFF88C2CFA830F958BFD8496ABBF786624E4B5C8C1568"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/admin-accounts-desktop-light.png": {
+      "bytes": 59596,
+      "sha256": "3B9307D217AF3A5325C70A70662C1A5DCAF04B04368DB503BF23A27672C7B1B6"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/admins-mobile-dark.png": {
+      "bytes": 39068,
+      "sha256": "069EAE501F73BFA9A58B5208B2156939E536EF776F91F0CFFFD614A3F8A5CE5E"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/after-logout.png": {
+      "bytes": 64248,
+      "sha256": "0B82ADDE43CC8E8F81251DB6C00433858E2E000F240E9BBD7B2001F504DBE7E4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/dashboard-desktop-light.png": {
+      "bytes": 152053,
+      "sha256": "1FDC99A8EF14E8A047341BC0D4F7BEF6447D6FE0BEA880F2D82134E71CB5A12F"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/dashboard-mobile-dark.png": {
+      "bytes": 72513,
+      "sha256": "14025E5C107F43F61B2A407C472154BDA808BBDFF220EB86889163466C288997"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-desktop-light.png": {
+      "bytes": 52463,
+      "sha256": "64DA327E475E298DC014E13C3AD0CF17A4AD7B70C8682D741DE86E4073C338B4"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-empty-desktop-light.png": {
+      "bytes": 36416,
+      "sha256": "974C3A9A786740303016740139502FF71561427C58CC572E9A2EFF2D31FADA2C"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/organizations-mobile-dark.png": {
+      "bytes": 44804,
+      "sha256": "8A2C784C761C10FC8C5FA61AF4AFB3CDB3FE42BFA2E13A9105921604C9D514E2"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiter-team-controls-desktop-light.png": {
+      "bytes": 152239,
+      "sha256": "C55DFFA0F5F8A66CB4ADFAD9CC2020CF689A591BE24D4FFD71C22416FD511405"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiters-desktop-light.png": {
+      "bytes": 125892,
+      "sha256": "B1927959FC7D715737D78E83BE02A7080B8D46CEB4DA7935DC7CE3EF951CF375"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/recruiters-mobile-dark.png": {
+      "bytes": 116959,
+      "sha256": "7F2974E79A4567134FA4406485195383A4530DCD72CD86196EDCE6AF37265F73"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/settings-desktop-light.png": {
+      "bytes": 277291,
+      "sha256": "C641D6803E3670966FE96117A8621171DFDEAFBF2D607922731F4BA4CB20D998"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/screenshots/settings-mobile-dark.png": {
+      "bytes": 164635,
+      "sha256": "D13B316AB7BC77F06E40F64AC9568E73224D7A748EE9264F24053DCF470469DC"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/super-admin-components.log": {
+      "bytes": 1691,
+      "sha256": "8AA57FE403F69E6D16D90A68CFB63A4CDE17CC8575582F84A7D2ABEA8BA7213A"
+    },
+    "backend/verification/admin/p1.7b.1-independent-final-2026-11-29/typescript.log": {
+      "bytes": 14,
+      "sha256": "78E1EEFDD5B61C51D0683723752D200301095922E4BB612EA6DD3EA448D410BF"
+    },
+    "backend/verification/admin/p1.7b.1.1/API-TEST-EVIDENCE.json": {
+      "bytes": 986,
+      "sha256": "F4646286DB5F18848F1B4A1B9F45A12B1D345C48AE47AA730DB45DB142671462"
+    },
+    "backend/verification/admin/p1.7b.1.1/IMPLEMENTATION-REPORT.md": {
+      "bytes": 5540,
+      "sha256": "B60122C85010B330CCF5405FFC134B623388EB3D45F5B3B6462E7603373E3972"
+    },
+    "backend/verification/admin/p1.7b.1.1/admin-scope-rerun.log": {
+      "bytes": 3264,
+      "sha256": "5013B6D9E50FE76B67480E8C7E78496E83DC89A59BA4FCFEB4723F60E6284E7C"
+    },
+    "backend/verification/admin/p1.7b.1.1/angular-focused.log": {
+      "bytes": 1635,
+      "sha256": "8667266809F70E7DC2899F44D7BD59B2F80FE6B889EF18965C5B7B1F292E1345"
+    },
+    "backend/verification/admin/p1.7b.1.1/angular-full.log": {
+      "bytes": 126066,
+      "sha256": "1EAD2061E5EC3167031646C4FA288CE5BB1E22483855AB347CFEE570357042AC"
+    },
+    "backend/verification/admin/p1.7b.1.1/backend-evidence.json": {
+      "bytes": 83083,
+      "sha256": "A2CB9EE565FE7CA1417F024E6CE40C460244D1A4A443C04A8C2CCB2E3CE00333"
+    },
+    "backend/verification/admin/p1.7b.1.1/backend-regressions.log": {
+      "bytes": 24923,
+      "sha256": "4324B28CC73B2E9E0CFE12693F58453A9F146CEE1BEE860DF6CB47EDE62F248C"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final.log": {
+      "bytes": 370,
+      "sha256": "5598929301AC50F5E64F29D2F8E6FCCA5001C419B3B4486B95C5C38962F5BD6C"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/browser-evidence.json": {
+      "bytes": 2483,
+      "sha256": "D136D036232EE50DEEFF970BAD799F7B7A1EC80A3218910D8E84B4A88C9B275C"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/activity-1440-dark.png": {
+      "bytes": 73668,
+      "sha256": "7CA43806A74C99C5345FF6D4E0C9794FC0FC8DB31F7476BFD8888B8C574D28A0"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/activity-390-dark.png": {
+      "bytes": 115754,
+      "sha256": "96FFA013382B5A099A324AB934EC7BD0945F059B7859F9853335A63DC969B780"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/activity-390-light.png": {
+      "bytes": 37562,
+      "sha256": "EE97A189EB34BDB9DB91F6114326AC5E5D077B4D89D83415782FF6B106FBAA9A"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-1440-dark.png": {
+      "bytes": 48860,
+      "sha256": "AA0A4C02ECA7C3A26D3D1FCFE9D565FCEB7E54C384F2D56B38C77B7F1E99A470"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-390-dark.png": {
+      "bytes": 51181,
+      "sha256": "36F622BC6FE354FD708996EC9BC7A8C3ABE5D2F0C4F1E872B76B100CC994D486"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-390-light.png": {
+      "bytes": 49113,
+      "sha256": "764867CF5D71C74F6BF0B7F22943560C1E47D3D16593B9FD761B770661D2FC83"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-details-desktop-light.png": {
+      "bytes": 47070,
+      "sha256": "EAAA46663D4CA558B67373930FF4A9549E8C0A230A5463C6D92FFE6F77DB7EBC"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-loading.png": {
+      "bytes": 25739,
+      "sha256": "169BE947A6562FCC9A325C7E6C02F342BC4F1233AB40B9C3BE8098EA974864D1"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-transport-failure.png": {
+      "bytes": 26828,
+      "sha256": "5837D0980E5289FCC621729DE62086F33924568A774A6B8F554CC7ACEABF52EA"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-desktop-light.png": {
+      "bytes": 107033,
+      "sha256": "B5B66E67F98442E5F7D6E8C4403519962C6506BB3C47D98BC5A5E58B833302FD"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-filter-empty.png": {
+      "bytes": 37469,
+      "sha256": "CDAC98A6503D2E34499ACC8DA14AF567FF04C055CF1CDB08D985DAD154BC6A3D"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-loading.png": {
+      "bytes": 37146,
+      "sha256": "51530DB70AF2024C1419A3948902670F07BA37DF9A8D74B1715753B38DD12C37"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-transport-failure.png": {
+      "bytes": 38400,
+      "sha256": "B1667AAED0B0D85270B66028A995209799328B7CAE7D9D5297B7559B5185C6FD"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser.log": {
+      "bytes": 1277,
+      "sha256": "9BA3ED68FCBB4A7608C6F7B8FCAD958E8DED7CCF79E6D74B880F2B3F0CB8F1A4"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser/browser-evidence.json": {
+      "bytes": 651,
+      "sha256": "C7BD1DA8E70150F63F4F7DD4C47B1C8C48393F5324C055A6D3A7E7860296F039"
+    },
+    "backend/verification/admin/p1.7b.1.1/browser/screenshots/failure.png": {
+      "bytes": 38524,
+      "sha256": "25350517552B4BDB11569569A44FC1983DEED61957D1784D4E6C9CAB6588C507"
+    },
+    "backend/verification/admin/p1.7b.1.1/build.log": {
+      "bytes": 1854,
+      "sha256": "6A5591AF9C632E9E76478CDE0C2F80A10CAF032EC5AEA5982BCD63AB4CD173FB"
+    },
+    "backend/verification/admin/p1.7b.1.1/file-inventory.json": {
+      "bytes": 12456,
+      "sha256": "B25494310D882EE380E3275326A8A75863CE0B64FC2964E20B98ED601C90B89F"
+    },
+    "backend/verification/admin/p1.7b.1.1/git-final.json": {
+      "bytes": 20334,
+      "sha256": "052C6BC16AF0A365F3F1564AE4C7172ADFFC0C39EAA73D928C43168E5429A6E5"
+    },
+    "backend/verification/admin/p1.7b.1.1/git-preflight.json": {
+      "bytes": 39747,
+      "sha256": "64740B2915FBA78CD8909ADD3EB013215A4957935A11EAB362C584F934B5A65C"
+    },
+    "backend/verification/admin/p1.7b.1.1/git-preservation-report.md": {
+      "bytes": 856,
+      "sha256": "0E8E29511C1A82B918BCA651543FA0D4AC57A4A24ADBB050267D9DE13569B819"
+    },
+    "backend/verification/admin/p1.7b.1.1/git-whitespace.log": {
+      "bytes": 1775,
+      "sha256": "468A00EED4F3ADF6EE85D2F53FF3E92C72A5FA9793A3F5596B0985569F3EA017"
+    },
+    "backend/verification/admin/p1.7b.1.1/node-syntax.log": {
+      "bytes": 427,
+      "sha256": "65AF176B85D18F0EEA716CB204DA1A9C0DD5B35F1154D622640EE279DDC8866C"
+    },
+    "backend/verification/admin/p1.7b.1.1/notifications/integration-results.json": {
+      "bytes": 1480,
+      "sha256": "664464F39D5E1FA16CA08295B69119C4B1A0E4C58FBBDD1360E479F832DB6E0D"
+    },
+    "backend/verification/admin/p1.7b.1.1/notifications/retention-results.json": {
+      "bytes": 1113,
+      "sha256": "4A892F7C63FE7CAB2EB6F2BA3FBDCFA9B0245BAE50D509BCDD159817139B953F"
+    },
+    "backend/verification/admin/p1.7b.1.1/platform-api.log": {
+      "bytes": 2037,
+      "sha256": "2443BF49E26926F9247B4F3F222F217C1A15AF0B4C42EFAD1275705B0823FFBF"
+    },
+    "backend/verification/admin/p1.7b.1.1/prettier-backend.log": {
+      "bytes": 82,
+      "sha256": "1B1A2410573AC56F4A577B11115205847E8DC0F023BFF64013DA31F3C40E5804"
+    },
+    "backend/verification/admin/p1.7b.1.1/prettier-frontend.log": {
+      "bytes": 82,
+      "sha256": "1B1A2410573AC56F4A577B11115205847E8DC0F023BFF64013DA31F3C40E5804"
+    },
+    "backend/verification/admin/p1.7b.1.1/raw-audit-evidence.json": {
+      "bytes": 2508,
+      "sha256": "582F3CA15A18EA1CECC7D8769589811F3BFF9D69E41939F4E62F558D1868117E"
+    },
+    "backend/verification/admin/p1.7b.1.1/typescript-final.log": {
+      "bytes": 14,
+      "sha256": "78E1EEFDD5B61C51D0683723752D200301095922E4BB612EA6DD3EA448D410BF"
+    },
+    "backend/verification/admin/p1.7b.1.1/typescript.log": {
+      "bytes": 14,
+      "sha256": "78E1EEFDD5B61C51D0683723752D200301095922E4BB612EA6DD3EA448D410BF"
+    },
+    "backend/verification/admin/p1.7b.1.1/verify-browser.cjs": {
+      "bytes": 12252,
+      "sha256": "3AE382DE411C21362D0D84294470067B0B7FE3C3D8C807721550EE48B3A0091B"
+    },
+    "backend/verification/admin/p1.7b.1.2/API-ACCEPTANCE-EVIDENCE.json": {
+      "bytes": 6184,
+      "sha256": "35F5639442A1BB3AF41E46F6DA7D8E9EE8CAA140E0BFF796FFB132931FEFA2D8"
+    },
+    "backend/verification/admin/p1.7b.1.2/BROWSER-ACCEPTANCE-REPORT.md": {
+      "bytes": 2159,
+      "sha256": "063600F6335CBCD29EF8C17B40C0DC7F3F301A3BA88C62906FCB99A2C509BD08"
+    },
+    "backend/verification/admin/p1.7b.1.2/FINAL-INDEPENDENT-ACCEPTANCE.md": {
+      "bytes": 8985,
+      "sha256": "AC168AD357D9413B4790C8462A331E3FAC1AC864DD5032E824A42CDDB07E4E84"
+    },
+    "backend/verification/admin/p1.7b.1.2/SECURITY-ACCEPTANCE-MATRIX.json": {
+      "bytes": 22188,
+      "sha256": "5997A442851317059E693B33D6BA3A1140CD881307B53338E9D6466AA0C765AA"
+    },
+    "backend/verification/admin/p1.7b.1.2/angular.log": {
+      "bytes": 123643,
+      "sha256": "93A7EBA9513A38E2C9044F91AF390F40B0708D51FD5A29A4154CA15DB2EAE762"
+    },
+    "backend/verification/admin/p1.7b.1.2/audit.log": {
+      "bytes": 5829,
+      "sha256": "60FB931CBD6A2E476851C8216A227AC990FF40BB9C07729E57F3DC37DE002418"
+    },
+    "backend/verification/admin/p1.7b.1.2/backend-evidence.json": {
+      "bytes": 83083,
+      "sha256": "7787FC126F3316184B4A54BE863072AC66D71FB4A0F9C0988A310601DE115672"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser.log": {
+      "bytes": 370,
+      "sha256": "5598929301AC50F5E64F29D2F8E6FCCA5001C419B3B4486B95C5C38962F5BD6C"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/API-ACCEPTANCE-EVIDENCE.json": {
+      "bytes": 6277,
+      "sha256": "F5FF316498CDFA7B38877D5514FEDA611ECF4B26A68DB3302A563466A3ACBDE5"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/browser-evidence.json": {
+      "bytes": 3555,
+      "sha256": "B611735BF92211D9B55FC1FA8C74C20941DAAB736A443F68337383EDDA42AA2E"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/activity-1440-dark.png": {
+      "bytes": 110817,
+      "sha256": "1D6A21BDB749E2B5DDD6B0F0149BA30544C6DF585478076FAF3E2774B47A51E1"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/activity-390-dark.png": {
+      "bytes": 114884,
+      "sha256": "D22EDF7830B402CDF2AA228EFA63718EEB34B9B454FBE636AF3B840AB3175E26"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/activity-390-light.png": {
+      "bytes": 111168,
+      "sha256": "07AC166278E18087F5D9ABCAB5028810304D7F5106E05DE81C51D2124A005F66"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-1440-dark.png": {
+      "bytes": 80221,
+      "sha256": "53F692EB3A433F25ECD4DA0B14B36FD698470436839EEFEE4F95A6F7135F5C58"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-390-dark.png": {
+      "bytes": 110601,
+      "sha256": "374688A2CEC9E3E364711C4CFBEE41A7EF13F4B7010E5546B01C650D6A6B57BE"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-390-light.png": {
+      "bytes": 101115,
+      "sha256": "AA33A4E1FAB5ACB12928115499FB64BE16851C922149FBE96884B9BA86C2A85B"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-details-desktop-light.png": {
+      "bytes": 74946,
+      "sha256": "873560E9E21AF10FB2112EA0DE5819D3FD5D4902EB18A4CFC05AA59175DB0781"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-disabled-membership-presentation.png": {
+      "bytes": 74946,
+      "sha256": "873560E9E21AF10FB2112EA0DE5819D3FD5D4902EB18A4CFC05AA59175DB0781"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-empty-directories.png": {
+      "bytes": 42821,
+      "sha256": "8E5A68562895FC977F6900799F89CA17330074EF22B66F1B060AC21F5866E057"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-independent-directory-page-2.png": {
+      "bytes": 58624,
+      "sha256": "01D01F8ADE276C338B8523A2CCECA23FECB5B239CA88AECE5A3B9D194F60CA2B"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-loading.png": {
+      "bytes": 25739,
+      "sha256": "169BE947A6562FCC9A325C7E6C02F342BC4F1233AB40B9C3BE8098EA974864D1"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/organization-transport-failure.png": {
+      "bytes": 26828,
+      "sha256": "5837D0980E5289FCC621729DE62086F33924568A774A6B8F554CC7ACEABF52EA"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/platform-activity-desktop-light.png": {
+      "bytes": 107598,
+      "sha256": "12A94B9E3C6CB3D7343EF3BF187AE9E996F52AC15F5CC314F8A44F8F25AE4B7C"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/platform-activity-filter-empty.png": {
+      "bytes": 37554,
+      "sha256": "514330B3A7BA3EC017CC843703D985C939AECC83CA54E08CF9A81C8721D29069"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/platform-activity-loading.png": {
+      "bytes": 37146,
+      "sha256": "51530DB70AF2024C1419A3948902670F07BA37DF9A8D74B1715753B38DD12C37"
+    },
+    "backend/verification/admin/p1.7b.1.2/browser/screenshots/platform-activity-transport-failure.png": {
+      "bytes": 38400,
+      "sha256": "B1667AAED0B0D85270B66028A995209799328B7CAE7D9D5297B7559B5185C6FD"
+    },
+    "backend/verification/admin/p1.7b.1.2/build.log": {
+      "bytes": 1854,
+      "sha256": "2F8C3B771B9276C7A72BD5CF3A36A3BF95E521B239BE9566B8A472513148D6B3"
+    },
+    "backend/verification/admin/p1.7b.1.2/diagnose-cold-start.cjs": {
+      "bytes": 1525,
+      "sha256": "889DDB539E9D2E4518BCBF9EAFA1690BCBCF644132BC8F178FE9F2372319FD3B"
+    },
+    "backend/verification/admin/p1.7b.1.2/exercise-platform-api.cjs": {
+      "bytes": 6362,
+      "sha256": "7B028A00E42E5B1C984CEF597D5D60FC7B605DFE695C7398BA55790A9F59283C"
+    },
+    "backend/verification/admin/p1.7b.1.2/file-inventory.json": {
+      "bytes": 10537,
+      "sha256": "7F0918E3B115EB4AB007C62D53E1C33ACB54229FFD63DF12993EB00499463C2C"
+    },
+    "backend/verification/admin/p1.7b.1.2/format-baseline.log": {
+      "bytes": 303,
+      "sha256": "0B0A09B06E695087B7DF3B32A9E77BD907F40E6666E885DFF58F6F378DF049E0"
+    },
+    "backend/verification/admin/p1.7b.1.2/git-final.json": {
+      "bytes": 22475,
+      "sha256": "062911A1224B780636ACDF776606002990EFE71DDE2EB4F9CA068AA2003D88FD"
+    },
+    "backend/verification/admin/p1.7b.1.2/git-preflight.json": {
+      "bytes": 2554038,
+      "sha256": "1B9CCEBAA894CF69C6607AEEF24200A3887FAFACC67531CC7247FC408856217F"
+    },
+    "backend/verification/admin/p1.7b.1.2/git-preservation-report.md": {
+      "bytes": 732,
+      "sha256": "3E371FE7C998A4F9B2948ABAEC238A7E310E8AFB310BDEF2E6B8919082007300"
+    },
+    "backend/verification/admin/p1.7b.1.2/git-whitespace.log": {
+      "bytes": 1775,
+      "sha256": "468A00EED4F3ADF6EE85D2F53FF3E92C72A5FA9793A3F5596B0985569F3EA017"
+    },
+    "backend/verification/admin/p1.7b.1.2/governance.log": {
+      "bytes": 5091,
+      "sha256": "674D047674CE65C89C3597818B567FDB18DB63081F7BD6B6F373EBCF2C4C696E"
+    },
+    "backend/verification/admin/p1.7b.1.2/historical-inventory-verification.json": {
+      "bytes": 82496,
+      "sha256": "F54A4800A721C1B5331116C4AA1AB3D5F0DF74D157A6328CD3B84A1EF5EEF405"
+    },
+    "backend/verification/admin/p1.7b.1.2/legacy-pagination.log": {
+      "bytes": 362,
+      "sha256": "61759288B840281314BF7C20AB8973ECC981D9CDAFF71EF788C455E260D3D8CA"
+    },
+    "backend/verification/admin/p1.7b.1.2/legacy-pagination.test.cjs": {
+      "bytes": 2746,
+      "sha256": "628FFE310B14E38DA5A3E09E7DADAEEF59B82CE5A31B1FA6355B4FBD71573243"
+    },
+    "backend/verification/admin/p1.7b.1.2/node-syntax.log": {
+      "bytes": 2223,
+      "sha256": "04E0779062F1DA03BAF01F64DE6DEAC5B02BAB5C65E2FA7C80E9E2EFF4702EB2"
+    },
+    "backend/verification/admin/p1.7b.1.2/notifications/integration-results.json": {
+      "bytes": 1482,
+      "sha256": "ED743F8C847EDED6C7EC4B4671B5A8D9F580821D04FAB99190603B703CA4358F"
+    },
+    "backend/verification/admin/p1.7b.1.2/notifications/retention-results.json": {
+      "bytes": 1113,
+      "sha256": "34E7D068C430AEFB5B7220E3582023D9F9470BF130F6E67A1E5322FD02693B23"
+    },
+    "backend/verification/admin/p1.7b.1.2/platform.log": {
+      "bytes": 2121,
+      "sha256": "5207D34EE856956F56DD7F7F54609387E840FFA8A2538492B00E0BF66046A3D8"
+    },
+    "backend/verification/admin/p1.7b.1.2/prettier-backend.log": {
+      "bytes": 82,
+      "sha256": "1B1A2410573AC56F4A577B11115205847E8DC0F023BFF64013DA31F3C40E5804"
+    },
+    "backend/verification/admin/p1.7b.1.2/prettier-frontend.log": {
+      "bytes": 82,
+      "sha256": "1B1A2410573AC56F4A577B11115205847E8DC0F023BFF64013DA31F3C40E5804"
+    },
+    "backend/verification/admin/p1.7b.1.2/raw-audit-evidence.json": {
+      "bytes": 2508,
+      "sha256": "1902AA2A0BAB81D4ED6AD4DDBB407FFEC73E16E766B5C9E8D6118B763436D297"
+    },
+    "backend/verification/admin/p1.7b.1.2/recruiter.log": {
+      "bytes": 8332,
+      "sha256": "00223CCDE5BF16ED0A45C9FF4DFA86674D4B2DE1B7C754E96339D95251712894"
+    },
+    "backend/verification/admin/p1.7b.1.2/redis-cold-start-diagnostic.log": {
+      "bytes": 712,
+      "sha256": "331FA0DE446B760148F0A70B47101E3D13773F3322E0244A113D25A70C1630EE"
+    },
+    "backend/verification/admin/p1.7b.1.2/redis.log": {
+      "bytes": 3765,
+      "sha256": "BE7A5082B1D82765B4EC1F4A75C41879E341705783F1794D792A8FF20D2A651B"
+    },
+    "backend/verification/admin/p1.7b.1.2/tenant.log": {
+      "bytes": 8738,
+      "sha256": "A95D07857E4D529813059295705D08A303521AE6F0CB7AAF4393E760B9D14F14"
+    },
+    "backend/verification/admin/p1.7b.1.2/typescript.log": {
+      "bytes": 14,
+      "sha256": "78E1EEFDD5B61C51D0683723752D200301095922E4BB612EA6DD3EA448D410BF"
+    },
+    "backend/verification/admin/p1.7b.1.2/verify-browser.cjs": {
+      "bytes": 20866,
+      "sha256": "1446B87FB78FDBF3DFA7A48C6E42BDA002F1BAFA542010D4E7489435077BB0EC"
+    },
+    "backend/verification/admin/p1.7b.1.3/IMPLEMENTATION-REPORT.md": {
+      "bytes": 13511,
+      "sha256": "49FAC5D12161CD8671C2A5EFB39E36783A4FC5DB0911BBAF9A7C2DA0BB84C11C"
+    },
+    "backend/verification/admin/p1.7b.1.3/angular-controlled.log": {
+      "bytes": 130228,
+      "sha256": "1D56DD062EA21602FCEAA6F63E579F75A31771C12D5FDAC50D721E0C5BB6A466"
+    },
+    "backend/verification/admin/p1.7b.1.3/angular-final.log": {
+      "bytes": 123237,
+      "sha256": "E63AFD68B3D73182E30FB1C613ABEC9033757DD3C492EA6D024CA1ED03E11DF0"
+    },
+    "backend/verification/admin/p1.7b.1.3/angular.log": {
+      "bytes": 152646,
+      "sha256": "D5EDF8331B43F4FD5E53F3E784E27AA46E38CEA876E6F3B9324FBC382C384A85"
+    },
+    "backend/verification/admin/p1.7b.1.3/application-concurrency-final.json": {
+      "bytes": 1027,
+      "sha256": "A5D28CB112CD71A47040889BFF4D620D073381803F95057D32CD2D478818C385"
+    },
+    "backend/verification/admin/p1.7b.1.3/application-concurrency-final.log": {
+      "bytes": 1934,
+      "sha256": "84FD7960914F371552D656AB5E2C6C47DF9B4BD457087FAB68085B8FD9DC3C38"
+    },
+    "backend/verification/admin/p1.7b.1.3/backend-final-focused.log": {
+      "bytes": 6572,
+      "sha256": "9C81E353641623CF299807580045552397ED645AA13385FB7F3A035A5B83CF1C"
+    },
+    "backend/verification/admin/p1.7b.1.3/backend-regression.log": {
+      "bytes": 45970,
+      "sha256": "A8FCB9C4D4B8A621E4A8B1611D9BCDEAB986202AD07B2525FFD3329C0A015D2D"
+    },
+    "backend/verification/admin/p1.7b.1.3/backend-results.json": {
+      "bytes": 2260,
+      "sha256": "46DC3D1F275B83988C88352EF87CA0593ECC269EB841BCF3199C6F25736D92BA"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser.log": {
+      "bytes": 366,
+      "sha256": "3E7B3FE40E184F9CB93ED349D82D298BD08765CCCD9DA2C89A9A044B437BBDFA"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser/membership-api-evidence.json": {
+      "bytes": 2501,
+      "sha256": "4662329F447AAAB47DE5272F92EB003CA58BF8BF151D2A97688EB65BCD50AEB4"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser/membership-ui-evidence.json": {
+      "bytes": 3368,
+      "sha256": "64A8AAA11C5B23C1A5E559C64B75344C0E850370ECC18F183BFAE30823E5E76C"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser/screenshots/membership-1440-dark.png": {
+      "bytes": 83578,
+      "sha256": "0ED1007E083993F06F1D151F62CFE7747EAF119A7B2ED9094B156956A6DE1008"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser/screenshots/membership-1440-light.png": {
+      "bytes": 81840,
+      "sha256": "6D2A3B4B7523CB45E45DE0147E42A133A2B13BA034BBD4DB51211ADB6EE6CEA2"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser/screenshots/membership-390-dark.png": {
+      "bytes": 82308,
+      "sha256": "31C6C97442723FBF42017B20D85BB8BABC542741D03E47A96BE9F69E91D795FC"
+    },
+    "backend/verification/admin/p1.7b.1.3/browser/screenshots/membership-390-light.png": {
+      "bytes": 80686,
+      "sha256": "44F976FD2F69F5E6E01C291A9994D948559B90FC5E0C2290DB82E4B99B81A4F6"
+    },
+    "backend/verification/admin/p1.7b.1.3/build-final.log": {
+      "bytes": 1839,
+      "sha256": "459CE45DB313B424AD6C03C9DCC9B23930D8A1CBC9F869C3EECF16E7433D61E7"
+    },
+    "backend/verification/admin/p1.7b.1.3/build.log": {
+      "bytes": 1840,
+      "sha256": "6F00FBDD2FE597B80EAE2BEAADFD6C819698F28978EA5E09D07B462F2F493A4D"
+    },
+    "backend/verification/admin/p1.7b.1.3/cleanup.json": {
+      "bytes": 674,
+      "sha256": "C12AD449741949BF8C21BB58733EB97C107B75D318BFEB3A6592063AC9193F12"
+    },
+    "backend/verification/admin/p1.7b.1.3/evidence-recovery-additional.log": {
+      "bytes": 17,
+      "sha256": "01B697DF0CC9B72EB5C244A24C74329757840067C1069D5466B13C7C72E704BC"
+    },
+    "backend/verification/admin/p1.7b.1.3/evidence-recovery-retry.log": {
+      "bytes": 17,
+      "sha256": "30A759BF5AB5C70BC47B5AB723E1AFD0C325CBC22CC1F246F82F52BF9C7EB164"
+    },
+    "backend/verification/admin/p1.7b.1.3/evidence-recovery.log": {
+      "bytes": 1060,
+      "sha256": "CE8F22275E569352307726115EE631A27112BEFBD41317B649878D6A3F6DF89C"
+    },
+    "backend/verification/admin/p1.7b.1.3/file-inventory.json": {
+      "bytes": 22424,
+      "sha256": "7DDEC3202D6F4D74B2A16FEF6B6750CD1AC06DB90F51A19C613159EF50D65D2D"
+    },
+    "backend/verification/admin/p1.7b.1.3/fixture-preflight.json": {
+      "bytes": 153,
+      "sha256": "1749A6F6F6CF157E105B40DFD0B450982ED1D9060C42434D7B7D9721543700BA"
+    },
+    "backend/verification/admin/p1.7b.1.3/focused-backend-local.log": {
+      "bytes": 7589,
+      "sha256": "63C13F8E38DD54B3D125B5394353C149704C3F4D2F715D68C2D957A314683E63"
+    },
+    "backend/verification/admin/p1.7b.1.3/focused-backend.log": {
+      "bytes": 10288,
+      "sha256": "C92368787F2A1AD607DB68F357FAD0B5DA5C2487AC60682CF7B493C97579204C"
+    },
+    "backend/verification/admin/p1.7b.1.3/git-final.json": {
+      "bytes": 7086,
+      "sha256": "CF657F3DD1DF8CC1EE79DAB31434CEE89F265C388A9AF7B1896B66FA904F7E30"
+    },
+    "backend/verification/admin/p1.7b.1.3/git-index-whitespace.log": {
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "backend/verification/admin/p1.7b.1.3/git-preservation-report.md": {
+      "bytes": 2397,
+      "sha256": "DFE191C9F2770E6147F8C1C19E2A4C6F2F372F5128951BA74983DEB392F6116B"
+    },
+    "backend/verification/admin/p1.7b.1.3/git-whitespace.log": {
+      "bytes": 2821,
+      "sha256": "F97A8D9B7458157476F387104CF3D497C44CF4EA92DE47CDB5F89B0A5E4F63DA"
+    },
+    "backend/verification/admin/p1.7b.1.3/historical-inventory-verification.json": {
+      "bytes": 103509,
+      "sha256": "74FF93B30D23012F12B2E47E1EFCD0AB8DF73396E977BDE3CB3E154A28661963"
+    },
+    "backend/verification/admin/p1.7b.1.3/invitation-concurrency-evidence.json": {
+      "bytes": 332,
+      "sha256": "70524FC020DC361430354A37B802512105C566EB1015F317E8C82BCF8E2C5DF8"
+    },
+    "backend/verification/admin/p1.7b.1.3/legacy-test-evidence-recovery.json": {
+      "bytes": 2766,
+      "sha256": "2474794395FE5C44C0069D3857E1137D4554CA799E0B60B046D884F323BE177E"
+    },
+    "backend/verification/admin/p1.7b.1.3/membership-status-api-evidence.json": {
+      "bytes": 1506,
+      "sha256": "13E1129EE0B3CE71C7A3A742398F29AE49BFE25FC46CD130B73DA3692BB68E26"
+    },
+    "backend/verification/admin/p1.7b.1.3/node-syntax.json": {
+      "bytes": 1164,
+      "sha256": "D0A0D4D05FEE0F104933D20EA7C7F11E8C7921BE13B056231F8765149B078B95"
+    },
+    "backend/verification/admin/p1.7b.1.3/observe-results.json": {
+      "bytes": 158,
+      "sha256": "9104B21F24A24E8FFCD5D79B813647322C6AD9A5385C28AF5CE735A25D62F9BC"
+    },
+    "backend/verification/admin/p1.7b.1.3/observe-second-launch.log": {
+      "bytes": 114,
+      "sha256": "3850230FED23C9BBB36279342D9A07FBEC381A56A15656A56406F9C3FE498047"
+    },
+    "backend/verification/admin/p1.7b.1.3/original-platformSettingsWorkers.test.js.txt": {
+      "bytes": 7314,
+      "sha256": "66C8F940FF8E191188E2101DBBE9EA23EDF3377D3AD39DD01EE125C43E587950"
+    },
+    "backend/verification/admin/p1.7b.1.3/original-results.json": {
+      "bytes": 159,
+      "sha256": "6AA49AF5C87E78A3AB4C191854E71E8317F1EDF6C13FE63AF81771E1D7E3F23D"
+    },
+    "backend/verification/admin/p1.7b.1.3/preservation-baseline.json": {
+      "bytes": 6077079,
+      "sha256": "8B0D3DACBF05D469F14D24592269F433221C1396DF036F056B75514B56044FF7"
+    },
+    "backend/verification/admin/p1.7b.1.3/preservation-capture.log": {
+      "bytes": 41,
+      "sha256": "1A550BFF081EAE8DA762AD942FD3845F0EBA9849AFF4FCBE4571F7048728445E"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-backend-check.log": {
+      "bytes": 68,
+      "sha256": "F20510A9DA4717C51C4CFFEE6D0DD88D6C9A723D0A83711D01216F5B48961283"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-backend-write.log": {
+      "bytes": 721,
+      "sha256": "3AD10A0344D424CFD0F0D383F9E14DF588E9C3C7077C0723C1DF830EC3C5A09E"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-frontend-check.log": {
+      "bytes": 68,
+      "sha256": "F20510A9DA4717C51C4CFFEE6D0DD88D6C9A723D0A83711D01216F5B48961283"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-frontend-write.log": {
+      "bytes": 353,
+      "sha256": "EDFC950FEE85DC321BEBFAC2DD6B91FE281313ADF230A38A3A0CF8EC8E2EF464"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-output-destinations-write.log": {
+      "bytes": 230,
+      "sha256": "F4BFA81F64B1F63ED2D51F0F4EC964D6D0B6E485E0FAC7771F97C5F7BB657079"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-preservation-check.log": {
+      "bytes": 68,
+      "sha256": "F20510A9DA4717C51C4CFFEE6D0DD88D6C9A723D0A83711D01216F5B48961283"
+    },
+    "backend/verification/admin/p1.7b.1.3/prettier-preservation-write.log": {
+      "bytes": 71,
+      "sha256": "3DD96482DAD123F00BF6B2DB286D7E868BD6C37274EA5AD8C4D1FCC806C96083"
+    },
+    "backend/verification/admin/p1.7b.1.3/recovered-run-backend-evidence.json": {
+      "bytes": 83083,
+      "sha256": "5D818BFF98DA941D5398825EF7213E6D0F7BD7C4F47C725E8273E5E588D4996B"
+    },
+    "backend/verification/admin/p1.7b.1.3/recovered-run-concurrency-tests.json": {
+      "bytes": 1026,
+      "sha256": "18A4B9D9F0F36980D2144EF08682CAAE023CFB3763979A4F7FA62B4B207C5646"
+    },
+    "backend/verification/admin/p1.7b.1.3/recovered-run-integration-results.json": {
+      "bytes": 1481,
+      "sha256": "CC76ED8256CAE84F4E0004AF621495552382B91B049453F7F7699B22E6C70846"
+    },
+    "backend/verification/admin/p1.7b.1.3/recovered-run-p1.4b-workflow-tests.json": {
+      "bytes": 1140527,
+      "sha256": "7599D8B4A17417C65C5ECBBC97E12446E1D96E1A90787C8906207514149FA9BF"
+    },
+    "backend/verification/admin/p1.7b.1.3/recovered-run-raw-audit-inspection.json": {
+      "bytes": 2508,
+      "sha256": "1FFD67C73FF5E34AE1EB20AF7C5FF7BB461C8BAE952E5104D2BD5A3CDC70F38E"
+    },
+    "backend/verification/admin/p1.7b.1.3/recovered-run-request-flow-governance-results.json": {
+      "bytes": 922,
+      "sha256": "95D5C188559B70D15108A7B4B90FA666E1E29BC925BFC07765E10A7FB84D2027"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-clean-1.log": {
+      "bytes": 7563,
+      "sha256": "1C068F44932EF2655EE381B8B678CA08A146CFBC2A76C0832C0E772AE92F7F5C"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-clean-2.log": {
+      "bytes": 2781,
+      "sha256": "4FB832ECBFD57DEF3EC45F399F8F5219EB3045A76F6BA8A503DB2DADD654FAA1"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-clean-3.log": {
+      "bytes": 2441,
+      "sha256": "8AF3A99DAFC1B0C03A2855AC1A66CD809A30642C517B49273865318AEA5299A1"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-observe.log": {
+      "bytes": 660,
+      "sha256": "576F3064BF2E5BD25FA8327E0A3C6F012ECF500695F732DA032115E582CAA1B8"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-original.log": {
+      "bytes": 1558,
+      "sha256": "DA9957075F3F2F0D7D24897D13C927D432CA4B3B8B6E42AC0C8409E1CDB8190B"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-settings-launch.log": {
+      "bytes": 348,
+      "sha256": "7ED23195C23E7618C4160B1C0CF39CE6F1CE06E5A424EE047965189CC88CC132"
+    },
+    "backend/verification/admin/p1.7b.1.3/redis-settings-results.json": {
+      "bytes": 475,
+      "sha256": "ABC366160FDB60FFFD9FC3ABD7B4FD21183A31521C0A4F655D749CD574B26B10"
+    },
+    "backend/verification/admin/p1.7b.1.3/regression-results.json": {
+      "bytes": 5465,
+      "sha256": "BDA81644D3578014EDB57A3737424CF6417E2761869BD0AA997A2D3B88F2055A"
+    },
+    "backend/verification/admin/p1.7b.1.3/report-format-check.log": {
+      "bytes": 68,
+      "sha256": "F20510A9DA4717C51C4CFFEE6D0DD88D6C9A723D0A83711D01216F5B48961283"
+    },
+    "backend/verification/admin/p1.7b.1.3/report-format-write.log": {
+      "bytes": 163,
+      "sha256": "5C85B46350A5A8400AB0CD1E0746B24326717AA6E4114329C53D914B5BB014CC"
+    },
+    "backend/verification/admin/p1.7b.1.3/source-preflight.json": {
+      "bytes": 1425,
+      "sha256": "A2E8FA6DB4E11903D282F34D9C8362BBEFB1706103C7DD55C6BCDC59733E952E"
+    },
+    "backend/verification/admin/p1.7b.1.3/typescript-final.log": {
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "backend/verification/admin/p1.7b.1.3/typescript.log": {
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "backend/verification/architecture/request-flow-governance-results.json": {
+      "bytes": 912,
+      "sha256": "D6662B72CC22715009291D78F85667924A96CA9E39C2E5DFFBA123675BD89D50"
+    },
+    "backend/verification/jobs-hub/p1.3b.1-analytics.json": {
+      "bytes": 13003,
+      "sha256": "7DF6C937EC442FFBA59EC38D49BE73C115FF55734398AFD2F3E23EA9D92322E0"
+    },
+    "backend/verification/jobs-hub/p1.3b.1-query-plans.json": {
+      "bytes": 909019,
+      "sha256": "0D192B8353BA1417925674014C3C7265A78ED6EF0E59BE5CEA96A874428790E1"
+    },
+    "backend/verification/jobs-hub/p1.4a-linkage-tests.json": {
+      "bytes": 1110,
+      "sha256": "15F7183C470390B1AACA03EE5A0190660ED18A6D2A1E4FABE495B85AF06307E4"
+    },
+    "backend/verification/jobs-hub/p1.4b-workflow-tests.json": {
+      "bytes": 1140528,
+      "sha256": "294D436750146D0AAF86007FBAA1A716F32C8E6CC57D9E49DF801FDB75AD02EA"
+    },
+    "backend/verification/jobs-hub/p1.5b/concurrency-tests.json": {
+      "bytes": 1027,
+      "sha256": "570F39CF6A521FC8AD987D7F4F47BBE1315518EE093F24B28332B84D71473621"
+    },
+    "backend/verification/notifications/integration-results.json": {
+      "bytes": 1480,
+      "sha256": "0392A069C5F7D06F5A722F98941857430E051167FAFF07F48D10F896E6213001"
+    },
+    "backend/verification/notifications/retention-results.json": {
+      "bytes": 1113,
+      "sha256": "4A892F7C63FE7CAB2EB6F2BA3FBDCFA9B0245BAE50D509BCDD159817139B953F"
+    },
+    "frontend/scripts/super-admin-remediation.vitest.config.mjs": {
+      "bytes": 270,
+      "sha256": "F0C73D0407F09D6F1FBF873B2E78E9334E9C4742E0554D2BDE8A93F2CF8BB32B"
+    },
+    "frontend/src/app/app.routes.ts": {
+      "bytes": 9855,
+      "sha256": "80B358FBA5B5E4ED2607024AEB83DE1D705A7D97201AF16F7C99F6C2816848CB"
+    },
+    "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.html": {
+      "bytes": 2044,
+      "sha256": "7DBF2FFD8FC4FFBD4011956415A2EAF91CAC161F46766DCF4FF21A128FE90A54"
+    },
+    "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.ts": {
+      "bytes": 2389,
+      "sha256": "4A93861BB1050CC7D7DFF0047D6417EAAE76BE319386CEFB5B844262382807A2"
+    },
+    "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html": {
+      "bytes": 3136,
+      "sha256": "DB6FB1766E5DDD930041E5ECF63E432A7360CC5E53928F3C01CA15922DCD4508"
+    },
+    "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.ts": {
+      "bytes": 3677,
+      "sha256": "86342C830C3FECB99990C08BF8BB480A56F1FE507D892D974A2EDDB8780E62A8"
+    },
+    "frontend/src/app/features/super-admin/organizations/sa-organizations.component.html": {
+      "bytes": 2444,
+      "sha256": "EF1889C845B2FC622D80A6D826ED73EE6C55ED741A29191DAF99A52E530384A6"
+    },
+    "frontend/src/app/features/super-admin/organizations/sa-organizations.component.ts": {
+      "bytes": 2155,
+      "sha256": "3FCB08444716506781A6FC2C4580A18895153A6624BEC5D679F48CE9D7097F4E"
+    },
+    "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts": {
+      "bytes": 17038,
+      "sha256": "D392957857BD5904C9ECD007526302113C81DCFEF859D78586990CEC6350CF2F"
+    },
+    "frontend/src/app/features/super-admin/platform-read.spec.ts": {
+      "bytes": 12104,
+      "sha256": "75EB8E28375D1B70762A4D154CA70E94D89F042DE6FB1302482FF9FDD516627D"
+    },
+    "frontend/src/app/features/super-admin/sa-shell.component.ts": {
+      "bytes": 9936,
+      "sha256": "62497E309A752C391E68953EF5900496D92CF5D4030B811863B8080E4B2261AA"
+    },
+    "frontend/src/app/features/super-admin/shared/platform-directory-pages.ts": {
+      "bytes": 764,
+      "sha256": "8C9438AD039EDBCF2CB7C6994604ABE8A4887AD506182D76588B8EC5B827E2F3"
+    },
+    "frontend/src/app/features/super-admin/shared/platform-read.models.ts": {
+      "bytes": 869,
+      "sha256": "B3081F5D4A27851B7EDB05A8697960AE5DB28BD2DE0137CE6033AE4DBA3D6821"
+    },
+    "frontend/src/app/features/super-admin/shared/platform-read.scss": {
+      "bytes": 1445,
+      "sha256": "800D65916899B7380351C13A49062B5B011D1C0AB5E22715E3601CFF1344BB90"
+    },
+    "frontend/src/app/features/super-admin/shared/super-admin.service.ts": {
+      "bytes": 3761,
+      "sha256": "BBE7423A5EA92CE4C9E63C601BD92A48D69FB1552B949BECC0B57298842AAA51"
+    },
+    "frontend/src/app/features/super-admin/super-admin.routes.ts": {
+      "bytes": 1922,
+      "sha256": "F548D6E1688D0236890C39F10ED23715DF65981C48F7E7847AC9BD4490CC0CFD"
+    }
+  }
+}

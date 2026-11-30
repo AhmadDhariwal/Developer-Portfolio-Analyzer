@@ -1,0 +1,185 @@
+{
+  "startedAt": "2026-11-29T20:29:49.416Z",
+  "branch": "fix/super-admin",
+  "head": "ffbf683779ebab33e96a58a9ffd719d7d16716f0",
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "distIndexPresent": true,
+  "productionDatabaseUsed": false,
+  "disposablePorts": {
+    "redisPort": 51342,
+    "apiPort": 51347,
+    "webPort": 51348
+  },
+  "checks": {
+    "unauthenticatedRedirect": {
+      "landedUrl": "http://127.0.0.1:51348/auth/login?returnUrl=%2Fsuper-admin%2Fdashboard",
+      "superAdminApiCalls": 0,
+      "passed": true
+    },
+    "orgAdminGuardAndNotification": {
+      "blockedDashUrl": "http://127.0.0.1:51348/app/admin/dashboard",
+      "blockedActivityUrl": "http://127.0.0.1:51348/app/admin/dashboard",
+      "orgAdminSuperApiCalls": 0,
+      "notifLandedUrl": "http://127.0.0.1:51348/app/admin/activity-logs",
+      "affilBlockedDashUrl": "http://127.0.0.1:51348/app/admin/dashboard",
+      "affilSuperApiCalls": 0,
+      "passed": true
+    },
+    "superAdminDashboard": {
+      "saLandingUrl": "http://127.0.0.1:51348/super-admin/dashboard",
+      "orgsCardVisible": true,
+      "passed": true
+    },
+    "organizationSuspensionPersistence": {
+      "suspendedPersisted": true,
+      "reactivatedPersisted": true,
+      "passed": true
+    },
+    "organizationDetailMembershipUi": {
+      "case1": {
+        "dts": [
+          "Account",
+          "Direct organization membership"
+        ],
+        "dds": [
+          "Active",
+          "Active"
+        ]
+      },
+      "case2": {
+        "dts": [
+          "Account",
+          "Direct organization membership"
+        ],
+        "dds": [
+          "Active",
+          "Disabled"
+        ]
+      },
+      "case3": {
+        "dts": [
+          "Account",
+          "Direct organization membership"
+        ],
+        "dds": [
+          "Inactive",
+          "Active"
+        ]
+      },
+      "case4": {
+        "dts": [
+          "Account",
+          "Direct organization membership"
+        ],
+        "dds": [
+          "Active",
+          "No direct membership record (account affiliation only)"
+        ]
+      },
+      "case5": {
+        "dts": [
+          "Account",
+          "Direct organization membership"
+        ],
+        "dds": [
+          "Active",
+          "No direct membership record (account affiliation only)"
+        ]
+      },
+      "case6": {
+        "dts": [
+          "Account",
+          "Direct organization membership"
+        ],
+        "dds": [
+          "Active",
+          "Invited"
+        ]
+      },
+      "unboundVisibleOnPage": false,
+      "emptyStatesVisible": true,
+      "detailLoadingSeen": true,
+      "recoveredAfterRetry": true,
+      "passed": true
+    },
+    "adminsAndHistory": {
+      "createdVisible": true,
+      "editedVisible": true,
+      "revokedVisible": true,
+      "restoredVisible": true,
+      "userDetailsVisible": true,
+      "historyBackForwardWorked": true,
+      "passed": true
+    },
+    "recruiterTeamAssignmentUi": {
+      "assignedPersistedInTable": true,
+      "removedTeamFromDrawer": true,
+      "passed": true
+    },
+    "settingsBrowserUi": {
+      "pillTextAfterReload": "configured",
+      "inputValAfterReload": "",
+      "pillAfterBlankSave": "configured",
+      "mongoEncryptedCipherPresent": true,
+      "passed": true
+    },
+    "activityLogsUi": {
+      "legacyAliasRedirected": true,
+      "tenantLeakVisible": false,
+      "page2PagerText": "Showing\n21-23\nof 23\nPrevious\nPage 2 / 2\nNext",
+      "failureOutcomeContained409": true,
+      "activityRecovered": true,
+      "passed": true
+    },
+    "developersAnalyticsSupportUi": {
+      "devVisible": true,
+      "analyticsVisible": true,
+      "supportModalVisible": true,
+      "passed": true
+    },
+    "themeSidebarMobile": {
+      "darkThemeAttr": {
+        "dataTheme": "dark",
+        "hasDarkClass": true,
+        "stored": "dark"
+      },
+      "sidebarCollapsedClass": true,
+      "orgDetailMobileOverflow": 0,
+      "activityMobileOverflow": 0,
+      "passed": true
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "unexpectedHttpFailures": [],
+  "screenshots": [
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\01-dashboard-desktop-light.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\02-org-detail-membership-light.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\08-admins-desktop-light.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\09-recruiters-desktop-light.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\03-settings-integrations-light.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\04-activity-logs-desktop-light.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\05-dashboard-desktop-dark.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\07-settings-integrations-dark.png",
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.1.4\\screenshots\\06-org-detail-mobile-dark.png"
+  ],
+  "layoutMetrics": {
+    "dashboardDesktop": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    "recruitersTableContainer": null,
+    "orgDetailMobileDark": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0
+    },
+    "activityMobileDark": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0
+    }
+  },
+  "finishedAt": "2026-11-29T20:32:55.394Z"
+}

@@ -1,0 +1,141 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "fixtureDatabase": "dpa_final_admin_acceptance_2026_11_29_browser",
+  "checks": [
+    {
+      "name": "positive API lifecycle, persistence and response contracts",
+      "result": "PASS",
+      "details": {
+        "mutationPersistenceVerified": true,
+        "credentialEncryptedMaskedAndPreserved": true
+      }
+    },
+    {
+      "name": "dashboard loading and recovery after a browser transport error",
+      "result": "PASS",
+      "details": {
+        "recovery": "browser reload"
+      }
+    },
+    {
+      "name": "audit API authenticated and unauthenticated pagination",
+      "result": "PASS"
+    },
+    {
+      "name": "organizations browser search, empty state, refresh, suspend and activate",
+      "result": "PASS"
+    },
+    {
+      "name": "organization detail entry point",
+      "result": "FAIL",
+      "error": "Organization row exposes no detail link or route."
+    },
+    {
+      "name": "admin accounts directory",
+      "result": "PASS"
+    },
+    {
+      "name": "recruiter directory and browser team assignment/removal",
+      "result": "PASS"
+    },
+    {
+      "name": "settings form saves through the real API",
+      "result": "PASS"
+    },
+    {
+      "name": "Activity Logs navigation and authorization",
+      "result": "FAIL",
+      "error": "Legacy Activity Logs redirects to /super-admin/dashboard; shell has an Activity Logs link: false\n+ actual - expected\n\n+ '/super-admin/dashboard'\n- '/app/settings/activity-logs'\n"
+    },
+    {
+      "name": "Activity Logs directory page limit compatibility",
+      "result": "FAIL",
+      "error": "Legacy limit=200 returns HTTP 400 in teams, admins, recruiters, developers"
+    },
+    {
+      "name": "desktop dark and mobile light layout",
+      "result": "PASS",
+      "details": {
+        "tableActionReachable": true,
+        "pageOverflow": false
+      }
+    },
+    {
+      "name": "mobile dark layout and scrollable settings navigation",
+      "result": "PASS"
+    },
+    {
+      "name": "logout and unauthenticated navigation",
+      "result": "PASS"
+    },
+    {
+      "name": "organization Admin is redirected away from platform shell",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "screenshots/dashboard-desktop-light.png",
+    "screenshots/dashboard-loading.png",
+    "screenshots/dashboard-transport-error.png",
+    "screenshots/organizations-desktop-light.png",
+    "screenshots/organizations-empty-desktop-light.png",
+    "screenshots/admin-accounts-desktop-light.png",
+    "screenshots/recruiters-desktop-light.png",
+    "screenshots/recruiter-team-controls-desktop-light.png",
+    "screenshots/settings-desktop-light.png",
+    "screenshots/activity-logs-route-result.png",
+    "screenshots/dashboard-desktop-dark.png",
+    "screenshots/organizations-mobile-light.png",
+    "screenshots/organizations-actions-mobile-light.png",
+    "screenshots/dashboard-mobile-dark.png",
+    "screenshots/organizations-mobile-dark.png",
+    "screenshots/admins-mobile-dark.png",
+    "screenshots/recruiters-mobile-dark.png",
+    "screenshots/settings-mobile-dark.png",
+    "screenshots/settings-last-tab-mobile-dark.png",
+    "screenshots/after-logout.png"
+  ],
+  "errors": [],
+  "mobileLayout": [
+    {
+      "name": "dashboard",
+      "width": 390,
+      "scrollWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "organizations",
+      "width": 390,
+      "scrollWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "admins",
+      "width": 390,
+      "scrollWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "recruiters",
+      "width": 390,
+      "scrollWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "clippedControls": 0
+    },
+    {
+      "name": "settings",
+      "width": 390,
+      "scrollWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "clippedControls": 8
+    }
+  ]
+}

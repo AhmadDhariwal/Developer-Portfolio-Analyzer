@@ -1,0 +1,2364 @@
+{
+  "verifiedAt": "2026-11-29T06:25:16.983Z",
+  "mongoUri": "mongodb://localhost:27017/aianalyzer",
+  "readOnlyVerified": false,
+  "mutatedCollections": [
+    "integrationsynclogs"
+  ],
+  "organizationCount": 16,
+  "allDefaultTeamIdNull": true,
+  "categories": {
+    "empty": 1,
+    "singleTeam": 2,
+    "multiTeam": 13
+  },
+  "globalDataIntegrity": {
+    "duplicateOrgSlugs": [],
+    "duplicateTeamSlugsWithinOrg": [],
+    "duplicateUserEmails": [],
+    "duplicateActiveMemberships": [],
+    "orphanedJobTeams": 0,
+    "orphanedInvitationTeams": 0,
+    "orphanedMemberships": 0,
+    "publicDevelopersTotal": 148,
+    "publicDevelopersActive": 139,
+    "publicDevelopersInactive": 9,
+    "publicDevelopersWithAnalysis": 131,
+    "publicDevelopersWithMissingSkills": 131,
+    "publicDevelopersWithResumeAnalysis": 126
+  },
+  "discrepancies": [],
+  "perOrganization": [
+    {
+      "orgId": "698ac960a5580458523b61b1",
+      "name": "Nexora Technologies",
+      "slug": "nexora-technologies-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 8,
+        "active": 7,
+        "inactive": 1
+      },
+      "recruiters": {
+        "total": 6,
+        "active": 4,
+        "inactive": 2,
+        "unassignedToTeam": 2
+      },
+      "summary": {
+        "totalRecruiters": 6,
+        "activeRecruiters": 4,
+        "inactiveRecruiters": 2,
+        "totalTeams": 8,
+        "pendingInvitations": 1,
+        "totalJobs": 20,
+        "openJobs": 16,
+        "draftJobs": 2,
+        "closedJobs": 2,
+        "matchesGenerated": 15,
+        "aiRankUsage": 30,
+        "organizationPerformanceScore": 29,
+        "topRecruiter": "Mateo Kapoor",
+        "topTeam": "Frontend Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 20,
+        "open": 16,
+        "draft": 2,
+        "closed": 2,
+        "invitationFunnel30d": {
+          "total": 3,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 1,
+          "revoked": 1
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 4
+          },
+          {
+            "label": "Oct 26",
+            "count": 1
+          },
+          {
+            "label": "Nov 26",
+            "count": 15
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 23
+        },
+        {
+          "skill": "Deployment",
+          "count": 22
+        },
+        {
+          "skill": "API Versioning",
+          "count": 21
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 82,
+        "avgResumeScore": 78,
+        "avgGrowthPotential": 40,
+        "sampleSize": 30
+      },
+      "engagementHeatmapMax": 17,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "698ebde02c61a1bbe83a6c48",
+          "teamName": "Frontend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 7,
+          "aggJobs": 7,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6992b26097d935e572250cbb",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 4,
+          "aggJobs": 4,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6996a6e0fdca1488fdeceab5",
+          "teamName": "Full-Stack Development",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 4,
+          "aggJobs": 4,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "69a28460e5661225f731f21e",
+      "name": "Vertex Digital",
+      "slug": "vertex-digital-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 6,
+        "active": 6,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 5,
+        "active": 5,
+        "inactive": 0,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 5,
+        "activeRecruiters": 5,
+        "inactiveRecruiters": 0,
+        "totalTeams": 6,
+        "pendingInvitations": 1,
+        "totalJobs": 16,
+        "openJobs": 12,
+        "draftJobs": 2,
+        "closedJobs": 2,
+        "matchesGenerated": 12,
+        "aiRankUsage": 24,
+        "organizationPerformanceScore": 35,
+        "topRecruiter": "Ravi Chaudhry",
+        "topTeam": "Backend Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 16,
+        "open": 12,
+        "draft": 2,
+        "closed": 2,
+        "invitationFunnel30d": {
+          "total": 1,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 1
+          },
+          {
+            "label": "Sep 26",
+            "count": 1
+          },
+          {
+            "label": "Oct 26",
+            "count": 2
+          },
+          {
+            "label": "Nov 26",
+            "count": 12
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 21
+        },
+        {
+          "skill": "API Versioning",
+          "count": 20
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 20
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 81,
+        "avgResumeScore": 75,
+        "avgGrowthPotential": 37,
+        "sampleSize": 24
+      },
+      "engagementHeatmapMax": 23,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69a678e05509147de8caf700",
+          "teamName": "Frontend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69aa6d60a2711725f16c2446",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 4,
+          "aggJobs": 4,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69ae61e033f0f897cdf0dc31",
+          "teamName": "Full-Stack Development",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 6,
+          "aggJobs": 6,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "69ba3f6019fff133eaf7473d",
+      "name": "Finora Systems",
+      "slug": "finora-systems-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 5,
+        "active": 5,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 5,
+        "active": 4,
+        "inactive": 1,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 5,
+        "activeRecruiters": 4,
+        "inactiveRecruiters": 1,
+        "totalTeams": 5,
+        "pendingInvitations": 1,
+        "totalJobs": 16,
+        "openJobs": 12,
+        "draftJobs": 2,
+        "closedJobs": 2,
+        "matchesGenerated": 12,
+        "aiRankUsage": 24,
+        "organizationPerformanceScore": 38,
+        "topRecruiter": "Ananya Ibrahim",
+        "topTeam": "Full-Stack Development"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 16,
+        "open": 12,
+        "draft": 2,
+        "closed": 2,
+        "invitationFunnel30d": {
+          "total": 1,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 4
+          },
+          {
+            "label": "Nov 26",
+            "count": 12
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 20
+        },
+        {
+          "skill": "Deployment",
+          "count": 19
+        },
+        {
+          "skill": "API Versioning",
+          "count": 18
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 80,
+        "avgResumeScore": 76,
+        "avgGrowthPotential": 33,
+        "sampleSize": 24
+      },
+      "engagementHeatmapMax": 17,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69be33e0afdb2f032e6c7aa8",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69c228604a0361bc84bab111",
+          "teamName": "Full-Stack Development",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 4,
+          "aggJobs": 4,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69c61ce0a2b0b4943afc70b1",
+          "teamName": "Quality Assurance",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 6,
+          "aggJobs": 6,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "69be859b8b994b3f25de2d55",
+      "name": "Team Org 723657",
+      "slug": "team-org-723657",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "defaultTeamId": null
+      },
+      "teamCategory": "single-team",
+      "teams": {
+        "total": 1,
+        "active": 1,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 0,
+        "active": 0,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 0,
+        "activeRecruiters": 0,
+        "inactiveRecruiters": 0,
+        "totalTeams": 1,
+        "pendingInvitations": 0,
+        "totalJobs": 0,
+        "openJobs": 0,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 0,
+        "aiRankUsage": 0,
+        "organizationPerformanceScore": 0,
+        "topRecruiter": null,
+        "topTeam": "Core Team 723657"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 0,
+        "legacyPendingInvitationsRecruiterOnly": 0,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 0,
+        "open": 0,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 0,
+          "pending": 0,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 0
+          }
+        ],
+        "stackDistributionCount": 0
+      },
+      "skillGapTrendsCount": 0,
+      "skillGapTop3": [],
+      "portfolioQuality": {
+        "avgGithubScore": 0,
+        "avgResumeScore": 0,
+        "avgGrowthPotential": 0,
+        "sampleSize": 0
+      },
+      "engagementHeatmapMax": 0,
+      "recentActivityCount": 0,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69be859b8b994b3f25de2d61",
+          "teamName": "Core Team 723657",
+          "isActive": true,
+          "apiRecruiters": 0,
+          "aggRecruiters": 0,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        }
+      ]
+    },
+    {
+      "orgId": "69be8916c7d458c7654858ec",
+      "name": "icommunix",
+      "slug": "icommunix",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 6,
+        "active": 5,
+        "inactive": 1
+      },
+      "recruiters": {
+        "total": 6,
+        "active": 5,
+        "inactive": 1,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 6,
+        "activeRecruiters": 5,
+        "inactiveRecruiters": 1,
+        "totalTeams": 6,
+        "pendingInvitations": 4,
+        "totalJobs": 20,
+        "openJobs": 14,
+        "draftJobs": 2,
+        "closedJobs": 4,
+        "matchesGenerated": 16,
+        "aiRankUsage": 20,
+        "organizationPerformanceScore": 36,
+        "topRecruiter": "Ahmad Hassan",
+        "topTeam": "Platform & API Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 4,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 20,
+        "open": 14,
+        "draft": 2,
+        "closed": 4,
+        "invitationFunnel30d": {
+          "total": 8,
+          "pending": 4,
+          "accepted": 1,
+          "expired": 2,
+          "revoked": 1
+        },
+        "acceptanceRate": 13,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 1
+          },
+          {
+            "label": "Jul 26",
+            "count": 2
+          },
+          {
+            "label": "Aug 26",
+            "count": 2
+          },
+          {
+            "label": "Sep 26",
+            "count": 2
+          },
+          {
+            "label": "Oct 26",
+            "count": 3
+          },
+          {
+            "label": "Nov 26",
+            "count": 6
+          }
+        ],
+        "stackDistributionCount": 8
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "CI/CD",
+          "count": 7
+        },
+        {
+          "skill": "Cloud Basics",
+          "count": 7
+        },
+        {
+          "skill": "Deployment",
+          "count": 6
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 62,
+        "avgResumeScore": 78,
+        "avgGrowthPotential": 40,
+        "sampleSize": 15
+      },
+      "engagementHeatmapMax": 10,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69be8927c7d458c765485904",
+          "teamName": "Fox",
+          "isActive": true,
+          "apiRecruiters": 0,
+          "aggRecruiters": 0,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 4
+        },
+        {
+          "teamId": "5c9dcbf097802a12313da254",
+          "teamName": "Platform & API Engineering",
+          "isActive": true,
+          "apiRecruiters": 3,
+          "aggRecruiters": 3,
+          "apiJobs": 8,
+          "aggJobs": 8,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 4
+        },
+        {
+          "teamId": "fd1f7af552ac09d6baca033b",
+          "teamName": "Frontend Experience",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 5,
+          "aggJobs": 5,
+          "apiPendingInvites": 2,
+          "orgAllTimePendingInvites": 4
+        }
+      ]
+    },
+    {
+      "orgId": "69be90b3d0d5ccaac6844490",
+      "name": "Mail Org 563254",
+      "slug": "mail-org-563254",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "defaultTeamId": null
+      },
+      "teamCategory": "single-team",
+      "teams": {
+        "total": 1,
+        "active": 1,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 0,
+        "active": 0,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 0,
+        "activeRecruiters": 0,
+        "inactiveRecruiters": 0,
+        "totalTeams": 1,
+        "pendingInvitations": 0,
+        "totalJobs": 0,
+        "openJobs": 0,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 0,
+        "aiRankUsage": 0,
+        "organizationPerformanceScore": 0,
+        "topRecruiter": null,
+        "topTeam": "Mail Team 563254"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 0,
+        "legacyPendingInvitationsRecruiterOnly": 0,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 0,
+        "open": 0,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 0,
+          "pending": 0,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 0
+          }
+        ],
+        "stackDistributionCount": 0
+      },
+      "skillGapTrendsCount": 0,
+      "skillGapTop3": [],
+      "portfolioQuality": {
+        "avgGithubScore": 0,
+        "avgResumeScore": 0,
+        "avgGrowthPotential": 0,
+        "sampleSize": 0
+      },
+      "engagementHeatmapMax": 0,
+      "recentActivityCount": 0,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69be90b3d0d5ccaac6844497",
+          "teamName": "Mail Team 563254",
+          "isActive": true,
+          "apiRecruiters": 0,
+          "aggRecruiters": 0,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        }
+      ]
+    },
+    {
+      "orgId": "69bf9751f3b0acf1d6de8366",
+      "name": "Beer",
+      "slug": "beer",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "defaultTeamId": null
+      },
+      "teamCategory": "empty",
+      "teams": {
+        "total": 0,
+        "active": 0,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 0,
+        "active": 0,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 0,
+        "activeRecruiters": 0,
+        "inactiveRecruiters": 0,
+        "totalTeams": 0,
+        "pendingInvitations": 0,
+        "totalJobs": 0,
+        "openJobs": 0,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 0,
+        "aiRankUsage": 0,
+        "organizationPerformanceScore": 0,
+        "topRecruiter": null,
+        "topTeam": null
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 0,
+        "legacyPendingInvitationsRecruiterOnly": 0,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 0,
+        "open": 0,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 0,
+          "pending": 0,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 0
+          }
+        ],
+        "stackDistributionCount": 0
+      },
+      "skillGapTrendsCount": 0,
+      "skillGapTop3": [],
+      "portfolioQuality": {
+        "avgGithubScore": 0,
+        "avgResumeScore": 0,
+        "avgGrowthPotential": 0,
+        "sampleSize": 0
+      },
+      "engagementHeatmapMax": 0,
+      "recentActivityCount": 2,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": []
+    },
+    {
+      "orgId": "69d1fa6074e593fe951186c9",
+      "name": "CloudBridge Labs",
+      "slug": "cloudbridge-labs-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 4,
+        "active": 4,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 4,
+        "active": 4,
+        "inactive": 0,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 4,
+        "activeRecruiters": 4,
+        "inactiveRecruiters": 0,
+        "totalTeams": 4,
+        "pendingInvitations": 1,
+        "totalJobs": 16,
+        "openJobs": 12,
+        "draftJobs": 2,
+        "closedJobs": 2,
+        "matchesGenerated": 12,
+        "aiRankUsage": 24,
+        "organizationPerformanceScore": 43,
+        "topRecruiter": "Nora Mansoor",
+        "topTeam": "Backend Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 16,
+        "open": 12,
+        "draft": 2,
+        "closed": 2,
+        "invitationFunnel30d": {
+          "total": 3,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 1,
+          "revoked": 1
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 3
+          },
+          {
+            "label": "Oct 26",
+            "count": 1
+          },
+          {
+            "label": "Nov 26",
+            "count": 12
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 21
+        },
+        {
+          "skill": "API Versioning",
+          "count": 20
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 20
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 82,
+        "avgResumeScore": 70,
+        "avgGrowthPotential": 33,
+        "sampleSize": 24
+      },
+      "engagementHeatmapMax": 32,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69d5eee04c569855f59d8654",
+          "teamName": "DevOps and Cloud",
+          "isActive": true,
+          "apiRecruiters": 0,
+          "aggRecruiters": 0,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69d9e3605d042d85f5adaae7",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 4,
+          "aggJobs": 4,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69ddd7e0cf2e4e05d6d2b40a",
+          "teamName": "Quality Assurance",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 4,
+          "aggJobs": 4,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "69e9b5604e1b457caf12a0e6",
+      "name": "MediCore Solutions",
+      "slug": "medicore-solutions-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 3,
+        "active": 3,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 4,
+        "active": 4,
+        "inactive": 0,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 4,
+        "activeRecruiters": 4,
+        "inactiveRecruiters": 0,
+        "totalTeams": 3,
+        "pendingInvitations": 1,
+        "totalJobs": 12,
+        "openJobs": 12,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 12,
+        "aiRankUsage": 24,
+        "organizationPerformanceScore": 42,
+        "topRecruiter": "Owen Jensen",
+        "topTeam": "Full-Stack Development"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 12,
+        "open": 12,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 1,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 12
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 19
+        },
+        {
+          "skill": "API Versioning",
+          "count": 18
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 18
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 82,
+        "avgResumeScore": 77,
+        "avgGrowthPotential": 42,
+        "sampleSize": 24
+      },
+      "engagementHeatmapMax": 18,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "69eda9e0d87cf5ab89a62162",
+          "teamName": "Full-Stack Development",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69f19e60bb20531463cd6699",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "69f592e02619635c4aafa947",
+          "teamName": "Quality Assurance",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "6a01706022fdcc7c61654907",
+      "name": "PixelForge Studio",
+      "slug": "pixelforge-studio-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 3,
+        "active": 3,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 3,
+        "active": 3,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 3,
+        "activeRecruiters": 3,
+        "inactiveRecruiters": 0,
+        "totalTeams": 3,
+        "pendingInvitations": 1,
+        "totalJobs": 9,
+        "openJobs": 9,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 9,
+        "aiRankUsage": 18,
+        "organizationPerformanceScore": 42,
+        "topRecruiter": "Mehreen Mahmood",
+        "topTeam": "Frontend Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 9,
+        "open": 9,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 3,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 1,
+          "revoked": 1
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 9
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 15
+        },
+        {
+          "skill": "Deployment",
+          "count": 15
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 14
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 82,
+        "avgResumeScore": 78,
+        "avgGrowthPotential": 35,
+        "sampleSize": 18
+      },
+      "engagementHeatmapMax": 17,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "6a0564e05be693b3c3769c72",
+          "teamName": "Frontend Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6a0959604619434851380c92",
+          "teamName": "Product Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6a0d4de0cad7aadf50781789",
+          "teamName": "Talent Acquisition",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "6a192b604419026021eb2de8",
+      "name": "DataSphere AI",
+      "slug": "datasphere-ai-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 3,
+        "active": 3,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 3,
+        "active": 3,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 3,
+        "activeRecruiters": 3,
+        "inactiveRecruiters": 0,
+        "totalTeams": 3,
+        "pendingInvitations": 1,
+        "totalJobs": 9,
+        "openJobs": 9,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 9,
+        "aiRankUsage": 18,
+        "organizationPerformanceScore": 41,
+        "topRecruiter": "Yusuf Qureshi",
+        "topTeam": "Data Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 9,
+        "open": 9,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 2,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 1,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 9
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "API Versioning",
+          "count": 11
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 11
+        },
+        {
+          "skill": "Cloud Basics",
+          "count": 11
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 83,
+        "avgResumeScore": 77,
+        "avgGrowthPotential": 51,
+        "sampleSize": 18
+      },
+      "engagementHeatmapMax": 17,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "6a1d1fe0334569b90ce21e76",
+          "teamName": "AI and Machine Learning",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6a211460146613cd5f75e818",
+          "teamName": "Data Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6a2508e09e64075e2220c985",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "6a30e660288567c12b4f2d16",
+      "name": "AetherWorks Labs",
+      "slug": "aetherworks-labs-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 2,
+        "active": 2,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 5,
+        "active": 5,
+        "inactive": 0,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 5,
+        "activeRecruiters": 5,
+        "inactiveRecruiters": 0,
+        "totalTeams": 2,
+        "pendingInvitations": 1,
+        "totalJobs": 12,
+        "openJobs": 12,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 12,
+        "aiRankUsage": 24,
+        "organizationPerformanceScore": 37,
+        "topRecruiter": "Mariam Mercer",
+        "topTeam": "Full-Stack Development"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 12,
+        "open": 12,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 1,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 12
+          }
+        ],
+        "stackDistributionCount": 4
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "Cloud Basics",
+          "count": 18
+        },
+        {
+          "skill": "Deployment",
+          "count": 18
+        },
+        {
+          "skill": "Design Patterns",
+          "count": 18
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 83,
+        "avgResumeScore": 74,
+        "avgGrowthPotential": 45,
+        "sampleSize": 24
+      },
+      "engagementHeatmapMax": 17,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "6a34dae0736708f55640b0da",
+          "teamName": "Full-Stack Development",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 6,
+          "aggJobs": 6,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6a38cf604e4b84e0cf54b17f",
+          "teamName": "DevOps and Cloud",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 6,
+          "aggJobs": 6,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "6a48a160109abac769b38a4c",
+      "name": "LaunchStack",
+      "slug": "launchstack-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 14,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 2,
+        "active": 1,
+        "inactive": 1
+      },
+      "recruiters": {
+        "total": 2,
+        "active": 2,
+        "inactive": 0,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 2,
+        "activeRecruiters": 2,
+        "inactiveRecruiters": 0,
+        "totalTeams": 2,
+        "pendingInvitations": 1,
+        "totalJobs": 3,
+        "openJobs": 3,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 3,
+        "aiRankUsage": 6,
+        "organizationPerformanceScore": 21,
+        "topRecruiter": "Fatima Qureshi",
+        "topTeam": "Product Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 1,
+        "legacyPendingInvitationsRecruiterOnly": 1,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 3,
+        "open": 3,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 1,
+          "pending": 1,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 3
+          }
+        ],
+        "stackDistributionCount": 2
+      },
+      "skillGapTrendsCount": 12,
+      "skillGapTop3": [
+        {
+          "skill": "API Versioning",
+          "count": 5
+        },
+        {
+          "skill": "Caching Strategies",
+          "count": 5
+        },
+        {
+          "skill": "Cloud Basics",
+          "count": 5
+        }
+      ],
+      "portfolioQuality": {
+        "avgGithubScore": 83,
+        "avgResumeScore": 82,
+        "avgGrowthPotential": 39,
+        "sampleSize": 6
+      },
+      "engagementHeatmapMax": 6,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "6a4c95e0a55cedf81567ee62",
+          "teamName": "Product Engineering",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 1,
+          "orgAllTimePendingInvites": 1
+        },
+        {
+          "teamId": "6a508a60a531b016036f857d",
+          "teamName": "Growth Experiments",
+          "isActive": false,
+          "apiRecruiters": 0,
+          "aggRecruiters": 0,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 1
+        }
+      ]
+    },
+    {
+      "orgId": "6a605c60653af1ff3269cf0e",
+      "name": "Vanguard Legacy Corp",
+      "slug": "vanguard-legacy-demo",
+      "isSuspended": true,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 2,
+        "active": 1,
+        "inactive": 1
+      },
+      "recruiters": {
+        "total": 3,
+        "active": 2,
+        "inactive": 1,
+        "unassignedToTeam": 1
+      },
+      "summary": {
+        "totalRecruiters": 3,
+        "activeRecruiters": 2,
+        "inactiveRecruiters": 1,
+        "totalTeams": 2,
+        "pendingInvitations": 0,
+        "totalJobs": 2,
+        "openJobs": 2,
+        "draftJobs": 0,
+        "closedJobs": 0,
+        "matchesGenerated": 0,
+        "aiRankUsage": 0,
+        "organizationPerformanceScore": 7,
+        "topRecruiter": "Noor Kowalski",
+        "topTeam": "Backend Engineering"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 0,
+        "legacyPendingInvitationsRecruiterOnly": 0,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 2,
+        "open": 2,
+        "draft": 0,
+        "closed": 0,
+        "invitationFunnel30d": {
+          "total": 0,
+          "pending": 0,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 2
+          }
+        ],
+        "stackDistributionCount": 1
+      },
+      "skillGapTrendsCount": 0,
+      "skillGapTop3": [],
+      "portfolioQuality": {
+        "avgGithubScore": 0,
+        "avgResumeScore": 0,
+        "avgGrowthPotential": 0,
+        "sampleSize": 0
+      },
+      "engagementHeatmapMax": 1,
+      "recentActivityCount": 8,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "6a6450e06e8b88cfa096e4a1",
+          "teamName": "Backend Engineering",
+          "isActive": true,
+          "apiRecruiters": 2,
+          "aggRecruiters": 2,
+          "apiJobs": 2,
+          "aggJobs": 2,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        },
+        {
+          "teamId": "6a6845603dd2ec0a4432f9b6",
+          "teamName": "Quality Assurance",
+          "isActive": false,
+          "apiRecruiters": 0,
+          "aggRecruiters": 0,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        }
+      ]
+    },
+    {
+      "orgId": "a95165ecd1a4cbd9b8385eac",
+      "name": "Aurelia Cloud Tech",
+      "slug": "aurelia-cloud-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 2,
+        "active": 2,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 1,
+        "active": 1,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 1,
+        "activeRecruiters": 1,
+        "inactiveRecruiters": 0,
+        "totalTeams": 2,
+        "pendingInvitations": 0,
+        "totalJobs": 3,
+        "openJobs": 1,
+        "draftJobs": 1,
+        "closedJobs": 1,
+        "matchesGenerated": 0,
+        "aiRankUsage": 0,
+        "organizationPerformanceScore": 30,
+        "topRecruiter": "Zainab Tariq",
+        "topTeam": "Core Platform"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 0,
+        "legacyPendingInvitationsRecruiterOnly": 0,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 3,
+        "open": 1,
+        "draft": 1,
+        "closed": 1,
+        "invitationFunnel30d": {
+          "total": 0,
+          "pending": 0,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 3
+          }
+        ],
+        "stackDistributionCount": 3
+      },
+      "skillGapTrendsCount": 0,
+      "skillGapTop3": [],
+      "portfolioQuality": {
+        "avgGithubScore": 0,
+        "avgResumeScore": 0,
+        "avgGrowthPotential": 0,
+        "sampleSize": 0
+      },
+      "engagementHeatmapMax": 1,
+      "recentActivityCount": 0,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "0bb9f61ba4875f4c8b22e132",
+          "teamName": "Core Platform",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        },
+        {
+          "teamId": "6a175189d70ceb5e9d3d77b4",
+          "teamName": "Applied AI",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        }
+      ]
+    },
+    {
+      "orgId": "2dd415bad2de87cab41a78df",
+      "name": "Kinetix Robotics",
+      "slug": "kinetix-robotics-demo",
+      "isSuspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCategory": "multi-team",
+      "teams": {
+        "total": 2,
+        "active": 2,
+        "inactive": 0
+      },
+      "recruiters": {
+        "total": 1,
+        "active": 1,
+        "inactive": 0,
+        "unassignedToTeam": 0
+      },
+      "summary": {
+        "totalRecruiters": 1,
+        "activeRecruiters": 1,
+        "inactiveRecruiters": 0,
+        "totalTeams": 2,
+        "pendingInvitations": 0,
+        "totalJobs": 3,
+        "openJobs": 1,
+        "draftJobs": 1,
+        "closedJobs": 1,
+        "matchesGenerated": 0,
+        "aiRankUsage": 0,
+        "organizationPerformanceScore": 30,
+        "topRecruiter": "Mariam Javed",
+        "topTeam": "Core Platform"
+      },
+      "overviewStats": {
+        "consolePendingInvitations": 0,
+        "legacyPendingInvitationsRecruiterOnly": 0,
+        "globalDevelopersCount": 139
+      },
+      "hiringAnalytics": {
+        "total": 3,
+        "open": 1,
+        "draft": 1,
+        "closed": 1,
+        "invitationFunnel30d": {
+          "total": 0,
+          "pending": 0,
+          "accepted": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "acceptanceRate": 0,
+        "monthlyTrend": [
+          {
+            "label": "Jun 26",
+            "count": 0
+          },
+          {
+            "label": "Jul 26",
+            "count": 0
+          },
+          {
+            "label": "Aug 26",
+            "count": 0
+          },
+          {
+            "label": "Sep 26",
+            "count": 0
+          },
+          {
+            "label": "Oct 26",
+            "count": 0
+          },
+          {
+            "label": "Nov 26",
+            "count": 3
+          }
+        ],
+        "stackDistributionCount": 3
+      },
+      "skillGapTrendsCount": 0,
+      "skillGapTop3": [],
+      "portfolioQuality": {
+        "avgGithubScore": 0,
+        "avgResumeScore": 0,
+        "avgGrowthPotential": 0,
+        "sampleSize": 0
+      },
+      "engagementHeatmapMax": 1,
+      "recentActivityCount": 0,
+      "reconciliationChecks": {
+        "jobsTotalMatch": true,
+        "jobsOpenMatch": true,
+        "jobsDraftMatch": true,
+        "jobsClosedMatch": true,
+        "recruitersTotalMatch": true,
+        "recruitersActiveMatch": true,
+        "recruitersInactiveMatch": true,
+        "teamsTotalMatch": true,
+        "consolePendingMatch": true,
+        "monthlyTrendLen6": true,
+        "monthlyTrendMatchesAllJobs": true
+      },
+      "teamScopeSamples": [
+        {
+          "teamId": "ae6b6f5edc52db6097877e2b",
+          "teamName": "Core Platform",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 3,
+          "aggJobs": 3,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        },
+        {
+          "teamId": "8f97f59d4cd702284ad67c76",
+          "teamName": "Applied AI",
+          "isActive": true,
+          "apiRecruiters": 1,
+          "aggRecruiters": 1,
+          "apiJobs": 0,
+          "aggJobs": 0,
+          "apiPendingInvites": 0,
+          "orgAllTimePendingInvites": 0
+        }
+      ]
+    }
+  ]
+}
