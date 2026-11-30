@@ -1,0 +1,215 @@
+{
+  "acceptanceSlice": "P1.7B.2B.1",
+  "targetSlice": "P1.7B.2B",
+  "verdict": "CONDITIONAL PASS",
+  "conditionSummary": "Pre-existing orgMiddleware.js (lines 12-18) only rejects non-active direct Membership rows when role === 'admin', allowing a moved recruiter with a disabled or invited direct destination Membership to reach legacy GET /api/recruiter/dashboard with HTTP 200 even though P1.7B.2B preserves the non-active direct row, disables destination team memberships, and all Recruiter Hub endpoints (/api/recruiter-hub/jobs, /candidates, /analytics, /capabilities) plus /api/probe/org-member/:id and /api/probe/team-member/:id return HTTP 403.",
+  "branch": "fix/superadmin",
+  "preflightHeadCommit": "3bd0c947c099024d8e2a9dce23af62bca464baa3",
+  "preflightHeadTree": "19bc3b42451cd674fbf4b18082e5451676ec0109",
+  "finalHeadCommit": "41217ca42c7a1c76a16328c0f0f796823843dd75",
+  "finalHeadTree": "65fdaaf82a7f20f4d2f1c92f969fb9ef602414a2",
+  "gitNote": "25 seconds after git-preflight.json was captured (2026-11-30T12:18:03.738Z), user commit 41217ca42c7a1c76a16328c0f0f796823843dd75 (2026-11-30 17:18:29 +0500) committed the 15 preflight-staged P1.7B.2B files plus git-preflight.json; all 47 baseline file hashes matched byte-for-byte in git-final.json.",
+  "environment": {
+    "productionDatabaseUsed": false,
+    "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+    "redisUrl": "",
+    "nodeEnv": "test"
+  },
+  "summary": {
+    "totalExecutedTests": 168,
+    "passed": 168,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "p17b2bPriorAuthorRunner": {
+      "source": "backend/verification/admin/p1.7b.2b/TEST-EVIDENCE.json",
+      "tests": 112,
+      "pass": 112,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 60610.643
+    }
+  },
+  "suites": [
+    {
+      "name": "Batch 1 — Reconciliation, Session Lifecycle, Super Admin API Security, Profile Security",
+      "command": "REDIS_URL='' NODE_ENV=test node --test --test-concurrency=1 --test-reporter=spec backend/src/tests/admin/accountMembershipReconciliation.integration.test.js backend/src/tests/admin/accountSessionLifecycle.integration.test.js backend/src/tests/admin/superAdminApiSecurity.integration.test.js backend/src/tests/profile/profileAccountSecurity.test.js",
+      "logFile": "backend/verification/admin/p1.7b.2b.1/batch1-reconciliation-auth.log",
+      "tests": 68,
+      "pass": 68,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 57781.9379
+    },
+    {
+      "name": "Batch 2 — Governance, Admin Scope, Invitation Revocation, Remediation, Tenant Audit, Recruiter & Concurrency Regressions",
+      "command": "REDIS_URL='' NODE_ENV=test DPA_ADMIN_REMEDIATION_EVIDENCE_DIR=backend/verification/admin/p1.7b.2b.1/remediation-evidence ADMIN_AUDIT_VERIFICATION_OUTPUT=backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json APPLICATION_CONCURRENCY_EVIDENCE_FILE=backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json node --test --test-concurrency=1 --test-reporter=spec backend/src/tests/admin/organizationGovernance.integration.test.js backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js backend/src/tests/admin/adminSecurityRemediation.integration.test.js backend/src/tests/admin/adminRegressionClosure.integration.test.js backend/src/tests/core/tenantAudit.integration.test.js backend/src/tests/recruiter/recruiterHttp.integration.test.js backend/src/tests/recruiter/teamSharedJobs.integration.test.js backend/src/tests/recruiter/teamEvaluations.integration.test.js backend/src/tests/recruiter/applicationConcurrency.integration.test.js",
+      "logFile": "backend/verification/admin/p1.7b.2b.1/batch2-regressions.log",
+      "tests": 99,
+      "pass": 99,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 237350.0117,
+      "redirectedEvidenceOutputs": [
+        "backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json",
+        "backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json",
+        "backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json"
+      ]
+    },
+    {
+      "name": "Independent Live HTTP API & Transaction Acceptance Suite",
+      "command": "node backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs",
+      "script": "backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs",
+      "evidenceFile": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+      "logFile": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 35987.3686,
+      "testDurationMs": 33038.7135,
+      "generatedAt": "2026-11-30T12:31:52.749Z",
+      "auditErrorsCount": 0
+    }
+  ],
+  "independentEvidenceHighlights": {
+    "organizationMoves": {
+      "scenariosTested": 12,
+      "allOldJwtStatus": 401,
+      "allSourceOrgAndTeamAccess": 403,
+      "allForeignOrgAccess": 403,
+      "destTeamAccess": {
+        "missingOrActiveDirect": 200,
+        "disabledOrInvitedDirect": 403
+      },
+      "destOrgMemberStatus": {
+        "activeDirect": 200,
+        "missingDisabledOrInvitedDirect": 403
+      },
+      "adminOverviewStatus": {
+        "missingOrActiveDirect": 200,
+        "disabledOrInvitedDirect": 403
+      },
+      "adminGovernanceStatus": {
+        "activeDirect": 200,
+        "missingDisabledOrInvitedDirect": 403
+      },
+      "recruiterHubStatus": {
+        "missingOrActiveDirect": 200,
+        "disabledOrInvitedDirect": 403
+      },
+      "legacyRecruiterDashboardStatus": {
+        "missing": 200,
+        "active": 200,
+        "disabled": 200,
+        "invited": 200,
+        "note": "Pre-existing orgMiddleware.js:12 direct-membership check is gated on role === 'admin'"
+      }
+    },
+    "affiliationRemovals": {
+      "scenariosTested": 3,
+      "activeMembershipsRemaining": 0,
+      "oldJwtStatus": 401,
+      "orgAccessAfterRemoval": 403,
+      "teamAccessAfterRemoval": 403
+    },
+    "roleTransitions": {
+      "pairsTested": 6,
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403,
+      "missingDirectSynthesizedCount": 0
+    },
+    "affiliationOnlyAdminCompatibility": {
+      "createdMembershipsCount": 0,
+      "legacyAdminOverviewStatus": 200,
+      "governanceDeniedStatus": 403,
+      "orgMemberDeniedStatus": 403,
+      "unrelatedUpdatePreservedRawMemberships": true
+    },
+    "ownershipProtection": {
+      "rejectedMutations": 5,
+      "status": 409,
+      "statePreserved": true
+    },
+    "capacityEnforcement": {
+      "rejectedEntryPaths": 6,
+      "concurrentStatuses": [200, 400],
+      "policyDisabledStatus": 403
+    },
+    "atomicRollback": {
+      "status": 500,
+      "userRestored": true,
+      "membershipsRestored": true,
+      "organizationsRestored": true,
+      "teamRestored": true,
+      "originalTokenStillValid": 200
+    },
+    "concurrencyCases": {
+      "concurrent_promotion_vs_role_transition": 200,
+      "concurrent_account_conflict": 409
+    },
+    "teamAssignmentCases": {
+      "concurrentAssignStatuses": [200, 201],
+      "duplicateMemberships": 0,
+      "disabledTeamRejectedStatus": 409
+    },
+    "privateApplicationIsolation": {
+      "jobAndApplicationByteIdentical": true,
+      "movedRecruiterPrivateAppStatus": 404,
+      "peerRecruiterPrivateAppStatus": 404,
+      "applicantMyApplicationsStatus": 200,
+      "movedRecruiterOldOrgGovernanceStatus": 403
+    },
+    "dtoPrivacy": {
+      "patchResponseClean": true,
+      "assignResponseClean": true,
+      "userDetailsResponseClean": true
+    }
+  },
+  "verificationChecklist": {
+    "1_orgAffiliationChangesReconcileObsoleteMemberships": "PASS",
+    "2_roleChangesDoNotPreserveOrGrantUnauthorizedAuthority": "PASS",
+    "3_disabledMembershipsNotImplicitlyReactivated": "PASS_WITH_PREEXISTING_MIDDLEWARE_NOTE",
+    "4_validTeamMembershipsIntactWhereAuthorized": "PASS",
+    "5_affiliationOnlyAdminCompatibilityPreserved": "PASS",
+    "6_ownershipBreakingMutationsRejectedSafely": "PASS",
+    "7_capacityLimitsEnforced": "PASS",
+    "8_accountAndMembershipChangesCommitAtomically": "PASS",
+    "9_transactionFailuresLeaveStateUnchanged": "PASS",
+    "10_concurrentUpdatesPreventConflictingOrDuplicateAuthority": "PASS",
+    "11_oldJwtsRemainInvalidAfterAuthorityChanges": "PASS",
+    "12_privateApplicationOwnershipAndTenantIsolationUnchanged": "PASS"
+  },
+  "omittedScope": {
+    "excluded": [
+      "Full Redis-backed tests (REDIS_URL unset intentionally; targeted suites use disposable loopback MongoDB)",
+      "Full Angular / frontend test suite and production build",
+      "Live browser / Playwright UI tests"
+    ],
+    "rationale": "P1.7B.2B touches only backend Super Admin account reconciliation service/controller, team capacity fence service, backend integration tests, and backend verification scripts/reports."
+  },
+  "diagnosticFailuresDuringVerifierAuthoring": [
+    {
+      "taskId": "task-294",
+      "outcome": "Revealed pre-existing orgMiddleware.js:12 direct-membership status gap on legacy /api/recruiter/dashboard for disabled/invited direct memberships; recorded as CONDITIONAL PASS finding."
+    },
+    {
+      "taskId": "task-320",
+      "outcome": "Test fault-injection hook matched args[0]?.sessionRevision !== undefined and missed sessionRevision: 0 ($or); updated verifier hook to target User.findOneAndUpdate by _id."
+    },
+    {
+      "taskId": "task-328",
+      "outcome": "Cold-start 2000ms transaction timeout on initial IntegrationGovernanceState creation during first login; added IntegrationGovernanceState to Model.init() in verifier setup."
+    },
+    {
+      "taskId": "task-336_task-349",
+      "outcome": "Synthetic Application fixture required canonicalApplicationId(...) and consent.version 'direct-apply-v1', plus post-read snapshot ordering."
+    }
+  ]
+}
