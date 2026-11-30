@@ -1,0 +1,185 @@
+{
+  "source": [
+    "backend/src/modules/admin/services/accountContinuityService.js",
+    "backend/src/modules/super-admin/services/accountDeletionService.js",
+    "backend/src/modules/super-admin/services/accountReconciliationService.js",
+    "backend/src/modules/super-admin/controllers/superAdminController.js",
+    "backend/src/modules/auth/services/accountDeletionService.js",
+    "backend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+  ],
+  "prettierWrite": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/modules/admin/services/accountContinuityService.js",
+      "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/modules/auth/services/accountDeletionService.js",
+      "backend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "backend/src/modules/admin/services/accountContinuityService.js 246ms (unchanged)\nbackend/src/modules/super-admin/services/accountDeletionService.js 13ms (unchanged)\nbackend/src/modules/super-admin/services/accountReconciliationService.js 66ms (unchanged)\nbackend/src/modules/super-admin/controllers/superAdminController.js 208ms (unchanged)\nbackend/src/modules/auth/services/accountDeletionService.js 56ms (unchanged)\nbackend/src/tests/admin/accountDeletionContinuity.integration.test.js 209ms (unchanged)",
+    "stderr": ""
+  },
+  "syntax": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/admin/services/accountContinuityService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/accountDeletionService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/accountReconciliationService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/controllers/superAdminController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/auth/services/accountDeletionService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "prettierCheck": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/modules/admin/services/accountContinuityService.js",
+      "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/modules/auth/services/accountDeletionService.js",
+      "backend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!",
+    "stderr": ""
+  },
+  "whitespace": [
+    {
+      "command": ["git", "diff", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/modules/auth/services/accountDeletionService.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/src/modules/super-admin/controllers/superAdminController.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/src/modules/super-admin/services/accountReconciliationService.js', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "command": ["git", "diff", "--cached", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "newSourceWhitespace": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "NUL",
+        "backend/src/modules/admin/services/accountContinuityService.js"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/modules/admin/services/accountContinuityService.js', LF will be replaced by CRLF the next time Git touches it",
+      "passed": true,
+      "note": "Exit 1 denotes an expected new-file diff; no whitespace diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "NUL",
+        "backend/src/modules/super-admin/services/accountDeletionService.js"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/modules/super-admin/services/accountDeletionService.js', LF will be replaced by CRLF the next time Git touches it",
+      "passed": true,
+      "note": "Exit 1 denotes an expected new-file diff; no whitespace diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "NUL",
+        "backend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/tests/admin/accountDeletionContinuity.integration.test.js', LF will be replaced by CRLF the next time Git touches it",
+      "passed": true,
+      "note": "Exit 1 denotes an expected new-file diff; no whitespace diagnostics."
+    }
+  ],
+  "passed": true,
+  "cleanupReview": {
+    "obsoleteTaskOwnedRepositoryFilesRemaining": [],
+    "movedSource": [],
+    "deletedSource": [],
+    "deletedTemporaryFiles": "See cleanup-evidence.json; only the verified task-owned development log."
+  }
+}

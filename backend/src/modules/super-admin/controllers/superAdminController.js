@@ -552,27 +552,19 @@ const removeRecruiterTeam = async (req, res) => {
 // ── DELETE /users/:id ────────────────────────────────────────────────
 const deleteUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
+    const user = await User.findById(req.params.id)
+      .select(dto.directoryProjection + ' sessionRevision')
+      .lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot delete super admin.' });
 
-    await require('../../integrations/services/integrationPersistenceService').deleteAccount(
-      user._id,
-      async (session) => {
-        await User.deleteOne({ _id: user._id }, { session });
-      }
-    );
-    await Promise.all([
-      Membership.deleteMany({ userId: user._id }),
-      Invitation.updateMany(
-        { email: user.email, role: 'recruiter', status: 'pending' },
-        { $set: { status: 'revoked' } }
-      )
-    ]);
+    await require('../services/accountDeletionService').deleteAccount(user);
 
     return res.json({ message: 'User deleted successfully.' });
   } catch (err) {
+    const status = err.statusCode || err.status;
+    if ([403, 404, 409].includes(status)) return res.status(status).json({ message: err.message });
     return res.status(500).json({ message: 'Failed to delete user.' });
   }
 };

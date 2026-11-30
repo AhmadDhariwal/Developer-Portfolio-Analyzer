@@ -8,6 +8,10 @@ const {
   createRecruiterLimitError
 } = require('../../admin/services/teamCapacityService');
 const { platformInSession, fail } = require('../../admin/services/organizationGovernanceService');
+const {
+  fenceAccountAuthority,
+  assertAccountContinuity
+} = require('../../admin/services/accountContinuityService');
 
 const sameId = (a, b) => String(a || '') === String(b || '');
 
@@ -106,6 +110,10 @@ async function updateAccount({
     const current = await User.findOne(accountSessionFilter(before)).session(session).lean();
     if (!current) throw fail(409, 'Account changed. Please retry.');
     const after = { ...current, ...update };
+    if (current.isActive !== false && after.isActive === false) {
+      const authority = await fenceAccountAuthority(current, session, { fenceMemberships: false });
+      await assertAccountContinuity(current, authority, session);
+    }
     const reconcile =
       current.role !== after.role || !sameId(current.organizationId, after.organizationId);
     const memberships = reconcile
@@ -225,4 +233,4 @@ async function assignRecruiterTeam(recruiterId, teamId) {
   });
 }
 
-module.exports = { updateAccount, createAccount, assignRecruiterTeam };
+module.exports = { accountSessionFilter, updateAccount, createAccount, assignRecruiterTeam };
