@@ -1,0 +1,188 @@
+{
+  "branch": "fix/super-admin",
+  "head": "80a50d53d438d68c93aba0efb6fa0facf53261c1",
+  "target": "not applicable",
+  "focusedSuites": [
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "backend/src/tests/core/platformSettingsSession.integration.test.js",
+    "backend/src/tests/profile/profileAccountSecurity.test.js",
+    "backend/src/tests/admin/adminSecurityRemediation.integration.test.js"
+  ],
+  "command": "node --test --test-concurrency=1 --test-reporter=spec <focusedSuites>",
+  "focusedResults": {
+    "fail": 0,
+    "cancelled": 0,
+    "pass": 36,
+    "tests": 36,
+    "skipped": 0
+  },
+  "postCleanupLifecycleResults": {
+    "fail": 0,
+    "cancelled": 0,
+    "pass": 10,
+    "tests": 10,
+    "skipped": 0
+  },
+  "sessionEvidence": [
+    {
+      "role": "admin",
+      "route": "toggle",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "admin",
+      "route": "update",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "recruiter",
+      "route": "toggle",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "recruiter",
+      "route": "update",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "developer",
+      "route": "toggle",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "developer",
+      "route": "update",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "field": "role",
+      "priorRevision": 0,
+      "currentRevision": 1,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "field": "organizationId",
+      "priorRevision": 1,
+      "currentRevision": 2,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "field": "email",
+      "priorRevision": 2,
+      "currentRevision": 3,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "field": "password",
+      "priorRevision": 3,
+      "currentRevision": 4,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "route": "toggle",
+      "concurrentAuthorityChange": 409,
+      "persistedRole": "admin",
+      "persistedRevision": 1
+    },
+    {
+      "route": "update",
+      "concurrentAuthorityChange": 409,
+      "persistedRole": "admin",
+      "persistedRevision": 1
+    }
+  ],
+  "nodeSyntax": {
+    "controller": 0,
+    "lifecycleTest": 0
+  },
+  "prettier": {
+    "paths": [
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/tests/admin/accountSessionLifecycle.integration.test.js"
+    ],
+    "checkExit": 0,
+    "writeExit": 0,
+    "options": "--single-quote --trailing-comma none --print-width 100 --end-of-line auto"
+  },
+  "whitespace": {
+    "worktreeExit": 0,
+    "indexExit": 0
+  },
+  "preservation": {
+    "disposableMongoOnly": true,
+    "historicalReportsUnchanged": true,
+    "unexpectedUntrackedPaths": [],
+    "indexEntriesUnchanged": true,
+    "permanentDatabaseUsed": false,
+    "initialTreeClean": true,
+    "trackedEdits": [
+      "backend/src/modules/super-admin/controllers/superAdminController.js"
+    ],
+    "branchUnchanged": true,
+    "headUnchanged": true
+  },
+  "originalRun": {
+    "fail": 4,
+    "explanation": "One timestamp-only membership assertion and its parent failed; tenant test and its parent failed writing an absolute path joined to the repository root. Corrected assertion projection and relative task evidence destination; complete focused rerun passed.",
+    "pass": 31,
+    "tests": 35,
+    "log": "focused-tests.log"
+  },
+  "omittedChecks": {
+    "redis": "Not required: account/session implementation has no Redis dependency",
+    "frontend": "No frontend source changed; Angular suite and production build omitted as requested"
+  }
+}

@@ -679,19 +679,37 @@ const getAllTeams = async (req, res) => {
 };
 
 // ── PATCH /users/:id/toggle-active ───────────────────────────────────────────
+// Fence the account state used to decide session invalidation. Legacy accounts
+// without a revision have the same revision-zero semantics as existing JWTs.
+const accountSessionFilter = (user) => ({
+  _id: user._id,
+  role: user.role,
+  isActive: user.isActive === false ? false : { $ne: false },
+  ...(Number(user.sessionRevision || 0) === 0
+    ? { $or: [{ sessionRevision: 0 }, { sessionRevision: { $exists: false } }] }
+    : { sessionRevision: user.sessionRevision })
+});
+
 const toggleUserActive = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
+    const user = await User.findById(req.params.id)
+      .select(dto.directoryProjection + ' sessionRevision')
+      .lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot deactivate super admin.' });
-    const updated = await User.findByIdAndUpdate(
-      req.params.id,
-      { isActive: !user.isActive },
+    const deactivating = user.isActive !== false;
+    const updated = await User.findOneAndUpdate(
+      accountSessionFilter(user),
+      {
+        $set: { isActive: !deactivating },
+        ...(deactivating ? { $inc: { sessionRevision: 1 } } : {})
+      },
       { returnDocument: 'after' }
     )
       .select(dto.directoryProjection)
       .lean();
+    if (!updated) return res.status(409).json({ message: 'Account changed. Please retry.' });
     res.json({ user: dto.account(updated) });
   } catch (err) {
     res.status(500).json({ message: 'Failed to toggle user status' });
@@ -797,7 +815,9 @@ const createUser = async (req, res) => {
 // ── PATCH /users/:id (edit user) ───────────────────────────────────────────────
 const updateUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
+    const user = await User.findById(req.params.id)
+      .select(dto.directoryProjection + ' sessionRevision')
+      .lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot modify super admin.' });
@@ -847,10 +867,21 @@ const updateUser = async (req, res) => {
       if (existing) return res.status(409).json({ message: 'Email already exists.' });
     }
 
-    const updated = await User.findByIdAndUpdate(req.params.id, update, { returnDocument: 'after' })
+    const invalidatesSessions =
+      (update.isActive === false && user.isActive !== false) ||
+      (update.role !== undefined && update.role !== user.role) ||
+      String(nextOrgId || '') !== String(user.organizationId || '') ||
+      (update.email !== undefined && update.email !== user.email) ||
+      update.password !== undefined;
+    const updated = await User.findOneAndUpdate(
+      accountSessionFilter(user),
+      { $set: update, ...(invalidatesSessions ? { $inc: { sessionRevision: 1 } } : {}) },
+      { returnDocument: 'after' }
+    )
       .select(dto.directoryProjection)
       .populate('organizationId', 'name')
       .lean();
+    if (!updated) return res.status(409).json({ message: 'Account changed. Please retry.' });
 
     // Best-effort membership sync if org is set
     if (nextOrgId) {

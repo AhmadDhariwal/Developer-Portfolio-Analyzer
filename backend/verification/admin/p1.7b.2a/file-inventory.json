@@ -1,0 +1,126 @@
+{
+  "branch": "fix/super-admin",
+  "head": "80a50d53d438d68c93aba0efb6fa0facf53261c1",
+  "scope": "Account session security source and retained local verification evidence; excludes this inventory digest",
+  "modified": [
+    "backend/src/modules/super-admin/controllers/superAdminController.js"
+  ],
+  "addedSource": [
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js"
+  ],
+  "artifacts": [
+    "backend/verification/admin/p1.7b.2a/cleanup.json",
+    "backend/verification/admin/p1.7b.2a/focused-tests-final.log",
+    "backend/verification/admin/p1.7b.2a/focused-tests.log",
+    "backend/verification/admin/p1.7b.2a/git-index-whitespace.log",
+    "backend/verification/admin/p1.7b.2a/git-preflight.json",
+    "backend/verification/admin/p1.7b.2a/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2a/git-whitespace.log",
+    "backend/verification/admin/p1.7b.2a/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.7b.2a/lifecycle-post-cleanup.log",
+    "backend/verification/admin/p1.7b.2a/node-syntax.json",
+    "backend/verification/admin/p1.7b.2a/prettier-check.log",
+    "backend/verification/admin/p1.7b.2a/prettier-final-write.log",
+    "backend/verification/admin/p1.7b.2a/report-format-check.log",
+    "backend/verification/admin/p1.7b.2a/report-format-write.log",
+    "backend/verification/admin/p1.7b.2a/tenant-final/backend-evidence.json",
+    "backend/verification/admin/p1.7b.2a/TEST-EVIDENCE.json"
+  ],
+  "moved": [],
+  "deletedTaskTemporaryFiles": [
+    "D:\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2a\\prettier-write.log"
+  ],
+  "deletedSourceOrHistoricalFiles": [],
+  "files": [
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "bytes": 35521,
+      "sha256": "06cf6aeef11286b35a05cbe079718a58be3436f8051b7540b1ad702b1ce0d8cc"
+    },
+    {
+      "path": "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+      "bytes": 11444,
+      "sha256": "4e0dbc7b30008a105f751036ba00cae63515ce9f285c596e8093ed023b5b9e3a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/cleanup.json",
+      "bytes": 331,
+      "sha256": "22f17274a8ef7a589ede9a09ae8fcc8f47261513c65131ccd9d2ce84ea0d4b78"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/focused-tests-final.log",
+      "bytes": 10574,
+      "sha256": "8084596961a35da67e9806ccb15b6b505b4d930e8cafa87e49584fcf8504b973"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/focused-tests.log",
+      "bytes": 14450,
+      "sha256": "f80f4804b32b2b2eb54bb363f2d9cea2e2165f51fc7c2cc44bfb646dc8c20c01"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/git-index-whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/git-preflight.json",
+      "bytes": 2513310,
+      "sha256": "643e90eba1d5e9e1ed480d1c2e64d20d958fb260cb139b270289a1c7be3a2756"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/git-preservation-report.md",
+      "bytes": 1423,
+      "sha256": "85fb2f09dafb074e4d2651f463ac318918aa8278c148ce95d1c0a735fbf1552c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/git-whitespace.log",
+      "bytes": 161,
+      "sha256": "cde4412b4c3e0b2d8dc57e6270ad3dcaac1ec4e301eb090957588e337d3801d3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/IMPLEMENTATION-REPORT.md",
+      "bytes": 4829,
+      "sha256": "e96e02cceb8880ef4eba110354ad90744d7e95f8b2fe3f237628aae0b78ef849"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/lifecycle-post-cleanup.log",
+      "bytes": 3097,
+      "sha256": "c265fbf3c70969141b44c7cb555baf72abf00bad42f0d36b27c4a1678d540f49"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/node-syntax.json",
+      "bytes": 48,
+      "sha256": "b65ec456bbf4bac5cf9e4395c66530041c8cd9e4453004cdcf83c131ed73f3aa"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/prettier-check.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/prettier-final-write.log",
+      "bytes": 161,
+      "sha256": "b71a14e48a01b39a4f00b360f9716a2bd123a5c8dd091986f550cbf3d420d174"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/report-format-check.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/report-format-write.log",
+      "bytes": 159,
+      "sha256": "475ceae5ac5631a92517790b2e4d215248b6acfc8c0f093c3b587dc47f4b06db"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/tenant-final/backend-evidence.json",
+      "bytes": 83083,
+      "sha256": "b33a7da94d52c70e68cd298a469fc2150a3596c7f55f588f0b0a07a7d68a48b1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/TEST-EVIDENCE.json",
+      "bytes": 5459,
+      "sha256": "693558d093f46ce3e35c3b311b67204bf5ae8b8a8c0f99048ed37f8a8ac3bfc2"
+    }
+  ]
+}
