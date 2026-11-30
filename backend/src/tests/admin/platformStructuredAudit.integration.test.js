@@ -23,6 +23,12 @@ test(
     const Audit = require('../../modules/admin/models/auditLog');
     const Settings = require('../../modules/super-admin/models/platformSettings');
     const Connection = require('../../modules/integrations/models/integrationConnection');
+    const integrationModels = [
+      Connection,
+      require('../../modules/integrations/models/integrationInsight'),
+      require('../../modules/integrations/models/integrationSyncLog'),
+      require('../../modules/integrations/models/integrationLinkedProfile')
+    ];
     const settings = require('../../modules/super-admin/services/platformSettingsService');
     const { sign } = require('../../modules/auth/utils/authSessionToken');
     const { protect } = require('../../core/middleware/authmiddleware');
@@ -73,7 +79,7 @@ test(
       Invitation,
       Audit,
       Settings,
-      Connection
+      ...integrationModels
     ])
       await Model.init();
     const app = express();
@@ -181,11 +187,12 @@ test(
           role: 'recruiter',
           expiresAt: new Date(Date.now() + 3600000)
         });
-        await Connection.collection.insertOne({
-          userId: account._id,
-          provider: 'github',
-          accessToken: sentinel
-        });
+        for (const Model of integrationModels)
+          await Model.collection.insertOne({
+            userId: account._id,
+            provider: 'github',
+            accessToken: sentinel
+          });
       }
       const [, method, template] = lifecycleEvents[operation];
       const path =
@@ -201,8 +208,8 @@ test(
     const mutate = (fixture) => request(fixture.path, fixture.method, fixture.body);
     const state = () =>
       Promise.all(
-        [User, Organization, Team, Membership, Invitation, Connection].map((Model) =>
-          Model.collection.find({}).sort({ _id: 1 }).toArray()
+        [User, Organization, Team, Membership, Invitation, Settings, ...integrationModels].map(
+          (Model) => Model.collection.find({}).sort({ _id: 1 }).toArray()
         )
       );
 
@@ -436,6 +443,12 @@ test(
           assert.ok(response.data.logs.some((log) => log._id === String(tenant._id)));
           assert.ok(!response.data.logs.some((log) => log._id === String(domain._id)));
         }
+        for (const path of ['/api/admin/overview', '/api/admin-console/overview']) {
+          const response = await request(path, 'GET', undefined, admin);
+          assert.equal(response.status, 200);
+          assert.doesNotMatch(JSON.stringify(response.data), /PLATFORM_ACCOUNT_UPDATED/);
+          assert.ok(!JSON.stringify(response.data).includes(String(domain._id)));
+        }
         assert.equal(
           (await request('/api/audit-logs/' + domain._id, 'DELETE', undefined, admin)).status,
           404
@@ -457,6 +470,137 @@ test(
     );
 
     await t.test(
+      'idempotent assignment and removal each audit the request without duplicate grants',
+      async () => {
+        const fixture = await prepare('recruiters.assignTeam');
+        assert.equal((await mutate(fixture)).status, 201);
+        const grant = await Membership.collection.findOne({
+          userId: fixture.account._id,
+          teamId: fixture.team._id
+        });
+        assert.equal((await mutate(fixture)).status, 200);
+        assert.deepEqual(await Membership.collection.findOne({ _id: grant._id }), grant);
+        assert.equal(
+          await Audit.countDocuments({
+            action: lifecycleEvents['recruiters.assignTeam'][0],
+            route: fixture.path
+          }),
+          2
+        );
+        const path = `/api/super-admin/recruiters/${fixture.account._id}/teams/${fixture.team._id}`;
+        assert.equal((await request(path, 'DELETE')).status, 200);
+        assert.equal((await request(path, 'DELETE')).status, 200);
+        assert.equal(
+          await Audit.countDocuments({
+            action: lifecycleEvents['recruiters.removeTeam'][0],
+            route: path
+          }),
+          2
+        );
+        assert.equal(
+          await Membership.countDocuments({
+            userId: fixture.account._id,
+            teamId: fixture.team._id
+          }),
+          0
+        );
+        evidence.push({
+          case: 'idempotent lifecycle requests',
+          assignmentStatuses: [201, 200],
+          assignmentEvents: 2,
+          grantByteIdenticalOnRepeat: true,
+          removalStatuses: [200, 200],
+          removalEvents: 2
+        });
+      }
+    );
+
+    await t.test(
+      'account moves derive old and destination scope from the committed account state',
+      async () => {
+        const fixture = await prepare('users.update');
+        const destination = await organization();
+        assert.equal(
+          (await request(fixture.path, 'PATCH', { organizationId: String(destination._id) }))
+            .status,
+          200
+        );
+        const event = await Audit.findOne({
+          action: lifecycleEvents['users.update'][0],
+          route: fixture.path
+        }).lean();
+        assert.equal(String(event.organizationId), String(destination._id));
+        assert.equal(event.before.state.organizationId, String(fixture.org._id));
+        assert.equal(event.after.state.organizationId, String(destination._id));
+        assert.notEqual(String(event.organizationId), String(foreign._id));
+        evidence.push({
+          case: 'account move audit scope',
+          destinationScopeVerified: true,
+          oldAndNewAffiliationRecorded: true,
+          headerScopeIgnored: true
+        });
+      }
+    );
+
+    await t.test(
+      'an actor revision revoked during the transaction cannot commit a lifecycle event',
+      async () => {
+        const fixture = await prepare('users.update');
+        const actor = await user('super_admin');
+        const before = await User.collection.findOne({ _id: fixture.account._id });
+        const original = User.collection.findOneAndUpdate;
+        let injected = false;
+        const race = t.mock.method(User.collection, 'findOneAndUpdate', async function (...args) {
+          if (!injected && String(args[0]._id) === String(actor._id)) {
+            injected = true;
+            await User.updateOne({ _id: actor._id }, { $inc: { sessionRevision: 1 } });
+          }
+          return original.apply(this, args);
+        });
+        let result;
+        try {
+          result = await request(fixture.path, fixture.method, fixture.body, actor);
+        } finally {
+          race.mock.restore();
+        }
+        assert.equal(result.status, 403);
+        assert.deepEqual(await User.collection.findOne({ _id: fixture.account._id }), before);
+        assert.equal(
+          await Audit.countDocuments({ action: { $in: platformActions }, route: fixture.path }),
+          0
+        );
+        evidence.push({
+          case: 'persisted actor revocation',
+          status: 403,
+          targetUnchanged: true,
+          structuredSuccessEvents: 0
+        });
+      }
+    );
+
+    await t.test(
+      'documented legacy Super Admin aliases retain platform authorization',
+      async () => {
+        const actor = await user('super_admin');
+        await User.collection.updateOne({ _id: actor._id }, { $set: { role: 'super-admin' } });
+        const fixture = await prepare('users.toggleActive');
+        assert.equal(
+          (await request(fixture.path, fixture.method, fixture.body, actor)).status,
+          200
+        );
+        assert.equal(
+          await Audit.countDocuments({
+            action: lifecycleEvents['users.toggleActive'][0],
+            actor: actor._id,
+            route: fixture.path
+          }),
+          1
+        );
+        evidence.push({ case: 'legacy Super Admin alias', status: 200, events: 1 });
+      }
+    );
+
+    await t.test(
       'settings retains its existing non-transactional request audit contract',
       async () => {
         const result = await request('/api/super-admin/settings', 'PUT', {
@@ -472,12 +616,38 @@ test(
           (await Settings.findOne({ scope: 'global' })).recruiter.activityThresholdDays,
           17
         );
+        const original = Audit.create;
+        const fault = t.mock.method(Audit, 'create', function (...args) {
+          if (args[0]?.route === '/api/super-admin/settings')
+            throw new Error('Synthetic settings audit outage');
+          return original.apply(this, args);
+        });
+        const quiet = t.mock.method(console, 'error', () => {});
+        try {
+          assert.equal(
+            (
+              await request('/api/super-admin/settings', 'PUT', {
+                recruiter: { activityThresholdDays: 18 }
+              })
+            ).status,
+            200
+          );
+        } finally {
+          fault.mock.restore();
+          quiet.mock.restore();
+        }
+        assert.equal(
+          (await Settings.findOne({ scope: 'global' })).recruiter.activityThresholdDays,
+          18
+        );
+        assert.equal(await Audit.countDocuments({ route: '/api/super-admin/settings' }), 1);
         evidence.push({
           case: 'unsupported settings atomicity',
           settingsCasPreserved: true,
           requestSuccessEvents: 1,
           structuredLifecycleEvent: false,
-          auditMutationAtomicitySupported: false
+          auditMutationAtomicitySupported: false,
+          settingsRemainCommittedOnExistingRequestAuditFailure: true
         });
       }
     );

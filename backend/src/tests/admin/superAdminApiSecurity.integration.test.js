@@ -168,10 +168,7 @@ test(
     const snapshot = () =>
       Promise.all(
         [User, Organization, Team, Membership, PlatformSettings].map((model) =>
-          model.collection
-            .find({}, model === User ? { projection: { governanceAccessRevision: 0 } } : {})
-            .sort({ _id: 1 })
-            .toArray()
+          model.collection.find({}).sort({ _id: 1 }).toArray()
         )
       );
 
@@ -292,14 +289,6 @@ test(
         403
       );
       assert.equal(
-        (
-          await api(platform, '/recruiters/' + recruiter._id + '/teams', 'POST', {
-            teamId: String(alphaTeam._id)
-          })
-        ).status,
-        200
-      );
-      assert.equal(
         (await api(platform, '/recruiters?organizationId=' + a._id + '&teamId=' + betaTeam._id))
           .data.total,
         0
@@ -314,6 +303,16 @@ test(
         400
       );
       assert.deepEqual(await snapshot(), before);
+      // Successful idempotent assignment now adds its domain audit and fences;
+      // keep the preceding failed-request snapshot assertion fully byte-exact.
+      assert.equal(
+        (
+          await api(platform, '/recruiters/' + recruiter._id + '/teams', 'POST', {
+            teamId: String(alphaTeam._id)
+          })
+        ).status,
+        200
+      );
       await Promise.all([...writes]);
       const logs = await AuditLog.find({}).lean();
       assert.ok(logs.some((log) => log.statusCode === 403));

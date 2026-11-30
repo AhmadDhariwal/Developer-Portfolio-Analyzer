@@ -162,9 +162,13 @@ async function updateAccount({
       organizationId: after.organizationId || current.organizationId,
       before: accountState(current),
       after: {
-        ...accountState(after), securityChanged: invalidatesSessions,
-        profileChanged: Object.keys(update).some((key) =>
-          !['role', 'organizationId', 'isActive', 'password', 'email'].includes(key) && current[key] !== update[key])
+        ...accountState(after),
+        securityChanged: invalidatesSessions,
+        profileChanged: Object.keys(update).some(
+          (key) =>
+            !['role', 'organizationId', 'isActive', 'password', 'email'].includes(key) &&
+            current[key] !== update[key]
+        )
       }
     });
     return updated;
@@ -223,6 +227,9 @@ async function assignRecruiterTeam(recruiterId, teamId, audit) {
     if (existing) {
       if (existing.status !== 'active')
         throw fail(409, 'Team membership requires explicit activation.');
+      // Serialize an audited idempotent result with the existing organization
+      // revocation paths without changing the membership record.
+      if (audit) await bumpOrganizationCapacityFence(team.organizationId, session);
       await recordPlatformAudit(audit, session, {
         targetType: 'team_assignment',
         targetId: team._id,

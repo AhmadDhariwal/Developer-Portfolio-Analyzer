@@ -1,0 +1,371 @@
+{
+  "source": [
+    "backend/src/core/middleware/auditLogMiddleware.js",
+    "backend/src/core/observability/platformAuditEvents.js",
+    "backend/src/modules/admin/controllers/adminConsoleController.js",
+    "backend/src/modules/admin/controllers/adminController.js",
+    "backend/src/modules/admin/controllers/auditLogController.js",
+    "backend/src/modules/admin/services/adminConsoleService.js",
+    "backend/src/modules/super-admin/controllers/platformReadController.js",
+    "backend/src/modules/super-admin/controllers/superAdminController.js",
+    "backend/src/modules/super-admin/middleware/platformOperation.js",
+    "backend/src/modules/super-admin/services/accountDeletionService.js",
+    "backend/src/modules/super-admin/services/accountReconciliationService.js",
+    "backend/src/modules/super-admin/services/platformAuditService.js",
+    "backend/src/modules/super-admin/services/platformLifecycleService.js",
+    "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+    "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+    "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "backend/src/tests/core/tenantAudit.integration.test.js"
+  ],
+  "prettierWrite": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/core/middleware/auditLogMiddleware.js",
+      "backend/src/core/observability/platformAuditEvents.js",
+      "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "backend/src/modules/admin/controllers/adminController.js",
+      "backend/src/modules/admin/controllers/auditLogController.js",
+      "backend/src/modules/admin/services/adminConsoleService.js",
+      "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "backend/src/modules/super-admin/services/platformAuditService.js",
+      "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "backend/src/tests/core/tenantAudit.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "backend/src/core/middleware/auditLogMiddleware.js 176ms (unchanged)\nbackend/src/core/observability/platformAuditEvents.js 12ms (unchanged)\nbackend/src/modules/admin/controllers/adminConsoleController.js 131ms (unchanged)\nbackend/src/modules/admin/controllers/adminController.js 50ms (unchanged)\nbackend/src/modules/admin/controllers/auditLogController.js 84ms (unchanged)\nbackend/src/modules/admin/services/adminConsoleService.js 155ms (unchanged)\nbackend/src/modules/super-admin/controllers/platformReadController.js 24ms (unchanged)\nbackend/src/modules/super-admin/controllers/superAdminController.js 200ms (unchanged)\nbackend/src/modules/super-admin/middleware/platformOperation.js 5ms (unchanged)\nbackend/src/modules/super-admin/services/accountDeletionService.js 7ms (unchanged)\nbackend/src/modules/super-admin/services/accountReconciliationService.js 36ms (unchanged)\nbackend/src/modules/super-admin/services/platformAuditService.js 14ms (unchanged)\nbackend/src/modules/super-admin/services/platformLifecycleService.js 11ms (unchanged)\nbackend/src/tests/admin/accountDeletionContinuity.integration.test.js 74ms (unchanged)\nbackend/src/tests/admin/accountMembershipReconciliation.integration.test.js 121ms (unchanged)\nbackend/src/tests/admin/platformStructuredAudit.integration.test.js 74ms (unchanged)\nbackend/src/tests/admin/superAdminApiSecurity.integration.test.js 61ms (unchanged)\nbackend/src/tests/core/tenantAudit.integration.test.js 19ms (unchanged)",
+    "stderr": ""
+  },
+  "syntax": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/core/middleware/auditLogMiddleware.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/core/observability/platformAuditEvents.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/admin/controllers/adminConsoleController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/admin/controllers/adminController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/admin/controllers/auditLogController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/admin/services/adminConsoleService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/controllers/platformReadController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/controllers/superAdminController.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/middleware/platformOperation.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/accountDeletionService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/accountReconciliationService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/platformAuditService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/modules/super-admin/services/platformLifecycleService.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/admin/platformStructuredAudit.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/admin/superAdminApiSecurity.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/core/tenantAudit.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "prettierCheck": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/core/middleware/auditLogMiddleware.js",
+      "backend/src/core/observability/platformAuditEvents.js",
+      "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "backend/src/modules/admin/controllers/adminController.js",
+      "backend/src/modules/admin/controllers/auditLogController.js",
+      "backend/src/modules/admin/services/adminConsoleService.js",
+      "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "backend/src/modules/super-admin/services/platformAuditService.js",
+      "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "backend/src/tests/core/tenantAudit.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!",
+    "stderr": ""
+  },
+  "whitespace": [
+    {
+      "command": ["git", "diff", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/modules/super-admin/services/accountReconciliationService.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/src/tests/admin/platformStructuredAudit.integration.test.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/src/tests/admin/superAdminApiSecurity.integration.test.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/src/tests/core/tenantAudit.integration.test.js', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "command": ["git", "diff", "--cached", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sourceSha256": [
+    {
+      "path": "backend/src/core/middleware/auditLogMiddleware.js",
+      "sha256": "a580f91d82011e42dda2b6a27179df663556e79d8f5f3445812ed15c3481ad8d"
+    },
+    {
+      "path": "backend/src/core/observability/platformAuditEvents.js",
+      "sha256": "ea7086541b9b50160a74fd3f37d75d18e32baeb4da203325a55e86fcc1a6cc2e"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "sha256": "9978172de9fab1a465c6d4896451feabf6d7d8ae8052f4ae861fba7ad026935c"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminController.js",
+      "sha256": "8b600be27844d5a51fd9adc527e9dcff2aeeb1ae13caf0de08e4e79e0f58186a"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/auditLogController.js",
+      "sha256": "5b0ff6ed09a1a8194de86f0f9e51f509cbacead92b673165c3bed58f35f733f1"
+    },
+    {
+      "path": "backend/src/modules/admin/services/adminConsoleService.js",
+      "sha256": "99dd211682c0ab2d0aa9be5f7ea634c681b3d7a15c8f30b038cc4ed4b28cf9e0"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "sha256": "69886eeefd6c0af89b9bbe354f6435e0c4e858b65570b45f5161a3cd9f2d6d92"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "sha256": "f23da5e5fd78e642f7cfe4b9a3b90db739dfeaa21aba0273b64871b488803746"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "sha256": "656d7c095645fadcfb8a9496a26636c9ac3207501beb3f8199604815023043d5"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "sha256": "ec62975e5f0c343cac42aafcc3ae06b54be8c4495c1f973eba185b2656f6f2d5"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "sha256": "f2503cfdcc56dbb086c2009642bed794f23ff0960deb55c80ff2e016bb90370c"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformAuditService.js",
+      "sha256": "4fb63f9e5358260e9851f02011ea1e16ee8f2cf2c2012085aa186ec08f7962e1"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "sha256": "4a3b6ff58c0524a069c97ad41f25fff3e4b2eed77952be0c4ae5e4c9f863f1c7"
+    },
+    {
+      "path": "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "sha256": "5405182cf69abe1712ffa93c94a376ad00599bd986dd077d2a492f80cad1177c"
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "sha256": "068a5bb831349ae51e6ca88a43cae6b75509d1bb9495c275fcf434c891adf0df"
+    },
+    {
+      "path": "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "sha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867"
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "sha256": "745a1f12483c4eef08302e49787e11690f0d246b0ff4c78e153fc9a23f6f8d27"
+    },
+    {
+      "path": "backend/src/tests/core/tenantAudit.integration.test.js",
+      "sha256": "ef436e35b376190d5dcd2a63abe7036224f9956c924600d72a1704cf4399230b"
+    }
+  ],
+  "protectedSettingsAndAuditModelPaths": [
+    "backend/src/modules/super-admin/services/platformSettingsService.js",
+    "backend/src/modules/super-admin/models/platformSettings.js",
+    "backend/src/modules/admin/models/auditLog.js"
+  ],
+  "settingsStorageAndAuditSchemaUnchanged": true,
+  "passed": true,
+  "cleanupReview": {
+    "deleted": "See cleanup-evidence.json; one verified task-owned development log.",
+    "sourceMoved": [],
+    "sourceDeleted": [],
+    "obsoleteTaskArtifactsRemaining": []
+  }
+}
