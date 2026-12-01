@@ -11,7 +11,124 @@ are relative to `backend/verification/admin/`.
 
 | Boundary                         | Current implementation decision                                                                                                                                                              | Closure evidence                                                                                                                                                                              | Result                                              |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| A: disable/reactivate            | Both account handlers revoke old JWTs on deactivation; reactivation retains revision and permits fresh login.                                                                                | Fresh `ACCOUNT_SESSION_EVIDENCE`; `p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md` and `independent-api-evidence.json`.                                                                           | PASS                                                |
+| A: disable/reactivate            | Both account handlers revoke old JWTs on deactivation; reactivation retains revision and # DPA P1.7B.3 + P1.7C — Super Admin Oversight & Workspace Finalization
+
+Branch: `fix/superadmin`
+
+Act as a Senior Full-Stack Engineer, Angular Architect and UI/UX Engineer.
+
+P1.7B.2A–E has independently passed. Preserve all accepted lifecycle and security guarantees.
+
+## 1. Current implementation assessment
+
+Inspect the P1.7A architecture, roadmap and existing Super Admin pages, APIs, components, services and navigation.
+
+Classify each requirement as implemented, incomplete, defective or missing.
+
+Reuse existing functionality. Do not rebuild working components or APIs.
+
+## 2. Organization and people oversight
+
+Review and complete:
+
+- Organization directory and details.
+- Admin, Recruiter, Developer and Team directories.
+- Account affiliation and membership status presentation.
+- Existing account and organization lifecycle actions.
+- Search, filters, sorting and pagination.
+- Accurate organization relationships and operational counts.
+
+Correct the previously documented Recruiter account-versus-membership status ambiguity.
+
+Clearly distinguish affiliation-only accounts, active accounts and direct membership authority.
+
+Do not expose private applications, resumes, credentials or unauthorized tenant information.
+
+## 3. Super Admin workspace
+
+Review and correct:
+
+- Dashboard.
+- Organizations.
+- Admin accounts.
+- Recruiters.
+- Developers.
+- Teams.
+- Platform Settings.
+- Activity Logs.
+- Sidebar navigation, breadcrumbs and route consistency.
+
+Use established shared components, design tokens and existing PrimeNG patterns.
+
+## 4. Known UI defects
+
+Resolve:
+
+- Dark card backgrounds with dark text in Dashboard Light Mode.
+- Pale text over light surfaces in Platform Settings.
+- Recruiter KPI contrast issues.
+- Recruiter ACTIONS column clipping at 1440×900.
+- Any directly related responsive layout defects.
+
+Verify Light, Dark and System themes.
+
+Ensure loading, empty, error, retry, confirmation and success states are consistent.
+
+Avoid unrelated global styling changes.
+
+## 5. Scope boundaries
+
+Do not redesign:
+
+- Accepted account lifecycle services.
+- Membership reconciliation.
+- Transactional deletion.
+- Structured auditing.
+- Settings storage or CAS behavior.
+- Ownership transfer.
+- Billing or subscriptions.
+- Platform analytics architecture belonging to P1.7D.
+
+If an additional API is genuinely required, use explicit authorization, minimal projections and established pagination contracts.
+
+## 6. Focused testing
+
+Run tests only for changed components, services, APIs and shared dependencies.
+
+Use real-stack browser verification for affected Super Admin pages:
+
+- Desktop and mobile.
+- Light and Dark themes.
+- Navigation and refresh.
+- Search, filters and pagination.
+- Account and membership labels.
+- Relevant lifecycle actions.
+- Loading, empty and error states.
+- Contrast, clipping and horizontal overflow.
+
+Run affected Angular specs, TypeScript and production build if frontend source changes.
+
+Run backend integration tests only for changed backend functionality.
+
+Do not repeat the previously accepted lifecycle suites unless an affected dependency requires it.
+
+## 7. Deliverables
+
+Create `backend/verification/admin/p1.7b.3-p1.7c/` containing:
+
+- GAP-ASSESSMENT.md
+- IMPLEMENTATION-REPORT.md
+- TEST-EVIDENCE.json
+- Browser evidence and screenshots
+- Exact file inventory
+- Git preservation report
+- Remaining limitations
+
+Preserve existing work and historical evidence.
+
+No permanent database mutations, staging, commits, pushes or deployments.
+
+Stop after implementation and focused verification. Do not start P1.7D.permits fresh login.                                                                                | Fresh `ACCOUNT_SESSION_EVIDENCE`; `p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md` and `independent-api-evidence.json`.                                                                           | PASS                                                |
 | A: sensitive/no-op updates       | Role/affiliation/email/password invalidate once; profile/identical values preserve session and authority; legacy missing revision remains zero-compatible.                                   | Fresh session and reconciliation suites; A.1 acceptance.                                                                                                                                      | PASS                                                |
 | B: reconciliation                | Account CAS, grant attenuation, obsolete-grant disablement and session revision share a transaction. Disabled/missing grants are not activated/created.                                      | Fresh reconciliation: 12 organization moves, six role transitions, affiliation removals, profile preservation and injected rollback; B/B.1 evidence.                                          | PASS                                                |
 | B.2–3: Recruiter authorization   | Disabled/invited direct membership rejects Admin/Recruiter context before handlers; teams cannot bypass; missing direct row preserves accepted compatibility.                                | Current `orgMiddleware.js` hash matches B.2; `p1.7b.2b.3/FINAL-INDEPENDENT-ACCEPTANCE.md` and `independent-auth-evidence.json` reuse; fresh reconciliation verifies destination grant states. | PASS; B.1 condition closed                          |

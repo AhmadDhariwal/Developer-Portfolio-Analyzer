@@ -6,7 +6,7 @@
   <form class="activity-filters" (ngSubmit)="apply()">
     <label
       >Method
-      <select name="method" [(ngModel)]="filters.method">
+      <select aria-label="Method" name="method" [(ngModel)]="filters.method">
         <option value="">All methods</option>
         @for (method of methods; track method) {
           <option [value]="method">{{ method }}</option>
@@ -15,14 +15,18 @@
     </label>
     <label
       >Outcome
-      <select name="outcome" [(ngModel)]="filters.outcome">
+      <select aria-label="Outcome" name="outcome" [(ngModel)]="filters.outcome">
         <option value="">All outcomes</option>
         <option value="success">Successful</option>
         <option value="failure">Failed or denied</option>
       </select>
     </label>
-    <label>From <input type="date" name="dateFrom" [(ngModel)]="filters.dateFrom" /></label>
-    <label>To <input type="date" name="dateTo" [(ngModel)]="filters.dateTo" /></label>
+    <label
+      >From <input aria-label="From" type="date" name="dateFrom" [(ngModel)]="filters.dateFrom"
+    /></label>
+    <label
+      >To <input aria-label="To" type="date" name="dateTo" [(ngModel)]="filters.dateTo"
+    /></label>
     <button type="submit">Apply filters</button>
     <button type="button" (click)="reset()">Reset</button>
   </form>

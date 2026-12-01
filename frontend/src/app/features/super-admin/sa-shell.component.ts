@@ -1,15 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
+import { Component, OnInit, DestroyRef, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { filter } from 'rxjs';
+import { ThemeService } from '../../shared/services/theme.service';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../shared/services/auth.service';
 
 @Component({
   selector: 'app-sa-shell',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [CommonModule, FormsModule, RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <div class="sa-shell" [class.sa-shell--collapsed]="collapsed">
-      <nav class="sa-nav">
+      <nav class="sa-nav" aria-label="Super Admin navigation">
         <div class="sa-nav__top">
           <div class="sa-nav__brand">
             <span class="sa-nav__brand-text">Super Admin</span>
@@ -24,7 +28,7 @@ import { AuthService } from '../../shared/services/auth.service';
           </button>
         </div>
         <a routerLink="/app/dashboard" class="sa-nav__full-details">
-          <span>Full Details</span>
+          <span>Personal workspace</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
             <polyline points="15 3 21 3 21 9"></polyline>
@@ -33,35 +37,68 @@ import { AuthService } from '../../shared/services/auth.service';
         </a>
         <div class="sa-nav__divider"></div>
         <a routerLink="dashboard" routerLinkActive="active" title="Dashboard"
-          ><span class="sa-nav__icon">D</span><span class="sa-nav__label">Dashboard</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">D</span
+          ><span class="sa-nav__label">Dashboard</span></a
         >
         <a routerLink="organizations" routerLinkActive="active" title="Organizations"
-          ><span class="sa-nav__icon">O</span><span class="sa-nav__label">Organizations</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">O</span
+          ><span class="sa-nav__label">Organizations</span></a
         >
         <a routerLink="admins" routerLinkActive="active" title="Admins"
-          ><span class="sa-nav__icon">A</span><span class="sa-nav__label">Admins</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">A</span
+          ><span class="sa-nav__label">Admins</span></a
         >
         <a routerLink="recruiters" routerLinkActive="active" title="Recruiters"
-          ><span class="sa-nav__icon">R</span><span class="sa-nav__label">Recruiters</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">R</span
+          ><span class="sa-nav__label">Recruiters</span></a
         >
         <a routerLink="developers" routerLinkActive="active" title="Developers"
-          ><span class="sa-nav__icon">Dev</span><span class="sa-nav__label">Developers</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">Dev</span
+          ><span class="sa-nav__label">Developers</span></a
+        >
+        <a routerLink="teams" routerLinkActive="active" title="Teams"
+          ><span class="sa-nav__icon" aria-hidden="true">T</span
+          ><span class="sa-nav__label">Teams</span></a
         >
         <a routerLink="analytics" routerLinkActive="active" title="Analytics"
-          ><span class="sa-nav__icon">An</span><span class="sa-nav__label">Analytics</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">An</span
+          ><span class="sa-nav__label">Analytics</span></a
         >
         <a routerLink="support" routerLinkActive="active" title="Support"
-          ><span class="sa-nav__icon">Su</span><span class="sa-nav__label">Support</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">Su</span
+          ><span class="sa-nav__label">Support</span></a
         >
         <a routerLink="settings" routerLinkActive="active" title="Settings"
-          ><span class="sa-nav__icon">S</span><span class="sa-nav__label">Settings</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">S</span
+          ><span class="sa-nav__label">Settings</span></a
         >
         <a routerLink="activity-logs" routerLinkActive="active" title="Activity Logs"
-          ><span class="sa-nav__icon">L</span><span class="sa-nav__label">Activity Logs</span></a
+          ><span class="sa-nav__icon" aria-hidden="true">L</span
+          ><span class="sa-nav__label">Activity Logs</span></a
         >
         <button (click)="logout()" class="sa-nav__exit">Logout</button>
       </nav>
-      <main class="sa-main"><router-outlet></router-outlet></main>
+      <main class="sa-main">
+        <header class="sa-workspace-bar">
+          <nav aria-label="Breadcrumb">
+            <a routerLink="/super-admin/dashboard">Super Admin</a><span aria-hidden="true"> / </span
+            ><span aria-current="page">{{ breadcrumb }}</span>
+          </nav>
+          <label
+            >Theme
+            <select
+              aria-label="Workspace theme"
+              [ngModel]="theme.preference()"
+              (ngModelChange)="theme.setTheme($event)"
+            >
+              <option *ngFor="let option of theme.themeOptions" [value]="option.id">
+                {{ option.label }}
+              </option>
+            </select></label
+          >
+        </header>
+        <router-outlet></router-outlet>
+      </main>
     </div>
   `,
   styles: [
@@ -92,7 +129,7 @@ import { AuthService } from '../../shared/services/auth.service';
         padding: 0 14px 10px 18px;
       }
       .sa-nav__brand {
-        color: var(--color-primary-light);
+        color: var(--color-primary-text);
         font-weight: 800;
         font-size: 18px;
         letter-spacing: -0.02em;
@@ -136,7 +173,7 @@ import { AuthService } from '../../shared/services/auth.service';
         align-items: center;
         justify-content: space-between;
         background: rgba(99, 102, 241, 0.1);
-        color: var(--color-primary-light) !important;
+        color: var(--color-primary-text) !important;
         margin: 10px 16px;
         padding: 12px 16px !important;
         border-radius: var(--radius-md);
@@ -180,7 +217,7 @@ import { AuthService } from '../../shared/services/auth.service';
       }
       .sa-nav a.active {
         background: rgba(99, 102, 241, 0.1);
-        color: var(--color-primary-light);
+        color: var(--color-primary-text);
         border-right: 3px solid var(--color-primary);
       }
       .sa-nav__icon {
@@ -197,7 +234,7 @@ import { AuthService } from '../../shared/services/auth.service';
         flex-shrink: 0;
       }
       .sa-nav a.active .sa-nav__icon {
-        color: var(--color-primary-light);
+        color: var(--color-primary-text);
         border-color: rgba(99, 102, 241, 0.35);
         background: rgba(99, 102, 241, 0.12);
       }
@@ -230,10 +267,33 @@ import { AuthService } from '../../shared/services/auth.service';
       }
       .sa-main {
         flex: 1;
+        min-width: 0;
+        max-width: 100%;
         overflow-y: auto;
         background: var(--bg-main);
       }
 
+      .sa-workspace-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+      }
+      .sa-workspace-bar a {
+        color: var(--color-primary-text);
+      }
+      .sa-workspace-bar select {
+        padding: 0.5rem;
+        background: var(--bg-card);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+      }
       @media (max-width: 1024px) {
         .sa-shell {
           flex-direction: column;
@@ -280,6 +340,11 @@ import { AuthService } from '../../shared/services/auth.service';
       }
 
       @media (max-width: 640px) {
+        .sa-shell--collapsed .sa-nav > a,
+        .sa-shell--collapsed .sa-nav__divider,
+        .sa-shell--collapsed .sa-nav__exit {
+          display: none;
+        }
         .sa-nav {
           position: sticky;
           top: 0;
@@ -303,6 +368,9 @@ import { AuthService } from '../../shared/services/auth.service';
 })
 export class SaShellComponent implements OnInit {
   collapsed = false;
+  breadcrumb = 'Dashboard';
+  readonly theme = inject(ThemeService);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(
     private readonly auth: AuthService,
@@ -310,7 +378,37 @@ export class SaShellComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.collapsed = localStorage.getItem('sa_nav_collapsed') === 'true';
+    this.collapsed =
+      window.matchMedia('(max-width: 640px)').matches ||
+      localStorage.getItem('sa_nav_collapsed') === 'true';
+    this.updateBreadcrumb();
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => this.updateBreadcrumb());
+  }
+
+  private updateBreadcrumb(): void {
+    const path = this.router.url.split('?')[0].split('/').filter(Boolean);
+    const names: Record<string, string> = {
+      dashboard: 'Dashboard',
+      organizations: 'Organizations',
+      admins: 'Admin accounts',
+      recruiters: 'Recruiters',
+      developers: 'Developers',
+      teams: 'Teams',
+      analytics: 'Analytics',
+      support: 'Support',
+      settings: 'Platform Settings',
+      'activity-logs': 'Activity Logs',
+      users: 'Account details',
+    };
+    this.breadcrumb =
+      path[1] === 'organizations' && path[2]
+        ? 'Organization details'
+        : names[path[1]] || 'Workspace';
   }
 
   toggleNav(): void {

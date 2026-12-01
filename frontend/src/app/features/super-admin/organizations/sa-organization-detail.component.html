@@ -1,5 +1,6 @@
 <div class="read-page">
   <a routerLink="/super-admin/organizations">Back to organizations</a>
+  <sa-directory-feedback [state]="feedback" />
   @if (loading()) {
     <p role="status">Loading organization details…</p>
   } @else if (error()) {
@@ -12,7 +13,14 @@
       @if (data.organization.description) {
         <p>{{ data.organization.description }}</p>
       }
+      <p>
+        Account activity, organization affiliation and direct membership authority are independent.
+      </p>
       <dl class="facts">
+        <div>
+          <dt>Owner</dt>
+          <dd>{{ data.organization.ownerId?.name || 'Owner name unavailable' }}</dd>
+        </div>
         <div>
           <dt>Slug</dt>
           <dd>{{ data.organization.slug }}</dd>
@@ -37,6 +45,24 @@
         <p role="alert">{{ mutationError() }}</p>
       }
     </header>
+    <nav class="facts" aria-label="Organization directories">
+      <a routerLink="/super-admin/admins" [queryParams]="{ organizationId: data.organization._id }"
+        >Admin accounts</a
+      >
+      <a
+        routerLink="/super-admin/recruiters"
+        [queryParams]="{ organizationId: data.organization._id }"
+        >Recruiter accounts</a
+      >
+      <a
+        routerLink="/super-admin/developers"
+        [queryParams]="{ organizationId: data.organization._id }"
+        >Developer accounts</a
+      >
+      <a routerLink="/super-admin/teams" [queryParams]="{ organizationId: data.organization._id }"
+        >Teams</a
+      >
+    </nav>
     <div class="directory-grid">
       @for (directory of directories; track directory.key) {
         <section>
@@ -46,8 +72,12 @@
             <ul>
               @for (record of result.records; track record._id) {
                 <li>
-                  {{ record.name }}
-                  @if (directory.key === 'admins') {
+                  @if (directory.key === 'teams') {
+                    {{ record.name }}
+                  } @else {
+                    <a [routerLink]="['/super-admin/users', record._id]">{{ record.name }}</a>
+                  }
+                  @if (directory.key !== 'teams') {
                     <dl>
                       <div>
                         <dt>Account</dt>

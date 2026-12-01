@@ -13,95 +13,108 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
         <span class="sa-pager__label">of {{ total }}</span>
       </div>
       <div class="sa-pager__controls">
-        <button class="sa-pager__button" [disabled]="page <= 1" (click)="change.emit(page - 1)">Previous</button>
+        <button class="sa-pager__button" [disabled]="page <= 1" (click)="change.emit(page - 1)">
+          Previous
+        </button>
         <span class="sa-pager__page">Page {{ page }} / {{ totalPages }}</span>
-        <button class="sa-pager__button" [disabled]="page >= totalPages" (click)="change.emit(page + 1)">Next</button>
+        <button
+          class="sa-pager__button"
+          [disabled]="page >= totalPages"
+          (click)="change.emit(page + 1)"
+        >
+          Next
+        </button>
       </div>
     </div>
   `,
-  styles: [`
-    :host {
-      display: block;
-      width: 100%;
-    }
+  styles: [
+    `
+      :host {
+        display: block;
+        width: 100%;
+      }
 
-    .sa-pager {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .sa-pager__meta,
-    .sa-pager__controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sa-pager__meta {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .sa-pager__label,
-    .sa-pager__page {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    .sa-pager__controls {
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .sa-pager__button {
-      min-width: 88px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
-    }
-
-    .sa-pager__button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(99, 102, 241, 0.34);
-    }
-
-    .sa-pager__button:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-
-    @media (max-width: 640px) {
       .sa-pager {
+        width: 100%;
+        display: flex;
+        align-items: center;
         justify-content: center;
-        text-align: center;
+        gap: 12px;
+        flex-wrap: wrap;
       }
 
       .sa-pager__meta,
       .sa-pager__controls {
-        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sa-pager__meta {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .sa-pager__label,
+      .sa-pager__page {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .sa-pager__controls {
+        gap: 10px;
         justify-content: center;
+        flex-wrap: wrap;
       }
 
       .sa-pager__button {
-        min-width: 104px;
+        min-width: 88px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        cursor: pointer;
+        transition:
+          transform 120ms ease,
+          background 120ms ease,
+          border-color 120ms ease;
       }
-    }
-  `]
+
+      .sa-pager__button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background: var(--bg-hover);
+        border-color: var(--color-primary-border);
+      }
+
+      .sa-pager__button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      @media (max-width: 640px) {
+        .sa-pager {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .sa-pager__meta,
+        .sa-pager__controls {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .sa-pager__button {
+          min-width: 104px;
+        }
+      }
+    `,
+  ],
 })
 export class SaPagerComponent {
   @Input() page = 1;

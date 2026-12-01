@@ -3,7 +3,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 
-  @media (max-width: 720px) { grid-template-columns: 1fr; }
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sa-field {
@@ -11,19 +13,30 @@
   flex-direction: column;
   gap: 6px;
 
-  span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+  span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
 
-  input, select, textarea {
+  input,
+  select,
+  textarea {
     padding: 10px 12px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     font-size: 0.85rem;
-    background: rgba(255,255,255,0.02);
+    background: var(--surface-input, var(--bg-card));
     color: var(--text-primary);
     outline: none;
-    transition: border-color var(--transition-fast), background var(--transition-fast);
+    transition:
+      border-color var(--transition-fast),
+      background var(--transition-fast);
 
-    &:focus { border-color: var(--color-primary); background: rgba(99,102,241,0.06); }
+    &:focus {
+      border-color: var(--color-primary);
+      background: var(--bg-hover);
+    }
   }
 }
 
@@ -36,6 +49,10 @@
   border-top: 1px solid var(--border-color);
 }
 
-.sa-form__spacer { flex: 1; }
-.sa-form__error { color: #f87171; font-size: 0.8rem; }
-
+.sa-form__spacer {
+  flex: 1;
+}
+.sa-form__error {
+  color: var(--color-danger-text);
+  font-size: 0.8rem;
+}

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, forkJoin } from 'rxjs';
+import { Observable, forkJoin, map, catchError, of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { readPlatformDirectory } from './platform-directory-pages';
 import { OrganizationDetail, PlatformActivityPage } from './platform-read.models';
 
 @Injectable({ providedIn: 'root' })
@@ -17,7 +18,7 @@ export class SuperAdminService {
   getDashboardBundle(params: Record<string, string> = {}): Observable<any> {
     return forkJoin({
       dashboard: this.getDashboard(),
-      analytics: this.getAnalytics(params),
+      analytics: this.getAnalytics(params).pipe(catchError(() => of({ unavailable: true }))),
     });
   }
 
@@ -31,6 +32,22 @@ export class SuperAdminService {
 
   getOrganizations(params: Record<string, string> = {}): Observable<any> {
     return this.http.get(`${this.base}/organizations`, { params });
+  }
+
+  getOrganizationOptions(): Observable<any[]> {
+    return readPlatformDirectory<any>((params) =>
+      this.getOrganizations(params).pipe(
+        map((page) => ({ items: page.organizations || [], totalPages: page.totalPages })),
+      ),
+    );
+  }
+
+  getTeamOptions(): Observable<any[]> {
+    return readPlatformDirectory<any>((params) =>
+      this.getTeams(params).pipe(
+        map((page) => ({ items: page.teams || [], totalPages: page.totalPages })),
+      ),
+    );
   }
 
   getOrganizationDetail(

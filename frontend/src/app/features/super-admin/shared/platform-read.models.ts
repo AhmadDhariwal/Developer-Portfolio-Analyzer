@@ -20,6 +20,7 @@ export interface OrganizationDetail {
     industry: string;
     isSuspended: boolean;
     createdAt: string;
+    ownerId?: { _id: string; name?: string } | null;
   };
   teams: OrganizationDirectoryPage;
   admins: OrganizationDirectoryPage;

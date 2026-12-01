@@ -16,9 +16,17 @@ const date = (value) =>
   new Date(value).toISOString().slice(0, 10) === value.slice(0, 10);
 const role = oneOf('admin', 'recruiter', 'developer');
 const page = { page: range(10000), limit: range(100), search: text(120) };
-const people = { ...page, organizationId: id, teamId: id, active: bool };
+const ordering = { sort: oneOf('createdAt', 'name'), sortOrder: oneOf('asc', 'desc') };
+const people = {
+  ...page,
+  ...ordering,
+  organizationId: id,
+  affiliationId: id,
+  teamId: id,
+  active: bool
+};
 const queryRules = {
-  'organizations.read': { ...page, suspended: bool },
+  'organizations.read': { ...page, ...ordering, suspended: bool },
   'organizations.detail': {
     teamsPage: page.page,
     adminsPage: page.page,
@@ -33,7 +41,12 @@ const queryRules = {
     dateTo: date
   },
   'admins.read': people,
-  'developers.read': { ...people, careerStack: text(100), experienceLevel: text(100) },
+  'developers.read': {
+    ...people,
+    sort: oneOf('createdAt', 'name', 'score'),
+    careerStack: text(100),
+    experienceLevel: text(100)
+  },
   'recruiters.read': {
     ...people,
     stack: text(100),
@@ -42,7 +55,7 @@ const queryRules = {
     sort: oneOf('createdAt', 'name', 'activityScore', 'hiringRate'),
     sortOrder: oneOf('asc', 'desc')
   },
-  'teams.read': { ...page, organizationId: id },
+  'teams.read': { ...page, ...ordering, organizationId: id },
   'analytics.read': { organizationId: id, stack: text(100), role, dateFrom: date, dateTo: date }
 };
 

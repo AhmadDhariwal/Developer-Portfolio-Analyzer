@@ -39,7 +39,7 @@
   padding: 7px 12px;
   border-radius: 999px;
   background: rgba(99, 102, 241, 0.14);
-  color: var(--color-primary-light);
+  color: var(--color-primary-text);
   border: 1px solid rgba(99, 102, 241, 0.24);
   font-size: 0.75rem;
   font-weight: 700;
@@ -66,7 +66,12 @@
 .sa-loading-bar {
   height: 16px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.05)
+  );
   background-size: 240% 100%;
   animation: sa-loading-shimmer 1.2s ease-in-out infinite;
 }
@@ -86,18 +91,18 @@
 }
 
 .sa-loading-grid--metrics {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .sa-loading-grid--charts {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .sa-loading-card {
   min-height: 132px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92));
+  background: var(--bg-card);
   box-shadow: var(--shadow-sm);
 }
 
@@ -110,7 +115,7 @@
   border-radius: var(--radius-lg);
   border: 1px solid rgba(239, 68, 68, 0.24);
   background: rgba(127, 29, 29, 0.16);
-  color: #fecaca;
+  color: var(--color-danger-text);
 
   strong {
     display: block;
@@ -119,18 +124,21 @@
 
   p {
     margin: 0;
-    color: #fca5a5;
+    color: var(--color-danger-text);
   }
 }
 
 .sa-card-shell,
 .sa-panel {
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+  background: var(--bg-card);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(16px);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 
   &:hover {
     transform: translateY(-2px);
@@ -166,7 +174,7 @@
 
 .sa-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -188,7 +196,7 @@
 }
 
 .sa-kpi__label {
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--text-secondary);
   font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -199,17 +207,17 @@
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 999px;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   background: rgba(255, 255, 255, 0.05);
 }
 
 .sa-kpi__trend.is-up {
-  color: #86efac;
+  color: var(--color-success-text);
   background: rgba(34, 197, 94, 0.12);
 }
 
 .sa-kpi__trend.is-down {
-  color: #fca5a5;
+  color: var(--color-danger-text);
   background: rgba(239, 68, 68, 0.12);
 }
 
@@ -225,7 +233,7 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .sa-kpi__sub {
@@ -291,7 +299,7 @@
 
 .sa-chart-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -360,7 +368,7 @@
 
 .sa-performance-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -393,7 +401,7 @@
 
 .sa-activity-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -476,16 +484,16 @@
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
 .sa-comparison-card__delta.is-up {
-  color: #86efac;
+  color: var(--color-success-text);
   background: rgba(34, 197, 94, 0.12);
 }
 
 .sa-comparison-card__delta.is-down {
-  color: #fca5a5;
+  color: var(--color-danger-text);
   background: rgba(239, 68, 68, 0.12);
 }
 
@@ -524,7 +532,7 @@
 
 .sa-comparison-split {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -577,43 +585,43 @@ tr:hover td {
 
 .badge--green {
   background: rgba(34, 197, 94, 0.12);
-  color: #4ade80;
+  color: var(--color-success-text);
   border-color: rgba(34, 197, 94, 0.25);
 }
 
 .badge--red {
   background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
+  color: var(--color-danger-text);
   border-color: rgba(239, 68, 68, 0.25);
 }
 
 .badge--blue {
   background: rgba(59, 130, 246, 0.12);
-  color: #93c5fd;
+  color: var(--color-primary-text);
   border-color: rgba(59, 130, 246, 0.25);
 }
 
 .badge--purple {
   background: rgba(168, 85, 247, 0.12);
-  color: #c084fc;
+  color: var(--color-primary-text);
   border-color: rgba(168, 85, 247, 0.25);
 }
 
 .badge--orange {
   background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
+  color: var(--text-primary);
   border-color: rgba(245, 158, 11, 0.25);
 }
 
 .badge--teal {
   background: rgba(34, 211, 238, 0.12);
-  color: #67e8f9;
+  color: var(--color-primary-text);
   border-color: rgba(34, 211, 238, 0.25);
 }
 
 .badge--indigo {
   background: rgba(99, 102, 241, 0.12);
-  color: #a5b4fc;
+  color: var(--color-primary-text);
   border-color: rgba(99, 102, 241, 0.25);
 }
 

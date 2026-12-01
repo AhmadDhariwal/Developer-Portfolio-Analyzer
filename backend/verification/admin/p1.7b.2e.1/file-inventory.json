@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-01T08:13:14.401Z",
+  "slice": "P1.7B.2E.1",
+  "inventoryFile": "backend/verification/admin/p1.7b.2e.1/file-inventory.json",
+  "selfDigestExcluded": true,
+  "applicationSourceModifiedByAudit": false,
+  "existingTestsModifiedByAudit": false,
+  "acceptanceArtifactsCount": 10,
+  "acceptanceArtifacts": [
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "category": "deliverable",
+      "bytes": 6364,
+      "sha256": "3121c6d55756d43112c7be40ae35d2b6805ee4f510214cdb10ed4a786782098c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/LIFECYCLE-CLOSURE-MATRIX.md",
+      "category": "deliverable",
+      "bytes": 9230,
+      "sha256": "a6a8d4083c06826c67730fd88121e4e961895e6394b4c5dba4908fe7fe1eb841"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/REMAINING-LIMITATIONS.md",
+      "category": "deliverable",
+      "bytes": 6399,
+      "sha256": "21272b15c467792ed5cb8a055c5e232cd6dafab0ea5f566d8c8f7611835f5a06"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/TEST-EVIDENCE.json",
+      "category": "deliverable",
+      "bytes": 3916,
+      "sha256": "a53ee758d96df1436c4d6cc758ada0164589d7db82bf962d5b836d8087a0e19f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/combined-smoke-evidence.json",
+      "category": "evidence-json",
+      "bytes": 1175,
+      "sha256": "7dfff7ffdcdd089428e999bcdfa5f0055e811c78bd034abd1aa9632ad98df873"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/combined-smoke.log",
+      "category": "execution-log",
+      "bytes": 30,
+      "sha256": "7a24607843a12859f09ce373adab906b120dd8c57050f0d403e9c0b5e38f8c88"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/git-final.json",
+      "category": "git-snapshot",
+      "bytes": 1863,
+      "sha256": "707bf6b6e750af11a5ed8d479979384fe4e14e495f064ec5def9acdfc9900221"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/git-preflight.json",
+      "category": "git-snapshot",
+      "bytes": 6795,
+      "sha256": "a52988aed527906fcb50dabdd838b12b888988de9340a54e0a8e2c67224efdcb"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/git-preservation-report.md",
+      "category": "deliverable",
+      "bytes": 3174,
+      "sha256": "ca49b10b3d6cfee0d3608828ffe4c3d990a4ad1f434bdf45abd4434ae5dc3027"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/run-combined-lifecycle-smoke.cjs",
+      "category": "verification-script",
+      "bytes": 16134,
+      "sha256": "a60ec0932a1ccd800fb6a523a76d8444e4be5f787b774acd4bdd1b47c7fadb44"
+    }
+  ]
+}

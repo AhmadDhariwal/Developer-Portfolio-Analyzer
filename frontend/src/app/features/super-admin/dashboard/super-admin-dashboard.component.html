@@ -16,18 +16,23 @@
       <div class="sa-loading-bar sa-loading-bar--chip"></div>
     </div>
     <div class="sa-loading-grid sa-loading-grid--metrics">
-      <div class="sa-loading-card" *ngFor="let item of [1,2,3,4,5,6]"></div>
+      <div class="sa-loading-card" *ngFor="let item of [1, 2, 3, 4, 5, 6]"></div>
     </div>
     <div class="sa-loading-grid sa-loading-grid--charts">
-      <div class="sa-loading-card sa-loading-card--chart" *ngFor="let item of [1,2,3,4]"></div>
+      <div class="sa-loading-card sa-loading-card--chart" *ngFor="let item of [1, 2, 3, 4]"></div>
     </div>
   </div>
 
-  <div *ngIf="!loading && error" class="sa-error-panel">
+  <div *ngIf="!loading && error" class="sa-error-panel" role="alert">
     <strong>Dashboard unavailable</strong>
     <p>{{ error }}</p>
+    <button class="ghost" type="button" (click)="load()">Retry</button>
   </div>
 
+  <p *ngIf="!loading && !error && analyticsUnavailable" role="status">
+    The platform summary is available. Analytics are temporarily unavailable.
+    <button type="button" (click)="load()">Retry analytics</button>
+  </p>
   <ng-container *ngIf="!loading && !error">
     <section class="sa-section">
       <div class="sa-section__head">
@@ -37,10 +42,19 @@
 
       <div class="sa-kpi-grid">
         <ng-container *ngFor="let card of metricCards">
-          <a *ngIf="card.link" class="sa-kpi sa-card-shell" [attr.data-tone]="card.tone" [routerLink]="card.link">
+          <a
+            *ngIf="card.link"
+            class="sa-kpi sa-card-shell"
+            [attr.data-tone]="card.tone"
+            [routerLink]="card.link"
+          >
             <div class="sa-kpi__head">
               <span class="sa-kpi__label">{{ card.label }}</span>
-              <span class="sa-kpi__trend" [class.is-up]="card.trendText.startsWith('+')" [class.is-down]="card.trendText.startsWith('-')">
+              <span
+                class="sa-kpi__trend"
+                [class.is-up]="card.trendText.startsWith('+')"
+                [class.is-down]="card.trendText.startsWith('-')"
+              >
                 {{ card.trendText }}
               </span>
             </div>
@@ -49,7 +63,12 @@
                 <div class="sa-kpi__value">{{ card.value }}</div>
                 <div class="sa-kpi__sub">{{ card.sub }}</div>
               </div>
-              <svg *ngIf="card.sparkline" class="sa-kpi__sparkline" viewBox="0 0 90 28" aria-hidden="true">
+              <svg
+                *ngIf="card.sparkline"
+                class="sa-kpi__sparkline"
+                viewBox="0 0 90 28"
+                aria-hidden="true"
+              >
                 <path [attr.d]="card.sparkline"></path>
               </svg>
             </div>
@@ -58,7 +77,11 @@
           <div *ngIf="!card.link" class="sa-kpi sa-card-shell" [attr.data-tone]="card.tone">
             <div class="sa-kpi__head">
               <span class="sa-kpi__label">{{ card.label }}</span>
-              <span class="sa-kpi__trend" [class.is-up]="card.trendText.startsWith('+')" [class.is-down]="card.trendText.startsWith('-')">
+              <span
+                class="sa-kpi__trend"
+                [class.is-up]="card.trendText.startsWith('+')"
+                [class.is-down]="card.trendText.startsWith('-')"
+              >
                 {{ card.trendText }}
               </span>
             </div>
@@ -67,7 +90,12 @@
                 <div class="sa-kpi__value">{{ card.value }}</div>
                 <div class="sa-kpi__sub">{{ card.sub }}</div>
               </div>
-              <svg *ngIf="card.sparkline" class="sa-kpi__sparkline" viewBox="0 0 90 28" aria-hidden="true">
+              <svg
+                *ngIf="card.sparkline"
+                class="sa-kpi__sparkline"
+                viewBox="0 0 90 28"
+                aria-hidden="true"
+              >
                 <path [attr.d]="card.sparkline"></path>
               </svg>
             </div>
@@ -158,11 +186,17 @@
     <section class="sa-section">
       <div class="sa-section__head">
         <div class="sa-section__title">Performance Overview</div>
-        <div class="sa-section__hint">Operational health across organizations, recruiters, developers, and systems</div>
+        <div class="sa-section__hint">
+          Operational health across organizations, recruiters, developers, and systems
+        </div>
       </div>
 
       <div class="sa-performance-grid">
-        <article *ngFor="let card of performanceCards" class="sa-panel sa-performance-card" [attr.data-tone]="card.tone">
+        <article
+          *ngFor="let card of performanceCards"
+          class="sa-panel sa-performance-card"
+          [attr.data-tone]="card.tone"
+        >
           <span class="sa-performance-card__label">{{ card.label }}</span>
           <strong class="sa-performance-card__value">{{ card.value }}</strong>
           <span class="sa-performance-card__sub">{{ card.sub }}</span>
@@ -192,10 +226,19 @@
                   <p>{{ item.meta }}</p>
                 </div>
                 <div class="sa-activity-list__meta">
-                  <span class="badge" [class.badge--green]="item.tone === 'green'" [class.badge--red]="item.tone === 'red'" [class.badge--blue]="item.tone === 'blue'" [class.badge--purple]="item.tone === 'purple'" [class.badge--orange]="item.tone === 'orange'" [class.badge--teal]="item.tone === 'teal'" [class.badge--indigo]="item.tone === 'indigo'">
+                  <span
+                    class="badge"
+                    [class.badge--green]="item.tone === 'green'"
+                    [class.badge--red]="item.tone === 'red'"
+                    [class.badge--blue]="item.tone === 'blue'"
+                    [class.badge--purple]="item.tone === 'purple'"
+                    [class.badge--orange]="item.tone === 'orange'"
+                    [class.badge--teal]="item.tone === 'teal'"
+                    [class.badge--indigo]="item.tone === 'indigo'"
+                  >
                     {{ item.status }}
                   </span>
-                  <span>{{ item.createdAt | date:'MMM d, y' }}</span>
+                  <span>{{ item.createdAt | date: 'MMM d, y' }}</span>
                 </div>
               </div>
             </ng-container>
@@ -210,14 +253,24 @@
     <section class="sa-section">
       <div class="sa-section__head">
         <div class="sa-section__title">Comparisons</div>
-        <div class="sa-section__hint">Organization, recruiter, stack, and hiring trend comparisons</div>
+        <div class="sa-section__hint">
+          Organization, recruiter, stack, and hiring trend comparisons
+        </div>
       </div>
 
       <div class="sa-comparison-grid">
-        <article *ngFor="let card of comparisonCards" class="sa-panel sa-comparison-card" [attr.data-tone]="card.tone">
+        <article
+          *ngFor="let card of comparisonCards"
+          class="sa-panel sa-comparison-card"
+          [attr.data-tone]="card.tone"
+        >
           <div class="sa-comparison-card__head">
             <span>{{ card.label }}</span>
-            <span class="sa-comparison-card__delta" [class.is-up]="card.delta >= 0" [class.is-down]="card.delta < 0">
+            <span
+              class="sa-comparison-card__delta"
+              [class.is-up]="card.delta >= 0"
+              [class.is-down]="card.delta < 0"
+            >
               {{ card.deltaText }}
             </span>
           </div>
@@ -231,7 +284,12 @@
               <strong>{{ card.previous }}</strong>
             </div>
           </div>
-          <svg *ngIf="card.sparkline" class="sa-comparison-card__sparkline" viewBox="0 0 90 28" aria-hidden="true">
+          <svg
+            *ngIf="card.sparkline"
+            class="sa-comparison-card__sparkline"
+            viewBox="0 0 90 28"
+            aria-hidden="true"
+          >
             <path [attr.d]="card.sparkline"></path>
           </svg>
         </article>
@@ -255,12 +313,16 @@
               </thead>
               <tbody>
                 <tr *ngFor="let stack of topStacks">
-                  <td><strong>{{ stack.stack }}</strong></td>
+                  <td>
+                    <strong>{{ stack.stack }}</strong>
+                  </td>
                   <td>{{ stack.count }}</td>
                 </tr>
               </tbody>
             </table>
-            <div *ngIf="topStacks.length === 0" class="sa-empty-state">No stack data available.</div>
+            <div *ngIf="topStacks.length === 0" class="sa-empty-state">
+              No stack data available.
+            </div>
           </div>
         </article>
 
@@ -283,14 +345,18 @@
               </thead>
               <tbody>
                 <tr *ngFor="let org of topOrganizations">
-                  <td><strong>{{ org.name }}</strong></td>
+                  <td>
+                    <strong>{{ org.name }}</strong>
+                  </td>
                   <td>{{ org.memberCount || 0 }}</td>
                   <td>{{ org.jobs || 0 }}</td>
                   <td>{{ org.productivityScore || 0 }}</td>
                 </tr>
               </tbody>
             </table>
-            <div *ngIf="topOrganizations.length === 0" class="sa-empty-state">No hiring trend data available.</div>
+            <div *ngIf="topOrganizations.length === 0" class="sa-empty-state">
+              No hiring trend data available.
+            </div>
           </div>
         </article>
       </div>

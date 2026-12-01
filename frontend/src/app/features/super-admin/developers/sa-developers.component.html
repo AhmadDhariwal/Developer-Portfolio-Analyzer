@@ -1,9 +1,21 @@
 <div class="sa-page">
-  <div class="sa-header"><h1>Developers</h1><p>Global developer talent pool — visible to all recruiters and admins.</p></div>
+  <div class="sa-header">
+    <h1>Developers</h1>
+    <p>
+      Platform account oversight. Public profile visibility and private application access remain
+      separate.
+    </p>
+  </div>
   <div class="sa-filters">
-    <input [(ngModel)]="search" placeholder="Search by name or email..." (keydown.enter)="load(1)" />
-    <select [(ngModel)]="organizationId" (change)="load(1)">
-      <option value="">All organizations</option>
+    <input
+      [(ngModel)]="search"
+      aria-label="Search accounts"
+      maxlength="120"
+      placeholder="Search by name or email..."
+      (keydown.enter)="load(1)"
+    />
+    <select aria-label="Account affiliation" [(ngModel)]="organizationId" (change)="load(1)">
+      <option value="">All account affiliations</option>
       <option *ngFor="let o of organizations" [value]="o._id">{{ o.name }}</option>
     </select>
     <select [(ngModel)]="careerStack" (change)="load(1)">
@@ -15,38 +27,90 @@
       <option *ngFor="let l of levels" [value]="l">{{ l }}</option>
     </select>
     <select [(ngModel)]="active" (change)="load(1)">
-      <option value="">All status</option>
+      <option value="">All account statuses</option>
       <option value="true">Active</option>
-      <option value="false">Revoked</option>
+      <option value="false">Inactive</option>
+    </select>
+    <select aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+      <option value="createdAt">Created date</option>
+      <option value="name">Name</option>
+      <option value="score">Score</option>
+    </select>
+    <select aria-label="Sort direction" [(ngModel)]="sortOrder" (change)="load(1)">
+      <option value="desc">Descending</option>
+      <option value="asc">Ascending</option>
     </select>
     <button class="primary" (click)="load(1)">Search</button>
     <button class="ghost" (click)="reset()">Reset</button>
     <span class="spacer"></span>
     <button class="primary" (click)="openCreate()">Add Developer</button>
   </div>
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
   <div class="sa-full-table">
-    <div class="sa-table-head"><strong>{{ total }} developers</strong></div>
+    <div class="sa-table-head">
+      <strong>{{ total }} developers</strong>
+    </div>
     <div *ngIf="loading" class="sa-state">Loading...</div>
-    <table *ngIf="!loading && developers.length > 0">
-      <thead><tr><th>Name</th><th>Email</th><th>Stack</th><th>Level</th><th>Score</th><th>Status</th><th>Actions</th></tr></thead>
+    <table *ngIf="!loading && !feedback.error && developers.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Affiliation</th>
+          <th>Stack</th>
+          <th>Level</th>
+          <th>Score</th>
+          <th>Account</th>
+          <th>Direct organization membership</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
       <tbody>
         <tr *ngFor="let dev of developers">
           <td>{{ dev.name }}</td>
           <td>{{ dev.email }}</td>
+          <td>{{ dev.organizationId?.name || 'No affiliation' }}</td>
           <td>{{ dev.careerStack }}</td>
           <td>{{ dev.experienceLevel }}</td>
           <td>{{ dev.score }}</td>
-          <td><span class="badge" [class.badge--green]="dev.isActive" [class.badge--red]="!dev.isActive">{{ dev.isActive ? 'Active' : 'Inactive' }}</span></td>
           <td>
-            <a class="action-btn action-btn--primary" [routerLink]="['/super-admin/users', dev._id]">Details</a>
+            <span
+              class="badge"
+              [class.badge--green]="dev.isActive !== false"
+              [class.badge--red]="dev.isActive === false"
+              >{{ dev.isActive !== false ? 'Active' : 'Inactive' }}</span
+            >
+          </td>
+          <td><sa-membership-status [account]="dev" /></td>
+          <td>
+            <a class="action-btn action-btn--primary" [routerLink]="['/super-admin/users', dev._id]"
+              >Details</a
+            >
             <button class="action-btn action-btn--edit" (click)="openEdit(dev)">Edit</button>
-            <button class="action-btn" [class.action-btn--danger]="dev.isActive" [class.action-btn--success]="!dev.isActive" (click)="toggle(dev)">{{ dev.isActive ? 'Revoke' : 'Restore' }}</button>
+            <button
+              class="action-btn"
+              [class.action-btn--danger]="dev.isActive !== false"
+              [class.action-btn--success]="dev.isActive === false"
+              [disabled]="feedback.busy"
+              (click)="toggle(dev)"
+            >
+              {{ dev.isActive !== false ? 'Deactivate' : 'Reactivate' }}
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
-    <div *ngIf="!loading && developers.length === 0" class="sa-empty">No developers found.</div>
-    <sa-pager [page]="page" [totalPages]="totalPages" [total]="total" [pageSize]="pageSize" (change)="load($event)" />
+    <div *ngIf="!loading && !feedback.error && developers.length === 0" class="sa-empty">
+      No developers found.
+    </div>
+    <sa-pager
+      *ngIf="!loading && !feedback.error"
+      [page]="page"
+      [totalPages]="totalPages"
+      [total]="total"
+      [pageSize]="pageSize"
+      (change)="load($event)"
+    />
   </div>
 </div>
 
@@ -58,6 +122,6 @@
   [user]="selected"
   [busy]="formBusy"
   [error]="formError"
-  (close)="formOpen=false"
+  (close)="formOpen = false"
   (save)="save($event)"
 />

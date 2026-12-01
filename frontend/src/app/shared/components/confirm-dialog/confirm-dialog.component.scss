@@ -64,7 +64,8 @@
 }
 
 :host-context(.recruiter-workspace),
-:host-context(.admin-workspace) {
+:host-context(.admin-workspace),
+:host-context(.sa-shell) {
   .overlay {
     background: rgba(15, 23, 42, 0.56);
     padding: 16px;

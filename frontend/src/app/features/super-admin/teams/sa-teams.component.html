@@ -1,0 +1,82 @@
+<div class="sa-page">
+  <header class="sa-header">
+    <h1>Teams</h1>
+    <p>
+      Organization relationships and active team grants. Account access and membership authority are
+      separate.
+    </p>
+  </header>
+  <div class="sa-filters">
+    <input
+      aria-label="Search teams"
+      maxlength="120"
+      [(ngModel)]="search"
+      placeholder="Search teams…"
+      (keydown.enter)="load(1)"
+    />
+    <select aria-label="Organization" [(ngModel)]="organizationId" (change)="load(1)">
+      <option value="">All organizations</option>
+      <option *ngFor="let org of organizations" [value]="org._id">{{ org.name }}</option>
+    </select>
+    <select aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+      <option value="createdAt">Created date</option>
+      <option value="name">Name</option>
+    </select>
+    <select aria-label="Sort direction" [(ngModel)]="sortOrder" (change)="load(1)">
+      <option value="desc">Descending</option>
+      <option value="asc">Ascending</option>
+    </select>
+    <button class="primary" (click)="load(1)">Search</button
+    ><button class="ghost" (click)="reset()">Reset</button>
+  </div>
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
+  <div class="sa-full-table" tabindex="0" role="region" aria-label="Teams directory">
+    <div class="sa-table-head">
+      <strong>{{ total }} teams</strong>
+    </div>
+    @if (feedback.loading) {
+      <p class="sa-state" role="status">Loading teams…</p>
+    } @else if (!feedback.error) {
+      @if (teams.length) {
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Organization</th>
+              <th>Team state</th>
+              <th>Active team grants</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (team of teams; track team._id) {
+              <tr>
+                <td>{{ team.name }}</td>
+                <td>
+                  <a
+                    *ngIf="team.organizationId?._id"
+                    class="sa-link"
+                    [routerLink]="['/super-admin/organizations', team.organizationId._id]"
+                    >{{ team.organizationId.name }}</a
+                  ><span *ngIf="!team.organizationId?._id">Organization unavailable</span>
+                </td>
+                <td>{{ team.isActive !== false ? 'Active' : 'Inactive' }}</td>
+                <td>{{ team.activeMemberships }}</td>
+                <td>{{ team.createdAt | date: 'mediumDate' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="sa-empty">No teams match these filters.</p>
+      }
+    }
+    <sa-pager
+      [page]="page"
+      [total]="total"
+      [totalPages]="totalPages"
+      [pageSize]="pageSize"
+      (change)="load($event)"
+    />
+  </div>
+</div>

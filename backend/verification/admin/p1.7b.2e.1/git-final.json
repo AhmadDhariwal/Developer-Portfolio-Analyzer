@@ -1,0 +1,45 @@
+{
+  "capturedAt": "2026-12-01T08:12:37.942Z",
+  "branch": "fix/superadmin",
+  "head": "f10e3555881fe1faba82bca010ec9bbc958cbc8b",
+  "headTree": "89a4be38cccc1c884d67803b52145be0241a109c",
+  "headMatchesPreflight": true,
+  "headTreeMatchesPreflight": true,
+  "baselineChecked": 28,
+  "baselineMatched": 26,
+  "baselineMismatched": 0,
+  "baselineMissing": 2,
+  "discrepancies": [
+    {
+      "file": "backend/verification/admin/p1.7b.2e/cross-lifecycle.tap.log",
+      "reason": "missing"
+    },
+    {
+      "file": "backend/verification/admin/p1.7b.2e/static-checks.log",
+      "reason": "missing"
+    }
+  ],
+  "unstagedFiles": [],
+  "stagedFilesCount": 10,
+  "stagedFiles": [
+    "backend/verification/admin/p1.7b.2e.1/git-preflight.json",
+    "backend/verification/admin/p1.7b.2e/IMPLEMENTATION-FINALIZATION.md",
+    "backend/verification/admin/p1.7b.2e/LIFECYCLE-CLOSURE-MATRIX.md",
+    "backend/verification/admin/p1.7b.2e/REMAINING-LIMITATIONS.md",
+    "backend/verification/admin/p1.7b.2e/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2e/file-inventory.json",
+    "backend/verification/admin/p1.7b.2e/git-final.json",
+    "backend/verification/admin/p1.7b.2e/git-preflight.json",
+    "backend/verification/admin/p1.7b.2e/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2e/source-review.json"
+  ],
+  "untrackedEntries": [
+    "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7b.2e.1/LIFECYCLE-CLOSURE-MATRIX.md",
+    "backend/verification/admin/p1.7b.2e.1/REMAINING-LIMITATIONS.md",
+    "backend/verification/admin/p1.7b.2e.1/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2e.1/combined-smoke-evidence.json",
+    "backend/verification/admin/p1.7b.2e.1/combined-smoke.log",
+    "backend/verification/admin/p1.7b.2e.1/run-combined-lifecycle-smoke.cjs"
+  ]
+}

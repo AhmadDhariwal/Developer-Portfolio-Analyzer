@@ -5,27 +5,43 @@
   </div>
 
   <div class="sa-filters">
-    <input [(ngModel)]="search" placeholder="Search by name..." (keydown.enter)="load(1)" />
+    <input
+      [(ngModel)]="search"
+      aria-label="Search organizations"
+      maxlength="120"
+      placeholder="Search by name..."
+      (keydown.enter)="load(1)"
+    />
     <select title="status" [(ngModel)]="suspended" (change)="load(1)">
       <option value="">All statuses</option>
       <option value="false">Active</option>
       <option value="true">Suspended</option>
     </select>
+    <select aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+      <option value="createdAt">Created date</option>
+      <option value="name">Name</option>
+    </select>
+    <select aria-label="Sort direction" [(ngModel)]="sortOrder" (change)="load(1)">
+      <option value="desc">Descending</option>
+      <option value="asc">Ascending</option>
+    </select>
     <button class="primary" (click)="load(1)">Search</button>
-    <button class="ghost" (click)="search = ''; suspended = ''; load(1)">Reset</button>
+    <button class="ghost" (click)="reset()">Reset</button>
   </div>
 
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
   <div class="sa-full-table">
     <div class="sa-table-head">
       <strong>{{ total }} organizations</strong>
     </div>
     <div *ngIf="loading" class="sa-state">Loading...</div>
-    <table *ngIf="!loading && organizations.length > 0">
+    <table *ngIf="!loading && !feedback.error && organizations.length > 0">
       <thead>
         <tr>
           <th>Name</th>
           <th>Slug</th>
           <th>Owner</th>
+          <th>Affiliated accounts / teams</th>
           <th>Status</th>
           <th>Created</th>
           <th>Actions</th>
@@ -39,6 +55,10 @@
           <td>{{ org.slug }}</td>
           <td>{{ org.ownerId?.name || '—' }}</td>
           <td>
+            {{ org.counts?.admins ?? 0 }} admins · {{ org.counts?.recruiters ?? 0 }} recruiters ·
+            {{ org.counts?.developers ?? 0 }} developers · {{ org.counts?.teams ?? 0 }} teams
+          </td>
+          <td>
             <span
               class="badge"
               [class.badge--red]="org.isSuspended"
@@ -51,6 +71,7 @@
             <button
               *ngIf="!org.isSuspended"
               class="action-btn action-btn--danger"
+              [disabled]="feedback.busy"
               (click)="toggleSuspend(org)"
             >
               Suspend
@@ -58,18 +79,20 @@
             <button
               *ngIf="org.isSuspended"
               class="action-btn action-btn--success"
+              [disabled]="feedback.busy"
               (click)="toggleSuspend(org)"
             >
-              Activate
+              Reactivate
             </button>
           </td>
         </tr>
       </tbody>
     </table>
-    <div *ngIf="!loading && organizations.length === 0" class="sa-empty">
+    <div *ngIf="!loading && !feedback.error && organizations.length === 0" class="sa-empty">
       No organizations found.
     </div>
     <sa-pager
+      *ngIf="!loading && !feedback.error"
       [page]="page"
       [totalPages]="totalPages"
       [total]="total"

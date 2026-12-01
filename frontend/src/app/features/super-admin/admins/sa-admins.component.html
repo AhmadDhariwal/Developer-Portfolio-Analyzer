@@ -1,43 +1,102 @@
 <div class="sa-page">
-  <div class="sa-header"><h1>Admins</h1><p>All organization admins across the platform.</p></div>
+  <div class="sa-header">
+    <h1>Admins</h1>
+    <p>All organization admins across the platform.</p>
+  </div>
   <div class="sa-filters">
-    <input [(ngModel)]="search" placeholder="Search by name or email..." (keydown.enter)="load(1)" />
-    <select [(ngModel)]="organizationId" (change)="load(1)">
-      <option value="">All organizations</option>
+    <input
+      [(ngModel)]="search"
+      aria-label="Search accounts"
+      maxlength="120"
+      placeholder="Search by name or email..."
+      (keydown.enter)="load(1)"
+    />
+    <select aria-label="Account affiliation" [(ngModel)]="organizationId" (change)="load(1)">
+      <option value="">All account affiliations</option>
       <option *ngFor="let o of organizations" [value]="o._id">{{ o.name }}</option>
     </select>
     <select [(ngModel)]="active" (change)="load(1)">
-      <option value="">All status</option>
+      <option value="">All account statuses</option>
       <option value="true">Active</option>
-      <option value="false">Revoked</option>
+      <option value="false">Inactive</option>
+    </select>
+    <select aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+      <option value="createdAt">Created date</option>
+      <option value="name">Name</option>
+    </select>
+    <select aria-label="Sort direction" [(ngModel)]="sortOrder" (change)="load(1)">
+      <option value="desc">Descending</option>
+      <option value="asc">Ascending</option>
     </select>
     <button class="primary" (click)="load(1)">Search</button>
-    <button class="ghost" (click)="search=''; load(1)">Reset</button>
+    <button class="ghost" (click)="reset()">Reset</button>
     <span class="spacer"></span>
     <button class="primary" (click)="openCreate()">Add Admin</button>
   </div>
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
   <div class="sa-full-table">
-    <div class="sa-table-head"><strong>{{ total }} admins</strong></div>
+    <div class="sa-table-head">
+      <strong>{{ total }} admins</strong>
+    </div>
     <div *ngIf="loading" class="sa-state">Loading...</div>
-    <table *ngIf="!loading && admins.length > 0">
-      <thead><tr><th>Name</th><th>Email</th><th>Organization</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+    <table *ngIf="!loading && !feedback.error && admins.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Organization</th>
+          <th>Account</th>
+          <th>Direct organization membership</th>
+          <th>Joined</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
       <tbody>
         <tr *ngFor="let admin of admins">
           <td>{{ admin.name }}</td>
           <td>{{ admin.email }}</td>
-          <td>{{ admin.organizationId?.name || 'N/A' }}</td>
-          <td><span class="badge" [class.badge--green]="admin.isActive" [class.badge--red]="!admin.isActive">{{ admin.isActive ? 'Active' : 'Inactive' }}</span></td>
-          <td>{{ admin.createdAt | date:'mediumDate' }}</td>
+          <td>{{ admin.organizationId?.name || 'No affiliation' }}</td>
           <td>
-            <a class="action-btn action-btn--primary" [routerLink]="['/super-admin/users', admin._id]">Details</a>
+            <span
+              class="badge"
+              [class.badge--green]="admin.isActive !== false"
+              [class.badge--red]="admin.isActive === false"
+              >{{ admin.isActive !== false ? 'Active' : 'Inactive' }}</span
+            >
+          </td>
+          <td><sa-membership-status [account]="admin" /></td>
+          <td>{{ admin.createdAt | date: 'mediumDate' }}</td>
+          <td>
+            <a
+              class="action-btn action-btn--primary"
+              [routerLink]="['/super-admin/users', admin._id]"
+              >Details</a
+            >
             <button class="action-btn action-btn--edit" (click)="openEdit(admin)">Edit</button>
-            <button class="action-btn" [class.action-btn--danger]="admin.isActive" [class.action-btn--success]="!admin.isActive" (click)="toggle(admin)">{{ admin.isActive ? 'Revoke' : 'Restore' }}</button>
+            <button
+              class="action-btn"
+              [class.action-btn--danger]="admin.isActive !== false"
+              [class.action-btn--success]="admin.isActive === false"
+              [disabled]="feedback.busy"
+              (click)="toggle(admin)"
+            >
+              {{ admin.isActive !== false ? 'Deactivate' : 'Reactivate' }}
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
-    <div *ngIf="!loading && admins.length === 0" class="sa-empty">No admins found.</div>
-    <sa-pager [page]="page" [totalPages]="totalPages" [total]="total" [pageSize]="pageSize" (change)="load($event)" />
+    <div *ngIf="!loading && !feedback.error && admins.length === 0" class="sa-empty">
+      No admins found.
+    </div>
+    <sa-pager
+      *ngIf="!loading && !feedback.error"
+      [page]="page"
+      [totalPages]="totalPages"
+      [total]="total"
+      [pageSize]="pageSize"
+      (change)="load($event)"
+    />
   </div>
 </div>
 
@@ -49,6 +108,6 @@
   [user]="selected"
   [busy]="formBusy"
   [error]="formError"
-  (close)="formOpen=false"
+  (close)="formOpen = false"
   (save)="save($event)"
 />

@@ -1,3 +1,7 @@
+import { PlatformDirectoryState } from '../shared/platform-directory-state';
+import { SaDirectoryFeedbackComponent } from '../shared/components/sa-directory-feedback.component';
+import { SaMembershipStatusComponent } from '../shared/components/sa-membership-status.component';
+import { Subscription } from 'rxjs';
 import { Component, OnInit, ChangeDetectorRef, DestroyRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,14 +14,27 @@ import { SaUserFormModalComponent } from '../shared/components/sa-user-form-moda
 @Component({
   selector: 'app-sa-recruiters',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SaPagerComponent, SaUserFormModalComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    SaPagerComponent,
+    SaUserFormModalComponent,
+    SaDirectoryFeedbackComponent,
+    SaMembershipStatusComponent,
+  ],
   templateUrl: './sa-recruiters.component.html',
-  styleUrls: ['./sa-recruiters.component.scss']
+  styleUrls: ['./sa-recruiters.component.scss'],
 })
 export class SaRecruitersComponent implements OnInit {
   recruiters: any[] = [];
-  total = 0; page = 1; totalPages = 1;
-  loading = false;
+  total = 0;
+  page = 1;
+  totalPages = 1;
+  readonly feedback = new PlatformDirectoryState();
+  get loading(): boolean {
+    return this.feedback.loading;
+  }
   search = '';
   organizationId = '';
   active = '';
@@ -28,7 +45,7 @@ export class SaRecruitersComponent implements OnInit {
   sortOrder = 'desc';
   organizations: any[] = [];
   readonly pageSize = 30;
-  topPerformers: any[] = [];
+  private analyticsRequest?: Subscription;
   teams: any[] = [];
   analyticsPanelOpen = false;
   analyticsData: any = null;
@@ -43,61 +60,111 @@ export class SaRecruitersComponent implements OnInit {
   formError = '';
   selected: any = null;
 
+  readonly queryKeys = [
+    'search',
+    'organizationId',
+    'active',
+    'teamId',
+    'joinedFrom',
+    'joinedTo',
+    'sort',
+    'sortOrder',
+  ] as const;
+
   constructor(
     private readonly sa: SuperAdminService,
     private readonly cdr: ChangeDetectorRef,
-  private readonly destroyRef: DestroyRef
+    private readonly destroyRef: DestroyRef,
   ) {}
   ngOnInit(): void {
     this.loadOrgs();
-    this.load();
+    this.feedback.bindQuery(this, this.queryKeys, (page) => this.load(page));
     this.loadTeams();
   }
 
   load(page = 1): void {
-    this.loading = true; this.page = page;
+    this.page = page;
+    this.feedback.remember(this, this.queryKeys, page);
     const params: Record<string, string> = { page: String(page), limit: String(this.pageSize) };
     if (this.search) params['search'] = this.search;
-    if (this.organizationId) params['organizationId'] = this.organizationId;
+    if (this.organizationId) params['affiliationId'] = this.organizationId;
     if (this.active) params['active'] = this.active;
     if (this.teamId) params['teamId'] = this.teamId;
     if (this.joinedFrom) params['joinedFrom'] = this.joinedFrom;
     if (this.joinedTo) params['joinedTo'] = this.joinedTo;
     if (this.sort) params['sort'] = this.sort;
     if (this.sortOrder) params['sortOrder'] = this.sortOrder;
-    this.sa.getRecruiters(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        this.recruiters = res.recruiters || [];
-        this.total = res.total || 0;
-        this.totalPages = res.totalPages || 1;
-        this.loading = false;
-        // compute top performers for analytics card (simple heuristic)
-        this.topPerformers = [...this.recruiters].sort((a,b) => (b.activityScore||0) - (a.activityScore||0)).slice(0,3);
-        try { this.cdr.detectChanges(); } catch {}
-      },
-      error: () => {
-        this.loading = false;
-        try { this.cdr.detectChanges(); } catch {}
-      }
+    this.feedback.read(this.sa.getRecruiters(params), (res) => {
+      this.recruiters = res.recruiters || [];
+      this.total = res.total || 0;
+      this.totalPages = res.totalPages || 1;
+      if (res.totalPages && page > this.totalPages) this.load(this.totalPages);
     });
   }
 
   loadOrgs(): void {
-    this.sa.getOrganizations({ page: '1', limit: '100' }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        this.organizations = res?.organizations || [];
-        try { this.cdr.detectChanges(); } catch {}
-      }
-    });
+    this.feedback.options(
+      'organization',
+      this.sa.getOrganizationOptions(),
+      (rows) => {
+        this.organizations = rows;
+      },
+      () => this.loadOrgs(),
+    );
   }
 
   loadTeams(): void {
-    this.sa.getTeams({ page: '1', limit: '100' }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        this.teams = res?.teams || [];
-        try { this.cdr.detectChanges(); } catch {}
-      }
-    });
+    this.feedback.options(
+      'team',
+      this.sa.getTeamOptions(),
+      (rows) => {
+        this.teams = rows;
+      },
+      () => this.loadTeams(),
+    );
+  }
+
+  reset(): void {
+    this.search = '';
+    this.organizationId = '';
+    this.active = '';
+    this.teamId = '';
+    this.joinedFrom = '';
+    this.joinedTo = '';
+    this.sort = 'createdAt';
+    this.sortOrder = 'desc';
+    this.load(1);
+  }
+
+  get activeOnPage(): number {
+    return this.recruiters.filter((row) => row.isActive !== false).length;
+  }
+  get directActiveOnPage(): number {
+    return this.recruiters.filter((row) => row.directOrganizationMembershipStatus === 'active')
+      .length;
+  }
+  get filterTeams(): any[] {
+    return this.teams.filter(
+      (team) =>
+        !this.organizationId ||
+        String(team.organizationId?._id || team.organizationId) === this.organizationId,
+    );
+  }
+  get assignmentTeams(): any[] {
+    const account = this.selectedRecruiter;
+    if (
+      !account ||
+      account.isActive === false ||
+      (account.hasDirectOrganizationMembership &&
+        account.directOrganizationMembershipStatus !== 'active')
+    )
+      return [];
+    return this.teams.filter(
+      (team) =>
+        team.isActive !== false &&
+        String(team.organizationId?._id || team.organizationId) ===
+          String(account.organizationId?._id || account.organizationId),
+    );
   }
 
   openCreate(): void {
@@ -115,53 +182,78 @@ export class SaRecruitersComponent implements OnInit {
   }
 
   save(payload: Record<string, any>): void {
+    if (this.formBusy) return;
     this.formBusy = true;
     this.formError = '';
 
-    const req$ = this.formMode === 'create'
-      ? this.sa.createUser(payload)
-      : this.sa.updateUser(this.selected?._id, payload);
+    const req$ =
+      this.formMode === 'create'
+        ? this.sa.createUser(payload)
+        : this.sa.updateUser(this.selected?._id, payload);
 
     req$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         this.formBusy = false;
         this.formOpen = false;
+        this.feedback.success = 'Account saved.';
         this.load(this.page);
-        try { this.cdr.detectChanges(); } catch {}
+        try {
+          this.cdr.detectChanges();
+        } catch {}
       },
       error: (err) => {
         this.formBusy = false;
         this.formError = err?.error?.message || 'Failed to save.';
-        try { this.cdr.detectChanges(); } catch {}
-      }
+        try {
+          this.cdr.detectChanges();
+        } catch {}
+      },
     });
   }
 
   toggle(user: any): void {
-    this.sa.toggleUserActive(user._id).subscribe({ next: () => this.load(this.page) });
+    const action = user.isActive !== false ? 'Deactivate' : 'Reactivate';
+    this.feedback.ask(
+      `${action} account`,
+      `${action} ${user.name}? This changes account access, not direct membership status.`,
+      () => {
+        this.feedback.mutate(
+          this.sa.toggleUserActive(user._id),
+          () => this.load(this.page),
+          'Account status updated.',
+        );
+      },
+    );
   }
 
   viewAnalytics(user: any): void {
+    this.analyticsRequest?.unsubscribe();
     this.selectedRecruiter = user;
+    this.analyticsData = null;
+    this.analyticsPanelOpen = true;
     this.analyticsLoading = true;
     this.analyticsError = '';
-    this.sa.getRecruiterAnalytics(user._id).subscribe({
-      next: (res: any) => {
-        this.analyticsData = res?.analytics ?? res?.data ?? res;
-        this.analyticsPanelOpen = true;
-        this.analyticsLoading = false;
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        this.analyticsLoading = false;
-        this.analyticsError = err?.error?.message || 'Unable to load recruiter analytics.';
-        this.analyticsPanelOpen = true;
-        this.cdr.detectChanges();
-      }
-    });
+    this.analyticsRequest = this.sa
+      .getRecruiterAnalytics(user._id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res: any) => {
+          this.analyticsData = res?.analytics ?? res?.data ?? res;
+          this.analyticsPanelOpen = true;
+          this.analyticsLoading = false;
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          this.analyticsLoading = false;
+          this.analyticsError = err?.error?.message || 'Unable to load recruiter analytics.';
+          this.analyticsPanelOpen = true;
+          this.cdr.detectChanges();
+        },
+      });
   }
 
   closeAnalytics(): void {
+    this.analyticsRequest?.unsubscribe();
     this.analyticsPanelOpen = false;
     this.analyticsError = '';
     this.selectedRecruiter = null;
@@ -169,52 +261,63 @@ export class SaRecruitersComponent implements OnInit {
   }
 
   assignSelectedTeam(): void {
-    if (!this.selectedRecruiter?._id || !this.selectedTeamId) {
-      return;
-    }
-
-    const team = this.teams.find((entry) => String(entry._id) === String(this.selectedTeamId));
-    this.sa.assignTeamToRecruiter(this.selectedRecruiter._id, this.selectedTeamId).subscribe({
-      next: () => {
-        if (team) {
-          this.selectedRecruiter.assignedTeams = [
-            ...(this.selectedRecruiter.assignedTeams || []).filter((entry: any) => String(entry._id) !== String(team._id)),
-            { _id: team._id, name: team.name }
-          ];
-        }
-        this.load(this.page);
-        this.selectedTeamId = '';
-      }
-    });
+    const account = this.selectedRecruiter;
+    const team = this.assignmentTeams.find((entry) => String(entry._id) === this.selectedTeamId);
+    if (!account || !team) return;
+    this.feedback.ask(
+      'Assign team',
+      `Assign ${account.name} to ${team.name}? This creates member authority only.`,
+      () => {
+        this.feedback.mutate(
+          this.sa.assignTeamToRecruiter(account._id, team._id),
+          () => {
+            account.assignedTeams = [
+              ...(account.assignedTeams || []).filter((entry: any) => entry._id !== team._id),
+              { _id: team._id, name: team.name },
+            ];
+            this.selectedTeamId = '';
+            this.load(this.page);
+          },
+          'Team assignment saved.',
+        );
+      },
+    );
   }
 
   removeSelectedTeam(teamId: string): void {
-    if (!this.selectedRecruiter?._id || !teamId) {
-      return;
-    }
-
-    this.sa.removeRecruiterTeam(this.selectedRecruiter._id, teamId).subscribe({
-      next: () => {
-        this.selectedRecruiter.assignedTeams = (this.selectedRecruiter.assignedTeams || [])
-          .filter((entry: any) => String(entry._id) !== String(teamId));
-        this.load(this.page);
-      }
-    });
+    const account = this.selectedRecruiter;
+    if (!account || !teamId) return;
+    this.feedback.ask(
+      'Remove team assignment',
+      `Remove this team grant from ${account.name}?`,
+      () => {
+        this.feedback.mutate(
+          this.sa.removeRecruiterTeam(account._id, teamId),
+          () => {
+            account.assignedTeams = (account.assignedTeams || []).filter(
+              (entry: any) => entry._id !== teamId,
+            );
+            this.load(this.page);
+          },
+          'Team assignment removed.',
+        );
+      },
+    );
   }
 
   removeRecruiter(user: any): void {
-    if (!user?._id) {
-      return;
-    }
-
-    const confirmed = window.confirm(`Remove ${user.name || 'this recruiter'} from the platform?`);
-    if (!confirmed) {
-      return;
-    }
-
-    this.sa.deleteUser(user._id).subscribe({
-      next: () => this.load(this.page)
-    });
+    if (!user?._id) return;
+    this.feedback.ask(
+      'Delete recruiter account',
+      `Delete ${user.name}? This permanently removes the account under the existing retention policy.`,
+      () => {
+        this.feedback.mutate(
+          this.sa.deleteUser(user._id),
+          () => this.load(this.page),
+          'Recruiter account deleted.',
+        );
+      },
+    );
   }
 
   analyticsBarWidth(value: number, multiplier = 1): number {
@@ -222,6 +325,9 @@ export class SaRecruitersComponent implements OnInit {
   }
 
   teamNames(teams: Array<{ name?: string }> = []): string {
-    return teams.map((team) => team?.name).filter(Boolean).join(', ');
+    return teams
+      .map((team) => team?.name)
+      .filter(Boolean)
+      .join(', ');
   }
 }

@@ -7,11 +7,14 @@ import {
   OnDestroy,
   OnInit,
   ViewChild,
+  effect,
+  inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Chart, registerables } from 'chart.js';
+import { ThemeService } from '../../../shared/services/theme.service';
 import { SuperAdminService } from '../shared/super-admin.service';
 
 Chart.register(...registerables);
@@ -67,6 +70,8 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   @ViewChild('stackDistChart') stackDistRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('analysisChart') analysisRef!: ElementRef<HTMLCanvasElement>;
 
+  private readonly theme = inject(ThemeService);
+  analyticsUnavailable = false;
   loading = true;
   error = '';
 
@@ -93,9 +98,20 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     private readonly sa: SuperAdminService,
     private readonly cdr: ChangeDetectorRef,
     private readonly destroyRef: DestroyRef,
-  ) {}
+  ) {
+    effect(() => {
+      this.theme.activeTheme();
+      if (this.viewReady && this.dataReady) this.buildCharts();
+    });
+  }
 
   ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.loading = true;
+    this.error = '';
     this.sa
       .getDashboardBundle()
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -103,6 +119,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
         next: (res) => {
           const dashboard = res?.dashboard ?? {};
           const analytics = res?.analytics ?? {};
+          this.analyticsUnavailable = analytics.unavailable === true;
 
           this.metrics = dashboard?.metrics ?? {};
           this.latestOrgs = dashboard?.latestOrgs ?? [];
@@ -176,7 +193,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       {
         label: 'Recruiters',
         value: this.metrics.totalRecruiters ?? 0,
-        sub: 'Active recruiter accounts',
+        sub: 'All recruiter accounts',
         trendText: this.trendLabel(this.summary?.recruiterPerformance?.trendPct ?? 0),
         sparkline: this.sparkline(recruiterSeries),
         tone: 'green',
@@ -211,7 +228,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       },
       {
         label: 'System Health',
-        value: `${systemScore}%`,
+        value: this.analyticsUnavailable ? 'Unavailable' : `${systemScore}%`,
         sub: `${Number(health.avgResponseTimeMs || 0)} ms avg response`,
         trendText: `${Number(health.errorRatePct || 0)}% error rate`,
         sparkline: this.sparkline([
@@ -409,6 +426,13 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     return this.hasSeries(this.charts?.analysisGrowth);
   }
 
+  private chartTextColor(): string {
+    return (
+      getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim() ||
+      '#475569'
+    );
+  }
+
   private buildCharts(): void {
     this.destroyCharts();
     const c = this.charts ?? {};
@@ -476,7 +500,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { color: '#94a3b8', font: { size: 11 } },
+                labels: { color: this.chartTextColor(), font: { size: 11 } },
               },
             },
           },
@@ -536,16 +560,18 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       maintainAspectRatio: false,
       interaction: { intersect: false, mode: 'index' },
       plugins: {
-        legend: { labels: { color: '#cbd5e1', usePointStyle: true, pointStyle: 'circle' } },
+        legend: {
+          labels: { color: this.chartTextColor(), usePointStyle: true, pointStyle: 'circle' },
+        },
       },
       scales: {
         x: {
-          ticks: { color: '#94a3b8', font: { size: 11 } },
+          ticks: { color: this.chartTextColor(), font: { size: 11 } },
           grid: { color: 'rgba(255,255,255,0.04)' },
         },
         y: {
           beginAtZero: true,
-          ticks: { color: '#94a3b8', font: { size: 11 } },
+          ticks: { color: this.chartTextColor(), font: { size: 11 } },
           grid: { color: 'rgba(255,255,255,0.04)' },
         },
       },
@@ -562,12 +588,12 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       },
       scales: {
         x: {
-          ticks: { color: '#94a3b8', font: { size: 10 } },
+          ticks: { color: this.chartTextColor(), font: { size: 10 } },
           grid: { display: false },
         },
         y: {
           beginAtZero: true,
-          ticks: { color: '#94a3b8', font: { size: 10 } },
+          ticks: { color: this.chartTextColor(), font: { size: 10 } },
           grid: { color: 'rgba(255,255,255,0.04)' },
         },
       },

@@ -31,7 +31,8 @@ async function directoryPage(model, filter, projection, page = 1) {
 const getOrganizationDetail = async (req, res) => {
   try {
     const organization = await Organization.findById(req.params.id)
-      .select('_id name slug description industry isSuspended createdAt')
+      .select('_id name slug description industry isSuspended createdAt ownerId')
+      .populate('ownerId', 'name')
       .lean();
     if (!organization) return res.status(404).json({ message: 'Organization not found.' });
 
@@ -46,7 +47,7 @@ const getOrganizationDetail = async (req, res) => {
     const memberships = await Membership.find({
       organizationId: organization._id,
       teamId: null,
-      userId: { $in: admins.records.map(({ _id }) => _id) }
+      userId: { $in: [...admins.records, ...recruiters.records].map(({ _id }) => _id) }
     })
       .select('userId status')
       .lean();
@@ -73,7 +74,7 @@ const getOrganizationDetail = async (req, res) => {
       },
       teams: mapDirectory(teams),
       admins: mapDirectory(admins, true),
-      recruiters: mapDirectory(recruiters),
+      recruiters: mapDirectory(recruiters, true),
       statistics: { openJobs }
     });
   } catch (_error) {

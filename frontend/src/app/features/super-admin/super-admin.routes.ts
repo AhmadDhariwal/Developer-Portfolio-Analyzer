@@ -1,3 +1,4 @@
+import { SaTeamsComponent } from './teams/sa-teams.component';
 import { Routes } from '@angular/router';
 import { SaShellComponent } from './sa-shell.component';
 import { SuperAdminDashboardComponent } from './dashboard/super-admin-dashboard.component';
@@ -25,6 +26,7 @@ export const SUPER_ADMIN_ROUTES: Routes = [
       { path: 'admins', component: SaAdminsComponent },
       { path: 'recruiters', component: SaRecruitersComponent },
       { path: 'developers', component: SaDevelopersComponent },
+      { path: 'teams', component: SaTeamsComponent },
       { path: 'analytics', component: SaAnalyticsComponent },
       { path: 'support', component: SaSupportComponent },
       { path: 'users/:id', component: SaUserDetailsComponent },

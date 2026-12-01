@@ -7,12 +7,15 @@ import { SaPagerComponent } from '../shared/components/sa-pager/sa-pager.compone
 import { OrganizationDetail } from '../shared/platform-read.models';
 import { SuperAdminService } from '../shared/super-admin.service';
 
+import { PlatformDirectoryState } from '../shared/platform-directory-state';
+import { SaDirectoryFeedbackComponent } from '../shared/components/sa-directory-feedback.component';
+
 type Directory = 'teams' | 'admins' | 'recruiters';
 
 @Component({
   selector: 'app-sa-organization-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, SaPagerComponent],
+  imports: [CommonModule, RouterLink, SaPagerComponent, SaDirectoryFeedbackComponent],
   templateUrl: './sa-organization-detail.component.html',
   styleUrl: '../shared/platform-read.scss',
 })
@@ -21,6 +24,7 @@ export class SaOrganizationDetailComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly reload = new Subject<void>();
   private id = '';
+  readonly feedback = new PlatformDirectoryState();
   private pages: Record<string, number> = {};
   readonly detail = signal<OrganizationDetail | null>(null);
   readonly loading = signal(true);
@@ -40,6 +44,7 @@ export class SaOrganizationDetailComponent {
         distinctUntilChanged(),
         switchMap((id) => {
           this.id = id;
+          this.feedback.confirmation = null;
           this.pages = {};
           this.detail.set(null);
           this.saving.set(false);
@@ -85,6 +90,17 @@ export class SaOrganizationDetailComponent {
   toggleSuspension(): void {
     const org = this.detail()?.organization;
     if (!org || this.saving() || this.loading()) return;
+    const action = org.isSuspended ? 'Reactivate' : 'Suspend';
+    this.feedback.ask(
+      `${action} organization`,
+      `${action} ${org.name}? Organization access will change for its accounts.`,
+      () => this.applySuspension(),
+    );
+  }
+
+  private applySuspension(): void {
+    const org = this.detail()?.organization;
+    if (!org || this.saving() || this.loading()) return;
     this.saving.set(true);
     this.mutationError.set('');
     const request = org.isSuspended
@@ -94,6 +110,7 @@ export class SaOrganizationDetailComponent {
       next: () => {
         if (this.id !== org._id) return;
         this.saving.set(false);
+        this.feedback.success = 'Organization status updated.';
         this.refresh();
       },
       error: () => {

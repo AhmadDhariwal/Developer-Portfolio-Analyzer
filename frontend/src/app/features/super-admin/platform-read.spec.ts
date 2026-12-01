@@ -177,6 +177,8 @@ describe('Super Admin organization detail and activity', () => {
     });
     const { componentInstance: component } = TestBed.createComponent(SaOrganizationDetailComponent);
     component.toggleSuspension();
+    expect(suspendOrganization).not.toHaveBeenCalled();
+    component.feedback.confirm();
     expect(suspendOrganization).toHaveBeenCalledWith('org-a');
     expect(getOrganizationDetail).toHaveBeenCalledTimes(2);
   });

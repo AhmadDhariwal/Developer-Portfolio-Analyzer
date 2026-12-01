@@ -69,8 +69,12 @@ describe('Super Admin component contracts', () => {
       page: '2',
       limit: '30',
       search: 'Example',
+      sort: 'createdAt',
+      sortOrder: 'desc',
     });
     directory.toggleSuspend({ _id: 'fixture-org', isSuspended: false });
+    expect(suspendOrganization).not.toHaveBeenCalled();
+    directory.feedback.confirm();
     expect(suspendOrganization).toHaveBeenCalledWith('fixture-org');
     expect(getOrganizations).toHaveBeenCalledTimes(2);
     expect(directory.organizations).toEqual([]);
@@ -85,7 +89,7 @@ describe('Super Admin component contracts', () => {
     directory.teamId = 'fixture-team';
     directory.load(2);
     expect(getRecruiters).toHaveBeenCalledWith(
-      expect.objectContaining({ page: '2', organizationId: 'fixture-org', teamId: 'fixture-team' }),
+      expect.objectContaining({ page: '2', affiliationId: 'fixture-org', teamId: 'fixture-team' }),
     );
     expect(directory.recruiters).toEqual([recruiter]);
     expect(directory.loading).toBe(false);
