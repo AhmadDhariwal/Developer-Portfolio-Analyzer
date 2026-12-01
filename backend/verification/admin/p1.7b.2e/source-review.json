@@ -1,0 +1,260 @@
+{
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "sourceChecks": [
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "f23da5e5fd78e642f7cfe4b9a3b90db739dfeaa21aba0273b64871b488803746",
+      "acceptedSha256": "f23da5e5fd78e642f7cfe4b9a3b90db739dfeaa21aba0273b64871b488803746",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+      "acceptedPhase": "p1.7b.2a",
+      "currentSha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151",
+      "acceptedSha256": "4e0dbc7b30008a105f751036ba00cae63515ce9f285c596e8093ed023b5b9e3a",
+      "exactBytesMatch": false,
+      "normalizedLfMatches": true,
+      "note": "Current CRLF; accepted LF hash matches normalized content exactly; no source edit performed."
+    },
+    {
+      "path": "backend/src/modules/admin/services/teamCapacityService.js",
+      "acceptedPhase": "p1.7b.2b",
+      "currentSha256": "248f518c43f9cada93dce4b244d33b2872e79567cfc0a417a0e90c037864a285",
+      "acceptedSha256": "248f518c43f9cada93dce4b244d33b2872e79567cfc0a417a0e90c037864a285",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "f2503cfdcc56dbb086c2009642bed794f23ff0960deb55c80ff2e016bb90370c",
+      "acceptedSha256": "f2503cfdcc56dbb086c2009642bed794f23ff0960deb55c80ff2e016bb90370c",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "068a5bb831349ae51e6ca88a43cae6b75509d1bb9495c275fcf434c891adf0df",
+      "acceptedSha256": "068a5bb831349ae51e6ca88a43cae6b75509d1bb9495c275fcf434c891adf0df",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+      "acceptedPhase": "p1.7b.2b",
+      "currentSha256": "2baa8944d5aa2fa4e5af60dd745342ef41a5eeb28b0e5c215ee773304081380f",
+      "acceptedSha256": "2baa8944d5aa2fa4e5af60dd745342ef41a5eeb28b0e5c215ee773304081380f",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/core/middleware/orgMiddleware.js",
+      "acceptedPhase": "p1.7b.2b.2",
+      "currentSha256": "d209c2441cb6c4ffa8630f02662c0bcc6670264618f54d599350e33a2fa7f0bc",
+      "acceptedSha256": "d209c2441cb6c4ffa8630f02662c0bcc6670264618f54d599350e33a2fa7f0bc",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+      "acceptedPhase": "p1.7b.2b.2",
+      "currentSha256": "5eaf312fd603e467efdca5d79578e736f9e6ec78d5fbdabd95156dc8ec7acf6b",
+      "acceptedSha256": "5eaf312fd603e467efdca5d79578e736f9e6ec78d5fbdabd95156dc8ec7acf6b",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/auth/services/accountDeletionService.js",
+      "acceptedPhase": "p1.7b.2c",
+      "currentSha256": "9a015a29c2a00ee239e82a4168c7760437a40ea241bb7096a5de134b4fed4e57",
+      "acceptedSha256": "9a015a29c2a00ee239e82a4168c7760437a40ea241bb7096a5de134b4fed4e57",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/admin/services/accountContinuityService.js",
+      "acceptedPhase": "p1.7b.2c",
+      "currentSha256": "048e6ab74bb4555e236ca9d0d64dcc1305d0e227c049d775d841773f4f0e64a6",
+      "acceptedSha256": "048e6ab74bb4555e236ca9d0d64dcc1305d0e227c049d775d841773f4f0e64a6",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "ec62975e5f0c343cac42aafcc3ae06b54be8c4495c1f973eba185b2656f6f2d5",
+      "acceptedSha256": "ec62975e5f0c343cac42aafcc3ae06b54be8c4495c1f973eba185b2656f6f2d5",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "5405182cf69abe1712ffa93c94a376ad00599bd986dd077d2a492f80cad1177c",
+      "acceptedSha256": "5405182cf69abe1712ffa93c94a376ad00599bd986dd077d2a492f80cad1177c",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/core/middleware/auditLogMiddleware.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "a580f91d82011e42dda2b6a27179df663556e79d8f5f3445812ed15c3481ad8d",
+      "acceptedSha256": "a580f91d82011e42dda2b6a27179df663556e79d8f5f3445812ed15c3481ad8d",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/core/observability/platformAuditEvents.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "ea7086541b9b50160a74fd3f37d75d18e32baeb4da203325a55e86fcc1a6cc2e",
+      "acceptedSha256": "ea7086541b9b50160a74fd3f37d75d18e32baeb4da203325a55e86fcc1a6cc2e",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "9978172de9fab1a465c6d4896451feabf6d7d8ae8052f4ae861fba7ad026935c",
+      "acceptedSha256": "9978172de9fab1a465c6d4896451feabf6d7d8ae8052f4ae861fba7ad026935c",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminController.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "8b600be27844d5a51fd9adc527e9dcff2aeeb1ae13caf0de08e4e79e0f58186a",
+      "acceptedSha256": "8b600be27844d5a51fd9adc527e9dcff2aeeb1ae13caf0de08e4e79e0f58186a",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/auditLogController.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "5b0ff6ed09a1a8194de86f0f9e51f509cbacead92b673165c3bed58f35f733f1",
+      "acceptedSha256": "5b0ff6ed09a1a8194de86f0f9e51f509cbacead92b673165c3bed58f35f733f1",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/admin/services/adminConsoleService.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "99dd211682c0ab2d0aa9be5f7ea634c681b3d7a15c8f30b038cc4ed4b28cf9e0",
+      "acceptedSha256": "99dd211682c0ab2d0aa9be5f7ea634c681b3d7a15c8f30b038cc4ed4b28cf9e0",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "69886eeefd6c0af89b9bbe354f6435e0c4e858b65570b45f5161a3cd9f2d6d92",
+      "acceptedSha256": "69886eeefd6c0af89b9bbe354f6435e0c4e858b65570b45f5161a3cd9f2d6d92",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "656d7c095645fadcfb8a9496a26636c9ac3207501beb3f8199604815023043d5",
+      "acceptedSha256": "656d7c095645fadcfb8a9496a26636c9ac3207501beb3f8199604815023043d5",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformAuditService.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "4fb63f9e5358260e9851f02011ea1e16ee8f2cf2c2012085aa186ec08f7962e1",
+      "acceptedSha256": "4fb63f9e5358260e9851f02011ea1e16ee8f2cf2c2012085aa186ec08f7962e1",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "4a3b6ff58c0524a069c97ad41f25fff3e4b2eed77952be0c4ae5e4c9f863f1c7",
+      "acceptedSha256": "4a3b6ff58c0524a069c97ad41f25fff3e4b2eed77952be0c4ae5e4c9f863f1c7",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "acceptedPhase": "p1.7b.2d.3",
+      "currentSha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867",
+      "acceptedSha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "acceptedPhase": "p1.7b.2d.3",
+      "currentSha256": "3d6f1ab645a33740265c6d8dfdf025bfc2f215f1894bf45b36f3ef9d1303a5f4",
+      "acceptedSha256": "3d6f1ab645a33740265c6d8dfdf025bfc2f215f1894bf45b36f3ef9d1303a5f4",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    },
+    {
+      "path": "backend/src/tests/core/tenantAudit.integration.test.js",
+      "acceptedPhase": "p1.7b.2d",
+      "currentSha256": "ef436e35b376190d5dcd2a63abe7036224f9956c924600d72a1704cf4399230b",
+      "acceptedSha256": "ef436e35b376190d5dcd2a63abe7036224f9956c924600d72a1704cf4399230b",
+      "exactBytesMatch": true,
+      "normalizedLfMatches": true
+    }
+  ],
+  "auditedSourceCount": 25,
+  "exactMatches": 24,
+  "lineEndingOnlyMatches": 1,
+  "unexplainedDrift": [],
+  "harness": {
+    "auditInitBeforeListen": true,
+    "sessionPromisesExcluded": true,
+    "originalPromiseReturned": true,
+    "rejectingDrainIntact": true,
+    "zeroPendingAssertionIntact": true
+  },
+  "importScanMethod": "AST identifier-reference candidate scan followed by manual source/history review; not a repository-wide lint claim",
+  "importFindings": [
+    {
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "candidates": ["param"]
+    }
+  ],
+  "productionDebuggerStatementsIntroduced": false,
+  "temporaryDebuggingFound": false,
+  "duplicateDecisionLogicRequiringChange": false,
+  "applicationSourceChanges": [],
+  "testSourceChanges": [],
+  "findings": [
+    {
+      "id": "L1",
+      "category": "accepted boundary",
+      "blocking": false,
+      "summary": "Settings CAS commits independently of asynchronous best-effort request audit; no settings atomicity redesign."
+    },
+    {
+      "id": "L2",
+      "category": "accepted boundary",
+      "blocking": false,
+      "summary": "Platform and self-service deletion retain distinct cleanup/retention inventories; legacy Admin deletion is outside this closure."
+    },
+    {
+      "id": "H1",
+      "category": "pre-existing hygiene",
+      "blocking": false,
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js:7",
+      "summary": "Unused param import predates A-D, attributed by git blame to 081f8b7c8 (2026-11-17); left unchanged because no integration defect is demonstrated."
+    },
+    {
+      "id": "E1",
+      "category": "historical raw-evidence availability",
+      "blocking": false,
+      "paths": [
+        "backend/verification/admin/p1.7b.2d.3/paired-run-1.tap.log",
+        "backend/verification/admin/p1.7b.2d.3/paired-run-2.tap.log"
+      ],
+      "summary": "Two D3 raw logs appeared in the initial listing but were already absent before retained hash capture. No task deletion was issued; their original bytes/hashes were not captured. Accepted report and structured results remain. All 109 actual baseline-hashed files are preserved."
+    }
+  ]
+}
