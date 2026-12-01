@@ -1,1 +1,68 @@
-@use '../shared/super-admin.scss' as *;
+.sa-orgs__filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(140px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.field--search {
+  min-width: 0;
+}
+
+.sa-orgs__filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sa-orgs__slug {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.sa-orgs__counts {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.sa-orgs__skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sa-orgs__skeleton-row {
+  height: 44px;
+}
+
+.sa-orgs__empty-wrap {
+  padding: 18px;
+}
+
+@media (max-width: 1180px) {
+  .sa-orgs__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field--search {
+    grid-column: 1 / -1;
+  }
+
+  .sa-orgs__filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .sa-orgs__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-orgs__filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

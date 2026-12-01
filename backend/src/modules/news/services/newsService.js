@@ -841,11 +841,18 @@ const stopNewsIngestionScheduler = () => {
   scheduler = null;
   return Promise.allSettled([schedulerRun, discoveryDrain]);
 };
+const getNewsIngestionSchedulerStatus = () => ({
+  running: Boolean(scheduler),
+  activeRun: Boolean(schedulerRun),
+  enabled: process.env.NEWS_INGESTION_ENABLED !== 'false',
+  intervalMs: 60000
+});
 module.exports = {
   getNewsFeed,
   buildUserContext,
   invalidateNewsSignalCache,
   refreshNewsPool,
   startNewsIngestionScheduler,
-  stopNewsIngestionScheduler
+  stopNewsIngestionScheduler,
+  getNewsIngestionSchedulerStatus
 };

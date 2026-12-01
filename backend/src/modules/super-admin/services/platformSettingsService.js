@@ -64,7 +64,7 @@ const DEFAULT_SETTINGS = {
 };
 
 const CACHE_TTL_MS = 30 * 1000;
-let settingsCache = { value: null, expiresAt: 0 };
+let settingsCache = { value: null, expiresAt: 0, syncedAt: null };
 let refreshPromise;
 let synchronizationTimer;
 let synchronizationStopped = true;
@@ -445,7 +445,7 @@ const getSettingsDocument = async (force = false) => {
       ).lean();
     // An overlapping local write owns the newer cache, even if this read completes last.
     if (generation === cacheGeneration) {
-      settingsCache = { value: doc, expiresAt: Date.now() + CACHE_TTL_MS };
+      settingsCache = { value: doc, expiresAt: Date.now() + CACHE_TTL_MS, syncedAt: Date.now() };
     }
     return settingsCache.value;
   })().finally(() => {
@@ -553,7 +553,7 @@ const updateSettings = async (payload = {}, updatedBy = null, attempt = 0) => {
   if (
     new Date(updated.updatedAt).getTime() >= new Date(settingsCache.value?.updatedAt || 0).getTime()
   ) {
-    settingsCache = { value: updated, expiresAt: Date.now() + CACHE_TTL_MS };
+    settingsCache = { value: updated, expiresAt: Date.now() + CACHE_TTL_MS, syncedAt: Date.now() };
   }
   const redis = getRedisCacheClient();
   if (redis) await redis.set(revisionKey(), crypto.randomUUID()).catch(() => {});
@@ -590,9 +590,18 @@ const getIntegrationSecretsSync = () => {
   };
 };
 
+const getSettingsSyncStatus = () => ({
+  running: !synchronizationStopped,
+  cacheLoaded: Boolean(settingsCache.value),
+  cacheFresh: Boolean(settingsCache.value && settingsCache.expiresAt > Date.now()),
+  cacheExpiresAt: settingsCache.expiresAt ? new Date(settingsCache.expiresAt).toISOString() : null,
+  lastSyncedAt: settingsCache.syncedAt ? new Date(settingsCache.syncedAt).toISOString() : null
+});
+
 module.exports = {
   startSettingsSynchronization,
   stopSettingsSynchronization,
+  getSettingsSyncStatus,
   DEFAULT_SETTINGS,
   getSettings,
   getSettingsSnapshotSync,

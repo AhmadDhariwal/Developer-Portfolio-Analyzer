@@ -9,7 +9,11 @@ import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SuperAdminService } from '../shared/super-admin.service';
 import { SaPagerComponent } from '../shared/components/sa-pager/sa-pager.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
+import { SaKpiCardComponent } from '../shared/components/sa-kpi-card/sa-kpi-card.component';
+import { SaStatusBadgeComponent } from '../shared/components/sa-status-badge/sa-status-badge.component';
 import { SaUserFormModalComponent } from '../shared/components/sa-user-form-modal/sa-user-form-modal.component';
+import { SaRecruiterAnalyticsDrawerComponent } from './components/sa-recruiter-analytics-drawer.component';
 
 @Component({
   selector: 'app-sa-recruiters',
@@ -22,15 +26,20 @@ import { SaUserFormModalComponent } from '../shared/components/sa-user-form-moda
     SaUserFormModalComponent,
     SaDirectoryFeedbackComponent,
     SaMembershipStatusComponent,
+    SaPageHeaderComponent,
+    SaKpiCardComponent,
+    SaStatusBadgeComponent,
+    SaRecruiterAnalyticsDrawerComponent,
   ],
   templateUrl: './sa-recruiters.component.html',
-  styleUrls: ['./sa-recruiters.component.scss'],
+  styleUrls: ['../shared/super-admin.scss', './sa-recruiters.component.scss'],
 })
 export class SaRecruitersComponent implements OnInit {
   recruiters: any[] = [];
   total = 0;
   page = 1;
   totalPages = 1;
+  hasLoadedOnce = false;
   readonly feedback = new PlatformDirectoryState();
   get loading(): boolean {
     return this.feedback.loading;
@@ -95,6 +104,7 @@ export class SaRecruitersComponent implements OnInit {
     if (this.sort) params['sort'] = this.sort;
     if (this.sortOrder) params['sortOrder'] = this.sortOrder;
     this.feedback.read(this.sa.getRecruiters(params), (res) => {
+      this.hasLoadedOnce = true;
       this.recruiters = res.recruiters || [];
       this.total = res.total || 0;
       this.totalPages = res.totalPages || 1;

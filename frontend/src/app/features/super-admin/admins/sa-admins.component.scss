@@ -1,1 +1,62 @@
-@use '../shared/super-admin.scss' as *;
+.sa-admins__filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) repeat(4, minmax(140px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.field--search {
+  min-width: 0;
+}
+
+.sa-admins__filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sa-admins__skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sa-admins__skeleton-row {
+  height: 44px;
+}
+
+.sa-admins__empty-wrap {
+  padding: 18px;
+}
+
+@media (max-width: 1240px) {
+  .sa-admins__filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .field--search {
+    grid-column: 1 / -1;
+  }
+
+  .sa-admins__filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .sa-admins__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .sa-admins__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-admins__filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

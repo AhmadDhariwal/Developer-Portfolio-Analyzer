@@ -6,19 +6,30 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SuperAdminService } from '../shared/super-admin.service';
 import { SaPagerComponent } from '../shared/components/sa-pager/sa-pager.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
+import { SaStatusBadgeComponent } from '../shared/components/sa-status-badge/sa-status-badge.component';
 
 @Component({
   selector: 'app-sa-organizations',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SaPagerComponent, SaDirectoryFeedbackComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    SaPagerComponent,
+    SaDirectoryFeedbackComponent,
+    SaPageHeaderComponent,
+    SaStatusBadgeComponent,
+  ],
   templateUrl: './sa-organizations.component.html',
-  styleUrls: ['./sa-organizations.component.scss'],
+  styleUrls: ['../shared/super-admin.scss', './sa-organizations.component.scss'],
 })
 export class SaOrganizationsComponent implements OnInit {
   organizations: any[] = [];
   total = 0;
   page = 1;
   totalPages = 1;
+  hasLoadedOnce = false;
   readonly feedback = new PlatformDirectoryState();
   get loading(): boolean {
     return this.feedback.loading;
@@ -46,6 +57,7 @@ export class SaOrganizationsComponent implements OnInit {
     if (this.sort) params['sort'] = this.sort;
     if (this.sortOrder) params['sortOrder'] = this.sortOrder;
     this.feedback.read(this.sa.getOrganizations(params), (res) => {
+      this.hasLoadedOnce = true;
       this.organizations = res.organizations || [];
       this.total = res.total || 0;
       this.totalPages = res.totalPages || 1;

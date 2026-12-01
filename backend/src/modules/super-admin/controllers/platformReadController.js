@@ -83,6 +83,36 @@ const getOrganizationDetail = async (req, res) => {
 };
 
 const { platformEvents } = require('../../../core/observability/platformAuditEvents');
+const { getPlatformCapacitySnapshot } = require('../services/platformCapacityService');
+const { getPlatformSecuritySummary } = require('../services/platformSecuritySummaryService');
+const { getPlatformSystemHealth } = require('../services/platformHealthService');
+
+const getPlatformCapacity = async (req, res) => {
+  try {
+    const payload = await getPlatformCapacitySnapshot(req.query);
+    return res.json(payload);
+  } catch (_error) {
+    return res.status(500).json({ message: 'Failed to load platform capacity metrics.' });
+  }
+};
+
+const getPlatformSecurity = async (req, res) => {
+  try {
+    const payload = await getPlatformSecuritySummary(req.query);
+    return res.json(payload);
+  } catch (_error) {
+    return res.status(500).json({ message: 'Failed to load platform security summary.' });
+  }
+};
+
+const getPlatformHealth = async (_req, res) => {
+  try {
+    const payload = await getPlatformSystemHealth();
+    return res.json(payload);
+  } catch (_error) {
+    return res.status(500).json({ message: 'Failed to load platform system health.' });
+  }
+};
 
 const getPlatformActivityLogs = async (req, res) => {
   try {
@@ -138,4 +168,10 @@ const getPlatformActivityLogs = async (req, res) => {
   }
 };
 
-module.exports = { getOrganizationDetail, getPlatformActivityLogs };
+module.exports = {
+  getOrganizationDetail,
+  getPlatformActivityLogs,
+  getPlatformCapacity,
+  getPlatformSecurity,
+  getPlatformHealth
+};

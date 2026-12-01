@@ -5,7 +5,10 @@ const { validatePlatformRequest } = require('../middleware/platformRequest');
 const { protect, authorizeRoles } = require('../../../core/middleware/authmiddleware');
 const {
   getOrganizationDetail,
-  getPlatformActivityLogs
+  getPlatformActivityLogs,
+  getPlatformCapacity,
+  getPlatformSecurity,
+  getPlatformHealth
 } = require('../controllers/platformReadController');
 const {
   getAllOrganizations,
@@ -41,6 +44,9 @@ const operation = (method, path, name, handler) => {
 operation('get', '/metrics', 'metrics.read', getPlatformMetrics);
 operation('get', '/dashboard', 'dashboard.read', getDashboard);
 operation('get', '/analytics', 'analytics.read', getAnalytics);
+operation('get', '/capacity', 'capacity.read', getPlatformCapacity);
+operation('get', '/security-summary', 'security.read', getPlatformSecurity);
+operation('get', '/health', 'health.read', getPlatformHealth);
 operation('get', '/organizations', 'organizations.read', getAllOrganizations);
 operation('get', '/organizations/:id', 'organizations.detail', getOrganizationDetail);
 operation('get', '/activity-logs', 'activityLogs.read', getPlatformActivityLogs);

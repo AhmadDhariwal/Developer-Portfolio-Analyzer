@@ -8,6 +8,8 @@ import { SuperAdminService } from '../shared/super-admin.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { SaPagerComponent } from '../shared/components/sa-pager/sa-pager.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
+import { SaStatusBadgeComponent } from '../shared/components/sa-status-badge/sa-status-badge.component';
 import { SaUserFormModalComponent } from '../shared/components/sa-user-form-modal/sa-user-form-modal.component';
 
 @Component({
@@ -21,15 +23,18 @@ import { SaUserFormModalComponent } from '../shared/components/sa-user-form-moda
     SaUserFormModalComponent,
     SaDirectoryFeedbackComponent,
     SaMembershipStatusComponent,
+    SaPageHeaderComponent,
+    SaStatusBadgeComponent,
   ],
   templateUrl: './sa-admins.component.html',
-  styleUrls: ['./sa-admins.component.scss'],
+  styleUrls: ['../shared/super-admin.scss', './sa-admins.component.scss'],
 })
 export class SaAdminsComponent implements OnInit {
   admins: any[] = [];
   total = 0;
   page = 1;
   totalPages = 1;
+  hasLoadedOnce = false;
   readonly feedback = new PlatformDirectoryState();
   get loading(): boolean {
     return this.feedback.loading;
@@ -70,6 +75,7 @@ export class SaAdminsComponent implements OnInit {
     if (this.sort) params['sort'] = this.sort;
     if (this.sortOrder) params['sortOrder'] = this.sortOrder;
     this.feedback.read(this.sa.getAdmins(params), (res) => {
+      this.hasLoadedOnce = true;
       this.admins = res.admins || [];
       this.total = res.total || 0;
       this.totalPages = res.totalPages || 1;

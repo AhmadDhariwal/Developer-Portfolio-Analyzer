@@ -5,14 +5,24 @@ import { RouterLink } from '@angular/router';
 import { SuperAdminService } from '../shared/super-admin.service';
 import { PlatformDirectoryState } from '../shared/platform-directory-state';
 import { SaDirectoryFeedbackComponent } from '../shared/components/sa-directory-feedback.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
 import { SaPagerComponent } from '../shared/components/sa-pager/sa-pager.component';
+import { SaStatusBadgeComponent } from '../shared/components/sa-status-badge/sa-status-badge.component';
 
 @Component({
   selector: 'app-sa-teams',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SaDirectoryFeedbackComponent, SaPagerComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    SaDirectoryFeedbackComponent,
+    SaPagerComponent,
+    SaPageHeaderComponent,
+    SaStatusBadgeComponent,
+  ],
   templateUrl: './sa-teams.component.html',
-  styleUrl: '../shared/super-admin.scss',
+  styleUrls: ['../shared/super-admin.scss', './sa-teams.component.scss'],
 })
 export class SaTeamsComponent implements OnInit {
   readonly feedback = new PlatformDirectoryState();
@@ -27,6 +37,7 @@ export class SaTeamsComponent implements OnInit {
   total = 0;
   page = 1;
   totalPages = 1;
+  hasLoadedOnce = false;
 
   constructor(private readonly service: SuperAdminService) {}
 
@@ -56,6 +67,7 @@ export class SaTeamsComponent implements OnInit {
     if (this.search) params['search'] = this.search;
     if (this.organizationId) params['organizationId'] = this.organizationId;
     this.feedback.read(this.service.getTeams(params), (result) => {
+      this.hasLoadedOnce = true;
       this.teams = result.teams || [];
       this.total = result.total || 0;
       this.totalPages = result.totalPages || 1;

@@ -181,11 +181,19 @@ function stopIntegrationSyncWorker() {
   timer = null;
   return activeTick;
 }
+function getIntegrationSyncWorkerStatus() {
+  return {
+    running: Boolean(timer),
+    activeRun: Boolean(running),
+    intervalMs: governance.integer('INTEGRATION_SYNC_INTERVAL_MS', 300000, 60000, 3600000)
+  };
+}
 module.exports = {
   stopIntegrationSyncWorker,
   syncProviderForUser,
   syncConnectedProvidersForUser,
   startIntegrationSyncWorker,
   syncDueConnections,
-  buildDueConnectionFilter
+  buildDueConnectionFilter,
+  getIntegrationSyncWorkerStatus
 };

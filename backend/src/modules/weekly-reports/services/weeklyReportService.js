@@ -1812,6 +1812,11 @@ const stopWeeklyReportScheduler = () => {
   weeklyReportSchedulerTask = null;
   return schedulerRun;
 };
+const getWeeklyReportSchedulerStatus = () => ({
+  running: Boolean(weeklyReportSchedulerTask),
+  activeRun: Boolean(schedulerRun),
+  enabled: isEnabledFlag(process.env.WEEKLY_REPORT_SCHEDULER_ENABLED)
+});
 module.exports = {
   stopWeeklyReportScheduler,
   __test: {
@@ -1828,4 +1833,5 @@ module.exports = {
   updateWeeklyReportEmailStatus,
   startWeeklyReportScheduler,
   runWeeklyReportBatch,
+  getWeeklyReportSchedulerStatus,
 };

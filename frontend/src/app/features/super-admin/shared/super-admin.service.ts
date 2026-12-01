@@ -3,7 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, forkJoin, map, catchError, of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { readPlatformDirectory } from './platform-directory-pages';
-import { OrganizationDetail, PlatformActivityPage } from './platform-read.models';
+import {
+  OrganizationDetail,
+  PlatformActivityPage,
+  PlatformCapacityResponse,
+  PlatformSecuritySummary,
+  PlatformSystemHealth,
+} from './platform-read.models';
 
 @Injectable({ providedIn: 'root' })
 export class SuperAdminService {
@@ -19,7 +25,22 @@ export class SuperAdminService {
     return forkJoin({
       dashboard: this.getDashboard(),
       analytics: this.getAnalytics(params).pipe(catchError(() => of({ unavailable: true }))),
+      health: this.getSystemHealth().pipe(catchError(() => of({ unavailable: true }))),
     });
+  }
+
+  getCapacity(params: Record<string, string | number> = {}): Observable<PlatformCapacityResponse> {
+    return this.http.get<PlatformCapacityResponse>(`${this.base}/capacity`, { params });
+  }
+
+  getSecuritySummary(
+    params: Record<string, string | number> = {},
+  ): Observable<PlatformSecuritySummary> {
+    return this.http.get<PlatformSecuritySummary>(`${this.base}/security-summary`, { params });
+  }
+
+  getSystemHealth(): Observable<PlatformSystemHealth> {
+    return this.http.get<PlatformSystemHealth>(`${this.base}/health`);
   }
 
   getMetrics(): Observable<any> {

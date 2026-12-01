@@ -10,14 +10,21 @@ import {
   AdminTicketQuery,
 } from '../../../shared/services/support.service';
 import { SaPagerComponent } from '../shared/components/sa-pager/sa-pager.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
 import { SaSupportDetailComponent } from './components/sa-support-detail/sa-support-detail.component';
 
 @Component({
   selector: 'app-sa-support',
   standalone: true,
-  imports: [CommonModule, FormsModule, SaPagerComponent, SaSupportDetailComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SaPagerComponent,
+    SaPageHeaderComponent,
+    SaSupportDetailComponent,
+  ],
   templateUrl: './sa-support.component.html',
-  styleUrls: ['./sa-support.component.scss'],
+  styleUrls: ['../shared/super-admin.scss', './sa-support.component.scss'],
 })
 export class SaSupportComponent implements OnInit {
   tickets: SupportTicket[] = [];
@@ -25,6 +32,7 @@ export class SaSupportComponent implements OnInit {
   page = 1;
   totalPages = 1;
   loading = false;
+  hasLoadedOnce = false;
   error = '';
 
   search = '';
@@ -94,6 +102,7 @@ export class SaSupportComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
+          this.hasLoadedOnce = true;
           this.tickets = res?.tickets || [];
           const pagination = res?.pagination || {};
           this.total = pagination.total || 0;

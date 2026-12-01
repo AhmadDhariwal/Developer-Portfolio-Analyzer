@@ -1,0 +1,61 @@
+{
+  "phase": "P1.7D",
+  "branch": "fix/superadmin",
+  "baselineHead": "34849cc388d6c174dff82087e28f4b2cd4d790ca",
+  "recordedAt": "2026-12-01T13:35:00.000Z",
+  "backendSyntaxCheck": {
+    "command": "node --check <22 modified/added backend files>",
+    "filesChecked": 22,
+    "passed": true
+  },
+  "backendIntegrationSuites": {
+    "command": "node --test --test-concurrency=1 backend/src/tests/admin/superAdminApiSecurity.integration.test.js backend/src/tests/admin/platformOversight.integration.test.js backend/src/tests/admin/platformStructuredAudit.integration.test.js backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js",
+    "mongoMode": "disposable replica set (mongodb-memory-server)",
+    "total": 61,
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      "backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js (8 tests)",
+      "backend/src/tests/admin/platformOversight.integration.test.js",
+      "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "backend/src/tests/admin/superAdminApiSecurity.integration.test.js (25 registered platform operations)"
+    ]
+  },
+  "frontendVerification": {
+    "typecheck": {
+      "command": "npx --prefix frontend tsc --noEmit -p frontend/tsconfig.app.json",
+      "passed": true
+    },
+    "unitTests": {
+      "command": "npm --prefix frontend test -- --watch=false --include=\"src/app/features/super-admin/**/*.spec.ts\"",
+      "testFiles": 6,
+      "total": 44,
+      "passed": 44,
+      "failed": 0
+    },
+    "build": {
+      "command": "npm --prefix frontend run build",
+      "passed": true,
+      "outputDir": "frontend/dist/frontend"
+    },
+    "prettier": {
+      "filesChecked": 17,
+      "passed": true
+    }
+  },
+  "browserVerification": {
+    "evidenceFile": "backend/verification/admin/p1.7d/DATA-ACCURACY-AND-HEALTH-EVIDENCE.json",
+    "bundle": "frontend/dist/frontend/browser",
+    "viewports": ["1440x900", "390x844"],
+    "themes": ["light", "dark", "system-dark"],
+    "runtimeErrors": 0,
+    "consoleErrors": 0,
+    "apiErrors": 0,
+    "horizontalOverflowFailures": 0
+  },
+  "gitDiffCheck": {
+    "command": "git diff --check",
+    "passed": true
+  }
+}

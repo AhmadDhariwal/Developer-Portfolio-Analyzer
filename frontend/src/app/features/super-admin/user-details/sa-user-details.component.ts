@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Subject, startWith, switchMap, catchError, of, tap } from 'rxjs';
 import { SaMembershipStatusComponent } from '../shared/components/sa-membership-status.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
+import { SaStatusBadgeComponent } from '../shared/components/sa-status-badge/sa-status-badge.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SuperAdminService } from '../shared/super-admin.service';
@@ -9,9 +11,15 @@ import { SuperAdminService } from '../shared/super-admin.service';
 @Component({
   selector: 'app-sa-user-details',
   standalone: true,
-  imports: [CommonModule, RouterLink, SaMembershipStatusComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    SaMembershipStatusComponent,
+    SaPageHeaderComponent,
+    SaStatusBadgeComponent,
+  ],
   templateUrl: './sa-user-details.component.html',
-  styleUrls: ['./sa-user-details.component.scss'],
+  styleUrls: ['../shared/super-admin.scss', './sa-user-details.component.scss'],
 })
 export class SaUserDetailsComponent implements OnInit {
   loading = true;

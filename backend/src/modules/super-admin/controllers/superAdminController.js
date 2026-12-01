@@ -55,39 +55,41 @@ const intersectIdSets = (currentIds = null, nextIds = []) => {
 const {
   getMonthlyRange,
   countMonthly,
+  buildMetricTrend,
+  getAuthoritativeEntityCounts,
   mapRecentOrganization,
   mapRecentInvite,
   mapRecentDeveloper,
   mapRecentAnalysis,
   getPlatformAnalyticsData
 } = require('../services/superAdminAnalyticsService');
+const RecruiterMatch = require('../../recruiter/models/RecruiterMatch');
+const ResumeAnalysis = require('../../resume/models/resumeAnalysis');
+const Recommendation = require('../../recommendations/models/recommendation');
+const { batchRecruiterMetrics } = require('../services/recruiterDirectoryMetricsService');
 
 // ── GET /metrics ─────────────────────────────────────────────────────────────
 const getPlatformMetrics = async (req, res) => {
   try {
-    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-
     const [
-      totalOrgs,
-      totalAdmins,
-      totalRecruiters,
-      totalDevelopers,
-      totalTeams,
+      entities,
       totalAnalyses,
-      recentOrgs,
-      recentUsers
+      totalResumeAnalyses,
+      totalRecommendations,
+      totalMatches,
+      latestOrgs,
+      topDevelopers,
+      activeAdmins,
+      recentOrganizations,
+      recentRecruiterInvites,
+      recentDeveloperRegistrations,
+      recentAiAnalyses
     ] = await Promise.all([
-      Organization.countDocuments(),
-      User.countDocuments({ role: 'admin' }),
-      User.countDocuments({ role: 'recruiter' }),
-      User.countDocuments({ role: 'developer' }),
-      Team.countDocuments(),
+      getAuthoritativeEntityCounts(),
       Analysis.countDocuments(),
-      Organization.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
-      User.countDocuments({ createdAt: { $gte: thirtyDaysAgo } })
-    ]);
-
-    const [latestOrgs, topDevelopers, activeAdmins] = await Promise.all([
+      ResumeAnalysis.countDocuments(),
+      Recommendation.countDocuments(),
+      RecruiterMatch.countDocuments(),
       Organization.find()
         .select('_id name slug isSuspended createdAt ownerId')
         .sort({ createdAt: -1, _id: -1 })
@@ -99,19 +101,11 @@ const getPlatformMetrics = async (req, res) => {
         .limit(5)
         .select('name score careerStack')
         .lean(),
-      User.find({ role: 'admin', isActive: true })
+      User.find({ role: 'admin', isActive: { $ne: false } })
         .sort({ createdAt: -1, _id: -1 })
         .limit(5)
         .select('name organizationId createdAt')
-        .lean()
-    ]);
-
-    const [
-      recentOrganizations,
-      recentRecruiterInvites,
-      recentDeveloperRegistrations,
-      recentAiAnalyses
-    ] = await Promise.all([
+        .lean(),
       Organization.find()
         .select('_id name slug isSuspended createdAt ownerId')
         .sort({ createdAt: -1, _id: -1 })
@@ -139,15 +133,44 @@ const getPlatformMetrics = async (req, res) => {
     ]);
 
     res.json({
+      generatedAt: new Date().toISOString(),
       metrics: {
-        totalOrgs,
-        totalAdmins,
-        totalRecruiters,
-        totalDevelopers,
-        totalTeams,
+        totalOrgs: entities.organizations.total,
+        activeOrgs: entities.organizations.active,
+        suspendedOrgs: entities.organizations.suspended,
+        totalAdmins: entities.admins.total,
+        activeAdmins: entities.admins.active,
+        inactiveAdmins: entities.admins.inactive,
+        totalRecruiters: entities.recruiters.total,
+        activeRecruiters: entities.recruiters.active,
+        inactiveRecruiters: entities.recruiters.inactive,
+        totalDevelopers: entities.developers.total,
+        activeDevelopers: entities.developers.active,
+        inactiveDevelopers: entities.developers.inactive,
+        totalUsers: entities.accounts.total,
+        activeUsers: entities.accounts.active,
+        inactiveUsers: entities.accounts.inactive,
+        totalTeams: entities.teams.total,
+        activeTeams: entities.teams.active,
+        inactiveTeams: entities.teams.inactive,
+        totalJobs: entities.jobs.total,
+        openJobs: entities.jobs.open,
+        closedJobs: entities.jobs.closed,
+        totalMatches,
         totalAnalyses,
-        recentOrgs,
-        recentUsers
+        totalResumeAnalyses,
+        totalRecommendations,
+        recentOrgs: entities.organizations.recent30d,
+        recentUsers: entities.accounts.recent30d
+      },
+      entityBreakdown: {
+        organizations: entities.organizations,
+        teams: entities.teams,
+        admins: entities.admins,
+        recruiters: entities.recruiters,
+        developers: entities.developers,
+        accounts: entities.accounts,
+        jobs: entities.jobs
       },
       latestOrgs: latestOrgs.map(dto.organization),
       topDevelopers: topDevelopers.map(dto.summaryAccount),
@@ -170,33 +193,34 @@ const getDashboard = async (req, res) => {
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
-    const months = getMonthlyRange();
+    const months = getMonthlyRange(now);
+    const monthStart = months[0].start;
+    const monthEnd = months[months.length - 1].end;
 
     const [
-      totalOrgs,
-      activeOrgs,
-      totalAdmins,
-      totalRecruiters,
-      totalDevelopers,
-      totalTeams,
+      entities,
       totalAnalyses,
+      totalResumeAnalyses,
+      totalRecommendations,
+      totalMatches,
       recentOrgs,
       priorOrgs,
-      recentUsers,
       latestOrgs,
       topDevelopers,
-      activeAdmins
+      activeAdmins,
+      orgMonthly,
+      userMonthlyAgg,
+      analysisMonthly,
+      stackDist,
+      topOrgs
     ] = await Promise.all([
-      Organization.countDocuments(),
-      Organization.countDocuments({ isSuspended: { $ne: true } }),
-      User.countDocuments({ role: 'admin' }),
-      User.countDocuments({ role: 'recruiter' }),
-      User.countDocuments({ role: 'developer' }),
-      Team.countDocuments(),
+      getAuthoritativeEntityCounts(),
       Analysis.countDocuments(),
+      ResumeAnalysis.countDocuments(),
+      Recommendation.countDocuments(),
+      RecruiterMatch.countDocuments(),
       Organization.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
       Organization.countDocuments({ createdAt: { $gte: sixtyDaysAgo, $lt: thirtyDaysAgo } }),
-      User.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
       Organization.find()
         .select('_id name slug isSuspended createdAt ownerId')
         .sort({ createdAt: -1, _id: -1 })
@@ -208,62 +232,101 @@ const getDashboard = async (req, res) => {
         .limit(5)
         .select('name score careerStack experienceLevel')
         .lean(),
-      User.find({ role: 'admin', isActive: true })
+      User.find({ role: 'admin', isActive: { $ne: false } })
         .sort({ createdAt: -1, _id: -1 })
         .limit(5)
         .select('name organizationId createdAt')
-        .lean()
+        .lean(),
+      countMonthly(Organization, {}, months),
+      User.aggregate([
+        {
+          $match: {
+            role: { $in: ['admin', 'recruiter', 'developer'] },
+            createdAt: { $gte: monthStart, $lt: monthEnd }
+          }
+        },
+        {
+          $group: {
+            _id: {
+              month: { $dateToString: { format: '%Y-%m', date: '$createdAt', timezone: 'UTC' } },
+              role: '$role'
+            },
+            count: { $sum: 1 }
+          }
+        }
+      ]),
+      countMonthly(Analysis, {}, months),
+      User.aggregate([
+        { $match: { role: 'developer', careerStack: { $nin: [null, ''] } } },
+        { $group: { _id: '$careerStack', count: { $sum: 1 } } },
+        { $sort: { count: -1, _id: 1 } }
+      ]),
+      Membership.aggregate([
+        { $match: { status: 'active', teamId: null } },
+        { $group: { _id: '$organizationId', memberCount: { $sum: 1 } } },
+        { $lookup: { from: 'organizations', localField: '_id', foreignField: '_id', as: 'org' } },
+        { $unwind: '$org' },
+        { $project: { _id: 0, name: '$org.name', memberCount: 1, isSuspended: '$org.isSuspended' } },
+        { $sort: { memberCount: -1, name: 1 } },
+        { $limit: 5 }
+      ])
     ]);
 
-    const platformGrowth =
-      priorOrgs > 0 ? Math.round(((recentOrgs - priorOrgs) / priorOrgs) * 100) : 0;
+    const userMonthMap = new Map(
+      userMonthlyAgg.map((row) => [`${row._id.role}:${row._id.month}`, row.count])
+    );
+    const adminMonthly = months.map((month) => userMonthMap.get(`admin:${month.key}`) || 0);
+    const recruiterMonthly = months.map((month) => userMonthMap.get(`recruiter:${month.key}`) || 0);
+    const developerMonthly = months.map((month) => userMonthMap.get(`developer:${month.key}`) || 0);
 
-    const [orgMonthly, adminMonthly, recruiterMonthly, developerMonthly, analysisMonthly] =
-      await Promise.all([
-        countMonthly(Organization, {}, months),
-        countMonthly(User, { role: 'admin' }, months),
-        countMonthly(User, { role: 'recruiter' }, months),
-        countMonthly(User, { role: 'developer' }, months),
-        countMonthly(Analysis, {}, months)
-      ]);
+    const platformGrowth = buildMetricTrend(recentOrgs, priorOrgs);
 
-    // Role distribution for pie chart
     const roleDistribution = [
-      { role: 'Admins', count: totalAdmins },
-      { role: 'Recruiters', count: totalRecruiters },
-      { role: 'Developers', count: totalDevelopers }
+      { role: 'Admins', count: entities.admins.total },
+      { role: 'Recruiters', count: entities.recruiters.total },
+      { role: 'Developers', count: entities.developers.total }
     ];
 
-    // Stack distribution
-    const stackDist = await User.aggregate([
-      { $match: { role: 'developer', careerStack: { $ne: null, $ne: '' } } },
-      { $group: { _id: '$careerStack', count: { $sum: 1 } } },
-      { $sort: { count: -1 } }
-    ]).catch(() => []);
-
-    // Top orgs by member count
-    const topOrgs = await Membership.aggregate([
-      { $match: { status: 'active' } },
-      { $group: { _id: '$organizationId', memberCount: { $sum: 1 } } },
-      { $lookup: { from: 'organizations', localField: '_id', foreignField: '_id', as: 'org' } },
-      { $unwind: '$org' },
-      { $project: { _id: 0, name: '$org.name', memberCount: 1, isSuspended: '$org.isSuspended' } },
-      { $sort: { memberCount: -1 } },
-      { $limit: 5 }
-    ]).catch(() => []);
-
     res.json({
+      generatedAt: now.toISOString(),
       metrics: {
-        totalOrgs,
-        activeOrgs,
-        totalAdmins,
-        totalRecruiters,
-        totalDevelopers,
-        totalTeams,
+        totalOrgs: entities.organizations.total,
+        activeOrgs: entities.organizations.active,
+        suspendedOrgs: entities.organizations.suspended,
+        totalAdmins: entities.admins.total,
+        activeAdmins: entities.admins.active,
+        inactiveAdmins: entities.admins.inactive,
+        totalRecruiters: entities.recruiters.total,
+        activeRecruiters: entities.recruiters.active,
+        inactiveRecruiters: entities.recruiters.inactive,
+        totalDevelopers: entities.developers.total,
+        activeDevelopers: entities.developers.active,
+        inactiveDevelopers: entities.developers.inactive,
+        totalUsers: entities.accounts.total,
+        activeUsers: entities.accounts.active,
+        inactiveUsers: entities.accounts.inactive,
+        totalTeams: entities.teams.total,
+        activeTeams: entities.teams.active,
+        inactiveTeams: entities.teams.inactive,
+        totalJobs: entities.jobs.total,
+        openJobs: entities.jobs.open,
+        closedJobs: entities.jobs.closed,
+        totalMatches,
         totalAnalyses,
+        totalResumeAnalyses,
+        totalRecommendations,
         recentOrgs,
-        recentUsers,
+        recentUsers: entities.accounts.recent30d,
         platformGrowth
+      },
+      entityBreakdown: {
+        organizations: entities.organizations,
+        teams: entities.teams,
+        admins: entities.admins,
+        recruiters: entities.recruiters,
+        developers: entities.developers,
+        accounts: entities.accounts,
+        jobs: entities.jobs
       },
       latestOrgs: latestOrgs.map(dto.organization),
       topDevelopers: topDevelopers.map(dto.summaryAccount),
@@ -447,50 +510,97 @@ const getAllRecruiters = async (req, res) => {
     const sortOrder = req.query.sortOrder === 'asc' ? 1 : -1;
     if (scopedIds) filter._id = { $in: scopedIds };
 
-    const [recruiters, total] = await Promise.all([
-      User.find(filter)
-        .select(dto.directoryProjection)
-        .populate('organizationId', 'name')
-        .sort({ [sortField]: sortOrder, _id: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit)
-        .lean(),
-      User.countDocuments(filter)
-    ]);
+    const isDerivedSort = sortField === 'activityScore' || sortField === 'hiringRate';
+    let recruiters = [];
+    let total = 0;
+    let metricsById = null;
 
-    // enrich each recruiter with analytics-like data
-    const accounts = await directory.describeAccounts(recruiters);
-    const enriched = await Promise.all(
-      recruiters.map(async (rec, index) => {
-        const recruiterId = rec._id;
-        // assigned teams
-        const memberships = await Membership.find({
-          userId: recruiterId,
-          organizationId: rec.organizationId?._id || null,
-          status: 'active'
-        })
-          .populate({
-            path: 'teamId',
-            select: 'name',
-            match: { organizationId: rec.organizationId?._id || null }
+    if (isDerivedSort) {
+      const candidates = await User.find(filter)
+        .select('_id name organizationId createdAt')
+        .lean();
+      total = candidates.length;
+      if (total > 0) {
+        metricsById = await batchRecruiterMetrics(candidates);
+        candidates.sort((left, right) => {
+          const leftScore = Number(metricsById.get(String(left._id))?.[sortField] ?? 0);
+          const rightScore = Number(metricsById.get(String(right._id))?.[sortField] ?? 0);
+          if (leftScore !== rightScore) return (leftScore - rightScore) * sortOrder;
+          const nameCmp = String(left.name || '').localeCompare(String(right.name || ''));
+          if (nameCmp !== 0) return nameCmp;
+          return String(left._id).localeCompare(String(right._id));
+        });
+        const pageIds = candidates
+          .slice((page - 1) * limit, page * limit)
+          .map((candidate) => candidate._id);
+        const hydrated = pageIds.length
+          ? await User.find({ _id: { $in: pageIds } })
+              .select(dto.directoryProjection)
+              .populate('organizationId', 'name')
+              .lean()
+          : [];
+        const byId = new Map(hydrated.map((row) => [String(row._id), row]));
+        recruiters = pageIds.map((id) => byId.get(String(id))).filter(Boolean);
+      }
+    } else {
+      [recruiters, total] = await Promise.all([
+        User.find(filter)
+          .select(dto.directoryProjection)
+          .populate('organizationId', 'name')
+          .sort({ [sortField]: sortOrder, _id: sortOrder })
+          .skip((page - 1) * limit)
+          .limit(limit)
+          .lean(),
+        User.countDocuments(filter)
+      ]);
+      metricsById = await batchRecruiterMetrics(recruiters);
+    }
+
+    // enrich each recruiter in two bounded queries instead of N+1 per-row queries
+    const pageRecruiterIds = recruiters.map((rec) => rec._id);
+    const [accounts, teamMemberships] = await Promise.all([
+      directory.describeAccounts(recruiters),
+      pageRecruiterIds.length
+        ? Membership.find({
+            userId: { $in: pageRecruiterIds },
+            teamId: { $ne: null },
+            status: 'active'
           })
-          .lean();
-        const assignedTeams = memberships
-          .map((m) => (m.teamId ? { _id: m.teamId._id, name: m.teamId.name } : null))
-          .filter(Boolean);
+            .populate('teamId', 'name organizationId')
+            .lean()
+        : Promise.resolve([])
+    ]);
+    const teamsByRecruiter = new Map();
+    for (const membership of teamMemberships) {
+      if (!membership.teamId) continue;
+      const orgKey = String(membership.organizationId || '');
+      const teamOrgKey = String(membership.teamId.organizationId || '');
+      if (!orgKey || orgKey !== teamOrgKey) continue;
+      const key = `${membership.userId}:${orgKey}`;
+      if (!teamsByRecruiter.has(key)) teamsByRecruiter.set(key, []);
+      teamsByRecruiter.get(key).push({ _id: membership.teamId._id, name: membership.teamId.name });
+    }
 
-        const analytics = await getRecruiterReportingSnapshot(rec);
+    const enriched = recruiters.map((rec, index) => {
+      const orgId = rec.organizationId?._id ? String(rec.organizationId._id) : null;
+      const assignedTeams = orgId ? teamsByRecruiter.get(`${rec._id}:${orgId}`) || [] : [];
+      const analytics = metricsById?.get(String(rec._id)) || {
+        totalCandidatesAnalyzed: 0,
+        matchesGenerated: 0,
+        hiringRate: 0,
+        activityScore: 0,
+        lastActive: rec.createdAt || null
+      };
 
-        return {
-          ...accounts[index],
-          organizationName: rec?.organizationId?.name,
-          assignedTeams,
-          ...dto.reporting(analytics),
-          status: rec.isActive !== false ? 'Active' : 'Inactive',
-          applicationRoute: '/super-admin/users/' + rec._id
-        };
-      })
-    );
+      return {
+        ...accounts[index],
+        organizationName: rec?.organizationId?.name,
+        assignedTeams,
+        ...dto.reporting(analytics),
+        status: rec.isActive !== false ? 'Active' : 'Inactive',
+        applicationRoute: '/super-admin/users/' + rec._id
+      };
+    });
 
     res.json({ recruiters: enriched, total, page, totalPages: Math.ceil(total / limit) || 1 });
   } catch (err) {

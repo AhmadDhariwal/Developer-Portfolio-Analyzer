@@ -1,6 +1,38 @@
-@use '../shared/super-admin.scss' as *;
+.sa-support__filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
 
-// Priority + status badge colours, mapped onto the theme-aware semantic tokens.
+.field--search {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.sa-support__filter-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sa-support__skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sa-support__skeleton-row {
+  height: 44px;
+}
+
+.sa-support__alert-wrap,
+.sa-support__empty-wrap {
+  padding: 18px;
+}
+
+// Priority + status badge colours mapped onto theme-aware semantic tokens
 .badge {
   text-transform: capitalize;
 
@@ -8,32 +40,55 @@
   &--closed {
     background: var(--color-neutral-soft);
     color: var(--color-neutral-text);
-    border: 1px solid var(--color-neutral-border);
+    border-color: var(--color-neutral-border);
   }
 
   &--medium,
   &--open {
     background: var(--color-primary-soft);
     color: var(--color-primary-text);
-    border: 1px solid var(--color-primary-border);
+    border-color: var(--color-primary-border);
   }
 
   &--high,
   &--in_progress {
     background: var(--color-warning-soft);
     color: var(--color-warning-text);
-    border: 1px solid var(--color-warning-border);
+    border-color: var(--color-warning-border);
   }
 
   &--urgent {
     background: var(--color-danger-soft);
     color: var(--color-danger-text);
-    border: 1px solid var(--color-danger-border);
+    border-color: var(--color-danger-border);
   }
 
   &--resolved {
     background: var(--color-success-soft);
     color: var(--color-success-text);
-    border: 1px solid var(--color-success-border);
+    border-color: var(--color-success-border);
+  }
+}
+
+@media (max-width: 1120px) {
+  .sa-support__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field--search,
+  .sa-support__filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .sa-support__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-support__filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

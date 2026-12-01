@@ -79,11 +79,14 @@
     }
 
     &.primary {
-      background: var(--button-primary-bg, var(--color-primary));
-      color: var(--button-primary-text, var(--text-inverse));
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
 
       &:hover:not(:disabled) {
-        background: var(--button-primary-hover-bg, var(--color-primary-hover));
+        background: #4338ca;
+        border-color: #4338ca;
+        color: #ffffff;
       }
     }
 

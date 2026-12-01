@@ -1,93 +1,181 @@
 <div class="sa-page">
-  <div class="sa-header">
-    <h1>Support</h1>
-    <p>Platform-wide support ticket queue — visible to admins and super admins.</p>
-  </div>
+  <app-sa-page-header
+    eyebrow="Ticket Triage"
+    title="Support"
+    subtitle="Platform-wide support ticket queue — visible to admins and super admins."
+    [loading]="loading"
+    [metaPill]="total + ' tickets'"
+  />
 
-  <div class="sa-filters">
-    <input
-      [(ngModel)]="search"
-      placeholder="Search subject or email..."
-      (ngModelChange)="onSearchInput()"
-      (keydown.enter)="load(1)"
-    />
-    <select [(ngModel)]="status" (change)="load(1)">
-      <option value="">All statuses</option>
-      <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
-    </select>
-    <select [(ngModel)]="category" (change)="load(1)">
-      <option value="">All categories</option>
-      <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
-    </select>
-    <select [(ngModel)]="priority" (change)="load(1)">
-      <option value="">All priorities</option>
-      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
-    </select>
-    <input type="date" [(ngModel)]="startDate" (change)="load(1)" aria-label="Start date" />
-    <input type="date" [(ngModel)]="endDate" (change)="load(1)" aria-label="End date" />
-    <select [(ngModel)]="sort" (change)="load(1)">
-      <option *ngFor="let o of sorts" [value]="o.value">{{ o.label }}</option>
-    </select>
-    <button class="primary" (click)="load(1)">Search</button>
-    <button class="ghost" (click)="reset()">Reset</button>
+  <div class="sa-filters sa-support__filters">
+    <div class="field field--search">
+      <label for="sa-sup-search">Search</label>
+      <input
+        id="sa-sup-search"
+        [(ngModel)]="search"
+        placeholder="Search subject or email..."
+        (ngModelChange)="onSearchInput()"
+        (keydown.enter)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-sup-status">Status</label>
+      <select id="sa-sup-status" aria-label="Ticket status" [(ngModel)]="status" (change)="load(1)">
+        <option value="">All statuses</option>
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-sup-category">Category</label>
+      <select
+        id="sa-sup-category"
+        aria-label="Ticket category"
+        [(ngModel)]="category"
+        (change)="load(1)"
+      >
+        <option value="">All categories</option>
+        @for (c of categories; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-sup-priority">Priority</label>
+      <select
+        id="sa-sup-priority"
+        aria-label="Ticket priority"
+        [(ngModel)]="priority"
+        (change)="load(1)"
+      >
+        <option value="">All priorities</option>
+        @for (p of priorities; track p) {
+          <option [value]="p">{{ p }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-sup-start">Start date</label>
+      <input
+        id="sa-sup-start"
+        type="date"
+        [(ngModel)]="startDate"
+        (change)="load(1)"
+        aria-label="Start date"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-sup-end">End date</label>
+      <input
+        id="sa-sup-end"
+        type="date"
+        [(ngModel)]="endDate"
+        (change)="load(1)"
+        aria-label="End date"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-sup-sort">Sort by</label>
+      <select id="sa-sup-sort" aria-label="Sort tickets" [(ngModel)]="sort" (change)="load(1)">
+        @for (o of sorts; track o.value) {
+          <option [value]="o.value">{{ o.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="sa-support__filter-actions">
+      <button type="button" class="primary" (click)="load(1)">Search</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
   </div>
 
   <div class="sa-full-table">
     <div class="sa-table-head">
       <strong>{{ total }} tickets</strong>
+      <span>Page {{ page }} of {{ totalPages }}</span>
     </div>
 
-    <div *ngIf="loading" class="sa-state">Loading...</div>
-    <div *ngIf="!loading && error" class="sa-state">{{ error }}</div>
+    @if (loading && !hasLoadedOnce) {
+      <div class="sa-support__skeleton" role="status" aria-label="Loading support tickets">
+        @for (row of [1, 2, 3, 4, 5]; track row) {
+          <div class="sa-skeleton sa-support__skeleton-row"></div>
+        }
+      </div>
+    } @else if (!loading && error) {
+      <div class="sa-support__alert-wrap">
+        <div class="sa-alert sa-alert--danger" role="alert">
+          <span>{{ error }}</span>
+          <button type="button" class="secondary sm" (click)="load(page)">Retry</button>
+        </div>
+      </div>
+    } @else if (!error && tickets.length > 0) {
+      <div class="sa-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Requester</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of tickets; track t._id) {
+              <tr>
+                <td>
+                  <strong>{{ t.subject }}</strong>
+                </td>
+                <td>{{ t.email }}</td>
+                <td>{{ t.category }}</td>
+                <td>
+                  <span class="badge" [ngClass]="'badge--' + t.priority">{{ t.priority }}</span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="'badge--' + t.status">{{ t.status }}</span>
+                </td>
+                <td>{{ t.createdAt | date: 'short' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="action-btn primary" (click)="open(t)">Open</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!loading && !error && tickets.length === 0) {
+      <div class="sa-support__empty-wrap">
+        <div class="sa-empty">No support tickets found.</div>
+      </div>
+    }
 
-    <table *ngIf="!loading && !error && tickets.length > 0">
-      <thead>
-        <tr>
-          <th>Subject</th>
-          <th>Requester</th>
-          <th>Category</th>
-          <th>Priority</th>
-          <th>Status</th>
-          <th>Created</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let t of tickets">
-          <td>{{ t.subject }}</td>
-          <td>{{ t.email }}</td>
-          <td>{{ t.category }}</td>
-          <td>
-            <span class="badge" [ngClass]="'badge--' + t.priority">{{ t.priority }}</span>
-          </td>
-          <td>
-            <span class="badge" [ngClass]="'badge--' + t.status">{{ t.status }}</span>
-          </td>
-          <td>{{ t.createdAt | date: 'short' }}</td>
-          <td>
-            <button class="action-btn action-btn--primary" (click)="open(t)">Open</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div *ngIf="!loading && !error && tickets.length === 0" class="sa-empty">
-      No support tickets found.
-    </div>
-
-    <sa-pager
-      [page]="page"
-      [totalPages]="totalPages"
-      [total]="total"
-      [pageSize]="pageSize"
-      (change)="load($event)"
-    />
+    @if ((!loading || hasLoadedOnce) && !error) {
+      <sa-pager
+        [page]="page"
+        [totalPages]="totalPages"
+        [total]="total"
+        [pageSize]="pageSize"
+        (change)="load($event)"
+      />
+    }
   </div>
 </div>
 
-<app-sa-support-detail
-  *ngIf="selectedId"
-  [ticketId]="selectedId"
-  (close)="closeDetail()"
-  (updated)="onTicketUpdated()"
-/>
+@if (selectedId) {
+  <app-sa-support-detail
+    [ticketId]="selectedId"
+    (close)="closeDetail()"
+    (updated)="onTicketUpdated()"
+  />
+}
