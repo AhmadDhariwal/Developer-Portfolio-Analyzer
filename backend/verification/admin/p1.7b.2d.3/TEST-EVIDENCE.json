@@ -1,0 +1,107 @@
+{
+  "slice": "P1.7B.2D.3",
+  "targetSlice": "P1.7B.2D.2",
+  "verdict": "PASS",
+  "recommendClosureOfP1_7B_2D": true,
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "headTree": "a5e0a10c4642cc95475119298cb423021349ad27",
+  "environment": {
+    "redisUrl": "",
+    "nodeEnv": "test",
+    "mongoReadinessAttempts": 150,
+    "disposableReplicaSetsUsed": true,
+    "productionDatabaseUsed": false
+  },
+  "diffAndAssertionVerification": {
+    "changedTestFile": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "auditLogInitBeforeListen": true,
+    "sessionBoundWritesExcludedFromMiddlewareSet": true,
+    "middlewareFailuresPropagatedWithoutSwallowing": true,
+    "headAssertStatements": 85,
+    "currentAssertStatements": 103,
+    "addedAssertions": 18,
+    "allHeadAssertionsPreservedInOrder": true
+  },
+  "pairedRuns": [
+    {
+      "run": 1,
+      "logFile": "backend/verification/admin/p1.7b.2d.3/paired-run-1.tap.log",
+      "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=2 src/tests/admin/superAdminApiSecurity.integration.test.js src/tests/admin/platformStructuredAudit.integration.test.js",
+      "exitCode": 0,
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tapDurationMs": 29691.4256,
+      "wrapperDurationMs": 29793,
+      "pendingMiddlewareWritesAtTeardown": 0,
+      "unhandledOrPostTestDiagnostics": 0,
+      "structuredRetryCases": 8,
+      "structuredRollbackCases": 8,
+      "cleanup": {
+        "security": {
+          "mongoStopped": true,
+          "temporaryFilesRemoved": 301,
+          "productionDataUsed": false
+        },
+        "structured": {
+          "mongoStopped": true,
+          "temporaryFilesRemoved": 208,
+          "productionDataUsed": false
+        }
+      }
+    },
+    {
+      "run": 2,
+      "logFile": "backend/verification/admin/p1.7b.2d.3/paired-run-2.tap.log",
+      "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=2 src/tests/admin/superAdminApiSecurity.integration.test.js src/tests/admin/platformStructuredAudit.integration.test.js",
+      "exitCode": 0,
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tapDurationMs": 20849.7699,
+      "wrapperDurationMs": 20983,
+      "pendingMiddlewareWritesAtTeardown": 0,
+      "unhandledOrPostTestDiagnostics": 0,
+      "structuredRetryCases": 8,
+      "structuredRollbackCases": 8,
+      "cleanup": {
+        "security": {
+          "mongoStopped": true,
+          "temporaryFilesRemoved": 301,
+          "productionDataUsed": false
+        },
+        "structured": {
+          "mongoStopped": true,
+          "temporaryFilesRemoved": 208,
+          "productionDataUsed": false
+        }
+      }
+    }
+  ],
+  "staticChecks": {
+    "nodeSyntaxFiles": [
+      "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "backend/src/tests/admin/platformStructuredAudit.integration.test.js"
+    ],
+    "nodeSyntaxExitCode": 0,
+    "prettierReadOnlyCheckTestFilesExitCode": 0,
+    "prettierDeliverablesWriteAndCheck": "verified",
+    "gitDiffCheckExitCode": 0,
+    "gitDiffCachedCheckExitCode": 0
+  },
+  "excludedScope": [
+    "Unrelated Recruiter feature suites",
+    "Redis suites",
+    "Previously accepted P1.7B.2A, P1.7B.2B, P1.7B.2C and tenant/analytics suites",
+    "Angular test suite and build",
+    "Browser tests and full-application sweep"
+  ],
+  "remainingIssues": []
+}

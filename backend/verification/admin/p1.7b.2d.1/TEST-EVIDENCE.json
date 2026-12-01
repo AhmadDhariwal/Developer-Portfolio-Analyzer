@@ -1,0 +1,133 @@
+{
+  "slice": "P1.7B.2D.1",
+  "targetSlice": "P1.7B.2D",
+  "verdict": "CONDITIONAL PASS",
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "headTree": "a5e0a10c4642cc95475119298cb423021349ad27",
+  "environment": {
+    "redisUrl": "",
+    "nodeEnv": "test",
+    "mongoReadinessAttempts": 150,
+    "disposableReplicaSetsUsed": true,
+    "productionDatabaseUsed": false
+  },
+  "runs": {
+    "focusedBackendConcurrentWithAngularBuild": {
+      "logFile": "backend/verification/admin/p1.7b.2d.1/focused-suites.log",
+      "command": "node --test --test-concurrency=1 <9 suites>",
+      "suitesCount": 9,
+      "pass": 136,
+      "fail": 3,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 159708.3449,
+      "exitCode": 1,
+      "failures": [
+        {
+          "file": "backend/src/tests/admin/organizationGovernance.integration.test.js",
+          "test": "organization governance: isolated replica-set enforcement and atomic transitions",
+          "error": "MongoOperationTimeoutError / WriteConflictError code 50 MaxTimeMSExpired in startSettingsSynchronization under parallel Vite/Angular test compilation CPU load"
+        },
+        {
+          "file": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+          "test": "platform API access, scoping and response contracts on a disposable replica set > bounded requests and persisted relationship validation",
+          "error": "MongoServerError code 24 LockTimeout (Unable to acquire IX lock on auditlogs within 5ms; TransientTransactionError) captured in test writes Set before await Promise.all([...writes])"
+        }
+      ]
+    },
+    "focusedBackendIsolatedRerun": {
+      "logFile": "backend/verification/admin/p1.7b.2d.1/focused-suites-rerun.log",
+      "command": "node --test --test-concurrency=1 <9 suites>",
+      "suites": [
+        "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+        "backend/src/tests/core/auditLogSerialization.test.js",
+        "backend/src/tests/core/tenantAudit.integration.test.js",
+        "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+        "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+        "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+        "backend/src/tests/admin/organizationGovernance.integration.test.js",
+        "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js"
+      ],
+      "reportedTests": 159,
+      "pass": 157,
+      "fail": 2,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 146726.5304,
+      "exitCode": 1,
+      "passingSuitesCount": 8,
+      "failures": [
+        {
+          "file": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+          "test": "platform API access, scoping and response contracts on a disposable replica set > bounded requests and persisted relationship validation",
+          "error": "MongoServerError code 112 WriteConflict (Unable to write to collection integration_live_acceptance.auditlogs due to catalog changes; TransientTransactionError) captured in writes Set from retried attempt 1 while production withTransaction committed HTTP 200 on attempt 2"
+        }
+      ]
+    },
+    "superAdminApiSecurityStandalone": {
+      "logFile": "backend/verification/admin/p1.7b.2d.1/superAdminApiSecurity-standalone.log",
+      "command": "node --test backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "reportedTests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 13744.9728,
+      "exitCode": 0
+    },
+    "targetedFrontendActivitySpecs": {
+      "logFile": "backend/verification/admin/p1.7b.2d.1/frontend-activity-tests.log",
+      "command": "npm test -- --watch=false --include src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts --include src/app/features/recruiter/pages/activity-logs/activity-logs.component.spec.ts --include src/app/features/super-admin/platform-read.spec.ts --include src/app/shared/utils/audit-action.utils.spec.ts",
+      "testFilesPassed": 4,
+      "testFilesTotal": 4,
+      "testsPassed": 22,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "vitestDurationSeconds": 15.04,
+      "exitCode": 0
+    },
+    "independentAuditAcceptanceProbe": {
+      "script": "backend/verification/admin/p1.7b.2d.1/run-independent-audit-acceptance.cjs",
+      "logFile": "backend/verification/admin/p1.7b.2d.1/independent-audit.log",
+      "evidenceFile": "backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json",
+      "durationMs": 15250,
+      "exitCode": 0,
+      "verifiedOperationCount": 8,
+      "verifiedRollbackCount": 8,
+      "verifiedRetryDedupCount": 8,
+      "verifiedUnsupportedSettingsBoundary": true,
+      "verifiedPlatformActivityLogs": true,
+      "verifiedTenantIsolation": true,
+      "verifiedLifecycleRegressions": true,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 233,
+        "productionDataUsed": false
+      }
+    }
+  },
+  "staticChecks": {
+    "nodeSyntaxCheckCount": 19,
+    "nodeSyntaxCheckExitCode": 0,
+    "prettierReadOnlyCheckP2dCount": 18,
+    "prettierReadOnlyCheckP2dExitCode": 0,
+    "prettierDeliverablesWriteAndCheck": "executed after report finalization",
+    "gitDiffCheckExitCode": 0,
+    "gitDiffCachedCheckExitCode": 0
+  },
+  "excludedScope": [
+    "Unrelated Recruiter feature suites",
+    "Redis cache/sync integration suites",
+    "Full Angular test suite and Angular production build",
+    "Playwright/browser tests",
+    "Full-application test sweep"
+  ],
+  "openCondition": {
+    "severity": "test-harness-race",
+    "file": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "lines": "134-141, 308-316",
+    "summary": "In 2/2 multi-suite runs, superAdminApiSecurity.integration.test.js failed at line 316 because AuditLog.init() is not awaited and writes.add(write) tracks rejected Attempt 1 transactional AuditLog.create(..., { session }) TransientTransactionError promises even after mongoose.connection.transaction retries cleanly and returns HTTP 200."
+  }
+}

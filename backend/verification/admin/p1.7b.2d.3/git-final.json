@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-12-01T07:44:34.847Z",
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "headTree": "a5e0a10c4642cc95475119298cb423021349ad27",
+  "headMatchesPreflight": true,
+  "headTreeMatchesPreflight": true,
+  "baselineChecked": 18,
+  "baselineMatched": 18,
+  "baselineMismatched": 0,
+  "baselineMissing": 0,
+  "discrepancies": [],
+  "unstagedFiles": [],
+  "stagedFilesCount": 17,
+  "stagedMatchesPreflight": true,
+  "untrackedEntries": [
+    "backend/verification/admin/p1.7b.2d.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7b.2d.3/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2d.3/git-preflight.json",
+    "backend/verification/admin/p1.7b.2d.3/paired-run-1.tap.log",
+    "backend/verification/admin/p1.7b.2d.3/paired-run-2.tap.log"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "capturedAt": "2026-12-01T07:03:04.160Z",
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "headTree": "a5e0a10c4642cc95475119298cb423021349ad27",
+  "statusShort": "",
+  "diffStat": "",
+  "diffCachedStat": "",
+  "trackedFiles": {
+    "backend/src/core/middleware/auditLogMiddleware.js": {
+      "exists": true,
+      "bytes": 6386,
+      "sha256": "a580f91d82011e42dda2b6a27179df663556e79d8f5f3445812ed15c3481ad8d"
+    },
+    "backend/src/core/observability/platformAuditEvents.js": {
+      "exists": true,
+      "bytes": 1779,
+      "sha256": "ea7086541b9b50160a74fd3f37d75d18e32baeb4da203325a55e86fcc1a6cc2e"
+    },
+    "backend/src/modules/admin/controllers/adminConsoleController.js": {
+      "exists": true,
+      "bytes": 25424,
+      "sha256": "9978172de9fab1a465c6d4896451feabf6d7d8ae8052f4ae861fba7ad026935c"
+    },
+    "backend/src/modules/admin/controllers/adminController.js": {
+      "exists": true,
+      "bytes": 13549,
+      "sha256": "8b600be27844d5a51fd9adc527e9dcff2aeeb1ae13caf0de08e4e79e0f58186a"
+    },
+    "backend/src/modules/admin/controllers/auditLogController.js": {
+      "exists": true,
+      "bytes": 26423,
+      "sha256": "5b0ff6ed09a1a8194de86f0f9e51f509cbacead92b673165c3bed58f35f733f1"
+    },
+    "backend/src/modules/admin/services/adminConsoleService.js": {
+      "exists": true,
+      "bytes": 40890,
+      "sha256": "99dd211682c0ab2d0aa9be5f7ea634c681b3d7a15c8f30b038cc4ed4b28cf9e0"
+    },
+    "backend/src/modules/super-admin/controllers/platformReadController.js": {
+      "exists": true,
+      "bytes": 5021,
+      "sha256": "69886eeefd6c0af89b9bbe354f6435e0c4e858b65570b45f5161a3cd9f2d6d92"
+    },
+    "backend/src/modules/super-admin/controllers/superAdminController.js": {
+      "exists": true,
+      "bytes": 32490,
+      "sha256": "f23da5e5fd78e642f7cfe4b9a3b90db739dfeaa21aba0273b64871b488803746"
+    },
+    "backend/src/modules/super-admin/middleware/platformOperation.js": {
+      "exists": true,
+      "bytes": 1237,
+      "sha256": "656d7c095645fadcfb8a9496a26636c9ac3207501beb3f8199604815023043d5"
+    },
+    "backend/src/modules/super-admin/services/accountDeletionService.js": {
+      "exists": true,
+      "bytes": 1919,
+      "sha256": "ec62975e5f0c343cac42aafcc3ae06b54be8c4495c1f973eba185b2656f6f2d5"
+    },
+    "backend/src/modules/super-admin/services/accountReconciliationService.js": {
+      "exists": true,
+      "bytes": 11763,
+      "sha256": "f2503cfdcc56dbb086c2009642bed794f23ff0960deb55c80ff2e016bb90370c"
+    },
+    "backend/src/modules/super-admin/services/platformAuditService.js": {
+      "exists": true,
+      "bytes": 4118,
+      "sha256": "4fb63f9e5358260e9851f02011ea1e16ee8f2cf2c2012085aa186ec08f7962e1"
+    },
+    "backend/src/modules/super-admin/services/platformLifecycleService.js": {
+      "exists": true,
+      "bytes": 2820,
+      "sha256": "4a3b6ff58c0524a069c97ad41f25fff3e4b2eed77952be0c4ae5e4c9f863f1c7"
+    },
+    "backend/src/tests/admin/accountDeletionContinuity.integration.test.js": {
+      "exists": true,
+      "bytes": 29200,
+      "sha256": "5405182cf69abe1712ffa93c94a376ad00599bd986dd077d2a492f80cad1177c"
+    },
+    "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js": {
+      "exists": true,
+      "bytes": 39766,
+      "sha256": "068a5bb831349ae51e6ca88a43cae6b75509d1bb9495c275fcf434c891adf0df"
+    },
+    "backend/src/tests/admin/platformStructuredAudit.integration.test.js": {
+      "exists": true,
+      "bytes": 25608,
+      "sha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "exists": true,
+      "bytes": 21764,
+      "sha256": "745a1f12483c4eef08302e49787e11690f0d246b0ff4c78e153fc9a23f6f8d27"
+    },
+    "backend/src/tests/core/tenantAudit.integration.test.js": {
+      "exists": true,
+      "bytes": 4808,
+      "sha256": "ef436e35b376190d5dcd2a63abe7036224f9956c924600d72a1704cf4399230b"
+    },
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js": {
+      "exists": true,
+      "bytes": 11705,
+      "sha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151"
+    },
+    "backend/src/tests/admin/organizationGovernance.integration.test.js": {
+      "exists": true,
+      "bytes": 41211,
+      "sha256": "a8b353696d90323fb203f849cf20e7e1bc90512bc76d4ade0d05ac0a45456dd5"
+    },
+    "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js": {
+      "exists": true,
+      "bytes": 49802,
+      "sha256": "72647741d08f26718b1b166bb4b9a7d26a88b372eed35ea5fe1402669e67f4db"
+    },
+    "backend/src/tests/core/auditLogSerialization.test.js": {
+      "exists": true,
+      "bytes": 1951,
+      "sha256": "06ed5f17bf60fae30a5150b3555ade6a3e88c3926b368ffa688857c0faa966cf"
+    },
+    "backend/verification/admin/p1.6a.2/raw-audit-inspection.json": {
+      "exists": true,
+      "bytes": 2604,
+      "sha256": "8d709421dfc3ff11a391d347b379916e503fa34127097cdb2567c32e8a933a99"
+    },
+    "frontend/src/app/features/super-admin/platform-read.spec.ts": {
+      "exists": true,
+      "bytes": 12427,
+      "sha256": "d6d9508e368bc5203e088275720aa201eb62f3a83c1060398f0e708d60e2a13a"
+    },
+    "frontend/src/app/shared/utils/audit-action.utils.spec.ts": {
+      "exists": true,
+      "bytes": 1838,
+      "sha256": "9f265d13a9c354d87509db3f9d23d85fba389274e82fd9d46b9d4573ef935a6c"
+    }
+  }
+}
