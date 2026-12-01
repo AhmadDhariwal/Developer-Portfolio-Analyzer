@@ -32,6 +32,7 @@
 }
 
 .sa-org-detail__fact-item {
+  min-width: 0;
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle, var(--border-color));
@@ -40,15 +41,18 @@
   code {
     font-size: 0.8rem;
     color: var(--text-primary);
+    overflow-wrap: anywhere;
   }
 }
 
 .sa-org-detail__capacity-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  min-width: 0;
 }
 
 .sa-org-detail__meter-card {
+  min-width: 0;
   display: grid;
   gap: 8px;
   padding: 12px 14px;
@@ -121,17 +125,25 @@
 
 .sa-org-detail__directories {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
 }
 
 .sa-org-detail__dir-card {
+  min-width: 0;
+  height: 100%;
+  align-content: start;
   gap: 12px;
 }
 
 .sa-org-detail__dir-head {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border-color);
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
 }
 
 .sa-org-detail__list {
@@ -140,9 +152,11 @@
   padding: 0;
   display: grid;
   gap: 10px;
+  min-width: 0;
 }
 
 .sa-org-detail__item {
+  min-width: 0;
   display: grid;
   gap: 8px;
   padding: 12px;
@@ -183,6 +197,10 @@
 
   .sa-org-detail__directories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sa-org-detail__dir-card:last-child {
+    grid-column: 1 / -1;
   }
 }
 

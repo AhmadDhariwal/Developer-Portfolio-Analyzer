@@ -82,7 +82,10 @@ const getOrganizationDetail = async (req, res) => {
   }
 };
 
-const { platformEvents } = require('../../../core/observability/platformAuditEvents');
+const {
+  buildStructuredPlatformEventClauses,
+  platformEvents
+} = require('../../../core/observability/platformAuditEvents');
 const { getPlatformCapacitySnapshot } = require('../services/platformCapacityService');
 const { getPlatformSecuritySummary } = require('../services/platformSecuritySummaryService');
 const { getPlatformSystemHealth } = require('../services/platformHealthService');
@@ -128,9 +131,7 @@ const getPlatformActivityLogs = async (req, res) => {
           teamId: null,
           $or: events.map(({ method, route }) => ({ method, route }))
         },
-        ...events
-          .filter((event) => event.action)
-          .map(({ action, method, route }) => ({ action, method, route }))
+        ...buildStructuredPlatformEventClauses(events)
       ]
     };
     if (outcome) filter.statusCode = outcome === 'success' ? { $lt: 400 } : { $gte: 400 };

@@ -4,7 +4,7 @@
     title="Recruiters"
     subtitle="Recruiter accounts, organization affiliations, team assignments, and hiring pipeline telemetry."
     [loading]="loading"
-    [metaPill]="total + ' recruiters'"
+    [metaPill]="total === 1 ? '1 recruiter' : total + ' recruiters'"
   >
     <ng-container header-actions>
       <button type="button" class="primary" (click)="openCreate()">Add Recruiter</button>
@@ -144,7 +144,7 @@
 
   <div class="sa-full-table" tabindex="0" role="region" aria-label="Recruiters directory">
     <div class="sa-table-head">
-      <strong>{{ total }} recruiters</strong>
+      <strong>{{ total }} {{ total === 1 ? 'recruiter' : 'recruiters' }}</strong>
       <span>Page {{ page }} of {{ totalPages }}</span>
     </div>
 

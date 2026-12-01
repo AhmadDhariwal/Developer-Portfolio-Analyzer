@@ -108,7 +108,7 @@
     <div class="sa-health__core-grid">
       <section class="read-card sa-health__core-card">
         <div class="sa-health__card-head">
-          <h2>API Runtime</h2>
+          <h2 class="sa-health__card-title">API Runtime</h2>
           <app-sa-status-badge
             [label]="formatStatus(data.api.status)"
             [tone]="statusTone(data.api.status)"
@@ -151,7 +151,7 @@
 
       <section class="read-card sa-health__core-card">
         <div class="sa-health__card-head">
-          <h2>MongoDB Primary Store</h2>
+          <h2 class="sa-health__card-title">MongoDB Primary Store</h2>
           <app-sa-status-badge
             [label]="formatStatus(data.database.status)"
             [tone]="statusTone(data.database.status)"
@@ -178,7 +178,7 @@
 
       <section class="read-card sa-health__core-card">
         <div class="sa-health__card-head">
-          <h2>Redis Cache</h2>
+          <h2 class="sa-health__card-title">Redis Cache</h2>
           <app-sa-status-badge
             [label]="formatStatus(data.cache.status)"
             [tone]="statusTone(data.cache.status)"
@@ -200,7 +200,9 @@
 
     <section class="read-table-card">
       <header class="sa-health__table-head">
-        <h2>External Integrations & Platform Services ({{ data.integrations.length }})</h2>
+        <h2 class="sa-health__card-title">
+          External Integrations & Platform Services ({{ data.integrations.length }})
+        </h2>
       </header>
       <div class="read-table-scroll">
         <table class="read-data-table">
@@ -219,7 +221,7 @@
                 <td>
                   <strong>{{ item.name }}</strong>
                 </td>
-                <td>{{ item.category | titlecase }}</td>
+                <td>{{ item.category === 'ai' ? 'AI' : (item.category | titlecase) }}</td>
                 <td>
                   <app-sa-status-badge
                     [label]="formatStatus(item.status)"
@@ -244,7 +246,9 @@
 
     <section class="read-table-card">
       <header class="sa-health__table-head">
-        <h2>Background Workers & Schedulers ({{ data.workers.length }})</h2>
+        <h2 class="sa-health__card-title">
+          Background Workers & Schedulers ({{ data.workers.length }})
+        </h2>
       </header>
       <div class="read-table-scroll">
         <table class="read-data-table">

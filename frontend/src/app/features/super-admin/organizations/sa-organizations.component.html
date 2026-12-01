@@ -4,7 +4,7 @@
     title="Organizations"
     subtitle="Search, monitor member and team footprints, and govern tenant organization suspension status."
     [loading]="loading"
-    [metaPill]="total + ' organizations'"
+    [metaPill]="total === 1 ? '1 organization' : total + ' organizations'"
   >
     <ng-container header-actions>
       <a class="secondary" routerLink="../analytics">Capacity telemetry</a>
@@ -100,10 +100,14 @@
                 <td>{{ org.ownerId?.name || '—' }}</td>
                 <td>
                   <span class="sa-orgs__counts">
-                    {{ org.counts?.admins ?? 0 }} admins ·
-                    {{ org.counts?.recruiters ?? 0 }} recruiters ·
-                    {{ org.counts?.developers ?? 0 }} developers ·
-                    {{ org.counts?.teams ?? 0 }} teams
+                    {{ org.counts?.admins ?? 0 }}
+                    {{ (org.counts?.admins ?? 0) === 1 ? 'admin' : 'admins' }} ·
+                    {{ org.counts?.recruiters ?? 0 }}
+                    {{ (org.counts?.recruiters ?? 0) === 1 ? 'recruiter' : 'recruiters' }} ·
+                    {{ org.counts?.developers ?? 0 }}
+                    {{ (org.counts?.developers ?? 0) === 1 ? 'developer' : 'developers' }} ·
+                    {{ org.counts?.teams ?? 0 }}
+                    {{ (org.counts?.teams ?? 0) === 1 ? 'team' : 'teams' }}
                   </span>
                 </td>
                 <td>

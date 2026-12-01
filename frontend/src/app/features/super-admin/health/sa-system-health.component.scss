@@ -96,6 +96,19 @@
   @include sa.table-head;
 }
 
+.sa-health__card-title {
+  margin: 0;
+  font-family: var(--dev-font, var(--font-heading));
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.read-data-table {
+  min-width: 560px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -105,37 +118,31 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1240px) {
-  .sa-health__legend,
-  .sa-health__summary-grid,
-  .sa-health__skeleton-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .sa-health__core-grid,
-  .sa-health__skeleton-core {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .sa-health__legend,
-  .sa-health__summary-grid,
-  .sa-health__skeleton-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sa-health__core-grid,
-  .sa-health__skeleton-core {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 1120px) {
   .sa-health__legend,
   .sa-health__summary-grid,
   .sa-health__skeleton-summary,
+  .sa-health__core-grid,
+  .sa-health__skeleton-core {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .sa-health__legend,
+  .sa-health__summary-grid,
+  .sa-health__skeleton-summary,
+  .sa-health__core-grid,
+  .sa-health__skeleton-core,
   .sa-health__facts {
     grid-template-columns: 1fr;
+
+    > :last-child {
+      grid-column: auto;
+    }
   }
 }

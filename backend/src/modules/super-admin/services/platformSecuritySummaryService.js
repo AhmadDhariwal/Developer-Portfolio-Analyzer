@@ -1,11 +1,11 @@
 const AuditLog = require('../../admin/models/auditLog');
 const {
+  buildStructuredPlatformEventClauses,
   platformActions,
-  platformEvents
+  platformEvents,
+  platformRoute
 } = require('../../../core/observability/platformAuditEvents');
 const { buildAnalyticsWindow, buildBuckets } = require('./superAdminAnalyticsService');
-
-const PLATFORM_ROUTE = /^\/api\/super-admin(?:\/|\?|$)/i;
 
 const ACTION_LABELS = new Map(
   platformEvents.filter((event) => event.action).map((event) => [event.action, event.label])
@@ -18,14 +18,17 @@ const normalizeRoutePattern = (rawRoute = '') => {
 
 const resolveEventLabel = ({ action, method, route }) => {
   if (action && ACTION_LABELS.has(action)) return ACTION_LABELS.get(action);
-  const matched = platformEvents.find((event) => event.method === method && event.route.test(route || ''));
+  const matched = platformEvents.find(
+    (event) => event.method === method && event.route.test(route || '')
+  );
   if (matched) return matched.label;
   return `${method || 'REQUEST'} ${normalizeRoutePattern(route)}`;
 };
 
 /**
  * Aggregates read-only security and privileged platform activity solely from
- * persisted platform-scoped AuditLog documents (organizationId === null).
+ * persisted platform AuditLog documents: unscoped platform requests (organizationId/teamId null)
+ * and recognized structured platform lifecycle events carrying verified org/team scope.
  * Tenant audit logs, credentials, IPs, and mutable before/after payloads are strictly excluded.
  */
 const getPlatformSecuritySummary = async (query = {}) => {
@@ -33,154 +36,154 @@ const getPlatformSecuritySummary = async (query = {}) => {
   const buckets = buildBuckets(window.start, window.end, 'day');
 
   const scopeFilter = {
-    organizationId: null,
     deleted: { $ne: true },
-    $or: [{ route: PLATFORM_ROUTE }, { action: { $in: platformActions } }],
-    timestamp: { $gte: window.start, $lte: window.end }
+    timestamp: { $gte: window.start, $lte: window.end },
+    $or: [
+      {
+        organizationId: null,
+        teamId: null,
+        $or: [{ route: platformRoute }, { action: { $in: platformActions } }]
+      },
+      ...buildStructuredPlatformEventClauses()
+    ]
   };
 
-  const [
-    totalsAgg,
-    lifecycleAgg,
-    denialRoutesAgg,
-    actorsAgg,
-    dailyAgg,
-    recentRaw
-  ] = await Promise.all([
-    AuditLog.aggregate([
-      { $match: scopeFilter },
-      {
-        $group: {
-          _id: null,
-          totalEvents: { $sum: 1 },
-          successfulEvents: {
-            $sum: {
-              $cond: [
-                { $and: [{ $gte: ['$statusCode', 200] }, { $lt: ['$statusCode', 300] }] },
-                1,
-                0
-              ]
+  const [totalsAgg, lifecycleAgg, denialRoutesAgg, actorsAgg, dailyAgg, recentRaw] =
+    await Promise.all([
+      AuditLog.aggregate([
+        { $match: scopeFilter },
+        {
+          $group: {
+            _id: null,
+            totalEvents: { $sum: 1 },
+            successfulEvents: {
+              $sum: {
+                $cond: [
+                  { $and: [{ $gte: ['$statusCode', 200] }, { $lt: ['$statusCode', 300] }] },
+                  1,
+                  0
+                ]
+              }
+            },
+            deniedEvents: {
+              $sum: { $cond: [{ $in: ['$statusCode', [401, 403]] }, 1, 0] }
+            },
+            conflictEvents: {
+              $sum: { $cond: [{ $eq: ['$statusCode', 409] }, 1, 0] }
+            },
+            clientErrorEvents: {
+              $sum: {
+                $cond: [
+                  {
+                    $and: [
+                      { $gte: ['$statusCode', 400] },
+                      { $lt: ['$statusCode', 500] },
+                      { $not: [{ $in: ['$statusCode', [401, 403, 409]] }] }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            serverErrorEvents: {
+              $sum: { $cond: [{ $gte: ['$statusCode', 500] }, 1, 0] }
             }
-          },
-          deniedEvents: {
-            $sum: { $cond: [{ $in: ['$statusCode', [401, 403]] }, 1, 0] }
-          },
-          conflictEvents: {
-            $sum: { $cond: [{ $eq: ['$statusCode', 409] }, 1, 0] }
-          },
-          clientErrorEvents: {
-            $sum: {
-              $cond: [
-                {
-                  $and: [
-                    { $gte: ['$statusCode', 400] },
-                    { $lt: ['$statusCode', 500] },
-                    { $not: [{ $in: ['$statusCode', [401, 403, 409]] }] }
-                  ]
-                },
-                1,
-                0
-              ]
-            }
-          },
-          serverErrorEvents: {
-            $sum: { $cond: [{ $gte: ['$statusCode', 500] }, 1, 0] }
           }
         }
-      }
-    ]),
-    AuditLog.aggregate([
-      {
-        $match: {
-          ...scopeFilter,
-          statusCode: { $gte: 200, $lt: 300 }
-        }
-      },
-      {
-        $group: {
-          _id: { action: '$action', method: '$method', route: '$route' },
-          count: { $sum: 1 }
-        }
-      }
-    ]),
-    AuditLog.aggregate([
-      {
-        $match: {
-          ...scopeFilter,
-          statusCode: { $in: [401, 403] }
-        }
-      },
-      {
-        $group: {
-          _id: { method: '$method', route: '$route', statusCode: '$statusCode' },
-          count: { $sum: 1 }
-        }
-      }
-    ]),
-    AuditLog.aggregate([
-      {
-        $match: {
-          ...scopeFilter,
-          actor: { $ne: null }
-        }
-      },
-      {
-        $group: {
-          _id: '$actor',
-          totalEvents: { $sum: 1 },
-          deniedEvents: {
-            $sum: { $cond: [{ $in: ['$statusCode', [401, 403]] }, 1, 0] }
+      ]),
+      AuditLog.aggregate([
+        {
+          $match: {
+            ...scopeFilter,
+            statusCode: { $gte: 200, $lt: 300 }
+          }
+        },
+        {
+          $group: {
+            _id: { action: '$action', method: '$method', route: '$route' },
+            count: { $sum: 1 }
           }
         }
-      },
-      { $sort: { totalEvents: -1, deniedEvents: -1 } },
-      { $limit: 10 },
-      {
-        $lookup: {
-          from: 'users',
-          localField: '_id',
-          foreignField: '_id',
-          as: 'actorDoc'
+      ]),
+      AuditLog.aggregate([
+        {
+          $match: {
+            ...scopeFilter,
+            statusCode: { $in: [401, 403] }
+          }
+        },
+        {
+          $group: {
+            _id: { method: '$method', route: '$route', statusCode: '$statusCode' },
+            count: { $sum: 1 }
+          }
         }
-      },
-      { $unwind: { path: '$actorDoc', preserveNullAndEmptyArrays: true } },
-      {
-        $project: {
-          _id: 0,
-          actorId: { $toString: '$_id' },
-          name: { $ifNull: ['$actorDoc.name', 'Unknown account'] },
-          role: { $ifNull: ['$actorDoc.role', 'unknown'] },
-          totalEvents: 1,
-          deniedEvents: 1
-        }
-      }
-    ]),
-    AuditLog.aggregate([
-      { $match: scopeFilter },
-      {
-        $group: {
-          _id: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp', timezone: 'UTC' } },
-          total: { $sum: 1 },
-          successful: {
-            $sum: {
-              $cond: [
-                { $and: [{ $gte: ['$statusCode', 200] }, { $lt: ['$statusCode', 300] }] },
-                1,
-                0
-              ]
+      ]),
+      AuditLog.aggregate([
+        {
+          $match: {
+            ...scopeFilter,
+            actor: { $ne: null }
+          }
+        },
+        {
+          $group: {
+            _id: '$actor',
+            totalEvents: { $sum: 1 },
+            deniedEvents: {
+              $sum: { $cond: [{ $in: ['$statusCode', [401, 403]] }, 1, 0] }
             }
-          },
-          denied: { $sum: { $cond: [{ $in: ['$statusCode', [401, 403]] }, 1, 0] } },
-          failed: { $sum: { $cond: [{ $gte: ['$statusCode', 400] }, 1, 0] } }
+          }
+        },
+        { $sort: { totalEvents: -1, deniedEvents: -1 } },
+        { $limit: 10 },
+        {
+          $lookup: {
+            from: 'users',
+            localField: '_id',
+            foreignField: '_id',
+            as: 'actorDoc'
+          }
+        },
+        { $unwind: { path: '$actorDoc', preserveNullAndEmptyArrays: true } },
+        {
+          $project: {
+            _id: 0,
+            actorId: { $toString: '$_id' },
+            name: { $ifNull: ['$actorDoc.name', 'Unknown account'] },
+            role: { $ifNull: ['$actorDoc.role', 'unknown'] },
+            totalEvents: 1,
+            deniedEvents: 1
+          }
         }
-      }
-    ]),
-    AuditLog.find(scopeFilter)
-      .select('_id action method route statusCode timestamp')
-      .sort({ timestamp: -1, _id: -1 })
-      .limit(10)
-      .lean()
-  ]);
+      ]),
+      AuditLog.aggregate([
+        { $match: scopeFilter },
+        {
+          $group: {
+            _id: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp', timezone: 'UTC' } },
+            total: { $sum: 1 },
+            successful: {
+              $sum: {
+                $cond: [
+                  { $and: [{ $gte: ['$statusCode', 200] }, { $lt: ['$statusCode', 300] }] },
+                  1,
+                  0
+                ]
+              }
+            },
+            denied: { $sum: { $cond: [{ $in: ['$statusCode', [401, 403]] }, 1, 0] } },
+            failed: { $sum: { $cond: [{ $gte: ['$statusCode', 400] }, 1, 0] } }
+          }
+        }
+      ]),
+      AuditLog.find(scopeFilter)
+        .select('_id action method route statusCode timestamp')
+        .sort({ timestamp: -1, _id: -1 })
+        .limit(10)
+        .lean()
+    ]);
 
   const lifecycleMap = new Map();
   for (const row of lifecycleAgg) {
@@ -212,8 +215,7 @@ const getPlatformSecuritySummary = async (query = {}) => {
     denialMap.set(key, prev);
   }
   const denialsByRoute = Array.from(denialMap.values()).sort(
-    (left, right) =>
-      right.count - left.count || left.routePattern.localeCompare(right.routePattern)
+    (left, right) => right.count - left.count || left.routePattern.localeCompare(right.routePattern)
   );
 
   const dailyByKey = new Map(dailyAgg.map((row) => [row._id, row]));
@@ -240,7 +242,7 @@ const getPlatformSecuritySummary = async (query = {}) => {
   return {
     generatedAt: new Date().toISOString(),
     scopeNote:
-      'Platform-scoped audit events only. Tenant audit logs, credentials, and private payloads are excluded.',
+      'Platform audit events only (unscoped platform requests and recognized structured platform lifecycle events). Tenant audit logs, credentials, and private payloads are excluded.',
     window: {
       from: window.start.toISOString(),
       to: window.end.toISOString(),

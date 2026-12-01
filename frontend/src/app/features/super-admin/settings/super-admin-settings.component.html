@@ -166,11 +166,9 @@
     <form class="sa-settings__content" [formGroup]="form" (ngSubmit)="requestSave()">
       <div class="sa-settings__content-head">
         <div class="sa-settings__content-title">
-          <div class="sa-settings__content-badge">
-            {{ tabs.find(t => t.id === activeTab)?.label }}
-          </div>
+          <div class="sa-settings__content-badge">Global Configuration</div>
           <div class="sa-settings__content-hint">
-            Changes apply globally and take effect immediately.
+            Changes apply platform-wide and take effect after saving.
           </div>
         </div>
 

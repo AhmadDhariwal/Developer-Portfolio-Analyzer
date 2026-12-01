@@ -18,11 +18,11 @@
       </div>
       <div class="sad__row">
         <span class="sad__label">Category</span>
-        <span class="sad__value">{{ ticket.category }}</span>
+        <span class="sad__value">{{ formatLabel(ticket.category) }}</span>
       </div>
       <div class="sad__row">
         <span class="sad__label">Priority</span>
-        <span class="sad__value">{{ ticket.priority }}</span>
+        <span class="sad__value">{{ formatLabel(ticket.priority) }}</span>
       </div>
       <div class="sad__row">
         <span class="sad__label">Created</span>
@@ -49,7 +49,7 @@
         (change)="onStatusChange()"
         [disabled]="statusBusy"
       >
-        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ formatLabel(s) }}</option>
       </select>
       <div class="sad__error" *ngIf="statusError">{{ statusError }}</div>
     </section>

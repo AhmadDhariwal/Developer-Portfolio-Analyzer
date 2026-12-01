@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  font-family: var(--dev-font, var(--font-sans));
   color: var(--text-primary);
 }
 
@@ -46,6 +47,7 @@
 
 .sad__heading {
   margin: 0;
+  font-family: var(--dev-font, var(--font-heading));
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -160,4 +162,16 @@ textarea {
 .sad__cap {
   color: var(--text-muted);
   font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  select,
+  textarea,
+  .sad__actions button.primary {
+    min-height: 44px;
+  }
+
+  .sad__actions button.primary {
+    width: 100%;
+  }
 }

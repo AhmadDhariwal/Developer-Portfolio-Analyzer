@@ -1,6 +1,6 @@
 .sa-orgs__filters {
   display: grid;
-  grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(140px, 1fr)) auto;
+  grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(130px, 1fr)) auto;
   align-items: end;
   gap: 12px;
 }
@@ -13,6 +13,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.sa-table-scroll table {
+  min-width: 820px;
+}
+
+.sa-table-scroll .row-actions {
+  flex-wrap: nowrap;
 }
 
 .sa-orgs__slug {
@@ -43,16 +51,15 @@
 
 @media (max-width: 1180px) {
   .sa-orgs__filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .field--search {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
 
   .sa-orgs__filter-actions {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 }
 

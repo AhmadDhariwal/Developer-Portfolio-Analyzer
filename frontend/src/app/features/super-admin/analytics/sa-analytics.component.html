@@ -2,7 +2,7 @@
   <app-sa-page-header
     eyebrow="Platform Telemetry"
     title="Super Admin Analytics & Capacity"
-    subtitle="Authoritative platform usage, historical trends (UTC), and operational quota monitoring across tenant organizations."
+    subtitle="Authoritative platform usage, historical trends (UTC), and operational capacity monitoring across tenant organizations."
     [loading]="loading"
     [metaPill]="
       data?.generatedAt
@@ -150,7 +150,7 @@
         <div>
           <h2 class="sa-section__title">Recruiter & Hiring Pipeline</h2>
           <p class="sa-section__hint">
-            Active recruiters, analyzed candidates, and hiring efficiency
+            Active recruiters, analyzed candidates, and job closure rate
           </p>
         </div>
       </div>
@@ -185,7 +185,7 @@
               <strong>{{ data?.summary?.recruiterPerformance?.matchesGenerated || 0 }}</strong>
             </div>
             <div class="sa-mini-row">
-              <span>Hiring success</span>
+              <span>Job closure rate</span>
               <strong>
                 {{
                   data?.summary?.recruiterPerformance?.hiringSuccessPct !== null &&
@@ -291,7 +291,10 @@
         <article class="sa-table-card">
           <header class="sa-table-head">
             <strong>Most active developers</strong>
-            <span>{{ mostActiveDevelopers.length }} developers</span>
+            <span>
+              {{ mostActiveDevelopers.length }}
+              {{ mostActiveDevelopers.length === 1 ? 'developer' : 'developers' }}
+            </span>
           </header>
           @if (mostActiveDevelopers.length > 0) {
             <div class="sa-table-scroll">

@@ -297,7 +297,7 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
         tone: 'purple',
       },
       {
-        label: 'Hiring success %',
+        label: 'Job closure rate',
         value: hiring === null || hiring === undefined ? 'No jobs' : `${hiring}%`,
         sub: `${summary.closedJobs ?? 0} closed / ${summary.totalJobs ?? 0} jobs`,
         tone: 'orange',
@@ -561,11 +561,12 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
                 label: 'Recruiter pipeline (selected window)',
                 data: values,
                 backgroundColor: ['#22c55e', '#38bdf8', '#a855f7'],
-                borderRadius: 10,
+                borderRadius: 8,
+                maxBarThickness: 48,
               },
             ],
           },
-          options: this.barOptions(false),
+          options: this.barOptions(false, true),
         }),
       );
     }
@@ -602,13 +603,15 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
                 data: this.topStacks.map((stack: any) => stack.count || 0),
                 borderColor: '#f59e0b',
                 backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                borderWidth: 2.5,
                 tension: 0.35,
                 fill: true,
-                pointRadius: 4,
+                pointRadius: 5,
+                pointHoverRadius: 7,
               },
             ],
           },
-          options: this.lineOptions(),
+          options: this.lineOptions(true),
         }),
       );
     }
@@ -630,10 +633,11 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
                 ],
                 backgroundColor: ['#38bdf8', '#8b5cf6', '#f59e0b'],
                 borderRadius: 8,
+                maxBarThickness: 48,
               },
             ],
           },
-          options: this.barOptions(false),
+          options: this.barOptions(false, false),
         }),
       );
     }
@@ -652,7 +656,7 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
       backgroundColor: `${color}22`,
       tension: 0.35,
       fill: true,
-      pointRadius: 2,
+      pointRadius: 2.5,
     };
   }
 
@@ -661,7 +665,8 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
       label,
       data,
       backgroundColor: `${color}cc`,
-      borderRadius: 10,
+      borderRadius: 8,
+      maxBarThickness: 42,
     };
   }
 
@@ -674,37 +679,64 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
     };
   }
 
-  private lineOptions(): any {
+  private lineOptions(integerY = true): any {
     const colors = this.chartColors();
+    const chartFont = { family: "'Manrope', 'Segoe UI', sans-serif", size: 11 };
     return {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { labels: { color: colors.legend } },
+        legend: {
+          labels: {
+            color: colors.legend,
+            font: { ...chartFont, size: 12, weight: 600 },
+            usePointStyle: true,
+            pointStyle: 'circle',
+          },
+        },
       },
       scales: {
-        x: { ticks: { color: colors.tick, font: { size: 11 } }, grid: { color: colors.grid } },
+        x: {
+          ticks: { color: colors.tick, font: chartFont, maxRotation: 0 },
+          grid: { color: colors.grid },
+        },
         y: {
           beginAtZero: true,
-          ticks: { color: colors.tick, font: { size: 11 } },
+          grace: '15%',
+          ticks: { color: colors.tick, font: chartFont, ...(integerY ? { precision: 0 } : {}) },
           grid: { color: colors.grid },
         },
       },
     };
   }
 
-  private barOptions(stacked = false): any {
+  private barOptions(stacked = false, integerY = true): any {
     const colors = this.chartColors();
+    const chartFont = { family: "'Manrope', 'Segoe UI', sans-serif", size: 11 };
     return {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: colors.legend } } },
+      plugins: {
+        legend: {
+          labels: {
+            color: colors.legend,
+            font: { ...chartFont, size: 12, weight: 600 },
+            usePointStyle: true,
+            pointStyle: 'circle',
+          },
+        },
+      },
       scales: {
-        x: { stacked, ticks: { color: colors.tick, font: { size: 11 } }, grid: { display: false } },
+        x: {
+          stacked,
+          ticks: { color: colors.tick, font: chartFont, maxRotation: 0 },
+          grid: { display: false },
+        },
         y: {
           stacked,
           beginAtZero: true,
-          ticks: { color: colors.tick, font: { size: 11 } },
+          grace: '12%',
+          ticks: { color: colors.tick, font: chartFont, ...(integerY ? { precision: 0 } : {}) },
           grid: { color: colors.grid },
         },
       },
@@ -716,8 +748,17 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
     return {
       responsive: true,
       maintainAspectRatio: false,
+      cutout: '66%',
       plugins: {
-        legend: { position: 'bottom', labels: { color: colors.legend } },
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: colors.legend,
+            font: { family: "'Manrope', 'Segoe UI', sans-serif", size: 12, weight: 600 },
+            usePointStyle: true,
+            pointStyle: 'circle',
+          },
+        },
       },
     };
   }

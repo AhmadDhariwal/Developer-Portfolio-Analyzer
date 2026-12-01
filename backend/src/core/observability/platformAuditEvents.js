@@ -51,4 +51,16 @@ const platformEvents = [
   route: new RegExp('^/api/super-admin' + path.replace(/:teamId|:id/g, '[a-f0-9]{24}') + '/?$', 'i')
 }));
 
-module.exports = { lifecycleEvents, platformActions, platformEvents, tenantAuditBoundary };
+const buildStructuredPlatformEventClauses = (events = platformEvents) =>
+  events
+    .filter((event) => event.action)
+    .map(({ action, method, route }) => ({ action, method, route }));
+
+module.exports = {
+  lifecycleEvents,
+  platformActions,
+  platformEvents,
+  platformRoute,
+  tenantAuditBoundary,
+  buildStructuredPlatformEventClauses
+};

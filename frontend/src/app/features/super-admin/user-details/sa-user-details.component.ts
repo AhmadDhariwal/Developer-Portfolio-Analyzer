@@ -4,7 +4,7 @@ import { Subject, startWith, switchMap, catchError, of, tap } from 'rxjs';
 import { SaMembershipStatusComponent } from '../shared/components/sa-membership-status.component';
 import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
 import { SaStatusBadgeComponent } from '../shared/components/sa-status-badge/sa-status-badge.component';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SuperAdminService } from '../shared/super-admin.service';
 
@@ -13,7 +13,6 @@ import { SuperAdminService } from '../shared/super-admin.service';
   standalone: true,
   imports: [
     CommonModule,
-    RouterLink,
     SaMembershipStatusComponent,
     SaPageHeaderComponent,
     SaStatusBadgeComponent,

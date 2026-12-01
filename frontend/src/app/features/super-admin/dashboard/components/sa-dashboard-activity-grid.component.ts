@@ -26,11 +26,16 @@ import { DashboardActivityGroup, DashboardTone } from './dashboard.types';
       </div>
 
       <div class="sa-activity-grid">
-        @for (group of groups; track group.title) {
-          <article class="sa-panel sa-activity-card">
+        @for (group of groups; track group.title; let last = $last) {
+          <article
+            class="sa-panel sa-activity-card"
+            [class.sa-activity-card--wide]="groups.length % 2 === 1 && last"
+          >
             <header class="sa-panel__head">
               <h3>{{ group.title }}</h3>
-              <span class="sa-count-pill">{{ group.items.length }} items</span>
+              <span class="sa-count-pill">
+                {{ group.items.length }} {{ group.items.length === 1 ? 'item' : 'items' }}
+              </span>
             </header>
 
             @if (group.items.length > 0) {
@@ -84,14 +89,17 @@ import { DashboardActivityGroup, DashboardTone } from './dashboard.types';
       .sa-section__title {
         margin: 0;
         font-family: var(--dev-font, var(--font-heading));
-        font-size: 1rem;
+        font-size: var(--dev-text-section, 1.1875rem);
         font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
         color: var(--text-primary);
       }
 
       .sa-section__hint {
         margin: 2px 0 0;
         font-size: 0.8125rem;
+        line-height: 1.5;
         color: var(--text-muted);
       }
 
@@ -100,6 +108,14 @@ import { DashboardActivityGroup, DashboardTone } from './dashboard.types';
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
         min-width: 0;
+      }
+
+      .sa-activity-card--wide {
+        grid-column: 1 / -1;
+
+        .sa-activity-list {
+          grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        }
       }
 
       .sa-panel {
@@ -119,8 +135,11 @@ import { DashboardActivityGroup, DashboardTone } from './dashboard.types';
 
         h3 {
           margin: 0;
-          font-size: 0.92rem;
+          font-family: var(--dev-font, var(--font-heading));
+          font-size: 1rem;
           font-weight: 700;
+          line-height: 1.35;
+          letter-spacing: -0.015em;
           color: var(--text-primary);
         }
       }

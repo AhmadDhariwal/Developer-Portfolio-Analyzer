@@ -4,7 +4,7 @@
     title="Developers"
     subtitle="Platform account oversight. Public profile visibility and private application access remain separate."
     [loading]="loading"
-    [metaPill]="total + ' developers'"
+    [metaPill]="total === 1 ? '1 developer' : total + ' developers'"
   >
     <ng-container header-actions>
       <button type="button" class="primary" (click)="openCreate()">Add Developer</button>
@@ -115,7 +115,7 @@
 
   <div class="sa-full-table">
     <div class="sa-table-head">
-      <strong>{{ total }} developers</strong>
+      <strong>{{ total }} {{ total === 1 ? 'developer' : 'developers' }}</strong>
       <span>Page {{ page }} of {{ totalPages }}</span>
     </div>
 

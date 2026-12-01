@@ -1,7 +1,9 @@
+@use '../../_super-admin-ui' as sa;
+
 .sa-form__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 
   @media (max-width: 720px) {
     grid-template-columns: 1fr;
@@ -9,39 +11,23 @@
 }
 
 .sa-field {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  align-content: start;
   gap: 6px;
+  min-width: 0;
 
   span {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    font-weight: 600;
+    @include sa.field-label;
   }
 
   input,
   select,
   textarea {
-    padding: 10px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    background: var(--surface-input, var(--bg-card));
-    color: var(--text-primary);
-    outline: none;
-    transition:
-      border-color var(--transition-fast),
-      background var(--transition-fast);
+    @include sa.field-control;
+  }
 
-    &:focus {
-      border-color: var(--color-primary);
-      background: var(--bg-hover);
-    }
-
-    option {
-      background: var(--bg-card);
-      color: var(--text-primary);
-    }
+  textarea {
+    @include sa.textarea-control;
   }
 }
 
@@ -50,54 +36,19 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding-top: 14px;
-  margin-top: 14px;
+  padding-top: 16px;
+  margin-top: 16px;
   border-top: 1px solid var(--border-color);
 
   button {
-    min-height: 36px;
-    padding: 8px 16px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      background var(--transition-fast),
-      border-color var(--transition-fast),
-      color var(--transition-fast),
-      opacity var(--transition-fast);
-
-    &:focus-visible {
-      outline: none;
-      box-shadow: var(--focus-ring);
-    }
-
-    &:disabled {
-      opacity: var(--opacity-disabled, 0.55);
-      cursor: not-allowed;
-    }
+    @include sa.btn-base;
 
     &.primary {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: #4f46e5;
-
-      &:hover:not(:disabled) {
-        background: #4338ca;
-        border-color: #4338ca;
-        color: #ffffff;
-      }
+      @include sa.btn-primary;
     }
 
     &.ghost {
-      background: var(--surface-secondary, var(--bg-subtle));
-      color: var(--text-primary);
-      border-color: var(--border-strong, var(--border-color));
-
-      &:hover:not(:disabled) {
-        background: var(--surface-hover, var(--bg-hover));
-      }
+      @include sa.btn-secondary;
     }
   }
 }
@@ -105,7 +56,9 @@
 .sa-form__spacer {
   flex: 1;
 }
+
 .sa-form__error {
   color: var(--color-danger-text);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }

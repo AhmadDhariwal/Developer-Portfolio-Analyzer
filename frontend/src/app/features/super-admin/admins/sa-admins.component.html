@@ -4,7 +4,7 @@
     title="Admins"
     subtitle="All organization admins across the platform. Account access and direct organization membership remain independent."
     [loading]="loading"
-    [metaPill]="total + ' admins'"
+    [metaPill]="total === 1 ? '1 admin' : total + ' admins'"
   >
     <ng-container header-actions>
       <button type="button" class="primary" (click)="openCreate()">Add Admin</button>
@@ -84,7 +84,7 @@
 
   <div class="sa-full-table">
     <div class="sa-table-head">
-      <strong>{{ total }} admins</strong>
+      <strong>{{ total }} {{ total === 1 ? 'admin' : 'admins' }}</strong>
       <span>Page {{ page }} of {{ totalPages }}</span>
     </div>
 

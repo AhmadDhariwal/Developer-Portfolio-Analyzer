@@ -1,4 +1,9 @@
+@use '../../shared/styles/developer-ui' as developer;
+
 .sa-shell {
+  @include developer.tokens;
+  --font-sans: var(--dev-font, 'Manrope', 'Segoe UI', sans-serif);
+  --font-heading: var(--dev-font, 'Manrope', 'Segoe UI', sans-serif);
   --sa-sidebar-width: 260px;
   --sa-sidebar-bg: var(--sidebar-bg, #111827);
   --sa-sidebar-border: var(--sidebar-border, rgba(148, 163, 184, 0.16));
@@ -19,7 +24,8 @@
   min-height: 100dvh;
   background: var(--bg-main);
   color: var(--text-primary);
-  font-family: var(--dev-font, var(--font-sans, 'Inter', system-ui, sans-serif));
+  font-family: var(--dev-font, var(--font-sans, 'Manrope', 'Segoe UI', sans-serif));
+  font-variant-numeric: tabular-nums;
   transition: grid-template-columns 180ms ease;
 
   &.sa-shell--collapsed {
@@ -352,7 +358,7 @@
 .sa-topbar__crumb {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   min-width: 0;
   font-size: 0.85rem;
@@ -362,6 +368,7 @@
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    flex-shrink: 0;
 
     &:hover {
       color: var(--color-primary-text);
@@ -378,6 +385,7 @@
 
 .sa-topbar__sep {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .sa-topbar__current {
@@ -386,6 +394,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .sa-topbar__right {
@@ -534,13 +543,18 @@
     padding: 8px 12px;
   }
 
+  .sa-topbar__menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+
   .sa-topbar__scope,
   .sa-theme-picker__label {
     display: none;
   }
 
   .sa-theme-picker__select {
-    min-height: 38px;
+    min-height: 40px;
   }
 }
 

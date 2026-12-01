@@ -9,8 +9,8 @@ import {
 import { CapacityStatus, PlatformCapacityResponse } from '../../shared/platform-read.models';
 
 /**
- * Modular Operational Capacity panel displaying platform-wide AI daily quota
- * and per-organization team and recruiter utilization against configured limits.
+ * Modular Operational Capacity panel displaying an estimated UTC daily AI record count
+ * against the configured target and per-organization team and recruiter utilization against configured limits.
  */
 @Component({
   selector: 'app-sa-capacity-panel',
@@ -23,8 +23,8 @@ import { CapacityStatus, PlatformCapacityResponse } from '../../shared/platform-
         <div>
           <h2 class="sa-section__title">Operational Capacity</h2>
           <p class="sa-section__hint">
-            Active team and recruiter allocation versus organization quotas, plus UTC daily AI
-            budget
+            Active team and recruiter allocation versus enforced organization limits, plus an
+            estimated UTC daily AI record count against the configured target
           </p>
         </div>
         @if (loading && capacity) {
@@ -47,9 +47,15 @@ import { CapacityStatus, PlatformCapacityResponse } from '../../shared/platform-
         <div class="sa-capacity-kpis">
           @if (cap.platform.aiDailyUsage; as ai) {
             <app-sa-kpi-card
-              label="Daily AI Usage (UTC Today)"
+              label="Est. Daily AI Records (UTC)"
               [value]="ai.used + ' / ' + ai.limit"
-              [subtitle]="ai.remaining + ' remaining (' + formatStatus(ai.status) + ')'"
+              [subtitle]="
+                'Document-count estimate vs configured target · ' +
+                ai.remaining +
+                ' below target (' +
+                formatStatus(ai.status) +
+                ')'
+              "
               [progressPct]="utilizationPct(ai.used, ai.limit)"
               [tone]="kpiToneForStatus(ai.status)"
             />
@@ -88,7 +94,10 @@ import { CapacityStatus, PlatformCapacityResponse } from '../../shared/platform-
         <article class="sa-table-card">
           <header class="sa-table-head">
             <strong>Organization capacity utilization</strong>
-            <span>{{ cap.organizations.length }} organizations evaluated</span>
+            <span>
+              {{ cap.organizations.length }}
+              {{ cap.organizations.length === 1 ? 'organization' : 'organizations' }} evaluated
+            </span>
           </header>
 
           @if (cap.organizations.length > 0) {
@@ -188,14 +197,17 @@ import { CapacityStatus, PlatformCapacityResponse } from '../../shared/platform-
       .sa-section__title {
         margin: 0;
         font-family: var(--dev-font, var(--font-heading));
-        font-size: 1rem;
+        font-size: var(--dev-text-section, 1.1875rem);
         font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
         color: var(--text-primary);
       }
 
       .sa-section__hint {
         margin: 2px 0 0;
         font-size: 0.8125rem;
+        line-height: 1.5;
         color: var(--text-muted);
       }
 

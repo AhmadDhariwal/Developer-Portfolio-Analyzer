@@ -1,0 +1,60 @@
+﻿{
+    "capturedUtc":  "2026-12-01T19:42:24.938Z",
+    "branch":  "fix/superadmin",
+    "head":  "f09c23897b46b43f3fcb852d7a6a298b16620494",
+    "statusShort":  [
+                        "M  backend/src/core/observability/platformAuditEvents.js",
+                        "M  backend/src/modules/super-admin/controllers/platformReadController.js",
+                        "M  backend/src/modules/super-admin/services/platformSecuritySummaryService.js",
+                        "M  backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js",
+                        "A  backend/verification/admin/p1.7d.2/git-preflight.json",
+                        "AM backend/verification/admin/p1.7d.2/verify-p17d2-browser.cjs",
+                        "M  frontend/src/app/features/super-admin/analytics/components/sa-capacity-panel.component.ts",
+                        "M  frontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+                        "M  frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+                        "M  frontend/src/app/features/super-admin/platform-analytics-health.spec.ts",
+                        "?? backend/verification/admin/p1.7d.2/IMPLEMENTATION-REPORT.md",
+                        "?? backend/verification/admin/p1.7d.2/METRIC-DEFINITION-DECISIONS.md",
+                        "?? backend/verification/admin/p1.7d.2/TEST-EVIDENCE.json",
+                        "?? backend/verification/admin/p1.7d.2/angular-focused.log",
+                        "?? backend/verification/admin/p1.7d.2/backend-focused.log",
+                        "?? backend/verification/admin/p1.7d.2/browser-evidence.json",
+                        "?? backend/verification/admin/p1.7d.2/build.log",
+                        "?? backend/verification/admin/p1.7d.2/file-inventory.json",
+                        "?? backend/verification/admin/p1.7d.2/git-preservation-report.md",
+                        "?? backend/verification/admin/p1.7d.2/screenshots/"
+                    ],
+    "stagedFiles":  [
+                        "backend/src/core/observability/platformAuditEvents.js",
+                        "backend/src/modules/super-admin/controllers/platformReadController.js",
+                        "backend/src/modules/super-admin/services/platformSecuritySummaryService.js",
+                        "backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js",
+                        "backend/verification/admin/p1.7d.2/git-preflight.json",
+                        "backend/verification/admin/p1.7d.2/verify-p17d2-browser.cjs",
+                        "frontend/src/app/features/super-admin/analytics/components/sa-capacity-panel.component.ts",
+                        "frontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+                        "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+                        "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts"
+                    ],
+    "unstagedFiles":  [
+                          "backend/verification/admin/p1.7d.2/verify-p17d2-browser.cjs"
+                      ],
+    "p17d2ManifestCheck":  {
+                               "total":  27,
+                               "matched":  27,
+                               "missing":  [
+
+                                           ],
+                               "mismatched":  [
+
+                                              ]
+                           },
+    "utf8MojibakeScan":  {
+                             "featureRoot":  "frontend/src/app/features/super-admin",
+                             "corruptedCount":  2,
+                             "matches":  [
+                                             "frontend\\src\\app\\features\\super-admin\\platform-analytics-health.spec.ts:L300",
+                                             "frontend\\src\\app\\features\\super-admin\\platform-analytics-health.spec.ts:L348"
+                                         ]
+                         }
+}

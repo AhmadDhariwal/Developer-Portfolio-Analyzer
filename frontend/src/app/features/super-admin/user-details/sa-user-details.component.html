@@ -44,11 +44,8 @@
     <div class="sa-details">
       <section class="sa-details__card">
         <div class="sa-table-head">
-          <strong>{{ u.name }}</strong>
-          <app-sa-status-badge
-            [label]="u.isActive !== false ? 'Active' : 'Inactive'"
-            [tone]="u.isActive !== false ? 'success' : 'danger'"
-          />
+          <strong>Account profile</strong>
+          <span>Identity & attributes</span>
         </div>
 
         <div class="sa-kv">
@@ -101,24 +98,12 @@
             <strong>{{ u.bio || '—' }}</strong>
           </div>
         </div>
-
-        <div class="sa-details__actions">
-          <a
-            class="sa-link"
-            [routerLink]="[
-              '/super-admin',
-              u.role === 'admin' ? 'admins' : u.role === 'recruiter' ? 'recruiters' : 'developers',
-            ]"
-          >
-            Back to lists
-          </a>
-        </div>
       </section>
 
       <section class="sa-details__card">
         <div class="sa-table-head">
           <strong>Active memberships</strong>
-          <span>{{ memberships.length }} grants</span>
+          <span>{{ memberships.length }} {{ memberships.length === 1 ? 'grant' : 'grants' }}</span>
         </div>
 
         @if (memberships.length > 0) {
@@ -137,10 +122,10 @@
                   <tr>
                     <td>{{ m.organizationId?.name || '—' }}</td>
                     <td>{{ m.teamId?.name || '—' }}</td>
-                    <td>{{ m.role }}</td>
+                    <td>{{ m.role | titlecase }}</td>
                     <td>
                       <app-sa-status-badge
-                        [label]="m.status"
+                        [label]="m.status | titlecase"
                         [tone]="m.status === 'active' ? 'success' : 'neutral'"
                         [compact]="true"
                       />

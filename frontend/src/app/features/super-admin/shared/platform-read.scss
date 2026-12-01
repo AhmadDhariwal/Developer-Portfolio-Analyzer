@@ -16,9 +16,19 @@
   h2 {
     margin: 0;
     font-family: var(--dev-font, var(--font-heading));
-    font-size: 1rem;
+    font-size: var(--dev-text-section, 1.1875rem);
     font-weight: 700;
     line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--dev-font, var(--font-heading));
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
     letter-spacing: -0.015em;
     color: var(--text-primary);
   }
@@ -54,11 +64,12 @@
     @include sa.field-control;
   }
 
-  dl {
+  :where(dl) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 10px 16px;
     margin: 0;
+    min-width: 0;
   }
 
   dt {
@@ -109,6 +120,8 @@
   @include sa.card-surface(18px);
   display: grid;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .read-section {

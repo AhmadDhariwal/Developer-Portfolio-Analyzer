@@ -162,6 +162,7 @@ import { FormsModule } from '@angular/forms';
         display: grid;
         align-content: start;
         gap: 18px;
+        font-family: var(--dev-font, var(--font-sans));
         font-variant-numeric: tabular-nums;
       }
 
@@ -175,8 +176,10 @@ import { FormsModule } from '@angular/forms';
 
         h2 {
           margin: 0;
-          font-size: 1.1rem;
-          font-weight: 800;
+          font-family: var(--dev-font, var(--font-heading));
+          font-size: 1.1875rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
           color: var(--text-primary);
         }
 
@@ -316,6 +319,21 @@ import { FormsModule } from '@angular/forms';
 
       button.sm {
         @include sa.btn-sm;
+      }
+
+      @media (max-width: 768px) {
+        .sa-drawer__sheet {
+          padding: 16px;
+        }
+
+        .sa-drawer__cards {
+          grid-template-columns: 1fr;
+        }
+
+        .sa-drawer__head button.ghost,
+        button.primary {
+          min-height: 44px;
+        }
       }
     `,
   ],

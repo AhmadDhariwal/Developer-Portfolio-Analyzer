@@ -4,7 +4,7 @@
     title="Support"
     subtitle="Platform-wide support ticket queue — visible to admins and super admins."
     [loading]="loading"
-    [metaPill]="total + ' tickets'"
+    [metaPill]="total === 1 ? '1 ticket' : total + ' tickets'"
   />
 
   <div class="sa-filters sa-support__filters">
@@ -24,7 +24,7 @@
       <select id="sa-sup-status" aria-label="Ticket status" [(ngModel)]="status" (change)="load(1)">
         <option value="">All statuses</option>
         @for (s of statuses; track s) {
-          <option [value]="s">{{ s }}</option>
+          <option [value]="s">{{ formatLabel(s) }}</option>
         }
       </select>
     </div>
@@ -39,7 +39,7 @@
       >
         <option value="">All categories</option>
         @for (c of categories; track c) {
-          <option [value]="c">{{ c }}</option>
+          <option [value]="c">{{ formatLabel(c) }}</option>
         }
       </select>
     </div>
@@ -54,7 +54,7 @@
       >
         <option value="">All priorities</option>
         @for (p of priorities; track p) {
-          <option [value]="p">{{ p }}</option>
+          <option [value]="p">{{ formatLabel(p) }}</option>
         }
       </select>
     </div>
@@ -98,7 +98,7 @@
 
   <div class="sa-full-table">
     <div class="sa-table-head">
-      <strong>{{ total }} tickets</strong>
+      <strong>{{ total }} {{ total === 1 ? 'ticket' : 'tickets' }}</strong>
       <span>Page {{ page }} of {{ totalPages }}</span>
     </div>
 
@@ -136,12 +136,16 @@
                   <strong>{{ t.subject }}</strong>
                 </td>
                 <td>{{ t.email }}</td>
-                <td>{{ t.category }}</td>
+                <td>{{ formatLabel(t.category) }}</td>
                 <td>
-                  <span class="badge" [ngClass]="'badge--' + t.priority">{{ t.priority }}</span>
+                  <span class="badge" [ngClass]="'badge--' + t.priority">{{
+                    formatLabel(t.priority)
+                  }}</span>
                 </td>
                 <td>
-                  <span class="badge" [ngClass]="'badge--' + t.status">{{ t.status }}</span>
+                  <span class="badge" [ngClass]="'badge--' + t.status">{{
+                    formatLabel(t.status)
+                  }}</span>
                 </td>
                 <td>{{ t.createdAt | date: 'short' }}</td>
                 <td>

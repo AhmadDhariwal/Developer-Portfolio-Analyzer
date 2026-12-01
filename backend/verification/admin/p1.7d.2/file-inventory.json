@@ -1,0 +1,172 @@
+﻿{
+    "generatedAt":  "2026-12-01T19:29:09.467Z",
+    "branch":  "fix/superadmin",
+    "head":  "f09c23897b46b43f3fcb852d7a6a298b16620494",
+    "scope":  "All P1.7D.2 modified files and deliverables under backend/verification/admin/p1.7d.2/. Excludes file-inventory.json itself.",
+    "inventoryExcludesItself":  true,
+    "totalEntries":  27,
+    "files":  [
+                  {
+                      "path":  "backend/src/core/observability/platformAuditEvents.js",
+                      "category":  "modified_source_or_test",
+                      "bytes":  2099,
+                      "sha256":  "2195ea59e23c9aabf551e11b27d4ddcd8843b381d279eeca4a138a786d9bc007"
+                  },
+                  {
+                      "path":  "backend/src/modules/super-admin/controllers/platformReadController.js",
+                      "category":  "modified_source_or_test",
+                      "bytes":  6375,
+                      "sha256":  "d9e789306096d0a811defd6392eb993d2eac8469878ccf1435a49353e31fb8cb"
+                  },
+                  {
+                      "path":  "backend/src/modules/super-admin/services/platformSecuritySummaryService.js",
+                      "category":  "modified_source_or_test",
+                      "bytes":  9084,
+                      "sha256":  "f0dcef85f7ccd48854823ac5cd70d468deab47564288a28472c90ed1c39cb6f6"
+                  },
+                  {
+                      "path":  "backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js",
+                      "category":  "modified_source_or_test",
+                      "bytes":  27697,
+                      "sha256":  "cd55947c5ee5fedba8badc2abbb34e92aece5ed68c0efb1c32f3210838c816ba"
+                  },
+                  {
+                      "path":  "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+                      "category":  "modified_source_or_test",
+                      "bytes":  21689,
+                      "sha256":  "fe64fbc1e086b3ab6990c79144521188dd75e73e02092898c708a64fec4e0202"
+                  },
+                  {
+                      "path":  "frontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+                      "category":  "modified_source_or_test",
+                      "bytes":  13635,
+                      "sha256":  "b1af86d0c0f5438e8ee5ea8581922b2d5d942cf38931f78060c4b18e92d7d0e0"
+                  },
+                  {
+                      "path":  "frontend/src/app/features/super-admin/analytics/components/sa-capacity-panel.component.ts",
+                      "category":  "modified_source_or_test",
+                      "bytes":  11727,
+                      "sha256":  "cb20ee09fddb448c953af5857ae54e7a2af6de83bc7b5130f77d68d535fd71af"
+                  },
+                  {
+                      "path":  "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts",
+                      "category":  "modified_source_or_test",
+                      "bytes":  12019,
+                      "sha256":  "c293988d1e4b15c049999f7267c43739adcd402b6f3c72736fc9d7c0bdbd2080"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/angular-focused.log",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  2549,
+                      "sha256":  "75e86fac6afb8a1c5f82d4aa2a8eaad61c625639da3972c6cd93cbcf5075e3b9"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/backend-focused.log",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  16436,
+                      "sha256":  "59b5232704bc211d84e7bf9f2c233ebbead57b9f3c3f70d94ff99d206be52f84"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/browser-evidence.json",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  2763,
+                      "sha256":  "8c5e0373dd590021c2bd494f47e4c5818b8642ac35170aff38a93bb5f02a457f"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/build.log",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  2199,
+                      "sha256":  "e09c4663787ea0052368f173f0bb932bec13942ec9fd17881e98f1013e56830e"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/git-preflight.json",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  355,
+                      "sha256":  "c04d0d63332b95a6592993ff1ff2b68642ebea309486dac970e347b9ac077c07"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/git-preservation-report.md",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  1815,
+                      "sha256":  "a937a5c6d316426c214dbdbd99f6cd25b8bb203b9a4ee531ebcf85ce3397af99"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/IMPLEMENTATION-REPORT.md",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  6605,
+                      "sha256":  "c8e318e5e03c8d734eee0ada06b100bd4df2c22f4394e63d8cae0e32c75ab482"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/METRIC-DEFINITION-DECISIONS.md",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  4422,
+                      "sha256":  "8eadebcbaba1d8515e6c0f931b1224fe4f66033481d0c9b29a61d0a0d909f98a"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/01-analytics-desktop-light.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  472583,
+                      "sha256":  "ad2d410220da6590fa2c6964d03009dee3a7dfbf61352461eda09368cda1f515"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/02-analytics-desktop-dark.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  478252,
+                      "sha256":  "ddc05aa4416300751d22e36014edceac1ec4dc930bafe6995cd44f980d80afd0"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/03-analytics-mobile-dark.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  464539,
+                      "sha256":  "09130e15d7754ac08a882a615d68f12fa6f9850c6a07945095ff70b3fbb204c2"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/04-org-detail-desktop-light.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  127268,
+                      "sha256":  "e67ac21b66f6870e457314e89b0b937140428d5b662c00a5db2d98d14429476f"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/05-org-detail-desktop-dark.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  128370,
+                      "sha256":  "d4f48b0dd838d6e6548deed1f3c7112cf7c027aae7793c6fc3922eda6e31b90e"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/06-org-detail-mobile-light.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  99768,
+                      "sha256":  "00fcf0387a8e6cfbcf4c9356ab90130d9c17a44dc73a616256155449838c1942"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/07-activity-security-desktop-light.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  147728,
+                      "sha256":  "7a4f5ed4ab9fd11515d871fbe8885aa55c7cff4eaf06ae98741168cd548f93db"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/08-activity-security-desktop-dark.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  149731,
+                      "sha256":  "b9398038bef2113fd9acbe271016fb14eb3c696de28085a80f2a23e6fe301f80"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/screenshots/09-activity-security-mobile-dark.png",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  121510,
+                      "sha256":  "6cf765cd2634d537df3258517c3ac8b5a37784b6aab56a176a659fd6264c0603"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/TEST-EVIDENCE.json",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  2141,
+                      "sha256":  "5010e4873e568298927ea5056eb1e5c37fd6d54f6517e614d73f6c073666a155"
+                  },
+                  {
+                      "path":  "backend/verification/admin/p1.7d.2/verify-p17d2-browser.cjs",
+                      "category":  "p1_7d_2_deliverable",
+                      "bytes":  21964,
+                      "sha256":  "1dd26ae372a76796fe6b13eb5740af509a2a3cae98ad87c2ec4af0653f103d0c"
+                  }
+              ]
+}

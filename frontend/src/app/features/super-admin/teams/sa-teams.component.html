@@ -4,7 +4,7 @@
     title="Teams"
     subtitle="Organization relationships and active team grants. Account access and membership authority remain separate."
     [loading]="feedback.loading"
-    [metaPill]="total + ' teams'"
+    [metaPill]="total === 1 ? '1 team' : total + ' teams'"
   />
 
   <div class="sa-filters sa-teams__filters">

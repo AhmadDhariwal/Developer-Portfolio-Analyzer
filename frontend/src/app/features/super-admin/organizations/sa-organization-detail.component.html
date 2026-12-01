@@ -6,10 +6,10 @@
     [title]="detail()?.organization?.name || 'Organization details'"
     [subtitle]="
       detail()?.organization?.description ||
-      'Account activity, organization affiliation and direct membership authority are independent.'
+      'Tenant workspace profile, member directory, and suspension governance.'
     "
     [loading]="loading()"
-    [metaPill]="detail() ? (detail()!.organization.isSuspended ? 'Suspended' : 'Active') : ''"
+    [metaPill]="detail()?.organization?.industry || detail()?.organization?.slug || ''"
   >
     <ng-container header-actions>
       @if (detail(); as data) {

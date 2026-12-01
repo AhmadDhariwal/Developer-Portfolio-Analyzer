@@ -1,12 +1,11 @@
 .sa-support__filters {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(220px, 1.35fr) repeat(3, minmax(0, 1fr));
   align-items: end;
   gap: 12px;
 }
 
 .field--search {
-  grid-column: span 2;
   min-width: 0;
 }
 
@@ -15,6 +14,14 @@
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.sa-table-scroll table {
+  min-width: 900px;
+}
+
+.sa-table-scroll .row-actions {
+  flex-wrap: nowrap;
 }
 
 .sa-support__skeleton {
@@ -75,10 +82,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .field--search,
   .sa-support__filter-actions {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 }
 

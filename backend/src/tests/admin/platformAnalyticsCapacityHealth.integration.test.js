@@ -52,7 +52,9 @@ test(
     const AuditLog = require('../../modules/admin/models/auditLog');
     const PlatformSettings = require('../../modules/super-admin/models/platformSettings');
     const settingsService = require('../../modules/super-admin/services/platformSettingsService');
-    const { CANDIDATE_ANALYZED } = require('../../modules/recruiter/services/hub/recruiterReportingService');
+    const {
+      CANDIDATE_ANALYZED
+    } = require('../../modules/recruiter/services/hub/recruiterReportingService');
     const { sign } = require('../../modules/auth/utils/authSessionToken');
 
     const now = new Date();
@@ -297,12 +299,13 @@ test(
       }
     ]);
 
-    // Seed platform + tenant security AuditLogs
+    // Seed platform + tenant security AuditLogs (including structured org/team-scoped lifecycle events + trap records)
     const sentinel = 'SECRET_AUDIT_SENTINEL';
     await AuditLog.create([
       {
         actor: superAdmin._id,
-        organizationId: null,
+        organizationId: orgBeta._id,
+        teamId: null,
         action: 'PLATFORM_ORGANIZATION_SUSPENDED',
         method: 'PATCH',
         route: `/api/super-admin/organizations/${orgBeta._id}/suspend`,
@@ -313,12 +316,61 @@ test(
         timestamp: todayStart
       },
       {
+        actor: superAdmin._id,
+        organizationId: orgAlpha._id,
+        teamId: alphaTeams[0]._id,
+        action: 'PLATFORM_RECRUITER_TEAM_ASSIGNED',
+        method: 'POST',
+        route: `/api/super-admin/recruiters/${recruiters[0]._id}/teams`,
+        statusCode: 201,
+        before: { token: sentinel },
+        after: { token: sentinel },
+        ipAddress: '127.0.0.99',
+        timestamp: todayStart
+      },
+      {
         actor: devOne._id,
         organizationId: null,
+        teamId: null,
         action: 'HTTP_ACCESS_DENIED',
         method: 'GET',
         route: `/api/super-admin/users/${devOne._id}`,
         statusCode: 403,
+        timestamp: todayStart
+      },
+      {
+        // Trap 1: forged /api/super-admin route under non-null org scope with non-platform action (must be excluded)
+        actor: adminActive._id,
+        organizationId: orgAlpha._id,
+        teamId: null,
+        action: 'HTTP_ACCESS_DENIED',
+        method: 'GET',
+        route: `/api/super-admin/users/${devOne._id}`,
+        statusCode: 403,
+        before: { secret: sentinel },
+        timestamp: todayStart
+      },
+      {
+        // Trap 2: forged structured action on tenant route with org scope (must be excluded)
+        actor: adminActive._id,
+        organizationId: orgAlpha._id,
+        teamId: alphaTeams[0]._id,
+        action: 'PLATFORM_ORGANIZATION_SUSPENDED',
+        method: 'POST',
+        route: '/api/admin-console/teams',
+        statusCode: 201,
+        before: { secret: sentinel },
+        timestamp: todayStart
+      },
+      {
+        // Trap 3: archived deleted platform event (must be excluded)
+        actor: superAdmin._id,
+        organizationId: orgBeta._id,
+        action: 'PLATFORM_ORGANIZATION_ACTIVATED',
+        method: 'PATCH',
+        route: `/api/super-admin/organizations/${orgBeta._id}/activate`,
+        statusCode: 200,
+        deleted: true,
         timestamp: todayStart
       },
       {
@@ -350,17 +402,25 @@ test(
     const evidence = {};
 
     await t.test('metrics, dashboard, analytics and directory totals agree', async () => {
-      const [metricsRes, dashboardRes, analyticsRes, orgsRes, adminsRes, recruitersRes, devsRes, teamsRes] =
-        await Promise.all([
-          call('/metrics'),
-          call('/dashboard'),
-          call('/analytics'),
-          call('/organizations?limit=100'),
-          call('/admins?limit=100'),
-          call('/recruiters?limit=100'),
-          call('/developers?limit=100'),
-          call('/teams?limit=100')
-        ]);
+      const [
+        metricsRes,
+        dashboardRes,
+        analyticsRes,
+        orgsRes,
+        adminsRes,
+        recruitersRes,
+        devsRes,
+        teamsRes
+      ] = await Promise.all([
+        call('/metrics'),
+        call('/dashboard'),
+        call('/analytics'),
+        call('/organizations?limit=100'),
+        call('/admins?limit=100'),
+        call('/recruiters?limit=100'),
+        call('/developers?limit=100'),
+        call('/teams?limit=100')
+      ]);
 
       assert.equal(metricsRes.status, 200);
       assert.equal(dashboardRes.status, 200);
@@ -432,163 +492,189 @@ test(
       };
     });
 
-    await t.test('date-range filtering includes end date in UTC and never fabricates +100% baseline', async () => {
-      const todayIso = todayStart.toISOString().slice(0, 10);
-      const fiveDaysIso = fiveDaysAgo.toISOString().slice(0, 10);
+    await t.test(
+      'date-range filtering includes end date in UTC and never fabricates +100% baseline',
+      async () => {
+        const todayIso = todayStart.toISOString().slice(0, 10);
+        const fiveDaysIso = fiveDaysAgo.toISOString().slice(0, 10);
 
-      // Single-day filter for today includes recommendations/analyses created later in UTC day
-      const singleDay = await call(`/analytics?dateFrom=${todayIso}&dateTo=${todayIso}`);
-      assert.equal(singleDay.status, 200);
-      assert.equal(singleDay.data.summary.aiUsage.scope, 'window');
-      assert.equal(singleDay.data.summary.aiUsage.githubAnalyses, 1);
-      assert.equal(singleDay.data.summary.aiUsage.resumeAnalyses, 1);
-      assert.equal(singleDay.data.summary.aiUsage.recommendationsGenerated, 1);
-      // Prior day had 0 events while today had 1 -> deltaPct must be null (no prior baseline), NOT 100!
-      assert.equal(singleDay.data.summary.aiUsage.githubTrendPct, null);
-      assert.equal(singleDay.data.comparisons.aiUsage.deltaStatus, 'no_prior_baseline');
+        // Single-day filter for today includes recommendations/analyses created later in UTC day
+        const singleDay = await call(`/analytics?dateFrom=${todayIso}&dateTo=${todayIso}`);
+        assert.equal(singleDay.status, 200);
+        assert.equal(singleDay.data.summary.aiUsage.scope, 'window');
+        assert.equal(singleDay.data.summary.aiUsage.githubAnalyses, 1);
+        assert.equal(singleDay.data.summary.aiUsage.resumeAnalyses, 1);
+        assert.equal(singleDay.data.summary.aiUsage.recommendationsGenerated, 1);
+        // Prior day had 0 events while today had 1 -> deltaPct must be null (no prior baseline), NOT 100!
+        assert.equal(singleDay.data.summary.aiUsage.githubTrendPct, null);
+        assert.equal(singleDay.data.comparisons.aiUsage.deltaStatus, 'no_prior_baseline');
 
-      // 6-day filter captures both recent GitHub analyses (today + 5 days ago), excluding 40-day-old recommendation
-      const ranged = await call(`/analytics?dateFrom=${fiveDaysIso}&dateTo=${todayIso}`);
-      assert.equal(ranged.status, 200);
-      assert.equal(ranged.data.summary.aiUsage.githubAnalyses, 2);
-      assert.equal(ranged.data.summary.aiUsage.recommendationsGenerated, 1);
+        // 6-day filter captures both recent GitHub analyses (today + 5 days ago), excluding 40-day-old recommendation
+        const ranged = await call(`/analytics?dateFrom=${fiveDaysIso}&dateTo=${todayIso}`);
+        assert.equal(ranged.status, 200);
+        assert.equal(ranged.data.summary.aiUsage.githubAnalyses, 2);
+        assert.equal(ranged.data.summary.aiUsage.recommendationsGenerated, 1);
 
-      // Role filter with no prior empty hiring data returns null hiringSuccessPct when no jobs match
-      const noJobsDevScope = await call(`/analytics?organizationId=${orgGamma._id}`);
-      assert.equal(noJobsDevScope.data.summary.recruiterPerformance.hiringSuccessPct, null);
-    });
+        // Role filter with no prior empty hiring data returns null hiringSuccessPct when no jobs match
+        const noJobsDevScope = await call(`/analytics?organizationId=${orgGamma._id}`);
+        assert.equal(noJobsDevScope.data.summary.recruiterPerformance.hiringSuccessPct, null);
+      }
+    );
 
-    await t.test('recruiter directory sorts derived activityScore and hiringRate globally across pages', async () => {
-      const page1Desc = await call('/recruiters?sort=activityScore&sortOrder=desc&limit=10&page=1');
-      const page2Desc = await call('/recruiters?sort=activityScore&sortOrder=desc&limit=10&page=2');
-      assert.equal(page1Desc.status, 200);
-      assert.equal(page2Desc.status, 200);
+    await t.test(
+      'recruiter directory sorts derived activityScore and hiringRate globally across pages',
+      async () => {
+        const page1Desc = await call(
+          '/recruiters?sort=activityScore&sortOrder=desc&limit=10&page=1'
+        );
+        const page2Desc = await call(
+          '/recruiters?sort=activityScore&sortOrder=desc&limit=10&page=2'
+        );
+        assert.equal(page1Desc.status, 200);
+        assert.equal(page2Desc.status, 200);
 
-      const scores1 = page1Desc.data.recruiters.map((r) => r.activityScore);
-      const scores2 = page2Desc.data.recruiters.map((r) => r.activityScore);
-      assert.deepEqual(
-        scores1,
-        [...scores1].sort((a, b) => b - a)
-      );
-      assert.deepEqual(
-        scores2,
-        [...scores2].sort((a, b) => b - a)
-      );
-      assert.ok(scores1[scores1.length - 1] >= scores2[0], 'Page 1 tail >= Page 2 head');
+        const scores1 = page1Desc.data.recruiters.map((r) => r.activityScore);
+        const scores2 = page2Desc.data.recruiters.map((r) => r.activityScore);
+        assert.deepEqual(
+          scores1,
+          [...scores1].sort((a, b) => b - a)
+        );
+        assert.deepEqual(
+          scores2,
+          [...scores2].sort((a, b) => b - a)
+        );
+        assert.ok(scores1[scores1.length - 1] >= scores2[0], 'Page 1 tail >= Page 2 head');
 
-      // Verify hiringRate desc puts closed-job recruiters (100%) first even if created differently
-      const hiringDesc = await call('/recruiters?sort=hiringRate&sortOrder=desc&limit=5&page=1');
-      assert.equal(hiringDesc.data.recruiters[0].hiringRate, 100);
-      assert.equal(hiringDesc.data.recruiters[1].hiringRate, 100);
-      assert.equal(hiringDesc.data.recruiters[2].hiringRate, 0);
+        // Verify hiringRate desc puts closed-job recruiters (100%) first even if created differently
+        const hiringDesc = await call('/recruiters?sort=hiringRate&sortOrder=desc&limit=5&page=1');
+        assert.equal(hiringDesc.data.recruiters[0].hiringRate, 100);
+        assert.equal(hiringDesc.data.recruiters[1].hiringRate, 100);
+        assert.equal(hiringDesc.data.recruiters[2].hiringRate, 0);
 
-      // Sanity check global top score includes Recruiter 00 (0 days old -> activityScore 100)
-      assert.equal(page1Desc.data.recruiters[0].name, 'Recruiter 00');
-      assert.equal(page1Desc.data.recruiters[0].activityScore, 100);
-    });
+        // Sanity check global top score includes Recruiter 00 (0 days old -> activityScore 100)
+        assert.equal(page1Desc.data.recruiters[0].name, 'Recruiter 00');
+        assert.equal(page1Desc.data.recruiters[0].activityScore, 100);
+      }
+    );
 
-    await t.test('operational capacity computes real utilization, remaining capacity and status boundaries', async () => {
-      const cap = await call('/capacity');
-      assert.equal(cap.status, 200);
-      assert.deepEqual(cap.data.limits, {
-        maxTeamsPerOrganization: 5,
-        recruiterLimitPerOrg: 5,
-        aiUsageLimitPerDay: 10
-      });
+    await t.test(
+      'operational capacity computes real utilization, remaining capacity and status boundaries',
+      async () => {
+        const cap = await call('/capacity');
+        assert.equal(cap.status, 200);
+        assert.deepEqual(cap.data.limits, {
+          maxTeamsPerOrganization: 5,
+          recruiterLimitPerOrg: 5,
+          aiUsageLimitPerDay: 10
+        });
 
-      // Today UTC: 1 Analysis + 1 ResumeAnalysis + 1 Recommendation = 3 / 10 (30%, within_limit)
-      assert.equal(cap.data.platform.aiDailyUsage.used, 3);
-      assert.equal(cap.data.platform.aiDailyUsage.limit, 10);
-      assert.equal(cap.data.platform.aiDailyUsage.remaining, 7);
-      assert.equal(cap.data.platform.aiDailyUsage.overage, 0);
-      assert.equal(cap.data.platform.aiDailyUsage.status, 'within_limit');
+        // Today UTC: 1 Analysis + 1 ResumeAnalysis + 1 Recommendation = 3 / 10 (30%, within_limit)
+        assert.equal(cap.data.platform.aiDailyUsage.used, 3);
+        assert.equal(cap.data.platform.aiDailyUsage.limit, 10);
+        assert.equal(cap.data.platform.aiDailyUsage.remaining, 7);
+        assert.equal(cap.data.platform.aiDailyUsage.overage, 0);
+        assert.equal(cap.data.platform.aiDailyUsage.status, 'within_limit');
 
-      const byOrg = new Map(cap.data.organizations.map((org) => [org._id, org]));
-      const alpha = byOrg.get(String(orgAlpha._id));
-      const beta = byOrg.get(String(orgBeta._id));
-      const gamma = byOrg.get(String(orgGamma._id));
+        const byOrg = new Map(cap.data.organizations.map((org) => [org._id, org]));
+        const alpha = byOrg.get(String(orgAlpha._id));
+        const beta = byOrg.get(String(orgBeta._id));
+        const gamma = byOrg.get(String(orgGamma._id));
 
-      // Alpha: 6 teams vs 5 -> exceeded (+1 overage)
-      assert.equal(alpha.teams.used, 6);
-      assert.equal(alpha.teams.overage, 1);
-      assert.equal(alpha.teams.status, 'exceeded');
-      assert.equal(alpha.overallStatus, 'exceeded');
+        // Alpha: 6 teams vs 5 -> exceeded (+1 overage)
+        assert.equal(alpha.teams.used, 6);
+        assert.equal(alpha.teams.overage, 1);
+        assert.equal(alpha.teams.status, 'exceeded');
+        assert.equal(alpha.overallStatus, 'exceeded');
 
-      // Beta: 5 teams vs 5 -> at_limit (0 remaining)
-      assert.equal(beta.teams.used, 5);
-      assert.equal(beta.teams.remaining, 0);
-      assert.equal(beta.teams.status, 'at_limit');
+        // Beta: 5 teams vs 5 -> at_limit (0 remaining)
+        assert.equal(beta.teams.used, 5);
+        assert.equal(beta.teams.remaining, 0);
+        assert.equal(beta.teams.status, 'at_limit');
 
-      // Gamma: 4 teams (near_limit 80%) BUT 29 active recruiters vs 5 limit -> exceeded!
-      assert.equal(gamma.teams.status, 'near_limit');
-      assert.equal(gamma.recruiters.status, 'exceeded');
-      assert.equal(gamma.recruiters.used, 29);
-      assert.equal(gamma.recruiters.overage, 24);
-      assert.equal(gamma.overallStatus, 'exceeded');
+        // Gamma: 4 teams (near_limit 80%) BUT 29 active recruiters vs 5 limit -> exceeded!
+        assert.equal(gamma.teams.status, 'near_limit');
+        assert.equal(gamma.recruiters.status, 'exceeded');
+        assert.equal(gamma.recruiters.used, 29);
+        assert.equal(gamma.recruiters.overage, 24);
+        assert.equal(gamma.overallStatus, 'exceeded');
 
-      const filteredAtLimit = await call('/capacity?status=at_limit');
-      assert.equal(filteredAtLimit.data.total, 1);
-      assert.equal(filteredAtLimit.data.organizations[0]._id, String(orgBeta._id));
+        const filteredAtLimit = await call('/capacity?status=at_limit');
+        assert.equal(filteredAtLimit.data.total, 1);
+        assert.equal(filteredAtLimit.data.organizations[0]._id, String(orgBeta._id));
 
-      evidence.capacityTotals = cap.data.platform.totals;
-    });
+        evidence.capacityTotals = cap.data.platform.totals;
+      }
+    );
 
-    await t.test('security summary enforces platform scope and redacts secrets and IDs', async () => {
-      const sec = await call('/security-summary');
-      assert.equal(sec.status, 200);
-      assert.equal(sec.data.totals.totalEvents, 2);
-      assert.equal(sec.data.totals.successfulEvents, 1);
-      assert.equal(sec.data.totals.deniedEvents, 1);
+    await t.test(
+      'security summary enforces platform scope and redacts secrets and IDs',
+      async () => {
+        const sec = await call('/security-summary');
+        assert.equal(sec.status, 200);
+        assert.equal(sec.data.totals.totalEvents, 3);
+        assert.equal(sec.data.totals.successfulEvents, 2);
+        assert.equal(sec.data.totals.deniedEvents, 1);
 
-      // Must strip ObjectIds from denialsByRoute
-      assert.equal(sec.data.denialsByRoute.length, 1);
-      assert.equal(sec.data.denialsByRoute[0].routePattern, '/api/super-admin/users/:id');
-      assert.equal(sec.data.denialsByRoute[0].statusCode, 403);
+        // Includes both verified org/team-scoped structured lifecycle operations
+        const opLabels = sec.data.lifecycleOperations.map((item) => item.label);
+        assert.ok(opLabels.includes('Suspend organization'));
+        assert.ok(opLabels.includes('Assign recruiter team'));
+        assert.ok(!opLabels.includes('Reactivate organization'));
 
-      // Must never expose tenant log or secret sentinels or raw IP
-      const serialized = JSON.stringify(sec.data);
-      assert.doesNotMatch(
-        serialized,
-        /SECRET_AUDIT_SENTINEL|TENANT_TEAM_CREATED|127\.0\.0\.99|before|after/
-      );
+        // Must strip ObjectIds from denialsByRoute and exclude forged org-scoped denial trap
+        assert.equal(sec.data.denialsByRoute.length, 1);
+        assert.equal(sec.data.denialsByRoute[0].routePattern, '/api/super-admin/users/:id');
+        assert.equal(sec.data.denialsByRoute[0].statusCode, 403);
+        assert.equal(sec.data.denialsByRoute[0].count, 1);
 
-      // Non-super-admin rejected
-      assert.equal((await call('/security-summary', adminActive)).status, 403);
-      assert.equal((await call('/capacity', devOne)).status, 403);
-      assert.equal((await call('/health', null)).status, 401);
-    });
+        // Must never expose tenant log, archived events, secret sentinels, or raw IP
+        const serialized = JSON.stringify(sec.data);
+        assert.doesNotMatch(
+          serialized,
+          /SECRET_AUDIT_SENTINEL|TENANT_TEAM_CREATED|Reactivate organization|127\.0\.0\.99|before|after/
+        );
 
-    await t.test('system health distinguishes healthy, unconfigured, unverified and stopped workers', async () => {
-      const health = await call('/health');
-      assert.equal(health.status, 200);
-      assert.equal(health.data.database.status, 'healthy');
-      assert.ok(typeof health.data.database.latencyMs === 'number');
-      assert.equal(health.data.cache.status, 'unconfigured');
-      assert.equal(health.data.cache.configured, false);
+        // Non-super-admin rejected
+        assert.equal((await call('/security-summary', adminActive)).status, 403);
+        assert.equal((await call('/capacity', devOne)).status, 403);
+        assert.equal((await call('/health', null)).status, 401);
+      }
+    );
 
-      // Storage in default mode is filesystem -> healthy
-      const storage = health.data.integrations.find((item) => item.key === 'storage');
-      assert.equal(storage.status, 'healthy');
+    await t.test(
+      'system health distinguishes healthy, unconfigured, unverified and stopped workers',
+      async () => {
+        const health = await call('/health');
+        assert.equal(health.status, 200);
+        assert.equal(health.data.database.status, 'healthy');
+        assert.ok(typeof health.data.database.latencyMs === 'number');
+        assert.equal(health.data.cache.status, 'unconfigured');
+        assert.equal(health.data.cache.configured, false);
 
-      // Email without SMTP/SendGrid env is unconfigured (never healthy!)
-      const email = health.data.integrations.find((item) => item.key === 'email');
-      assert.equal(email.status, 'unconfigured');
+        // Storage in default mode is filesystem -> healthy
+        const storage = health.data.integrations.find((item) => item.key === 'storage');
+        assert.equal(storage.status, 'healthy');
 
-      // Stopped workers in test harness must never report healthy
-      assert.ok(health.data.workers.length >= 9);
-      assert.ok(health.data.workers.every((worker) => worker.status !== 'healthy'));
+        // Email without SMTP/SendGrid env is unconfigured (never healthy!)
+        const email = health.data.integrations.find((item) => item.key === 'email');
+        assert.equal(email.status, 'unconfigured');
 
-      // Configured REDIS_URL without active connection must report unavailable (never healthy!)
-      process.env.REDIS_URL = 'redis://127.0.0.1:6399';
-      const degradedHealth = await call('/health');
-      process.env.REDIS_URL = '';
-      assert.equal(degradedHealth.status, 200);
-      assert.equal(degradedHealth.data.cache.status, 'unavailable');
-      assert.equal(degradedHealth.data.overallStatus, 'degraded');
-      assert.doesNotMatch(JSON.stringify(degradedHealth.data), /127\.0\.0\.1:6399/);
+        // Stopped workers in test harness must never report healthy
+        assert.ok(health.data.workers.length >= 9);
+        assert.ok(health.data.workers.every((worker) => worker.status !== 'healthy'));
 
-      evidence.healthSummary = degradedHealth.data.summary;
-    });
+        // Configured REDIS_URL without active connection must report unavailable (never healthy!)
+        process.env.REDIS_URL = 'redis://127.0.0.1:6399';
+        const degradedHealth = await call('/health');
+        process.env.REDIS_URL = '';
+        assert.equal(degradedHealth.status, 200);
+        assert.equal(degradedHealth.data.cache.status, 'unavailable');
+        assert.equal(degradedHealth.data.overallStatus, 'degraded');
+        assert.doesNotMatch(JSON.stringify(degradedHealth.data), /127\.0\.0\.1:6399/);
+
+        evidence.healthSummary = degradedHealth.data.summary;
+      }
+    );
 
     await Promise.all([User.init(), AuditLog.init()]);
     await t.test('key aggregation query plans use indexes where expected', async () => {

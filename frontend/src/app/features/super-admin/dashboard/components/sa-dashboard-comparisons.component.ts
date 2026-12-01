@@ -78,7 +78,7 @@ import {
         <article class="sa-table-card">
           <header class="sa-table-head">
             <strong>Top Technical Stacks</strong>
-            <span>{{ topStacks.length }} stacks</span>
+            <span>{{ topStacks.length }} {{ topStacks.length === 1 ? 'stack' : 'stacks' }}</span>
           </header>
 
           @if (topStacks.length > 0) {
@@ -112,7 +112,10 @@ import {
         <article class="sa-table-card">
           <header class="sa-table-head">
             <strong>Top Active Organizations</strong>
-            <span>{{ topOrganizations.length }} organizations</span>
+            <span>
+              {{ topOrganizations.length }}
+              {{ topOrganizations.length === 1 ? 'organization' : 'organizations' }}
+            </span>
           </header>
 
           @if (topOrganizations.length > 0) {
@@ -177,14 +180,17 @@ import {
       .sa-section__title {
         margin: 0;
         font-family: var(--dev-font, var(--font-heading));
-        font-size: 1rem;
+        font-size: var(--dev-text-section, 1.1875rem);
         font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
         color: var(--text-primary);
       }
 
       .sa-section__hint {
         margin: 2px 0 0;
         font-size: 0.8125rem;
+        line-height: 1.5;
         color: var(--text-muted);
       }
 

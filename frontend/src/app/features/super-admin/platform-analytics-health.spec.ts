@@ -213,7 +213,11 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(text).toContain('No baseline');
     expect(text).toContain('No jobs');
     expect(text).toContain('No samples');
+    expect(text).toContain('Job closure rate');
+    expect(text).not.toContain('Hiring success');
     expect(text).toContain('Operational Capacity');
+    expect(text).toContain('Est. Daily AI Records (UTC)');
+    expect(text).toContain('Document-count estimate vs configured target');
     expect(text).toContain('Alpha Systems');
     expect(text).toContain('Exceeded');
   });
@@ -292,12 +296,14 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(text).toContain('Operational Capacity');
     expect(text).toContain('6 / 5');
     expect(text).toContain('+1 over limit');
+    expect(text).toContain('·');
+    expect(text).not.toMatch(/Â·|â€¦/);
   });
 
   it('renders platform security summary on Activity Logs page', () => {
     const security: PlatformSecuritySummary = {
       generatedAt: '2026-03-01T12:00:00.000Z',
-      scopeNote: 'Platform-scoped audit events only.',
+      scopeNote: 'Platform audit events only.',
       window: { from: '2026-02-01', to: '2026-03-01', days: 29 },
       totals: {
         totalEvents: 5,
@@ -338,6 +344,8 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(text).toContain('Security & Privileged Activity Summary');
     expect(text).toContain('/api/super-admin/users/:id');
     expect(text).toContain('Suspend organization');
+    expect(text).toContain('·');
+    expect(text).not.toMatch(/Â·|â€¦/);
   });
 
   it('handles System Health status rendering, stale detection and retry on failure', () => {

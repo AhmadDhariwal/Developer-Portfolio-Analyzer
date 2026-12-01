@@ -22,7 +22,11 @@ export interface AnalyticsKpiCard {
   imports: [CommonModule, SaKpiCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="sa-analytics-kpi-grid" [class.sa-analytics-kpi-grid--compact]="compact">
+    <div
+      class="sa-analytics-kpi-grid"
+      [class.sa-analytics-kpi-grid--compact]="compact"
+      [class.sa-analytics-kpi-grid--three]="cards.length === 3 || cards.length === 6"
+    >
       @for (card of cards; track card.label) {
         <app-sa-kpi-card
           [label]="card.label"
@@ -49,8 +53,8 @@ export interface AnalyticsKpiCard {
         min-width: 0;
       }
 
-      .sa-analytics-kpi-grid--compact {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+      .sa-analytics-kpi-grid--three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       @media (max-width: 1180px) {
@@ -58,11 +62,22 @@ export interface AnalyticsKpiCard {
         .sa-analytics-kpi-grid--compact {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        .sa-analytics-kpi-grid--three {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .sa-analytics-kpi-grid--three {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 640px) {
         .sa-analytics-kpi-grid,
-        .sa-analytics-kpi-grid--compact {
+        .sa-analytics-kpi-grid--compact,
+        .sa-analytics-kpi-grid--three {
           grid-template-columns: 1fr;
         }
       }

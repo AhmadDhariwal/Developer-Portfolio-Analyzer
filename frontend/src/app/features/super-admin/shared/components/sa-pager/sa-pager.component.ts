@@ -38,9 +38,14 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
         width: 100%;
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 12px;
+        justify-content: space-between;
+        gap: 12px 16px;
         flex-wrap: wrap;
+        padding: 12px 18px;
+        border-top: 1px solid var(--border-color);
+        background: var(--surface-card);
+        font-family: var(--dev-font, var(--font-sans));
+        font-variant-numeric: tabular-nums;
       }
 
       .sa-pager__meta,
@@ -51,39 +56,53 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
       }
 
       .sa-pager__meta {
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: var(--bg-subtle);
-        border: 1px solid var(--border-color);
+        font-size: 0.8125rem;
         color: var(--text-secondary);
         white-space: nowrap;
+
+        strong {
+          color: var(--text-primary);
+          font-weight: 700;
+        }
       }
 
-      .sa-pager__label,
-      .sa-pager__page {
+      .sa-pager__label {
         color: var(--text-muted);
-        font-size: 0.78rem;
+      }
+
+      .sa-pager__page {
+        padding: 0 6px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-primary);
         white-space: nowrap;
       }
 
       .sa-pager__controls {
-        gap: 10px;
-        justify-content: center;
+        gap: 8px;
+        justify-content: flex-end;
         flex-wrap: wrap;
       }
 
       .sa-pager__button {
-        min-width: 88px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--border-color);
-        background: var(--bg-subtle);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        min-width: 84px;
+        padding: 0 12px;
+        border-radius: var(--dev-radius-control, 6px);
+        border: 1px solid var(--border-strong, var(--border-color));
+        background: var(--surface-card);
         color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 600;
         cursor: pointer;
         transition:
-          transform 120ms ease,
-          background 120ms ease,
-          border-color 120ms ease;
+          background-color var(--transition-fast),
+          border-color var(--transition-fast),
+          color var(--transition-fast);
       }
 
       .sa-pager__button:hover:not(:disabled) {
@@ -93,29 +112,35 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
       }
 
       .sa-pager__button:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
+        outline: none;
+        box-shadow: var(--focus-ring);
       }
 
       .sa-pager__button:disabled {
-        opacity: 0.4;
-        cursor: default;
+        opacity: var(--opacity-disabled, 0.55);
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 768px) {
+        .sa-pager__button {
+          min-height: 44px;
+        }
       }
 
       @media (max-width: 640px) {
         .sa-pager {
+          padding: 12px 14px;
           justify-content: center;
-          text-align: center;
         }
 
         .sa-pager__meta,
         .sa-pager__controls {
           width: 100%;
-          justify-content: center;
+          justify-content: space-between;
         }
 
         .sa-pager__button {
-          min-width: 104px;
+          min-width: 96px;
         }
       }
     `,

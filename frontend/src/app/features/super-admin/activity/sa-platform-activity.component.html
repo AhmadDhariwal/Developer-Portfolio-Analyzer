@@ -82,7 +82,7 @@
                 <li class="sa-activity__op-item">
                   <div class="sa-activity__op-top">
                     <strong>{{ item.label }}</strong>
-                    <span class="sa-activity__op-count"> · {{ item.count }}</span>
+                    <span class="sa-activity__op-count">{{ item.count }}</span>
                   </div>
                   <div class="sa-activity__op-bar" role="presentation">
                     <span
@@ -118,10 +118,10 @@
                       [compact]="true"
                       [dot]="false"
                     />
-                    <strong>{{ item.method }} {{ item.routePattern }}</strong>
+                    <strong>{{ item.routePattern }}</strong>
                   </div>
                   <span class="sa-activity__denial-code">
-                    · HTTP {{ item.statusCode }} ({{ item.count }})
+                    HTTP {{ item.statusCode }} · {{ item.count }}
                   </span>
                 </li>
               }
@@ -197,9 +197,6 @@
                     [tone]="statusTone(event.statusCode)"
                     [compact]="true"
                   />
-                  <span class="sa-activity__event-meta">
-                    {{ event.method }} · HTTP {{ event.statusCode }}
-                  </span>
                 </div>
               </div>
               <time class="sa-activity__event-time" [attr.datetime]="event.timestamp">

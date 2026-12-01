@@ -532,7 +532,12 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { color: this.chartTextColor(), font: { size: 11 } },
+                labels: {
+                  color: this.chartTextColor(),
+                  font: { family: "'Manrope', 'Segoe UI', sans-serif", size: 12, weight: 600 },
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                },
               },
             },
           },
@@ -552,6 +557,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
                 data: c.stackDistribution.map((stack: any) => stack.count),
                 backgroundColor: ['#6366f1', '#22c55e', '#f59e0b', '#ec4899', '#06b6d4'],
                 borderRadius: 8,
+                maxBarThickness: 52,
               },
             ],
           },
@@ -570,8 +576,9 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
               {
                 label: 'AI analyses',
                 data: c.analysisGrowth ?? [],
-                backgroundColor: 'rgba(99, 102, 241, 0.72)',
+                backgroundColor: 'rgba(99, 102, 241, 0.78)',
                 borderRadius: 6,
+                maxBarThickness: 44,
               },
             ],
           },
@@ -587,23 +594,30 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   private lineOpts(): any {
+    const chartFont = { family: "'Manrope', 'Segoe UI', sans-serif", size: 11 };
     return {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { intersect: false, mode: 'index' },
       plugins: {
         legend: {
-          labels: { color: this.chartTextColor(), usePointStyle: true, pointStyle: 'circle' },
+          labels: {
+            color: this.chartTextColor(),
+            font: { ...chartFont, size: 12, weight: 600 },
+            usePointStyle: true,
+            pointStyle: 'circle',
+          },
         },
       },
       scales: {
         x: {
-          ticks: { color: this.chartTextColor(), font: { size: 11 } },
+          ticks: { color: this.chartTextColor(), font: chartFont },
           grid: { color: this.chartGridColor() },
         },
         y: {
           beginAtZero: true,
-          ticks: { color: this.chartTextColor(), font: { size: 11 } },
+          grace: '12%',
+          ticks: { color: this.chartTextColor(), font: chartFont, precision: 0 },
           grid: { color: this.chartGridColor() },
         },
       },
@@ -611,6 +625,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   private barOpts(): any {
+    const chartFont = { family: "'Manrope', 'Segoe UI', sans-serif", size: 11 };
     return {
       responsive: true,
       maintainAspectRatio: false,
@@ -620,12 +635,13 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
       },
       scales: {
         x: {
-          ticks: { color: this.chartTextColor(), font: { size: 10 } },
+          ticks: { color: this.chartTextColor(), font: chartFont, maxRotation: 0 },
           grid: { display: false },
         },
         y: {
           beginAtZero: true,
-          ticks: { color: this.chartTextColor(), font: { size: 10 } },
+          grace: '12%',
+          ticks: { color: this.chartTextColor(), font: chartFont, precision: 0 },
           grid: { color: this.chartGridColor() },
         },
       },

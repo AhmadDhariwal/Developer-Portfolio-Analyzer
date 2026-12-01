@@ -150,4 +150,11 @@ export class SaSupportComponent implements OnInit {
   onTicketUpdated(): void {
     this.load(this.page);
   }
+
+  formatLabel(value?: string): string {
+    const cleaned = String(value || '')
+      .replace(/_/g, ' ')
+      .trim();
+    return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : '';
+  }
 }
