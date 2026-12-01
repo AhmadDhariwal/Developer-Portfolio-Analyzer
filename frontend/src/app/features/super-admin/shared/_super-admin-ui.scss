@@ -501,13 +501,19 @@
     }
 
     input:not([type='checkbox']):not([type='radio']),
-    select,
-    button,
-    a.primary,
-    a.ghost {
+    select {
       width: 100%;
       max-width: none;
       min-width: 0;
+    }
+
+    button,
+    a.primary,
+    a.ghost {
+      width: auto;
+      max-width: 100%;
+      min-width: 0;
+      flex: 0 1 auto;
     }
   }
 
