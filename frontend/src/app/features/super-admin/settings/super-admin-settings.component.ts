@@ -6,6 +6,7 @@ import { SuperAdminService } from '../shared/super-admin.service';
 
 import { PlatformDirectoryState } from '../shared/platform-directory-state';
 import { SaDirectoryFeedbackComponent } from '../shared/components/sa-directory-feedback.component';
+import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
 
 type SettingsTab =
   | 'general'
@@ -21,7 +22,7 @@ type SettingsTab =
 @Component({
   selector: 'app-super-admin-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SaDirectoryFeedbackComponent],
+  imports: [CommonModule, ReactiveFormsModule, SaDirectoryFeedbackComponent, SaPageHeaderComponent],
   templateUrl: './super-admin-settings.component.html',
   styleUrls: ['./super-admin-settings.component.scss'],
 })

@@ -12,9 +12,9 @@
 
 .sa-modal__panel {
   width: min(760px, 100%);
-  background: var(--bg-card);
+  background: var(--surface-modal, var(--surface-card, var(--bg-card)));
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
@@ -42,7 +42,7 @@
   height: 34px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-secondary, var(--bg-subtle));
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 18px;

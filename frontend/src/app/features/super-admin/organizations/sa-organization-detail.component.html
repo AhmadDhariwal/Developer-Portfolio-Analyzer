@@ -1,51 +1,152 @@
-<div class="read-page">
-  <a routerLink="/super-admin/organizations">Back to organizations</a>
-  <sa-directory-feedback [state]="feedback" />
-  @if (loading()) {
-    <p role="status">Loading organization details…</p>
-  } @else if (error()) {
-    <div role="alert">{{ error() }}</div>
-    <button type="button" (click)="refresh()">Retry</button>
-  } @else if (detail(); as data) {
-    <header>
-      <h1>{{ data.organization.name }}</h1>
-      <p>{{ data.organization.isSuspended ? 'Suspended' : 'Active' }}</p>
-      @if (data.organization.description) {
-        <p>{{ data.organization.description }}</p>
+<div class="read-page sa-org-detail">
+  <app-sa-page-header
+    backLink="/super-admin/organizations"
+    backLabel="Back to organizations"
+    eyebrow="Tenant Profile"
+    [title]="detail()?.organization?.name || 'Organization details'"
+    [subtitle]="
+      detail()?.organization?.description ||
+      'Account activity, organization affiliation and direct membership authority are independent.'
+    "
+    [loading]="loading()"
+    [metaPill]="detail() ? (detail()!.organization.isSuspended ? 'Suspended' : 'Active') : ''"
+  >
+    <ng-container header-actions>
+      @if (detail(); as data) {
+        <app-sa-status-badge
+          [label]="data.organization.isSuspended ? 'Suspended' : 'Active'"
+          [tone]="data.organization.isSuspended ? 'danger' : 'success'"
+        />
+        <button
+          type="button"
+          [class]="data.organization.isSuspended ? 'primary' : 'danger'"
+          (click)="toggleSuspension()"
+          [disabled]="saving()"
+        >
+          {{ data.organization.isSuspended ? 'Reactivate' : 'Suspend' }}
+        </button>
       }
-      <p>
-        Account activity, organization affiliation and direct membership authority are independent.
-      </p>
-      <dl class="facts">
-        <div>
+    </ng-container>
+  </app-sa-page-header>
+
+  <sa-directory-feedback [state]="feedback" />
+
+  @if (mutationError()) {
+    <p class="read-alert" role="alert">{{ mutationError() }}</p>
+  }
+
+  @if (loading() && !detail()) {
+    <div class="sa-org-detail__loading" role="status">
+      <span>Loading organization details…</span>
+    </div>
+  } @else if (error()) {
+    <div class="read-alert sa-org-detail__error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="refresh()">Retry</button>
+    </div>
+  } @else if (detail(); as data) {
+    <section class="read-card sa-org-detail__summary">
+      <div class="sa-org-detail__summary-head">
+        <h2>Tenant Overview</h2>
+        <span class="sa-org-detail__scope-note">
+          Account activity, organization affiliation and direct membership authority are
+          independent.
+        </span>
+      </div>
+
+      <dl class="facts sa-org-detail__facts">
+        <div class="sa-org-detail__fact-item">
           <dt>Owner</dt>
           <dd>{{ data.organization.ownerId?.name || 'Owner name unavailable' }}</dd>
         </div>
-        <div>
+        <div class="sa-org-detail__fact-item">
           <dt>Slug</dt>
-          <dd>{{ data.organization.slug }}</dd>
+          <dd>
+            <code>{{ data.organization.slug }}</code>
+          </dd>
         </div>
-        <div>
+        <div class="sa-org-detail__fact-item">
           <dt>Industry</dt>
           <dd>{{ data.organization.industry || 'Unspecified' }}</dd>
         </div>
-        <div>
+        <div class="sa-org-detail__fact-item">
           <dt>Created</dt>
           <dd>{{ data.organization.createdAt | date: 'mediumDate' }}</dd>
         </div>
-        <div>
+        <div class="sa-org-detail__fact-item">
           <dt>Open jobs</dt>
           <dd>{{ data.statistics.openJobs }}</dd>
         </div>
       </dl>
-      <button type="button" (click)="toggleSuspension()" [disabled]="saving()">
-        {{ data.organization.isSuspended ? 'Reactivate' : 'Suspend' }}
-      </button>
-      @if (mutationError()) {
-        <p role="alert">{{ mutationError() }}</p>
-      }
-    </header>
-    <nav class="facts" aria-label="Organization directories">
+    </section>
+
+    @if (capacity(); as cap) {
+      <section class="read-card sa-org-detail__capacity" aria-label="Operational capacity">
+        <div class="sa-org-detail__capacity-head">
+          <h2>Operational Capacity ({{ cap.overallStatus.replace('_', ' ') | titlecase }})</h2>
+          <app-sa-status-badge
+            [label]="cap.overallStatus.replace('_', ' ') | titlecase"
+            [tone]="capacityTone(cap.overallStatus)"
+          />
+        </div>
+
+        <dl class="facts sa-org-detail__capacity-grid">
+          <div class="sa-org-detail__meter-card">
+            <dt>Teams vs limit</dt>
+            <dd>
+              <strong>{{ cap.teams.used }} / {{ cap.teams.limit }}</strong>
+              <span>
+                ({{ cap.teams.remaining }} remaining) ·
+                {{ cap.teams.status.replace('_', ' ') | titlecase }}
+                @if (cap.teams.overage > 0) {
+                  (+{{ cap.teams.overage }} over limit)
+                }
+              </span>
+            </dd>
+            <div class="sa-org-detail__meter" role="presentation">
+              <span
+                class="sa-org-detail__meter-fill"
+                [class]="
+                  'sa-org-detail__meter-fill sa-org-detail__meter-fill--' +
+                  capacityTone(cap.teams.status)
+                "
+                [style.width.%]="utilizationPct(cap.teams.used, cap.teams.limit)"
+              ></span>
+            </div>
+          </div>
+
+          <div class="sa-org-detail__meter-card">
+            <dt>Active recruiters vs limit</dt>
+            <dd>
+              <strong>{{ cap.recruiters.used }} / {{ cap.recruiters.limit }}</strong>
+              <span>
+                ({{ cap.recruiters.remaining }} remaining) ·
+                {{ cap.recruiters.status.replace('_', ' ') | titlecase }}
+                @if (cap.recruiters.overage > 0) {
+                  (+{{ cap.recruiters.overage }} over limit)
+                }
+              </span>
+            </dd>
+            <div class="sa-org-detail__meter" role="presentation">
+              <span
+                class="sa-org-detail__meter-fill"
+                [class]="
+                  'sa-org-detail__meter-fill sa-org-detail__meter-fill--' +
+                  capacityTone(cap.recruiters.status)
+                "
+                [style.width.%]="utilizationPct(cap.recruiters.used, cap.recruiters.limit)"
+              ></span>
+            </div>
+          </div>
+        </dl>
+      </section>
+    } @else if (capacityUnavailable()) {
+      <p class="read-alert read-alert--warning" role="status">
+        Operational capacity metrics are temporarily unavailable.
+      </p>
+    }
+
+    <nav class="sa-org-detail__nav" aria-label="Organization directories">
       <a routerLink="/super-admin/admins" [queryParams]="{ organizationId: data.organization._id }"
         >Admin accounts</a
       >
@@ -63,22 +164,29 @@
         >Teams</a
       >
     </nav>
-    <div class="directory-grid">
+
+    <div class="directory-grid sa-org-detail__directories">
       @for (directory of directories; track directory.key) {
-        <section>
+        <section class="read-card sa-org-detail__dir-card">
           @let result = data[directory.key];
-          <h2>{{ directory.label }} ({{ result.total }})</h2>
+          <header class="sa-org-detail__dir-head">
+            <h2>{{ directory.label }} ({{ result.total }})</h2>
+          </header>
+
           @if (result.records.length) {
-            <ul>
+            <ul class="sa-org-detail__list">
               @for (record of result.records; track record._id) {
-                <li>
-                  @if (directory.key === 'teams') {
-                    {{ record.name }}
-                  } @else {
-                    <a [routerLink]="['/super-admin/users', record._id]">{{ record.name }}</a>
-                  }
+                <li class="sa-org-detail__item">
+                  <div class="sa-org-detail__item-title">
+                    @if (directory.key === 'teams') {
+                      <strong>{{ record.name }}</strong>
+                    } @else {
+                      <a [routerLink]="['/super-admin/users', record._id]">{{ record.name }}</a>
+                    }
+                  </div>
+
                   @if (directory.key !== 'teams') {
-                    <dl>
+                    <dl class="sa-org-detail__item-dl">
                       <div>
                         <dt>Account</dt>
                         <dd>{{ record.isActive ? 'Active' : 'Inactive' }}</dd>
@@ -95,14 +203,17 @@
                       </div>
                     </dl>
                   } @else {
-                    <span>{{ record.isActive ? 'Active' : 'Inactive' }}</span>
+                    <span class="sa-org-detail__team-state">
+                      {{ record.isActive ? 'Active' : 'Inactive' }}
+                    </span>
                   }
                 </li>
               }
             </ul>
           } @else {
-            <p>No {{ directory.label | lowercase }} on this page.</p>
+            <p class="read-empty">No {{ directory.label | lowercase }} on this page.</p>
           }
+
           @if (result.totalPages > 1) {
             <sa-pager
               [page]="result.page"

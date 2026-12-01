@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-12-01T13:48:19.665Z",
+  "baselineState": {
+    "overallStatus": "healthy",
+    "database": {
+      "status": "healthy",
+      "readyState": 1,
+      "latencyMs": 5,
+      "detail": "MongoDB ping succeeded."
+    },
+    "cache": {
+      "status": "unconfigured",
+      "configured": false,
+      "enabled": false,
+      "latencyMs": null,
+      "detail": "REDIS_URL is not configured; using bounded in-process memory fallback."
+    },
+    "summary": {
+      "healthy": 3,
+      "degraded": 0,
+      "unavailable": 8,
+      "unconfigured": 12,
+      "unverified": 0
+    }
+  },
+  "redisOutageCheck": {
+    "outageStatus": "unavailable",
+    "overallDuringRedisOutage": "degraded",
+    "uriRedacted": true,
+    "clearedStatus": "unconfigured"
+  },
+  "aiProviderLifecycleChecks": {
+    "unverified": "unverified",
+    "degradedAfterFailure": "degraded",
+    "recoveredHealthy": "healthy"
+  },
+  "emailQueueDegradedAndRecovery": {
+    "withFailedJob": "degraded",
+    "afterRecovery": "unverified"
+  },
+  "mongoOutageAndRecovery": {
+    "duringOutage": {
+      "databaseStatus": "unavailable",
+      "overallStatus": "unavailable"
+    },
+    "afterRecovery": {
+      "databaseStatus": "healthy",
+      "overallStatus": "healthy"
+    }
+  },
+  "workerSafetyChecks": {
+    "workerCount": 10,
+    "stoppedWorkersNeverReportedHealthy": true
+  },
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 315,
+    "productionDataUsed": false
+  }
+}

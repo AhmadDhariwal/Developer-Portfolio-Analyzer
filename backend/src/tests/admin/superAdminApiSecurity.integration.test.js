@@ -206,7 +206,7 @@ test(
             }))
           : []
       );
-      assert.equal(registeredOperations.length, 22);
+      assert.equal(registeredOperations.length, 25);
       for (const actor of [
         admin,
         affiliation,
@@ -260,7 +260,11 @@ test(
         '/recruiters?sort=password',
         '/recruiters?sortOrder=up',
         '/recruiters?joinedFrom=2025-02-30',
-        '/analytics?dateFrom=2025-01-02&dateTo=2025-01-01'
+        '/analytics?dateFrom=2025-01-02&dateTo=2025-01-01',
+        '/capacity?status=bogus',
+        '/capacity?limit=101',
+        '/security-summary?dateFrom=2025-01-02&dateTo=2025-01-01',
+        '/health?unexpected=1'
       ])
         assert.equal((await api(platform, path)).status, 400, path);
       assert.equal((await api(platform, '/not-registered')).status, 404);
@@ -482,6 +486,9 @@ test(
           '/dashboard',
           '/metrics',
           '/analytics',
+          '/capacity',
+          '/security-summary',
+          '/health',
           '/organizations',
           '/admins',
           '/recruiters?sort=name&sortOrder=asc',

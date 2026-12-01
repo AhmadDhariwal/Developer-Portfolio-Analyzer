@@ -56,7 +56,15 @@ const queryRules = {
     sortOrder: oneOf('asc', 'desc')
   },
   'teams.read': { ...page, ...ordering, organizationId: id },
-  'analytics.read': { organizationId: id, stack: text(100), role, dateFrom: date, dateTo: date }
+  'analytics.read': { organizationId: id, stack: text(100), role, dateFrom: date, dateTo: date },
+  'capacity.read': {
+    organizationId: id,
+    status: oneOf('within_limit', 'near_limit', 'at_limit', 'exceeded'),
+    page: page.page,
+    limit: page.limit
+  },
+  'security.read': { dateFrom: date, dateTo: date },
+  'health.read': {}
 };
 
 const accountFields = {
@@ -124,7 +132,8 @@ const validatePlatformRequest = (operation) => (req, res, next) => {
     query.dateFrom === undefined ? 0 : analyticsEnd - Date.parse(query.dateFrom);
   if (
     dates.some(([from, to]) => from && to && Date.parse(from) > Date.parse(to)) ||
-    (operation === 'analytics.read' && (analyticsSpan < 0 || analyticsSpan > 3660 * 86400000)) ||
+    (['analytics.read', 'security.read'].includes(operation) &&
+      (analyticsSpan < 0 || analyticsSpan > 3660 * 86400000)) ||
     (operation === 'recruiters.assignTeam' && !body.teamId)
   ) {
     return res.status(400).json({ message: 'Invalid platform request.' });

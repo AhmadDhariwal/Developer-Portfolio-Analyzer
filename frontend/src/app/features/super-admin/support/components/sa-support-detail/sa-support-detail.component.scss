@@ -1,33 +1,39 @@
-@use '../../../shared/super-admin.scss' as *;
+@use '../../../shared/_super-admin-ui' as sa;
 
 .sad {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   color: var(--text-primary);
 }
 
 .sad__meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-secondary);
 }
 
 .sad__row {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .sad__label {
   font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
 .sad__value {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--text-primary);
   word-break: break-word;
 }
@@ -40,40 +46,47 @@
 
 .sad__heading {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text-secondary);
 }
 
 .sad__subject {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .sad__message {
   margin: 0;
   white-space: pre-wrap;
+  line-height: 1.5;
   color: var(--text-primary);
 }
 
 select,
 textarea {
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong, var(--border-color));
+  border-radius: 6px;
   font-size: 0.85rem;
-  background: var(--bg-card);
+  background: var(--surface-input, var(--surface-card));
   color: var(--text-primary);
   outline: none;
-  transition: border-color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
   font-family: inherit;
 
   &:focus {
     border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
   }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled, 0.55);
     cursor: not-allowed;
   }
 }
@@ -88,7 +101,7 @@ textarea {
 
 .sad__reply {
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--surface-secondary, var(--bg-subtle));
 
@@ -120,6 +133,7 @@ textarea {
   margin: 0;
   white-space: pre-wrap;
   font-size: 0.85rem;
+  line-height: 1.45;
 }
 
 .sad__empty {
@@ -131,11 +145,16 @@ textarea {
 .sad__actions {
   display: flex;
   justify-content: flex-end;
+
+  button.primary {
+    @include sa.btn-primary;
+  }
 }
 
 .sad__error {
   color: var(--color-danger-text);
   font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .sad__cap {

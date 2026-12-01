@@ -1,96 +1,145 @@
 <div class="sa-page sa-analytics">
-  <div class="sa-header sa-analytics__header">
-    <div>
-      <h1>Super Admin Analytics</h1>
-      <p>Investor-grade platform visibility across organizations, AI usage, recruiter performance, and system health.</p>
-    </div>
-    <div class="sa-analytics__header-meta">
-      <span class="sa-chip">Enterprise monitoring</span>
-      <span class="sa-chip sa-chip--muted">Live aggregation</span>
-    </div>
-  </div>
+  <app-sa-page-header
+    eyebrow="Platform Telemetry"
+    title="Super Admin Analytics & Capacity"
+    subtitle="Authoritative platform usage, historical trends (UTC), and operational quota monitoring across tenant organizations."
+    [loading]="loading"
+    [metaPill]="
+      data?.generatedAt
+        ? 'Updated ' + (data.generatedAt | date: 'MMM d, HH:mm' : 'UTC') + ' UTC'
+        : 'Live MongoDB aggregation'
+    "
+  >
+    <ng-container header-actions>
+      <a class="sa-btn-secondary" routerLink="../health">System Health</a>
+      <button type="button" class="sa-btn-primary" [disabled]="loading" (click)="applyFilters()">
+        {{ loading && hasLoadedOnce ? 'Refreshing…' : 'Refresh' }}
+      </button>
+    </ng-container>
+  </app-sa-page-header>
 
-  <div class="sa-filters sa-analytics__filters">
-    <select [(ngModel)]="filters.organizationId" (change)="applyFilters()">
-      <option value="">All organizations</option>
-      <option *ngFor="let org of organizations" [value]="org._id">{{ org.name }}</option>
-    </select>
-
-    <select [(ngModel)]="filters.role" (change)="applyFilters()">
-      <option *ngFor="let role of roles" [value]="role.value">{{ role.label }}</option>
-    </select>
-
-    <select [(ngModel)]="filters.stack" (change)="applyFilters()">
-      <option value="">All stacks</option>
-      <option *ngFor="let stack of stacks" [value]="stack">{{ stack }}</option>
-    </select>
-
-    <label class="sa-filter-date">
-      <span>From</span>
-      <input type="date" [(ngModel)]="filters.dateFrom" (change)="applyFilters()" />
+  <form class="sa-analytics__filters" (ngSubmit)="applyFilters()" aria-label="Analytics filters">
+    <label class="sa-filter-field">
+      <span>Organization</span>
+      <select
+        aria-label="Filter by organization"
+        name="organizationId"
+        [(ngModel)]="filters.organizationId"
+        (change)="applyFilters()"
+      >
+        <option value="">All organizations</option>
+        @for (org of organizations; track org._id) {
+          <option [value]="org._id">{{ org.name }}</option>
+        }
+      </select>
     </label>
 
-    <label class="sa-filter-date">
-      <span>To</span>
-      <input type="date" [(ngModel)]="filters.dateTo" (change)="applyFilters()" />
+    <label class="sa-filter-field">
+      <span>Role</span>
+      <select
+        aria-label="Filter by role"
+        name="role"
+        [(ngModel)]="filters.role"
+        (change)="applyFilters()"
+      >
+        @for (role of roles; track role.value) {
+          <option [value]="role.value">{{ role.label }}</option>
+        }
+      </select>
     </label>
 
-    <button class="primary" type="button" (click)="applyFilters()">Apply</button>
-    <button class="ghost" type="button" (click)="resetFilters()">Reset</button>
-  </div>
+    <label class="sa-filter-field">
+      <span>Tech stack</span>
+      <select
+        aria-label="Filter by stack"
+        name="stack"
+        [(ngModel)]="filters.stack"
+        (change)="applyFilters()"
+      >
+        <option value="">All stacks</option>
+        @for (stack of stacks; track stack) {
+          <option [value]="stack">{{ stack }}</option>
+        }
+      </select>
+    </label>
 
-  <div *ngIf="loading" class="sa-analytics__loading">
-    <div class="sa-skeleton sa-skeleton--hero"></div>
-    <div class="sa-analytics__skeleton-grid">
-      <div class="sa-skeleton" *ngFor="let item of [1,2,3,4,5,6]"></div>
+    <label class="sa-filter-field">
+      <span>From (UTC)</span>
+      <input type="date" name="dateFrom" [(ngModel)]="filters.dateFrom" (change)="applyFilters()" />
+    </label>
+
+    <label class="sa-filter-field">
+      <span>To (UTC)</span>
+      <input type="date" name="dateTo" [(ngModel)]="filters.dateTo" (change)="applyFilters()" />
+    </label>
+
+    <div class="sa-filter-actions">
+      <button class="primary" type="submit">Apply</button>
+      <button class="ghost" type="button" (click)="resetFilters()">Reset</button>
     </div>
-    <div class="sa-analytics__skeleton-charts">
-      <div class="sa-skeleton sa-skeleton--chart" *ngFor="let item of [1,2,3,4]"></div>
+  </form>
+
+  @if (loading && !hasLoadedOnce) {
+    <div class="sa-analytics__loading" role="status" aria-label="Loading analytics telemetry">
+      <div class="sa-analytics__skeleton-grid">
+        @for (item of [1, 2, 3, 4]; track item) {
+          <div class="sa-analytics__skeleton-card"></div>
+        }
+      </div>
+      <div class="sa-analytics__skeleton-charts">
+        @for (item of [1, 2]; track item) {
+          <div class="sa-analytics__skeleton-chart"></div>
+        }
+      </div>
     </div>
-  </div>
+  }
 
-  <div *ngIf="!loading && error" class="sa-state">{{ error }}</div>
+  @if ((!loading || hasLoadedOnce) && error) {
+    <div class="sa-error-banner" role="alert">
+      <span>{{ error }}</span>
+      <button type="button" class="sa-btn-secondary" (click)="loadAnalytics()">Retry</button>
+    </div>
+  }
 
-  <ng-container *ngIf="!loading && !error">
+  @if (hasLoadedOnce && !error) {
     <section class="sa-section">
       <div class="sa-section__head">
-        <div class="sa-section__title">Platform Overview</div>
-        <div class="sa-section__hint">Core platform scale and growth signal</div>
-      </div>
-
-      <div class="sa-analytics__grid">
-        <div *ngFor="let card of platformCards" class="sa-analytics__metric sa-card-shell" [attr.data-tone]="card.tone">
-          <span class="sa-analytics__metric-label">{{ card.label }}</span>
-          <strong class="sa-analytics__metric-value">{{ card.value }}</strong>
-          <span class="sa-analytics__metric-trend" [class.is-up]="card.trend >= 0" [class.is-down]="card.trend < 0">
-            {{ card.trend >= 0 ? '+' : '' }}{{ card.trend }}% vs prior period
-          </span>
+        <div>
+          <h2 class="sa-section__title">Platform Overview</h2>
+          <p class="sa-section__hint">
+            Organizations, active users, jobs, and AI throughput in window
+          </p>
         </div>
       </div>
+      <app-sa-analytics-kpi-row [cards]="platformCards" />
     </section>
 
     <section class="sa-section">
       <div class="sa-section__head">
-        <div class="sa-section__title">AI Usage Analytics</div>
-        <div class="sa-section__hint">GitHub, resume, and recommendation volume</div>
-      </div>
-
-      <div class="sa-analytics__grid sa-analytics__grid--compact">
-        <div *ngFor="let card of aiCards" class="sa-analytics__metric sa-card-shell" [attr.data-tone]="card.tone">
-          <span class="sa-analytics__metric-label">{{ card.label }}</span>
-          <strong class="sa-analytics__metric-value">{{ card.value }}</strong>
-          <span class="sa-analytics__metric-trend" [class.is-up]="card.trend >= 0" [class.is-down]="card.trend < 0">
-            {{ card.trend >= 0 ? '+' : '' }}{{ card.trend }}% vs prior period
-          </span>
+        <div>
+          <h2 class="sa-section__title">AI Usage & Analysis Telemetry</h2>
+          <p class="sa-section__hint">
+            Daily and monthly GitHub evaluations, resumes, and recommendations
+          </p>
         </div>
       </div>
 
+      <app-sa-analytics-kpi-row [cards]="aiCards" [compact]="true" />
+
       <div class="sa-analytics__charts">
-        <app-chart-container title="Daily AI usage trend" subtitle="Line and bar trends for the selected range" height="320px">
+        <app-chart-container
+          title="Daily AI usage breakdown (UTC)"
+          subtitle="GitHub, resume, and recommendation jobs per UTC day"
+          height="300px"
+        >
           <canvas #aiUsageChart></canvas>
         </app-chart-container>
 
-        <app-chart-container title="Monthly AI usage" subtitle="12-month usage comparison" height="320px">
+        <app-chart-container
+          title="Monthly AI activity trend"
+          subtitle="Stacked analysis jobs across recent months"
+          height="300px"
+        >
           <canvas #platformChart></canvas>
         </app-chart-container>
       </div>
@@ -98,178 +147,254 @@
 
     <section class="sa-section">
       <div class="sa-section__head">
-        <div class="sa-section__title">Recruiter Performance</div>
-        <div class="sa-section__hint">Pipeline activity and hiring effectiveness</div>
-      </div>
-
-      <div class="sa-analytics__grid sa-analytics__grid--compact">
-        <div *ngFor="let card of recruiterCards" class="sa-analytics__metric sa-card-shell" [attr.data-tone]="card.tone">
-          <span class="sa-analytics__metric-label">{{ card.label }}</span>
-          <strong class="sa-analytics__metric-value">{{ card.value }}</strong>
-          <span class="sa-analytics__metric-trend">{{ card.trend >= 0 ? '+' : '' }}{{ card.trend }}% vs prior period</span>
+        <div>
+          <h2 class="sa-section__title">Recruiter & Hiring Pipeline</h2>
+          <p class="sa-section__hint">
+            Active recruiters, analyzed candidates, and hiring efficiency
+          </p>
         </div>
       </div>
 
+      <app-sa-analytics-kpi-row [cards]="recruiterCards" [compact]="true" />
+
       <div class="sa-analytics__charts">
-        <app-chart-container title="Recruiter pipeline" subtitle="Active recruiters, candidates analyzed, and matches generated" height="320px">
+        <app-chart-container
+          title="Recruiter pipeline (selected window)"
+          subtitle="Active recruiters, candidates analyzed, and matches generated"
+          height="300px"
+        >
           <canvas #recruiterChart></canvas>
         </app-chart-container>
 
-        <div class="sa-card-shell sa-analytics__table-card">
-          <div class="sa-table-head">
-            <strong>Recruiter comparisons</strong>
-          </div>
-          <div class="sa-analytics__mini-table">
-            <div class="sa-analytics__row">
+        <article class="sa-table-card">
+          <header class="sa-table-head">
+            <strong>Recruiter summary</strong>
+            <span>Selected window</span>
+          </header>
+          <div class="sa-mini-table">
+            <div class="sa-mini-row">
               <span>Active recruiters</span>
               <strong>{{ data?.summary?.recruiterPerformance?.activeRecruiters || 0 }}</strong>
             </div>
-            <div class="sa-analytics__row">
+            <div class="sa-mini-row">
               <span>Candidates analyzed</span>
               <strong>{{ data?.summary?.recruiterPerformance?.candidatesAnalyzed || 0 }}</strong>
             </div>
-            <div class="sa-analytics__row">
+            <div class="sa-mini-row">
               <span>Matches generated</span>
               <strong>{{ data?.summary?.recruiterPerformance?.matchesGenerated || 0 }}</strong>
             </div>
-            <div class="sa-analytics__row">
+            <div class="sa-mini-row">
               <span>Hiring success</span>
-              <strong>{{ data?.summary?.recruiterPerformance?.hiringSuccessPct || 0 }}%</strong>
+              <strong>
+                {{
+                  data?.summary?.recruiterPerformance?.hiringSuccessPct !== null &&
+                  data?.summary?.recruiterPerformance?.hiringSuccessPct !== undefined
+                    ? data.summary.recruiterPerformance.hiringSuccessPct + '%'
+                    : 'No jobs in scope'
+                }}
+              </strong>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <section class="sa-section">
       <div class="sa-section__head">
-        <div class="sa-section__title">Organization Performance</div>
-        <div class="sa-section__hint">Top organizations and team activity</div>
-      </div>
-
-      <div class="sa-analytics__grid sa-analytics__grid--compact">
-        <div *ngFor="let card of organizationCards" class="sa-analytics__metric sa-card-shell" [attr.data-tone]="card.tone">
-          <span class="sa-analytics__metric-label">{{ card.label }}</span>
-          <strong class="sa-analytics__metric-value">{{ card.value }}</strong>
-          <span class="sa-analytics__metric-trend">{{ card.trend >= 0 ? '+' : '' }}{{ card.trend }}% vs prior period</span>
+        <div>
+          <h2 class="sa-section__title">Organization Performance</h2>
+          <p class="sa-section__hint">Top organizations, teams, open jobs, and matches</p>
         </div>
       </div>
 
+      <app-sa-analytics-kpi-row [cards]="organizationCards" [compact]="true" />
+
       <div class="sa-analytics__charts">
-        <app-chart-container title="Top organizations" subtitle="Member concentration across organizations" height="320px">
+        <app-chart-container
+          title="Organization member share"
+          subtitle="Top active organizations by member allocation"
+          height="300px"
+        >
           <canvas #orgChart></canvas>
         </app-chart-container>
 
-        <div class="sa-card-shell sa-analytics__table-card">
-          <div class="sa-table-head">
+        <article class="sa-table-card">
+          <header class="sa-table-head">
             <strong>Top organizations</strong>
-          </div>
-          <div class="sa-table-scroll">
-            <table *ngIf="topOrganizations.length > 0">
-              <thead>
-                <tr><th>Organization</th><th>Members</th><th>Jobs</th><th>Productivity</th></tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let org of topOrganizations">
-                  <td>{{ org.name }}</td>
-                  <td>{{ org.memberCount || 0 }}</td>
-                  <td>{{ org.jobs || 0 }}</td>
-                  <td>{{ org.productivityScore || 0 }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div *ngIf="topOrganizations.length === 0" class="sa-empty">No organization activity in the selected range.</div>
-        </div>
+            <span>{{ topOrganizations.length }} ranked</span>
+          </header>
+          @if (topOrganizations.length > 0) {
+            <div class="sa-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Organization</th>
+                    <th>Members</th>
+                    <th>Teams</th>
+                    <th>Open Jobs</th>
+                    <th>Matches</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (org of topOrganizations; track org.name) {
+                    <tr>
+                      <td>
+                        <strong>{{ org.name }}</strong>
+                      </td>
+                      <td>{{ org.memberCount || 0 }}</td>
+                      <td>{{ org.teamCount || 0 }}</td>
+                      <td>{{ org.openJobs ?? org.jobs ?? 0 }}</td>
+                      <td>{{ org.matchesGenerated || 0 }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="sa-empty-wrap">
+              <div class="sa-empty">No organization activity in the selected range.</div>
+            </div>
+          }
+        </article>
       </div>
     </section>
 
+    <app-sa-capacity-panel
+      [capacity]="capacity"
+      [loading]="capacityLoading"
+      [error]="capacityError"
+      (retry)="loadCapacity()"
+    />
+
     <section class="sa-section">
       <div class="sa-section__head">
-        <div class="sa-section__title">Developer Insights</div>
-        <div class="sa-section__hint">Stacks, activity and profile completeness</div>
-      </div>
-
-      <div class="sa-analytics__grid sa-analytics__grid--compact">
-        <div *ngFor="let card of developerCards" class="sa-analytics__metric sa-card-shell" [attr.data-tone]="card.tone">
-          <span class="sa-analytics__metric-label">{{ card.label }}</span>
-          <strong class="sa-analytics__metric-value">{{ card.value }}</strong>
-          <span class="sa-analytics__metric-trend">{{ card.trend >= 0 ? '+' : '' }}{{ card.trend }}% vs prior period</span>
+        <div>
+          <h2 class="sa-section__title">Developer Engagement</h2>
+          <p class="sa-section__hint">
+            Active talent volume, verified stacks, and completion quality
+          </p>
         </div>
       </div>
 
+      <app-sa-analytics-kpi-row [cards]="developerCards" [compact]="true" />
+
       <div class="sa-analytics__charts">
-        <app-chart-container title="Top stacks" subtitle="Stack distribution across developers" height="320px">
+        <app-chart-container
+          title="Stack distribution curve"
+          subtitle="Verified developer distribution across top engineering stacks"
+          height="300px"
+        >
           <canvas #developerChart></canvas>
         </app-chart-container>
 
-        <div class="sa-card-shell sa-analytics__table-card">
-          <div class="sa-table-head">
+        <article class="sa-table-card">
+          <header class="sa-table-head">
             <strong>Most active developers</strong>
-          </div>
-          <div class="sa-table-scroll">
-            <table *ngIf="mostActiveDevelopers.length > 0">
-              <thead>
-                <tr><th>Name</th><th>Stack</th><th>GitHub score</th><th>Completion</th></tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let dev of mostActiveDevelopers">
-                  <td>{{ dev.name }}</td>
-                  <td>{{ dev.careerStack || '—' }}</td>
-                  <td>{{ dev.githubScore || 0 }}</td>
-                  <td>{{ dev.profileCompletion || 0 }}%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div *ngIf="mostActiveDevelopers.length === 0" class="sa-empty">No developer activity in the selected range.</div>
-        </div>
+            <span>{{ mostActiveDevelopers.length }} developers</span>
+          </header>
+          @if (mostActiveDevelopers.length > 0) {
+            <div class="sa-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Stack</th>
+                    <th>GitHub score</th>
+                    <th>Completion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dev of mostActiveDevelopers; track dev.name) {
+                    <tr>
+                      <td>
+                        <strong>{{ dev.name }}</strong>
+                      </td>
+                      <td>{{ dev.careerStack || '—' }}</td>
+                      <td>{{ dev.githubScore || 0 }}</td>
+                      <td>{{ dev.profileCompletion || 0 }}%</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="sa-empty-wrap">
+              <div class="sa-empty">No developer activity in the selected range.</div>
+            </div>
+          }
+        </article>
       </div>
     </section>
 
     <section class="sa-section">
       <div class="sa-section__head">
-        <div class="sa-section__title">System Health</div>
-        <div class="sa-section__hint">Latency, uptime, errors and request volume</div>
-      </div>
-
-      <div class="sa-analytics__grid sa-analytics__grid--compact">
-        <div *ngFor="let card of systemCards" class="sa-analytics__metric sa-card-shell" [attr.data-tone]="card.tone">
-          <span class="sa-analytics__metric-label">{{ card.label }}</span>
-          <strong class="sa-analytics__metric-value">{{ card.value }}</strong>
-          <span class="sa-analytics__metric-trend">Live system snapshot</span>
+        <div>
+          <h2 class="sa-section__title">System Health</h2>
+          <p class="sa-section__hint">
+            API latency, uptime, error rate, and infrastructure indicators
+          </p>
         </div>
       </div>
 
+      <app-sa-analytics-kpi-row [cards]="systemCards" [compact]="true" />
+
       <div class="sa-analytics__charts">
-        <app-chart-container title="System health snapshot" subtitle="Response times and error rate" height="320px">
-          <canvas #systemChart></canvas>
+        <app-chart-container
+          title="System health snapshot"
+          subtitle="Sampled API response times and error rate"
+          height="300px"
+        >
+          @if (hasSystemSamples) {
+            <canvas #systemChart></canvas>
+          } @else {
+            <div class="sa-empty">
+              No HTTP traffic samples have been recorded in this process yet.
+            </div>
+          }
         </app-chart-container>
 
-        <div class="sa-card-shell sa-analytics__table-card">
-          <div class="sa-table-head">
+        <article class="sa-table-card">
+          <header class="sa-table-head">
             <strong>Health indicators</strong>
-          </div>
-          <div class="sa-analytics__mini-table">
-            <div class="sa-analytics__row">
+            <span>{{ hasSystemSamples ? 'Live process' : 'Awaiting traffic' }}</span>
+          </header>
+          <div class="sa-mini-table">
+            <div class="sa-mini-row">
+              <span>Sample status</span>
+              <strong>{{ hasSystemSamples ? 'Sampled' : 'No samples yet' }}</strong>
+            </div>
+            <div class="sa-mini-row">
               <span>Failed requests</span>
               <strong>{{ data?.summary?.systemHealth?.failedRequests || 0 }}</strong>
             </div>
-            <div class="sa-analytics__row">
+            <div class="sa-mini-row">
               <span>Error rate</span>
-              <strong>{{ data?.summary?.systemHealth?.errorRatePct || 0 }}%</strong>
+              <strong>
+                {{
+                  hasSystemSamples && data?.summary?.systemHealth?.errorRatePct !== null
+                    ? data.summary.systemHealth.errorRatePct + '%'
+                    : 'No samples'
+                }}
+              </strong>
             </div>
-            <div class="sa-analytics__row">
+            <div class="sa-mini-row">
               <span>Avg response time</span>
-              <strong>{{ data?.summary?.systemHealth?.avgResponseTimeMs || 0 }} ms</strong>
+              <strong>
+                {{
+                  hasSystemSamples && data?.summary?.systemHealth?.avgResponseTimeMs !== null
+                    ? data.summary.systemHealth.avgResponseTimeMs + ' ms'
+                    : 'No samples'
+                }}
+              </strong>
             </div>
-            <div class="sa-analytics__row">
+            <div class="sa-mini-row">
               <span>Server uptime</span>
               <strong>{{ data?.summary?.systemHealth?.serverUptimeHours || 0 }} hrs</strong>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
-  </ng-container>
+  }
 </div>

@@ -1,1 +1,55 @@
-@use '../shared/super-admin.scss' as *;
+.sa-devs__filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.field--search {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.sa-devs__filter-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sa-devs__skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sa-devs__skeleton-row {
+  height: 44px;
+}
+
+.sa-devs__empty-wrap {
+  padding: 18px;
+}
+
+@media (max-width: 1120px) {
+  .sa-devs__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field--search,
+  .sa-devs__filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .sa-devs__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-devs__filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

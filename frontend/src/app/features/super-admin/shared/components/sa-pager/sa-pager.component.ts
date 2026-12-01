@@ -87,9 +87,14 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
       }
 
       .sa-pager__button:hover:not(:disabled) {
-        transform: translateY(-1px);
-        background: var(--bg-hover);
-        border-color: var(--color-primary-border);
+        background: var(--surface-hover, var(--bg-hover));
+        border-color: var(--color-primary-border, var(--color-primary));
+        color: var(--text-primary);
+      }
+
+      .sa-pager__button:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
       }
 
       .sa-pager__button:disabled {

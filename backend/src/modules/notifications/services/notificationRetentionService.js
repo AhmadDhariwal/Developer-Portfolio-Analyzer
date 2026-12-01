@@ -171,4 +171,13 @@ function stop() {
   timer = null;
   return activeTick;
 }
-module.exports = { configuration, expiredFilter, visibleFilter, runOnce, start, stop };
+function getStatus() {
+  const policy = configuration();
+  return {
+    running: Boolean(timer),
+    enabled: policy.workerEnabled,
+    activeTick: Boolean(activeTick),
+    intervalMs: policy.intervalMs
+  };
+}
+module.exports = { configuration, expiredFilter, visibleFilter, runOnce, start, stop, getStatus };

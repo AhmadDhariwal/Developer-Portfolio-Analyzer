@@ -1,82 +1,142 @@
 <div class="sa-page">
-  <header class="sa-header">
-    <h1>Teams</h1>
-    <p>
-      Organization relationships and active team grants. Account access and membership authority are
-      separate.
-    </p>
-  </header>
-  <div class="sa-filters">
-    <input
-      aria-label="Search teams"
-      maxlength="120"
-      [(ngModel)]="search"
-      placeholder="Search teams…"
-      (keydown.enter)="load(1)"
-    />
-    <select aria-label="Organization" [(ngModel)]="organizationId" (change)="load(1)">
-      <option value="">All organizations</option>
-      <option *ngFor="let org of organizations" [value]="org._id">{{ org.name }}</option>
-    </select>
-    <select aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
-      <option value="createdAt">Created date</option>
-      <option value="name">Name</option>
-    </select>
-    <select aria-label="Sort direction" [(ngModel)]="sortOrder" (change)="load(1)">
-      <option value="desc">Descending</option>
-      <option value="asc">Ascending</option>
-    </select>
-    <button class="primary" (click)="load(1)">Search</button
-    ><button class="ghost" (click)="reset()">Reset</button>
+  <app-sa-page-header
+    eyebrow="Workspace Structure"
+    title="Teams"
+    subtitle="Organization relationships and active team grants. Account access and membership authority remain separate."
+    [loading]="feedback.loading"
+    [metaPill]="total + ' teams'"
+  />
+
+  <div class="sa-filters sa-teams__filters">
+    <div class="field field--search">
+      <label for="sa-teams-search">Search</label>
+      <input
+        id="sa-teams-search"
+        aria-label="Search teams"
+        maxlength="120"
+        [(ngModel)]="search"
+        placeholder="Search teams…"
+        (keydown.enter)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-teams-org">Organization</label>
+      <select
+        id="sa-teams-org"
+        aria-label="Organization"
+        [(ngModel)]="organizationId"
+        (change)="load(1)"
+      >
+        <option value="">All organizations</option>
+        @for (org of organizations; track org._id) {
+          <option [value]="org._id">{{ org.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-teams-sort">Sort by</label>
+      <select id="sa-teams-sort" aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+        <option value="createdAt">Created date</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-teams-order">Direction</label>
+      <select
+        id="sa-teams-order"
+        aria-label="Sort direction"
+        [(ngModel)]="sortOrder"
+        (change)="load(1)"
+      >
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select>
+    </div>
+
+    <div class="sa-teams__filter-actions">
+      <button type="button" class="primary" (click)="load(1)">Search</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
   </div>
+
   <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
+
   <div class="sa-full-table" tabindex="0" role="region" aria-label="Teams directory">
     <div class="sa-table-head">
       <strong>{{ total }} teams</strong>
+      <span>Page {{ page }} of {{ totalPages }}</span>
     </div>
-    @if (feedback.loading) {
-      <p class="sa-state" role="status">Loading teams…</p>
+
+    @if (feedback.loading && !hasLoadedOnce) {
+      <div class="sa-teams__skeleton" role="status" aria-label="Loading teams">
+        @for (row of [1, 2, 3, 4, 5]; track row) {
+          <div class="sa-skeleton sa-teams__skeleton-row"></div>
+        }
+      </div>
     } @else if (!feedback.error) {
       @if (teams.length) {
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Organization</th>
-              <th>Team state</th>
-              <th>Active team grants</th>
-              <th>Created</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (team of teams; track team._id) {
+        <div class="sa-table-scroll">
+          <table>
+            <thead>
               <tr>
-                <td>{{ team.name }}</td>
-                <td>
-                  <a
-                    *ngIf="team.organizationId?._id"
-                    class="sa-link"
-                    [routerLink]="['/super-admin/organizations', team.organizationId._id]"
-                    >{{ team.organizationId.name }}</a
-                  ><span *ngIf="!team.organizationId?._id">Organization unavailable</span>
-                </td>
-                <td>{{ team.isActive !== false ? 'Active' : 'Inactive' }}</td>
-                <td>{{ team.activeMemberships }}</td>
-                <td>{{ team.createdAt | date: 'mediumDate' }}</td>
+                <th>Name</th>
+                <th>Organization</th>
+                <th>Team state</th>
+                <th>Active team grants</th>
+                <th>Created</th>
               </tr>
-            }
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @for (team of teams; track team._id) {
+                <tr>
+                  <td>
+                    <strong>{{ team.name }}</strong>
+                  </td>
+                  <td>
+                    @if (team.organizationId?._id) {
+                      <a
+                        class="sa-link"
+                        [routerLink]="['/super-admin/organizations', team.organizationId._id]"
+                      >
+                        {{ team.organizationId.name }}
+                      </a>
+                    } @else {
+                      <span>Organization unavailable</span>
+                    }
+                  </td>
+                  <td>
+                    <app-sa-status-badge
+                      [label]="team.isActive !== false ? 'Active' : 'Inactive'"
+                      [tone]="team.isActive !== false ? 'success' : 'danger'"
+                    />
+                  </td>
+                  <td>
+                    <strong>{{ team.activeMemberships }}</strong>
+                  </td>
+                  <td>{{ team.createdAt | date: 'mediumDate' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       } @else {
-        <p class="sa-empty">No teams match these filters.</p>
+        <div class="sa-teams__empty-wrap">
+          <p class="sa-empty">No teams match these filters.</p>
+        </div>
       }
     }
-    <sa-pager
-      [page]="page"
-      [total]="total"
-      [totalPages]="totalPages"
-      [pageSize]="pageSize"
-      (change)="load($event)"
-    />
+
+    @if ((!feedback.loading || hasLoadedOnce) && !feedback.error) {
+      <sa-pager
+        [page]="page"
+        [total]="total"
+        [totalPages]="totalPages"
+        [pageSize]="pageSize"
+        (change)="load($event)"
+      />
+    }
   </div>
 </div>

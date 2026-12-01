@@ -1,0 +1,121 @@
+{
+  "verifiedAt": "2026-12-01T13:48:19.662Z",
+  "branch": "fix/superadmin",
+  "head": "34849cc388d6c174dff82087e28f4b2cd4d790ca",
+  "productionDataUsed": false,
+  "expectedVsObserved": {
+    "organizations": {
+      "raw": 2,
+      "active": 1,
+      "suspended": 1,
+      "apiMatched": true
+    },
+    "admins": {
+      "raw": 2,
+      "superAdminsExcluded": true,
+      "active": 1,
+      "apiMatched": true
+    },
+    "recruiters": {
+      "raw": 13,
+      "apiMatched": true
+    },
+    "developers": {
+      "raw": 3,
+      "profileCompletionExpected": 57,
+      "profileCompletionObserved": 57
+    },
+    "teams": {
+      "raw": 5,
+      "active": 4,
+      "apiMatched": true
+    },
+    "matches": {
+      "raw": 3,
+      "observed": 3
+    },
+    "hiringSuccessPct": {
+      "expected": 60,
+      "observed": 60
+    }
+  },
+  "dateWindowChecks": {
+    "comparableGithubTrend": {
+      "current": 2,
+      "previous": 1,
+      "deltaPct": 100,
+      "deltaStatus": "comparable"
+    },
+    "nullBaselineResumeTrend": {
+      "current": 1,
+      "previous": 0,
+      "deltaPct": null,
+      "deltaStatus": "no_prior_baseline"
+    },
+    "emptySliceDistinguishesNullFromZero": true
+  },
+  "globalSortingChecks": {
+    "totalRecruiters": 13,
+    "uniqueAcrossAllPages": 13,
+    "tieOrderFirstTwo": [
+      "IndRec-00",
+      "IndRec-01"
+    ],
+    "topHiringRateRecruiter": {
+      "name": "IndRec-05",
+      "hiringRate": 100
+    }
+  },
+  "capacityChecks": {
+    "aiDailyUsage": {
+      "used": 4,
+      "limit": 4,
+      "remaining": 0,
+      "overage": 0,
+      "utilizationPct": 100,
+      "status": "at_limit",
+      "windowStartUtc": "2026-12-01T00:00:00.000Z",
+      "breakdown": {
+        "githubAnalyses": 2,
+        "resumeAnalyses": 1,
+        "recommendations": 1
+      }
+    },
+    "orgOneOverall": "exceeded",
+    "orgOneActiveRecruitersUsed": 12,
+    "orgTwoOverall": "at_limit"
+  },
+  "authorizationAndPrivacyChecks": {
+    "totals": {
+      "totalEvents": 3,
+      "successfulEvents": 1,
+      "deniedEvents": 1,
+      "conflictEvents": 1,
+      "clientErrorEvents": 0,
+      "serverErrorEvents": 0
+    },
+    "tenantAndDeletedRecordsExcluded": true,
+    "secretsAndIpRedacted": true,
+    "nonPlatformRolesDenied403": true,
+    "superAdminDeniedTenantRoute403": true
+  },
+  "prometheusSampleChecks": {
+    "beforeTraffic": "no_samples (all latencies null)",
+    "afterTraffic": {
+      "sampleStatus": "sampled",
+      "totalRequests": 4,
+      "failedRequests": 1,
+      "errorRatePct": 25
+    }
+  },
+  "queryPlans": {
+    "recruiterUserQueryStage": "PROJECTION_SIMPLE",
+    "platformAuditDocsExamined": 4
+  },
+  "snapshotImmutabilityVerified": true,
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 315,
+    "productionDataUsed": false
+  }
+}

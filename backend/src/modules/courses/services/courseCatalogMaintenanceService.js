@@ -189,4 +189,12 @@ async function coverageReport() {
     providerCoverage: await require('./courseCatalogCoverageService').report(),
   };
 }
-module.exports = { start, stop, maintain, probe, coverageReport };
+function getStatus() {
+  return {
+    running: Boolean(task),
+    discoveryRunning: Boolean(discoveryTask),
+    activeRun: Boolean(running),
+    enabled: process.env.COURSES_MAINTENANCE_ENABLED !== 'false'
+  };
+}
+module.exports = { start, stop, maintain, probe, coverageReport, getStatus };
