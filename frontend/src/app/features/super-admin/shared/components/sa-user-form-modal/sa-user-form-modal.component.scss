@@ -37,16 +37,66 @@
       border-color: var(--color-primary);
       background: var(--bg-hover);
     }
+
+    option {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
   }
 }
 
 .sa-form__actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding-top: 14px;
   margin-top: 14px;
   border-top: 1px solid var(--border-color);
+
+  button {
+    min-height: 36px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      opacity var(--transition-fast);
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled, 0.55);
+      cursor: not-allowed;
+    }
+
+    &.primary {
+      background: var(--button-primary-bg, var(--color-primary));
+      color: var(--button-primary-text, var(--text-inverse));
+
+      &:hover:not(:disabled) {
+        background: var(--button-primary-hover-bg, var(--color-primary-hover));
+      }
+    }
+
+    &.ghost {
+      background: var(--surface-secondary, var(--bg-subtle));
+      color: var(--text-primary);
+      border-color: var(--border-strong, var(--border-color));
+
+      &:hover:not(:disabled) {
+        background: var(--surface-hover, var(--bg-hover));
+      }
+    }
+  }
 }
 
 .sa-form__spacer {

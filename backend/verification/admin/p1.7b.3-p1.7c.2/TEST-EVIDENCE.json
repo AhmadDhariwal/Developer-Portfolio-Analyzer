@@ -1,0 +1,90 @@
+{
+  "phase": "P1.7B.3 + P1.7C.2",
+  "remediationId": "p1.7b.3-p1.7c.2",
+  "branch": "fix/superadmin",
+  "baselineCommit": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "overallResult": "PASS",
+  "checks": [
+    {
+      "name": "changed_files_prettier",
+      "command": "node frontend/node_modules/prettier/bin/prettier.cjs --check <9 changed frontend files>",
+      "exitCode": 0,
+      "filesChecked": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "name": "frontend_typecheck",
+      "command": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+      "exitCode": 0
+    },
+    {
+      "name": "affected_angular_specs",
+      "command": "npm test -- --watch=false --include \"src/app/features/super-admin/**/*.spec.ts\" --include \"src/app/shared/services/theme.service.spec.ts\"",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "testFilesPassed": 6,
+      "total": 46,
+      "passed": 46,
+      "failed": 0,
+      "durationSeconds": 11.09
+    },
+    {
+      "name": "frontend_production_build",
+      "command": "npm run build",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 64.857,
+      "outputLocation": "frontend/dist/frontend",
+      "superAdminChunk": "chunk-CLWWYGFW.js",
+      "superAdminRawSize": "358.30 kB",
+      "preExistingBudgetWarnings": 3
+    },
+    {
+      "name": "real_stack_browser_remediation",
+      "command": "NODE_ENV=test REDIS_URL='' INTEGRATION_TEST_MONGO_READINESS_ATTEMPTS=150 node backend/verification/admin/p1.7b.3-p1.7c.2/verify-ui-remediation.cjs",
+      "exitCode": 0,
+      "result": "PASS",
+      "viewportsTested": ["1440x900", "390x844"],
+      "themesTested": ["light", "dark", "system-light", "system-dark"],
+      "measurementsCount": 31,
+      "screenshotsCount": 23,
+      "pageOverflowCount": 0,
+      "clippedCount": 0,
+      "contrastFailureCount": 0,
+      "lowestPassingContrast": 4.83,
+      "runtimeErrors": 0,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 235,
+        "productionDataUsed": false,
+        "pendingAuditWrites": 0
+      },
+      "evidenceFile": "backend/verification/admin/p1.7b.3-p1.7c.2/before-after-evidence.json"
+    }
+  ],
+  "beforeAfterSummary": {
+    "accountDetailsTable": {
+      "before": "Table overflowed .sa-details__card (1596 > 1411 at 1440px; 697 > 374 at 390px), clipping Role and hiding Status",
+      "after": "Fits cleanly at 1440px (fitsWithoutScroll: true); scrolls internally via overflow-x: auto at 390px revealing Role & Status with pageOverflow: false; minContrast 4.95:1 (Light) / 6.10:1 (Dark)"
+    },
+    "userFormModalButtons": {
+      "before": "Dark Mode Cancel/Save 1.24:1 (#000000 on #151d2a); Light Mode unstyled native browser controls",
+      "after": "Dark Mode Cancel 17.30:1 & Save 5.98:1; Light Mode Cancel 17.06:1 & Save 6.29:1; disabled Create validation & focus rings preserved"
+    },
+    "confirmDialogDarkConfirm": {
+      "before": "Dark Mode Confirm 2.77:1 (#ffffff on #f87171)",
+      "after": "Scoped Super Admin Confirm 4.83:1 (#ffffff on #dc2626, #b91c1c hover) across Light, Dark, and System themes"
+    },
+    "analyticsLightMode": {
+      "before": "Dark gradient .sa-card-shell behind Light Mode text, 10 WCAG failures down to 1.32:1 ('+0% vs prior period') and 3.54:1 ('Enterprise monitoring')",
+      "after": "Flat theme cards (rgb(255, 255, 255) Light / rgb(21, 29, 42) Dark), minContrast 5.48:1 (Light) / 5.98:1 (Dark) across 127 measured elements, 0 failures"
+    },
+    "supportBadgesAndButtons": {
+      "before": "Light Mode 'high' 1.38:1 & 'open' 2.57:1 badges; Dark Mode 'Search' button 4.47:1",
+      "after": "All 5 semantic badge pairs and Support Detail modal pass (urgent 7.60:1, high/in_progress 6.37:1, medium/open 7.07:1, low/closed 6.92:1, resolved 5.21:1, overall minContrast 5.21:1 Light / 5.98:1 Dark)"
+    }
+  }
+}

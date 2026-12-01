@@ -90,11 +90,11 @@ textarea {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-secondary, var(--bg-subtle));
 
   &--admin {
-    border-color: rgba(99, 102, 241, 0.28);
-    background: rgba(99, 102, 241, 0.08);
+    border-color: var(--color-primary-border);
+    background: var(--color-primary-soft);
   }
 }
 
@@ -134,7 +134,7 @@ textarea {
 }
 
 .sad__error {
-  color: #f87171;
+  color: var(--color-danger-text);
   font-size: 0.8rem;
 }
 

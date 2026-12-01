@@ -77,26 +77,28 @@
 
       <div class="sa-details__card">
         <div class="sa-table-head"><strong>Active memberships</strong></div>
-        <table *ngIf="memberships.length > 0">
-          <thead>
-            <tr>
-              <th>Organization</th>
-              <th>Team</th>
-              <th>Role</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let m of memberships">
-              <td>{{ m.organizationId?.name || '—' }}</td>
-              <td>{{ m.teamId?.name || '—' }}</td>
-              <td>{{ m.role }}</td>
-              <td>
-                <span class="badge badge--gray">{{ m.status }}</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div *ngIf="memberships.length > 0" class="sa-details__table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Organization</th>
+                <th>Team</th>
+                <th>Role</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let m of memberships">
+                <td>{{ m.organizationId?.name || '—' }}</td>
+                <td>{{ m.teamId?.name || '—' }}</td>
+                <td>{{ m.role }}</td>
+                <td>
+                  <span class="badge badge--gray">{{ m.status }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="memberships.length === 0" class="sa-empty">No active memberships.</div>
       </div>
     </div>

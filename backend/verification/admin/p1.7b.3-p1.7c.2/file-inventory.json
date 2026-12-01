@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-01T11:38:14.108Z",
+  "remediationDir": "backend/verification/admin/p1.7b.3-p1.7c.2",
+  "baselineCommit": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "selfDigestExcluded": "backend/verification/admin/p1.7b.3-p1.7c.2/file-inventory.json",
+  "modifiedSourceFilesCount": 9,
+  "verificationArtifactsCount": 30,
+  "screenshotCount": 23,
+  "modifiedSourceFiles": [
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+      "bytes": 5378,
+      "sha256": "63f04d3c8673da2a5f86beb97d135c06cd396335776cdfb20b256957d138f982"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+      "bytes": 17973,
+      "sha256": "7e64ab8927cc14f25ed0bd26c0560aa845db1ee0210f343afe4d044db6dc01eb"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+      "bytes": 2282,
+      "sha256": "a10ab7a5ec527ab7ec9e5301fbf64eca96a0ee1d97090d0b142b579f5d6496ab"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.scss",
+      "bytes": 13248,
+      "sha256": "2aa2b4e0d085ee6a923699198b71edf2bb4a0e32a220e970b44c244a40f13c55"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/support/components/sa-support-detail/sa-support-detail.component.scss",
+      "bytes": 2308,
+      "sha256": "76f319dcdeae8e66985b7f678e6d9bef4c3f68a378ac6be9e4a56e2b9279c61e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/support/sa-support.component.scss",
+      "bytes": 954,
+      "sha256": "30bd29d236e32293d232a6f215b30412803a93df575654e5886e9a9044ba49fb"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+      "bytes": 3555,
+      "sha256": "b538b9e16fa3a37f93b8656174b2fd5dba9310d1a8e3b7506924d14317cc1eef"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+      "bytes": 1209,
+      "sha256": "7b29b6acf0f5e2fedbdfec6a5752f65d1d7ded0857373caf6469d1db25059ffe"
+    },
+    {
+      "path": "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+      "bytes": 2606,
+      "sha256": "718230b2dab3b8a60c8b5d0d4d03ee5327774651f3358178c1432611cd77b7d1"
+    }
+  ],
+  "verificationArtifacts": [
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/before-after-evidence.json",
+      "bytes": 271011,
+      "sha256": "8b03642a68abf95e2e08ad8468cada0064e47dee40050939d152194c2a02790f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/git-final.json",
+      "bytes": 2373,
+      "sha256": "8497e417f75745491a895c7cc6b20054b6e76a6efff7ded6d125b76bc4b6a8a4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/git-preflight.json",
+      "bytes": 3088,
+      "sha256": "6d87dbdc0de02a74d5307b093cdb64090c7afd2d5e2a4ed32a0d9e9a73dfa876"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/git-preservation-report.md",
+      "bytes": 2393,
+      "sha256": "82a81e4991ffdf1a916ee8724581eb73beacd20de423a897c9d1e63c57496479"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/IMPLEMENTATION-REPORT.md",
+      "bytes": 5896,
+      "sha256": "ee0be21d142ee1e091a79cf77581b449b1fa5a6f2ac29bf27c2db92d8710b111"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/analytics-1440-dark.png",
+      "bytes": 87391,
+      "sha256": "783302fae60469b3705c075573449ab0109348aa0417a88dbc36651be5932f6f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/analytics-1440-light.png",
+      "bytes": 83608,
+      "sha256": "d585dcddd1ee773302e7f784f62b3954ebb3e1a2d123e92e0cb55552634a3729"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/analytics-390-dark.png",
+      "bytes": 31076,
+      "sha256": "d588f5271534af999b77a3ec46b56aa707d6f49887762260bbd1c1fe80235eab"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/analytics-390-light.png",
+      "bytes": 30757,
+      "sha256": "8c018bde7ffd51a0da6bcd5394b005ea02703e75f7feff2ed5d28e5a8dc4d7db"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/confirm-1440-dark.png",
+      "bytes": 99498,
+      "sha256": "8637630f91a5b73657092582857eda5948cb5058c868c4aaac7cb3d88d8adb44"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/confirm-1440-light.png",
+      "bytes": 95842,
+      "sha256": "475ad144511ae739bbddeab9ffb337064532aa7a7278fbc12462f5414cb5b46f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/confirm-390-dark.png",
+      "bytes": 32869,
+      "sha256": "e61315bd02993308ca48b66ed028f4b3850222974e6746045d508ade6360127c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/confirm-390-light.png",
+      "bytes": 32297,
+      "sha256": "6f0d4c1eccb25603909f85232863d5e444c048f2e94ba9a931d0c0fcc60b56e8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/modal-create-390-dark.png",
+      "bytes": 48835,
+      "sha256": "f933544cec1b53ccd298bd29745b26dce4a7693e7d1c3b91b46ac8a6db0304ce"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/modal-create-390-light.png",
+      "bytes": 43054,
+      "sha256": "d15ba7edbd83cd11e09ca385720d9eb318b7a656cd35cb6908b8e3c1cdd2d204"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/modal-edit-1440-dark.png",
+      "bytes": 169067,
+      "sha256": "7eb128b9e7c642bda2ab2d6878d2da5a29d6db0d2f8b1039c46ba263d1b6a56c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/modal-edit-1440-light.png",
+      "bytes": 154093,
+      "sha256": "4ef73ffb84837a98e9a7ca6f1de03886214fdc1f0069b758dd58e9d15803eb45"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/support-1440-dark.png",
+      "bytes": 77997,
+      "sha256": "2ccb06390fbb8c3553bb171652428230ead9f8fb7c1d02689bbd65a2dfb1693b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/support-1440-light.png",
+      "bytes": 73973,
+      "sha256": "4fc99fcded17c91af585a54c90063d67e35b3d3a02cda7d8c5ef6a4e1e01c23e"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/support-390-dark.png",
+      "bytes": 29251,
+      "sha256": "9a4ea096b470a5c1e48d5bc31b53aa07ec906677dbdea8d66ef6207bf83ef902"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/support-390-light.png",
+      "bytes": 28967,
+      "sha256": "a291a7b9e5e4fbb19b072f1d2b739afee8caf7cd2e02644ee8fa0ad47289eda7"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/support-detail-1440-dark.png",
+      "bytes": 98001,
+      "sha256": "35e56f26fa1c615f4253de1da522071dba10c60a642b5773e6a0a817719de5d2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/support-detail-1440-light.png",
+      "bytes": 90127,
+      "sha256": "aa5d596ee9a0a11b6e45bd1b160485b806478091db05994aff494a28bc3c067f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/user-detail-1440-dark.png",
+      "bytes": 63987,
+      "sha256": "627c7f41793b253d1b11f0831245f96a0e016afbc627c8a7e5fff0f0e8b19b84"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/user-detail-1440-light.png",
+      "bytes": 60428,
+      "sha256": "05ae36a99c27b8f63e2f0c7a4704a787b7f150ba5fa1ada461d49e669e7c01fa"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/user-detail-390-dark-scrolled.png",
+      "bytes": 22867,
+      "sha256": "7211f18b8e252542ea55340e3f91ce99fdfb3db9f8290749b3d49fa9e9d9da7d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/user-detail-390-dark.png",
+      "bytes": 22225,
+      "sha256": "82268a5badbe2e9637608a9377a56c9cd6e725e4e73d00b9608f5cdbb673be4b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/user-detail-390-light.png",
+      "bytes": 22052,
+      "sha256": "aa70efd40941583e0ef2c9c556bedaae04b239a1d55c53f44e22ded6f26c0760"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/TEST-EVIDENCE.json",
+      "bytes": 3930,
+      "sha256": "f233afe88fbef0877ad74eafb7f693a2d86b7c2b64ff9a4ca2a84c388c19d82f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/verify-ui-remediation.cjs",
+      "bytes": 34870,
+      "sha256": "590bf75200afa6cfd41e59517152de7e583c836cfdd1b1c3a675376865efc7c9"
+    }
+  ]
+}

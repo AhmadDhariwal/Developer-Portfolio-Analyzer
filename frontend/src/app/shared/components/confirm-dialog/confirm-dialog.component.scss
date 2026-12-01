@@ -125,3 +125,16 @@
     }
   }
 }
+
+:host-context(.sa-shell) {
+  .actions .confirm {
+    // Keep WCAG AA white-on-red contrast across Light and Dark Super Admin themes.
+    background: #dc2626;
+    color: #ffffff;
+
+    &:hover {
+      opacity: 1;
+      background: #b91c1c;
+    }
+  }
+}

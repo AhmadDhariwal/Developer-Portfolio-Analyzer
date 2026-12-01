@@ -1,39 +1,39 @@
 @use '../shared/super-admin.scss' as *;
 
-// Priority + status badge colours, mapped onto the shared super-admin tokens.
+// Priority + status badge colours, mapped onto the theme-aware semantic tokens.
 .badge {
   text-transform: capitalize;
 
   &--low,
   &--closed {
-    background: rgba(100, 116, 139, 0.12);
-    color: #94a3b8;
-    border: 1px solid rgba(100, 116, 139, 0.25);
+    background: var(--color-neutral-soft);
+    color: var(--color-neutral-text);
+    border: 1px solid var(--color-neutral-border);
   }
 
   &--medium,
   &--open {
-    background: rgba(99, 102, 241, 0.12);
-    color: #818cf8;
-    border: 1px solid rgba(99, 102, 241, 0.25);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    border: 1px solid var(--color-primary-border);
   }
 
   &--high,
   &--in_progress {
-    background: rgba(180, 83, 9, 0.14);
-    color: #fbbf24;
-    border: 1px solid rgba(180, 83, 9, 0.28);
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+    border: 1px solid var(--color-warning-border);
   }
 
   &--urgent {
-    background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.25);
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+    border: 1px solid var(--color-danger-border);
   }
 
   &--resolved {
-    background: rgba(34, 197, 94, 0.12);
-    color: #4ade80;
-    border: 1px solid rgba(34, 197, 94, 0.25);
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+    border: 1px solid var(--color-success-border);
   }
 }
