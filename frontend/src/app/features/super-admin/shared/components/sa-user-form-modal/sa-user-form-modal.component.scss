@@ -1,41 +1,64 @@
+@use '../../_super-admin-ui' as sa;
+
 .sa-form__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 
-  @media (max-width: 720px) { grid-template-columns: 1fr; }
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sa-field {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  align-content: start;
   gap: 6px;
+  min-width: 0;
 
-  span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+  span {
+    @include sa.field-label;
+  }
 
-  input, select, textarea {
-    padding: 10px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    background: rgba(255,255,255,0.02);
-    color: var(--text-primary);
-    outline: none;
-    transition: border-color var(--transition-fast), background var(--transition-fast);
+  input,
+  select,
+  textarea {
+    @include sa.field-control;
+  }
 
-    &:focus { border-color: var(--color-primary); background: rgba(99,102,241,0.06); }
+  textarea {
+    @include sa.textarea-control;
   }
 }
 
 .sa-form__actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
-  padding-top: 14px;
-  margin-top: 14px;
+  padding-top: 16px;
+  margin-top: 16px;
   border-top: 1px solid var(--border-color);
+
+  button {
+    @include sa.btn-base;
+
+    &.primary {
+      @include sa.btn-primary;
+    }
+
+    &.ghost {
+      @include sa.btn-secondary;
+    }
+  }
 }
 
-.sa-form__spacer { flex: 1; }
-.sa-form__error { color: #f87171; font-size: 0.8rem; }
+.sa-form__spacer {
+  flex: 1;
+}
 
+.sa-form__error {
+  color: var(--color-danger-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}

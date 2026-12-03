@@ -1,0 +1,151 @@
+{
+  "phase": "P1.7B.3 + P1.7C",
+  "acceptanceId": "p1.7b.3-p1.7c.1",
+  "branch": "fix/superadmin",
+  "commit": "1fe7cfec0b9ac976ab301e10e8d5b2b9d6c301d5",
+  "verdict": "CONDITIONAL PASS",
+  "closureRecommended": false,
+  "priorAcceptancePreserved": {
+    "report": "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "verdict": "PASS",
+    "closedAt": "f10e3555"
+  },
+  "checks": [
+    {
+      "name": "backend_syntax",
+      "command": "node --check <7 backend files + run-independent-oversight-acceptance.cjs>",
+      "exitCode": 0,
+      "filesChecked": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "frontend_prettier_readonly",
+      "command": "node frontend/node_modules/prettier/bin/prettier.cjs --check <39 frontend files>",
+      "exitCode": 0,
+      "filesChecked": 39,
+      "passed": 39,
+      "failed": 0
+    },
+    {
+      "name": "backend_prettier_readonly",
+      "command": "node frontend/node_modules/prettier/bin/prettier.cjs --single-quote --trailing-comma none --print-width 100 --end-of-line auto --check <7 backend files>",
+      "exitCode": 0,
+      "filesChecked": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "frontend_typecheck",
+      "command": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+      "exitCode": 0
+    },
+    {
+      "name": "backend_integration_suites",
+      "command": "NODE_ENV=test REDIS_URL='' INTEGRATION_TEST_MONGO_READINESS_ATTEMPTS=150 node --unhandled-rejections=strict --test --test-concurrency=1 backend/src/tests/admin/platformOversight.integration.test.js backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "exitCode": 0,
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 30990.3638,
+      "cleanup": {
+        "oversightCleanup": {
+          "mongoStopped": true,
+          "temporaryFilesRemoved": 201,
+          "productionDataUsed": false,
+          "pendingAuditWrites": 0
+        },
+        "platformApiSecurityCleanup": {
+          "mongoStopped": true,
+          "temporaryFilesRemoved": 301,
+          "productionDataUsed": false,
+          "pendingMiddlewareWrites": 0
+        }
+      }
+    },
+    {
+      "name": "frontend_unit_specs",
+      "command": "npm test -- --watch=false --include \"src/app/features/super-admin/**/*.spec.ts\" --include \"src/app/shared/services/auth.service.spec.ts\" --include \"src/app/shared/services/theme.service.spec.ts\"",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "testFilesPassed": 7,
+      "total": 59,
+      "passed": 59,
+      "failed": 0,
+      "durationSeconds": 14.53
+    },
+    {
+      "name": "frontend_production_build",
+      "command": "npm run build",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 69.044,
+      "outputLocation": "frontend/dist/frontend",
+      "superAdminChunk": "chunk-SIZVOUST.js",
+      "superAdminRawSize": "342.37 kB",
+      "preExistingBudgetWarnings": 3
+    },
+    {
+      "name": "compiled_browser_acceptance",
+      "command": "NODE_ENV=test REDIS_URL='' INTEGRATION_TEST_MONGO_READINESS_ATTEMPTS=150 node backend/verification/admin/p1.7b.3-p1.7c.1/run-independent-oversight-acceptance.cjs",
+      "exitCode": 0,
+      "harnessAssertionsResult": "PASS",
+      "navigationCount": 10,
+      "layoutAuditCount": 57,
+      "observationsCount": 10,
+      "screenshotsCount": 59,
+      "runtimeErrors": 0,
+      "unexpectedConsoleErrors": 0,
+      "unexpectedApiErrors": 0,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 281,
+        "productionDataUsed": false,
+        "pendingAuditWrites": 0
+      },
+      "evidenceFile": "backend/verification/admin/p1.7b.3-p1.7c.1/independent-browser-evidence.json"
+    }
+  ],
+  "blockingUiConditions": [
+    {
+      "id": "COND-01",
+      "severity": "Moderate",
+      "component": "SaUserDetailsComponent",
+      "file": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+      "issue": ".sa-details__card sets overflow: hidden without overflow-x: auto around table (min-width: 680px), clipping Role ('membe') and hiding Status at 1440x900 (elRight 1596 > ancRight 1411) and 390x844 (elRight 697 > ancRight 374) while pageOverflow stays false.",
+      "screenshots": ["user-detail-1440-light.png", "user-detail-390-light.png"]
+    },
+    {
+      "id": "COND-02",
+      "severity": "Moderate",
+      "component": "SaUserFormModalComponent",
+      "file": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+      "issue": "Missing .sa-form__actions button styling; Dark Mode Cancel/Save render #000000 on #151d2a (1.24:1 contrast) and Light Mode renders unstyled native browser buttons.",
+      "screenshots": [
+        "modal-edit-recruiter-1440-dark.png",
+        "modal-edit-recruiter-1440-light.png",
+        "modal-add-recruiter-390-light.png"
+      ]
+    },
+    {
+      "id": "COND-03",
+      "severity": "Minor",
+      "component": "ConfirmDialogComponent",
+      "file": "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+      "issue": ":host-context(.sa-shell) .actions .confirm uses #ffffff on var(--color-danger) (#f87171 in Dark Mode), measuring 2.77:1 contrast.",
+      "screenshots": ["confirm-dialog-1440-dark.png"]
+    },
+    {
+      "id": "COND-04",
+      "severity": "Moderate",
+      "component": "SaAnalyticsComponent & SaSupportComponent",
+      "files": [
+        "frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+        "frontend/src/app/features/super-admin/support/sa-support.component.scss"
+      ],
+      "issue": "Light Mode workspace parity defects on sidebar routes: Analytics renders dark .sa-card-shell gradients plus 10 low-contrast items down to 1.32:1 ('+0% vs prior period') and 3.54:1 ('Enterprise monitoring'); Support hardcodes #fbbf24 (1.38:1 'high') and #818cf8 (2.57:1 'open').",
+      "screenshots": ["analytics-1440-light.png", "support-1440-light.png"]
+    }
+  ]
+}

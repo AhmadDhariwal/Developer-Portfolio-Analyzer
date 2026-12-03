@@ -1,0 +1,76 @@
+{
+  "task": "DPA P1.7D.2 — Targeted Analytics Acceptance Remediation",
+  "verifiedAt": "2026-12-01T19:25:00.000Z",
+  "branch": "fix/superadmin",
+  "head": "f09c23897b46b43f3fcb852d7a6a298b16620494",
+  "productionDatabaseUsed": false,
+  "utf8Audit": {
+    "corruptedFilesInHead": 0,
+    "saOrganizationDetailMiddotValid": true,
+    "saPlatformActivityMiddotValid": true,
+    "mojibakeFoundCount": 0
+  },
+  "backendIntegrationTests": [
+    {
+      "suite": "backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js",
+      "exitCode": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "log": "backend-focused.log"
+    },
+    {
+      "suite": "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "exitCode": 0,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "log": "backend-focused.log"
+    },
+    {
+      "suite": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "exitCode": 0,
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0,
+      "log": "backend-focused.log"
+    }
+  ],
+  "angularFocusedTests": {
+    "command": "npx ng test --watch=false --include \"src/app/features/super-admin/platform-analytics-health.spec.ts\" --include \"src/app/features/super-admin/platform-read.spec.ts\"",
+    "exitCode": 0,
+    "files": 2,
+    "tests": 19,
+    "passed": 19,
+    "failed": 0,
+    "log": "angular-focused.log"
+  },
+  "typecheck": {
+    "command": "tsc --noEmit --incremental false -p frontend/tsconfig.app.json",
+    "exitCode": 0
+  },
+  "productionBuild": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "outputLocation": "frontend/dist/frontend",
+    "log": "build.log"
+  },
+  "formattingAndSyntax": {
+    "backendPrettierCheckExit": 0,
+    "frontendPrettierCheckExit": 0,
+    "nodeSyntaxFailCount": 0,
+    "gitDiffCheckExit": 0,
+    "gitDiffCachedCheckExit": 0
+  },
+  "browserVerification": {
+    "evidenceFile": "browser-evidence.json",
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "unexpectedHttpFailures": 0,
+    "overflowFailures": 0,
+    "screenshotsCount": 9
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "branch": "fix/superadmin",
+  "head": "41217ca42c7a1c76a16328c0f0f796823843dd75",
+  "target": "not applicable; no PR or branch integration",
+  "branchPreserved": true,
+  "headPreserved": true,
+  "stagedDiffSha256": "8e00edbce5f15596a4883c636796c490ae83167c5697fb2af396f28506831293",
+  "entireStagedDiffPreserved": true,
+  "files": [
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "baselineSha256": "1185bd7329b6994b088f5e7e6bc072c252c831e8f29674affab7bf494c3a6e3c",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/MEMBERSHIP-AND-AUTHORIZATION-MATRIX.md",
+      "baselineSha256": "6060f3cd62c069669ee772f83610c4bd17f5a4110fd1ab934d3856d1d7ba6d14",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/TEST-EVIDENCE.json",
+      "baselineSha256": "a057997eef790bbbf85b78f835cc674f262d8e31d55169b57a466bbba15555b3",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json",
+      "baselineSha256": "cdfe620e669aab8a089a9ecc25d89e33bb4ef3747535c2ccc958e8682115c015",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/file-inventory.json",
+      "baselineSha256": "6c63c3f716e29771f6593aa2b2103cf4b3a58a40fe59e82a2f63badb1c15951d",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-final.json",
+      "baselineSha256": "3b2c8a69e682de03f7da3a9275ceff50f3c97100950e004c3a4e243f5d4cbee9",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-preservation-report.md",
+      "baselineSha256": "167581ff3cba71b3a7c89d45e5fc197a97eb4f733c1fa2d22c0375e0f18657c6",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+      "baselineSha256": "bc6c2275bc5e2b42a4c4cfa0317764bda67668e9433d634d9ce4852a48e992ad",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json",
+      "baselineSha256": "79828bdbd070e905ea55ad0f8c183f2c5fcf37104b7403aeac274724b19d7d4f",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json",
+      "baselineSha256": "e7ee147f7ce1bcaf24619d7248d17b9a05cf95303c3dc01bb4864d2bd5ceaf03",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs",
+      "baselineSha256": "27fe59f7c054afb5b85077f0c61ad6f4534b30bad35dde913adf02c745482d53",
+      "workingFilePreserved": true,
+      "indexPreserved": true
+    }
+  ],
+  "allBaselineFilesPreserved": true,
+  "acceptedReconciliationImplementationUnchanged": true,
+  "status": " M backend/src/core/middleware/orgMiddleware.js\nA  backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md\nA  backend/verification/admin/p1.7b.2b.1/MEMBERSHIP-AND-AUTHORIZATION-MATRIX.md\nA  backend/verification/admin/p1.7b.2b.1/TEST-EVIDENCE.json\nA  backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json\nA  backend/verification/admin/p1.7b.2b.1/file-inventory.json\nA  backend/verification/admin/p1.7b.2b.1/git-final.json\nA  backend/verification/admin/p1.7b.2b.1/git-preservation-report.md\nA  backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json\nA  backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json\nA  backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json\nA  backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs\n?? backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js\n?? backend/verification/admin/p1.7b.2b.2/CHECKS.json\n?? backend/verification/admin/p1.7b.2b.2/IMPLEMENTATION-REPORT.md\n?? backend/verification/admin/p1.7b.2b.2/TEST-EVIDENCE.json\n?? backend/verification/admin/p1.7b.2b.2/focused-tests.tap\n?? backend/verification/admin/p1.7b.2b.2/git-preflight.json"
+}

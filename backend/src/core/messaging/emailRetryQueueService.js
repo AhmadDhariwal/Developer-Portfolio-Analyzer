@@ -204,10 +204,17 @@ const stopEmailRetryWorker = () => {
   return activeTick;
 };
 
+const getEmailRetryWorkerStatus = () => ({
+  running: Boolean(timer),
+  activeRun: Boolean(isRunning),
+  intervalMs: RETRY_INTERVAL_MS
+});
+
 module.exports = {
   stopEmailRetryWorker,
   enqueueInvitationRetry,
   markJobInProgress,
   processDueJobs,
-  startEmailRetryWorker
+  startEmailRetryWorker,
+  getEmailRetryWorkerStatus
 };

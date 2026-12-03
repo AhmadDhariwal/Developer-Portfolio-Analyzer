@@ -1,0 +1,122 @@
+{
+  "verifiedAt": "2026-12-01T13:50:48.314Z",
+  "branch": "fix/superadmin",
+  "head": "34849cc388d6c174dff82087e28f4b2cd4d790ca",
+  "productionDataUsed": false,
+  "servedBundle": "frontend/dist/frontend/browser",
+  "viewportsTested": [
+    "1440x900",
+    "390x844"
+  ],
+  "themesTested": [
+    "light",
+    "dark",
+    "system-light",
+    "system-dark"
+  ],
+  "routeVerifications": [
+    {
+      "route": "/super-admin/dashboard",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "route": "/super-admin/organizations/:id",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "route": "/super-admin/activity-logs",
+      "theme": "system-light",
+      "passed": true
+    },
+    {
+      "route": "/super-admin/health",
+      "themes": [
+        "system-dark",
+        "light"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "passed": true
+    }
+  ],
+  "errorRecoveryBrowserCheck": {
+    "injected503ShownAlert": true,
+    "retryRecoveredHealthView": true
+  },
+  "emptyStateCheck": {
+    "org": "Zenith Empty Org",
+    "showsNoJobsDistinction": true
+  },
+  "overflowChecks": [
+    {
+      "label": "dashboard-light",
+      "viewport": "1440x900",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "passed": true
+    },
+    {
+      "label": "analytics-dark",
+      "viewport": "1440x900",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "passed": true
+    },
+    {
+      "label": "org-detail-dark",
+      "viewport": "1440x900",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "passed": true
+    },
+    {
+      "label": "activity-security-system-light",
+      "viewport": "1440x900",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "passed": true
+    },
+    {
+      "label": "health-outage",
+      "viewport": "1440x900",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "passed": true
+    },
+    {
+      "label": "health-recovered-system-dark",
+      "viewport": "1440x900",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "passed": true
+    },
+    {
+      "label": "health-mobile-light",
+      "viewport": "390x844",
+      "docWidth": 390,
+      "innerWidth": 390,
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "screenshots/dashboard-light.png",
+    "screenshots/analytics-capacity-dark.png",
+    "screenshots/org-detail-capacity-dark.png",
+    "screenshots/activity-security-light.png",
+    "screenshots/health-outage-error.png",
+    "screenshots/health-recovered-system-dark.png",
+    "screenshots/health-mobile-light.png"
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "unexpectedApiErrors": [],
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 372,
+    "productionDataUsed": false
+  }
+}

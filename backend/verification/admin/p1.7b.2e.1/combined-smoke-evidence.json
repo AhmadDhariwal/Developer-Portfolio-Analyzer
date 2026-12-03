@@ -1,0 +1,41 @@
+{
+  "executedAt": "2026-12-01T08:10:45.876Z",
+  "replicaSet": "p17b2e1-combined-smoke",
+  "productionDataUsed": false,
+  "stages": {
+    "sessionAndCreate": {
+      "createdStatus": 201,
+      "deactivateStatus": 200,
+      "reactivateStatus": 200,
+      "oldJwtAfterReactivation": 401,
+      "freshLoginAfterReactivation": 200
+    },
+    "reconciliationAndAuth": {
+      "assignStatus": 201,
+      "moveStatus": 200,
+      "preMoveJwtStatus": 401,
+      "sourceTeamDisabled": true,
+      "disabledDirectLegacyStatus": 403,
+      "disabledDirectHubStatus": 403,
+      "capacityRejectedStatus": 400
+    },
+    "deletionAuditAndPrivacy": {
+      "ownerDeleteBlocked": 409,
+      "soleDirectAdminDeleteBlocked": 409,
+      "superAdminDeleteBlocked": 403,
+      "auditFailureRollbackStatus": 500,
+      "transientRetryInjected": 1,
+      "deleteSuccessStatus": 200,
+      "deleteAuditCount": 1,
+      "deletedUserJwtStatus": 401,
+      "platformActivityLabelsVerified": true,
+      "tenantExcludesPlatform": true,
+      "tenantArchivePlatformStatus": 404
+    }
+  },
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 252,
+    "productionDataUsed": false
+  }
+}

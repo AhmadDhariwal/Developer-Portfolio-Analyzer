@@ -176,15 +176,19 @@
 </app-organization-shell>
 
 <dialog #details aria-labelledby="member-details-title" (close)="selected.set(null)">
-  <button class="close" type="button" (click)="close()" aria-label="Close member details">
-    Close
-  </button>
-  @if (selected(); as member) {
-    <div class="stack">
-      <div>
-        <h2 id="member-details-title">{{ member.name }}</h2>
-        <p>{{ member.email }}</p>
+  <div class="dialog-body">
+    <header class="dialog-header">
+      <div class="dialog-header__copy">
+        @if (selected(); as member) {
+          <h2 id="member-details-title">{{ member.name }}</h2>
+          <p class="dialog-header__subtitle">{{ member.email }}</p>
+        }
       </div>
+      <button class="close" type="button" (click)="close()" aria-label="Close member details">
+        Close
+      </button>
+    </header>
+    @if (selected(); as member) {
       <dl class="kv-grid">
         <div class="kv-item">
           <dt>Account</dt>
@@ -202,25 +206,27 @@
           </dd>
         </div>
       </dl>
-      <h3>Team memberships</h3>
-      <div class="stack">
-        @for (team of member.teams; track team._id) {
-          <div class="kv-item">
-            <strong>{{ team.name }}</strong>
-            <p>
-              {{ team.role }} · {{ team.status }} membership ·
-              {{ team.isActive ? 'Active team' : 'Inactive team' }}
-            </p>
-          </div>
-        } @empty {
-          <p>No team memberships.</p>
-        }
-      </div>
-      <p class="muted">
+      <section class="dialog-section" aria-label="Team memberships">
+        <h3>Team memberships</h3>
+        <div class="dialog-team-list">
+          @for (team of member.teams; track team._id) {
+            <div class="kv-item">
+              <strong>{{ team.name }}</strong>
+              <p>
+                {{ team.role }} · {{ team.status }} membership ·
+                {{ team.isActive ? 'Active team' : 'Inactive team' }}
+              </p>
+            </div>
+          } @empty {
+            <p class="dialog-empty">No team memberships.</p>
+          }
+        </div>
+      </section>
+      <p class="muted dialog-note">
         Account roles, direct membership roles and team roles are separate. Management actions use
         the existing authorized workflows.
       </p>
-      <div class="actions">
+      <div class="actions dialog-actions">
         @if (member.accountRole === 'recruiter') {
           <a
             class="button"
@@ -234,6 +240,6 @@
           >Manage team assignments</a
         >
       </div>
-    </div>
-  }
+    }
+  </div>
 </dialog>

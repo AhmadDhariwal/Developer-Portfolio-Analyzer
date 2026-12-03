@@ -64,7 +64,8 @@
 }
 
 :host-context(.recruiter-workspace),
-:host-context(.admin-workspace) {
+:host-context(.admin-workspace),
+:host-context(.sa-shell) {
   .overlay {
     background: rgba(15, 23, 42, 0.56);
     padding: 16px;
@@ -121,6 +122,19 @@
     &:hover {
       opacity: 1;
       background: var(--color-danger-dark, #dc2626);
+    }
+  }
+}
+
+:host-context(.sa-shell) {
+  .actions .confirm {
+    // Keep WCAG AA white-on-red contrast across Light and Dark Super Admin themes.
+    background: #dc2626;
+    color: #ffffff;
+
+    &:hover {
+      opacity: 1;
+      background: #b91c1c;
     }
   }
 }

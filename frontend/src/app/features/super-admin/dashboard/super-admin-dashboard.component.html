@@ -1,299 +1,163 @@
 <div class="sa-page sa-dashboard">
-  <div class="sa-dashboard__hero">
-    <div>
-      <h1>Super Admin Dashboard</h1>
-      <p>Global platform overview - organizations, users, analytics, and growth trends.</p>
-    </div>
-    <div class="sa-dashboard__hero-chips">
-      <span class="sa-chip">Enterprise view</span>
-      <span class="sa-chip sa-chip--muted">Live backend data</span>
-    </div>
-  </div>
+  <app-sa-page-header
+    eyebrow="Executive Control Plane"
+    title="Super Admin Dashboard"
+    subtitle="Real-time governance across tenant organizations, AI workload capacity, recruiter pipelines, and platform stability."
+    [loading]="loading"
+  >
+    <ng-container header-actions>
+      <a class="sa-btn-secondary" routerLink="../organizations">Organizations</a>
+      <a class="sa-btn-secondary" routerLink="../analytics">Analytics</a>
+      <a class="sa-btn-secondary" routerLink="../health">System Health</a>
+      <button type="button" class="sa-btn-primary" [disabled]="loading" (click)="load()">
+        {{ loading && hasLoadedOnce ? 'Refreshing…' : 'Refresh' }}
+      </button>
+    </ng-container>
+  </app-sa-page-header>
 
-  <div *ngIf="loading" class="sa-loading-panel">
-    <div class="sa-loading-panel__header">
-      <div class="sa-loading-bar sa-loading-bar--title"></div>
-      <div class="sa-loading-bar sa-loading-bar--chip"></div>
+  @if (loading && !hasLoadedOnce) {
+    <div class="sa-loading-panel" role="status" aria-label="Loading dashboard metrics">
+      <div class="sa-loading-grid sa-loading-grid--metrics">
+        @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+          <div class="sa-loading-card"></div>
+        }
+      </div>
+      <div class="sa-loading-grid sa-loading-grid--charts">
+        @for (item of [1, 2, 3, 4]; track item) {
+          <div class="sa-loading-card sa-loading-card--chart"></div>
+        }
+      </div>
     </div>
-    <div class="sa-loading-grid sa-loading-grid--metrics">
-      <div class="sa-loading-card" *ngFor="let item of [1,2,3,4,5,6]"></div>
-    </div>
-    <div class="sa-loading-grid sa-loading-grid--charts">
-      <div class="sa-loading-card sa-loading-card--chart" *ngFor="let item of [1,2,3,4]"></div>
-    </div>
-  </div>
+  }
 
-  <div *ngIf="!loading && error" class="sa-error-panel">
-    <strong>Dashboard unavailable</strong>
-    <p>{{ error }}</p>
-  </div>
+  @if ((!loading || hasLoadedOnce) && error) {
+    <div class="sa-error-panel" role="alert">
+      <div>
+        <strong>Dashboard unavailable</strong>
+        <p>{{ error }}</p>
+      </div>
+      <button type="button" class="sa-btn-secondary" (click)="load()">Retry</button>
+    </div>
+  }
 
-  <ng-container *ngIf="!loading && !error">
-    <section class="sa-section">
+  @if (!error && hasLoadedOnce && analyticsUnavailable) {
+    <div class="sa-notice-panel" role="status">
+      <span>Some analytics telemetry could not be loaded. Summary metrics remain available.</span>
+      <button type="button" class="sa-btn-secondary" (click)="load()">Retry analytics</button>
+    </div>
+  }
+
+  @if (hasLoadedOnce && !error) {
+    <app-sa-dashboard-kpi-grid [cards]="metricCards" />
+
+    <section class="sa-section" aria-label="Visual analytics trends">
       <div class="sa-section__head">
-        <div class="sa-section__title">Top Metrics</div>
-        <div class="sa-section__hint">Growth indicators and live platform signals</div>
+        <div>
+          <h2 class="sa-section__title">Visual Telemetry</h2>
+          <p class="sa-section__hint">
+            Connected growth, role composition, stack breakdown, and AI analysis cadence
+          </p>
+        </div>
       </div>
 
-      <div class="sa-kpi-grid">
-        <ng-container *ngFor="let card of metricCards">
-          <a *ngIf="card.link" class="sa-kpi sa-card-shell" [attr.data-tone]="card.tone" [routerLink]="card.link">
-            <div class="sa-kpi__head">
-              <span class="sa-kpi__label">{{ card.label }}</span>
-              <span class="sa-kpi__trend" [class.is-up]="card.trendText.startsWith('+')" [class.is-down]="card.trendText.startsWith('-')">
-                {{ card.trendText }}
-              </span>
-            </div>
-            <div class="sa-kpi__body">
-              <div>
-                <div class="sa-kpi__value">{{ card.value }}</div>
-                <div class="sa-kpi__sub">{{ card.sub }}</div>
-              </div>
-              <svg *ngIf="card.sparkline" class="sa-kpi__sparkline" viewBox="0 0 90 28" aria-hidden="true">
-                <path [attr.d]="card.sparkline"></path>
-              </svg>
-            </div>
-          </a>
-
-          <div *ngIf="!card.link" class="sa-kpi sa-card-shell" [attr.data-tone]="card.tone">
-            <div class="sa-kpi__head">
-              <span class="sa-kpi__label">{{ card.label }}</span>
-              <span class="sa-kpi__trend" [class.is-up]="card.trendText.startsWith('+')" [class.is-down]="card.trendText.startsWith('-')">
-                {{ card.trendText }}
-              </span>
-            </div>
-            <div class="sa-kpi__body">
-              <div>
-                <div class="sa-kpi__value">{{ card.value }}</div>
-                <div class="sa-kpi__sub">{{ card.sub }}</div>
-              </div>
-              <svg *ngIf="card.sparkline" class="sa-kpi__sparkline" viewBox="0 0 90 28" aria-hidden="true">
-                <path [attr.d]="card.sparkline"></path>
-              </svg>
-            </div>
-          </div>
-        </ng-container>
-      </div>
-    </section>
-
-    <section class="sa-section">
-      <div class="sa-section__head">
-        <div class="sa-section__title">Analytics</div>
-        <div class="sa-section__hint">Connected charts with loading and empty states</div>
-      </div>
-
-      <div class="sa-chart-grid">
-        <article class="sa-panel sa-panel--wide">
-          <div class="sa-panel__head">
+      <div class="sa-charts-grid">
+        <article class="sa-chart-card">
+          <header class="sa-chart-card__head">
             <div>
-              <strong>User Growth</strong>
-              <span>Organizations, recruiters, and developers over 12 months</span>
+              <h3>User & Tenant Growth</h3>
+              <p>Monthly organizations, recruiters, and developers onboarded</p>
             </div>
-          </div>
-          <div class="sa-panel__body sa-panel__body--chart">
-            <ng-container *ngIf="hasUserGrowthData; else userGrowthEmpty">
+            <span class="sa-chart-pill">Time series</span>
+          </header>
+          @if (hasUserGrowthData) {
+            <div class="sa-chart-canvas">
               <canvas #userGrowthChart></canvas>
-            </ng-container>
-            <ng-template #userGrowthEmpty>
-              <div class="sa-empty-state">No growth data available yet.</div>
-            </ng-template>
-          </div>
+            </div>
+          } @else {
+            <div class="sa-empty">No user growth trend data recorded yet.</div>
+          }
         </article>
 
-        <article class="sa-panel">
-          <div class="sa-panel__head">
+        <article class="sa-chart-card">
+          <header class="sa-chart-card__head">
             <div>
-              <strong>Role Distribution</strong>
-              <span>Platform-wide breakdown</span>
+              <h3>Role Distribution</h3>
+              <p>Active platform identities partitioned by governance role</p>
             </div>
-          </div>
-          <div class="sa-panel__body sa-panel__body--chart sa-panel__body--chart-sm">
-            <ng-container *ngIf="hasRoleDistributionData; else roleDistributionEmpty">
+            <span class="sa-chart-pill">Identities</span>
+          </header>
+          @if (hasRoleDistributionData) {
+            <div class="sa-chart-canvas">
               <canvas #roleDistChart></canvas>
-            </ng-container>
-            <ng-template #roleDistributionEmpty>
-              <div class="sa-empty-state">No role distribution data available.</div>
-            </ng-template>
-          </div>
-        </article>
-      </div>
-
-      <div class="sa-chart-grid sa-chart-grid--reverse">
-        <article class="sa-panel">
-          <div class="sa-panel__head">
-            <div>
-              <strong>Stack Popularity</strong>
-              <span>Developer stack distribution</span>
             </div>
-          </div>
-          <div class="sa-panel__body sa-panel__body--chart">
-            <ng-container *ngIf="hasStackDistributionData; else stackDistributionEmpty">
+          } @else {
+            <div class="sa-empty">No role distribution recorded yet.</div>
+          }
+        </article>
+
+        <article class="sa-chart-card">
+          <header class="sa-chart-card__head">
+            <div>
+              <h3>Stack Distribution</h3>
+              <p>Top technologies verified across developer portfolios</p>
+            </div>
+            <span class="sa-chart-pill">Tech index</span>
+          </header>
+          @if (hasStackDistributionData) {
+            <div class="sa-chart-canvas">
               <canvas #stackDistChart></canvas>
-            </ng-container>
-            <ng-template #stackDistributionEmpty>
-              <div class="sa-empty-state">No stack distribution data available.</div>
-            </ng-template>
-          </div>
+            </div>
+          } @else {
+            <div class="sa-empty">No technology stack counts recorded yet.</div>
+          }
         </article>
 
-        <article class="sa-panel sa-panel--wide">
-          <div class="sa-panel__head">
+        <article class="sa-chart-card">
+          <header class="sa-chart-card__head">
             <div>
-              <strong>AI Analysis Activity</strong>
-              <span>Monthly analysis volume</span>
+              <h3>AI Analysis Cadence</h3>
+              <p>Repository and portfolio evaluations over recent intervals</p>
             </div>
-          </div>
-          <div class="sa-panel__body sa-panel__body--chart">
-            <ng-container *ngIf="hasAnalysisData; else analysisEmpty">
+            <span class="sa-chart-pill">AI jobs</span>
+          </header>
+          @if (hasAnalysisData) {
+            <div class="sa-chart-canvas">
               <canvas #analysisChart></canvas>
-            </ng-container>
-            <ng-template #analysisEmpty>
-              <div class="sa-empty-state">No AI analysis data available.</div>
-            </ng-template>
-          </div>
+            </div>
+          } @else {
+            <div class="sa-empty">No AI analysis telemetry recorded yet.</div>
+          }
         </article>
       </div>
     </section>
 
-    <section class="sa-section">
+    <section class="sa-section" aria-label="Performance Overview">
       <div class="sa-section__head">
-        <div class="sa-section__title">Performance Overview</div>
-        <div class="sa-section__hint">Operational health across organizations, recruiters, developers, and systems</div>
+        <div>
+          <h2 class="sa-section__title">Performance Overview</h2>
+          <p class="sa-section__hint">
+            Operational conversion, active tenant density, and real-time latency telemetry
+          </p>
+        </div>
       </div>
 
       <div class="sa-performance-grid">
-        <article *ngFor="let card of performanceCards" class="sa-panel sa-performance-card" [attr.data-tone]="card.tone">
-          <span class="sa-performance-card__label">{{ card.label }}</span>
-          <strong class="sa-performance-card__value">{{ card.value }}</strong>
-          <span class="sa-performance-card__sub">{{ card.sub }}</span>
-        </article>
+        @for (card of performanceCards; track card.label) {
+          <article class="sa-performance-card" [attr.data-tone]="card.tone">
+            <span class="sa-performance-card__label">{{ card.label }}</span>
+            <strong class="sa-performance-card__value">{{ card.value }}</strong>
+            <span class="sa-performance-card__sub">{{ card.sub }}</span>
+          </article>
+        }
       </div>
     </section>
 
-    <section class="sa-section">
-      <div class="sa-section__head">
-        <div class="sa-section__title">Recent Activity</div>
-        <div class="sa-section__hint">New organizations, invites, registrations, and analyses</div>
-      </div>
+    <app-sa-dashboard-activity-grid [groups]="activityGroups" />
 
-      <div class="sa-activity-grid">
-        <article *ngFor="let group of activityGroups" class="sa-panel sa-activity-card">
-          <div class="sa-panel__head">
-            <div>
-              <strong>{{ group.title }}</strong>
-              <span>{{ group.items.length }} items</span>
-            </div>
-          </div>
-          <div class="sa-panel__body sa-activity-list">
-            <ng-container *ngIf="group.items.length > 0; else activityEmpty">
-              <div *ngFor="let item of group.items" class="sa-activity-list__item">
-                <div>
-                  <strong>{{ item.title }}</strong>
-                  <p>{{ item.meta }}</p>
-                </div>
-                <div class="sa-activity-list__meta">
-                  <span class="badge" [class.badge--green]="item.tone === 'green'" [class.badge--red]="item.tone === 'red'" [class.badge--blue]="item.tone === 'blue'" [class.badge--purple]="item.tone === 'purple'" [class.badge--orange]="item.tone === 'orange'" [class.badge--teal]="item.tone === 'teal'" [class.badge--indigo]="item.tone === 'indigo'">
-                    {{ item.status }}
-                  </span>
-                  <span>{{ item.createdAt | date:'MMM d, y' }}</span>
-                </div>
-              </div>
-            </ng-container>
-            <ng-template #activityEmpty>
-              <div class="sa-empty-state">{{ group.empty }}</div>
-            </ng-template>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="sa-section">
-      <div class="sa-section__head">
-        <div class="sa-section__title">Comparisons</div>
-        <div class="sa-section__hint">Organization, recruiter, stack, and hiring trend comparisons</div>
-      </div>
-
-      <div class="sa-comparison-grid">
-        <article *ngFor="let card of comparisonCards" class="sa-panel sa-comparison-card" [attr.data-tone]="card.tone">
-          <div class="sa-comparison-card__head">
-            <span>{{ card.label }}</span>
-            <span class="sa-comparison-card__delta" [class.is-up]="card.delta >= 0" [class.is-down]="card.delta < 0">
-              {{ card.deltaText }}
-            </span>
-          </div>
-          <div class="sa-comparison-card__values">
-            <div>
-              <span>Current</span>
-              <strong>{{ card.current }}</strong>
-            </div>
-            <div>
-              <span>Previous</span>
-              <strong>{{ card.previous }}</strong>
-            </div>
-          </div>
-          <svg *ngIf="card.sparkline" class="sa-comparison-card__sparkline" viewBox="0 0 90 28" aria-hidden="true">
-            <path [attr.d]="card.sparkline"></path>
-          </svg>
-        </article>
-      </div>
-
-      <div class="sa-comparison-split">
-        <article class="sa-panel">
-          <div class="sa-panel__head">
-            <div>
-              <strong>Stack Popularity</strong>
-              <span>Top developer stacks by current volume</span>
-            </div>
-          </div>
-          <div class="sa-panel__body sa-table-scroll">
-            <table *ngIf="topStacks.length > 0">
-              <thead>
-                <tr>
-                  <th>Stack</th>
-                  <th>Developers</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let stack of topStacks">
-                  <td><strong>{{ stack.stack }}</strong></td>
-                  <td>{{ stack.count }}</td>
-                </tr>
-              </tbody>
-            </table>
-            <div *ngIf="topStacks.length === 0" class="sa-empty-state">No stack data available.</div>
-          </div>
-        </article>
-
-        <article class="sa-panel">
-          <div class="sa-panel__head">
-            <div>
-              <strong>Hiring Trends</strong>
-              <span>Top organizations by members and productivity</span>
-            </div>
-          </div>
-          <div class="sa-panel__body sa-table-scroll">
-            <table *ngIf="topOrganizations.length > 0">
-              <thead>
-                <tr>
-                  <th>Organization</th>
-                  <th>Members</th>
-                  <th>Jobs</th>
-                  <th>Productivity</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let org of topOrganizations">
-                  <td><strong>{{ org.name }}</strong></td>
-                  <td>{{ org.memberCount || 0 }}</td>
-                  <td>{{ org.jobs || 0 }}</td>
-                  <td>{{ org.productivityScore || 0 }}</td>
-                </tr>
-              </tbody>
-            </table>
-            <div *ngIf="topOrganizations.length === 0" class="sa-empty-state">No hiring trend data available.</div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </ng-container>
+    <app-sa-dashboard-comparisons
+      [comparisons]="comparisonCards"
+      [topStacks]="topStacks"
+      [topOrganizations]="topOrganizations"
+    />
+  }
 </div>

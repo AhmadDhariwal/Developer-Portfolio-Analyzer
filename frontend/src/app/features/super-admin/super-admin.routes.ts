@@ -1,3 +1,4 @@
+import { SaTeamsComponent } from './teams/sa-teams.component';
 import { Routes } from '@angular/router';
 import { SaShellComponent } from './sa-shell.component';
 import { SuperAdminDashboardComponent } from './dashboard/super-admin-dashboard.component';
@@ -11,6 +12,7 @@ import { SaUserDetailsComponent } from './user-details/sa-user-details.component
 import { SuperAdminSettingsComponent } from './settings/super-admin-settings.component';
 import { SaOrganizationDetailComponent } from './organizations/sa-organization-detail.component';
 import { SaPlatformActivityComponent } from './activity/sa-platform-activity.component';
+import { SaSystemHealthComponent } from './health/sa-system-health.component';
 
 export const SUPER_ADMIN_ROUTES: Routes = [
   {
@@ -25,7 +27,9 @@ export const SUPER_ADMIN_ROUTES: Routes = [
       { path: 'admins', component: SaAdminsComponent },
       { path: 'recruiters', component: SaRecruitersComponent },
       { path: 'developers', component: SaDevelopersComponent },
+      { path: 'teams', component: SaTeamsComponent },
       { path: 'analytics', component: SaAnalyticsComponent },
+      { path: 'health', component: SaSystemHealthComponent },
       { path: 'support', component: SaSupportComponent },
       { path: 'users/:id', component: SaUserDetailsComponent },
       { path: 'settings', component: SuperAdminSettingsComponent },

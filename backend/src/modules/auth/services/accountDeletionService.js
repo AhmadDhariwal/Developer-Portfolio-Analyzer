@@ -87,11 +87,15 @@ const resolveOwnedModel = (name) => {
   return loadModel();
 };
 async function removeOwnedData(owner, session) {
-  const Organization = require('../../admin/models/organization');
-  if (await Organization.exists({ ownerId: owner }).session(session))
-    throw Object.assign(Error('Transfer organization ownership before deleting this account.'), {
-      status: 409
-    });
+  const user = await User.findById(owner).session(session).lean();
+  const {
+    fenceAccountAuthority,
+    assertAccountContinuity
+  } = require('../../admin/services/accountContinuityService');
+  const authority = await fenceAccountAuthority(user, session);
+  await assertAccountContinuity(user, authority, session, {
+    ownerMessage: 'Transfer organization ownership before deleting this account.'
+  });
   const Profile = require('../../public-portfolio/models/publicProfile');
   const profiles = await Profile.find({ userId: owner }).select('_id').session(session).lean();
   const ids = profiles.map((profile) => profile._id);
@@ -155,7 +159,8 @@ async function processCleanup(owner, { deferObjects = false } = {}) {
   // Re-check ownership and confinement on every retry. Never follow arbitrary stored paths.
   for (const url of job.resumeUrls) {
     if (await require('../../resume/models/resumeFile').exists({ fileUrl: url })) continue;
-    const file = require('../../public-portfolio/services/publicProfileService').resolveStoredResumePath(url);
+    const file =
+      require('../../public-portfolio/services/publicProfileService').resolveStoredResumePath(url);
     if (file)
       await fs.unlink(file).catch((error) => {
         if (error.code !== 'ENOENT') throw error;
@@ -171,7 +176,8 @@ async function processCleanup(owner, { deferObjects = false } = {}) {
         await images.remove(`/uploads/${kind}/${filename}`, { preserveLegacy: false });
     }
   }
-  if (objectCleanupFailed) throw require('../../../core/storage/b2ObjectStorageService').unavailable();
+  if (objectCleanupFailed)
+    throw require('../../../core/storage/b2ObjectStorageService').unavailable();
   await Cleanup.deleteOne({ _id: owner });
 }
 module.exports = { deleteAccount, removeOwnedData, processCleanup, ownedModels, resolveOwnedModel };

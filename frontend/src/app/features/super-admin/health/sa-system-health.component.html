@@ -1,0 +1,285 @@
+<div class="read-page sa-health">
+  <app-sa-page-header
+    eyebrow="Infrastructure Observability"
+    title="System Health & Integrations"
+    subtitle="Read-only operational status across API runtime, data stores, external integrations, and background workers."
+    [loading]="loading()"
+    [metaPill]="
+      health()
+        ? 'Checked ' +
+          (health()!.checkedAt | date: 'medium' : 'UTC') +
+          ' UTC' +
+          (isStale ? ' · Stale' : '')
+        : 'Diagnostic snapshot'
+    "
+  >
+    <ng-container header-actions>
+      @if (health(); as data) {
+        <app-sa-status-badge
+          [label]="'Overall: ' + formatStatus(data.overallStatus)"
+          [tone]="statusTone(data.overallStatus)"
+        />
+      }
+      <button type="button" class="primary" (click)="refresh()" [disabled]="loading()">
+        {{ loading() && health() ? 'Checking…' : 'Refresh' }}
+      </button>
+    </ng-container>
+  </app-sa-page-header>
+
+  @if (loading() && !health()) {
+    <div class="sa-health__skeleton" role="status" aria-live="polite">
+      <p class="sr-only">Checking API, MongoDB, Redis, integrations, and worker processes…</p>
+      <div class="sa-health__skeleton-summary">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="read-skeleton sa-health__skeleton-card"></div>
+        }
+      </div>
+      <div class="sa-health__skeleton-core">
+        @for (item of [1, 2, 3]; track item) {
+          <div class="read-skeleton sa-health__skeleton-core-card"></div>
+        }
+      </div>
+    </div>
+  } @else if (error()) {
+    <section role="alert" class="sa-health__error">
+      <div>
+        <strong>System health unavailable</strong>
+        <p>{{ error() }}</p>
+      </div>
+      <button type="button" class="secondary" (click)="refresh()">Retry</button>
+    </section>
+  } @else if (health(); as data) {
+    <section class="read-section" aria-label="Status classification legend">
+      <div class="read-section__head">
+        <h2>Status Legend</h2>
+      </div>
+      <div class="sa-health__legend">
+        @for (item of statusLegend; track item.status) {
+          <div class="sa-health__legend-item">
+            <app-sa-status-badge
+              [label]="item.label"
+              [tone]="statusTone(item.status)"
+              [compact]="true"
+            />
+            <span>{{ item.description }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="read-section" aria-label="Summary counters">
+      <div class="read-section__head">
+        <h2>Health Summary</h2>
+      </div>
+      <div class="sa-health__summary-grid">
+        <app-sa-kpi-card
+          label="Healthy"
+          [value]="data.summary.healthy"
+          subtitle="Verified operational checks"
+          tone="green"
+        />
+        <app-sa-kpi-card
+          label="Degraded"
+          [value]="data.summary.degraded"
+          subtitle="Latency or partial failures"
+          tone="orange"
+        />
+        <app-sa-kpi-card
+          label="Unavailable"
+          [value]="data.summary.unavailable"
+          subtitle="Stopped or unreachable"
+          tone="red"
+        />
+        <app-sa-kpi-card
+          label="Unverified"
+          [value]="data.summary.unverified"
+          subtitle="Awaiting live probe"
+          tone="blue"
+        />
+        <app-sa-kpi-card
+          label="Unconfigured"
+          [value]="data.summary.unconfigured"
+          subtitle="Credentials or disabled"
+          tone="neutral"
+        />
+      </div>
+    </section>
+
+    <div class="sa-health__core-grid">
+      <section class="read-card sa-health__core-card">
+        <div class="sa-health__card-head">
+          <h2 class="sa-health__card-title">API Runtime</h2>
+          <app-sa-status-badge
+            [label]="formatStatus(data.api.status)"
+            [tone]="statusTone(data.api.status)"
+          />
+        </div>
+        <dl class="facts sa-health__facts">
+          <div>
+            <dt>Uptime</dt>
+            <dd>{{ formatUptime(data.api.uptimeSeconds) }}</dd>
+          </div>
+          <div>
+            <dt>Maintenance mode</dt>
+            <dd>{{ data.api.maintenanceMode ? 'Enabled' : 'Disabled' }}</dd>
+          </div>
+          <div>
+            <dt>HTTP samples</dt>
+            <dd>
+              @if (data.api.metrics.sampleStatus === 'sampled') {
+                {{ data.api.metrics.totalRequests }} requests ·
+                {{ data.api.metrics.avgResponseTime ?? '—' }} ms avg
+              } @else {
+                No samples recorded yet
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Settings cache</dt>
+            <dd>
+              {{
+                data.api.settingsCache.fresh
+                  ? 'Fresh'
+                  : data.api.settingsCache.loaded
+                    ? 'Stale'
+                    : 'Not loaded'
+              }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="read-card sa-health__core-card">
+        <div class="sa-health__card-head">
+          <h2 class="sa-health__card-title">MongoDB Primary Store</h2>
+          <app-sa-status-badge
+            [label]="formatStatus(data.database.status)"
+            [tone]="statusTone(data.database.status)"
+          />
+        </div>
+        <p class="sa-health__card-detail">{{ data.database.detail }}</p>
+        <dl class="facts sa-health__facts">
+          <div>
+            <dt>Ready state</dt>
+            <dd>
+              {{ data.database.readyState === 1 ? 'Connected (1)' : data.database.readyState }}
+            </dd>
+          </div>
+          <div>
+            <dt>Ping latency</dt>
+            <dd>
+              {{
+                data.database.latencyMs !== null ? data.database.latencyMs + ' ms' : 'Unavailable'
+              }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="read-card sa-health__core-card">
+        <div class="sa-health__card-head">
+          <h2 class="sa-health__card-title">Redis Cache</h2>
+          <app-sa-status-badge
+            [label]="formatStatus(data.cache.status)"
+            [tone]="statusTone(data.cache.status)"
+          />
+        </div>
+        <p class="sa-health__card-detail">{{ data.cache.detail }}</p>
+        <dl class="facts sa-health__facts">
+          <div>
+            <dt>Configured</dt>
+            <dd>{{ data.cache.configured ? 'Yes' : 'No' }}</dd>
+          </div>
+          <div>
+            <dt>Ping latency</dt>
+            <dd>{{ data.cache.latencyMs !== null ? data.cache.latencyMs + ' ms' : '—' }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="read-table-card">
+      <header class="sa-health__table-head">
+        <h2 class="sa-health__card-title">
+          External Integrations & Platform Services ({{ data.integrations.length }})
+        </h2>
+      </header>
+      <div class="read-table-scroll">
+        <table class="read-data-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Detail</th>
+              <th>Last verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of data.integrations; track item.key) {
+              <tr>
+                <td>
+                  <strong>{{ item.name }}</strong>
+                </td>
+                <td>{{ item.category === 'ai' ? 'AI' : (item.category | titlecase) }}</td>
+                <td>
+                  <app-sa-status-badge
+                    [label]="formatStatus(item.status)"
+                    [tone]="statusTone(item.status)"
+                    [compact]="true"
+                  />
+                </td>
+                <td>{{ item.detail }}</td>
+                <td>
+                  {{
+                    item.lastVerifiedAt
+                      ? (item.lastVerifiedAt | date: 'short' : 'UTC') + ' UTC'
+                      : '—'
+                  }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="read-table-card">
+      <header class="sa-health__table-head">
+        <h2 class="sa-health__card-title">
+          Background Workers & Schedulers ({{ data.workers.length }})
+        </h2>
+      </header>
+      <div class="read-table-scroll">
+        <table class="read-data-table">
+          <thead>
+            <tr>
+              <th>Worker / Scheduler</th>
+              <th>Status</th>
+              <th>Interval</th>
+              <th>Runtime State</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (worker of data.workers; track worker.key) {
+              <tr>
+                <td>
+                  <strong>{{ worker.name }}</strong>
+                </td>
+                <td>
+                  <app-sa-status-badge
+                    [label]="formatStatus(worker.status)"
+                    [tone]="statusTone(worker.status)"
+                    [compact]="true"
+                  />
+                </td>
+                <td>{{ formatInterval(worker.intervalMs) }}</td>
+                <td>{{ worker.detail }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>

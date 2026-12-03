@@ -155,6 +155,13 @@ export class SaSupportDetailComponent implements OnInit {
     return role === 'admin' ? 'You (Support)' : 'User';
   }
 
+  formatLabel(value?: string): string {
+    const cleaned = String(value || '')
+      .replace(/_/g, ' ')
+      .trim();
+    return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : '';
+  }
+
   closeDetail(): void {
     this.close.emit();
   }

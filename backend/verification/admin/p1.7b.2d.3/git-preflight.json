@@ -1,0 +1,120 @@
+{
+  "capturedAt": "2026-12-01T07:41:38.848Z",
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "headTree": "a5e0a10c4642cc95475119298cb423021349ad27",
+  "statusShort": "M  backend/src/tests/admin/superAdminApiSecurity.integration.test.js\nA  backend/verification/admin/p1.7b.2d.1/AUDIT-COVERAGE-AND-ROLLBACK-EVIDENCE.md\nA  backend/verification/admin/p1.7b.2d.1/FINAL-INDEPENDENT-ACCEPTANCE.md\nA  backend/verification/admin/p1.7b.2d.1/TEST-EVIDENCE.json\nA  backend/verification/admin/p1.7b.2d.1/file-inventory.json\nA  backend/verification/admin/p1.7b.2d.1/git-final.json\nA  backend/verification/admin/p1.7b.2d.1/git-preflight.json\nA  backend/verification/admin/p1.7b.2d.1/git-preservation-report.md\nA  backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json\nA  backend/verification/admin/p1.7b.2d.1/run-independent-audit-acceptance.cjs\nA  backend/verification/admin/p1.7b.2d.2/assertion-preservation.json\nA  backend/verification/admin/p1.7b.2d.2/file-inventory.json\nA  backend/verification/admin/p1.7b.2d.2/git-final.json\nA  backend/verification/admin/p1.7b.2d.2/git-preflight.json\nA  backend/verification/admin/p1.7b.2d.2/git-preservation-report.md\nA  backend/verification/admin/p1.7b.2d.2/implementation-report.md\nA  backend/verification/admin/p1.7b.2d.2/test-evidence.json",
+  "unstagedFiles": [],
+  "stagedFiles": [
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "backend/verification/admin/p1.7b.2d.1/AUDIT-COVERAGE-AND-ROLLBACK-EVIDENCE.md",
+    "backend/verification/admin/p1.7b.2d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7b.2d.1/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2d.1/file-inventory.json",
+    "backend/verification/admin/p1.7b.2d.1/git-final.json",
+    "backend/verification/admin/p1.7b.2d.1/git-preflight.json",
+    "backend/verification/admin/p1.7b.2d.1/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json",
+    "backend/verification/admin/p1.7b.2d.1/run-independent-audit-acceptance.cjs",
+    "backend/verification/admin/p1.7b.2d.2/assertion-preservation.json",
+    "backend/verification/admin/p1.7b.2d.2/file-inventory.json",
+    "backend/verification/admin/p1.7b.2d.2/git-final.json",
+    "backend/verification/admin/p1.7b.2d.2/git-preflight.json",
+    "backend/verification/admin/p1.7b.2d.2/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2d.2/implementation-report.md",
+    "backend/verification/admin/p1.7b.2d.2/test-evidence.json"
+  ],
+  "untrackedFiles": [],
+  "trackedFiles": {
+    "backend/src/tests/admin/platformStructuredAudit.integration.test.js": {
+      "exists": true,
+      "bytes": 25608,
+      "sha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "exists": true,
+      "bytes": 27668,
+      "sha256": "3d6f1ab645a33740265c6d8dfdf025bfc2f215f1894bf45b36f3ef9d1303a5f4"
+    },
+    "backend/verification/admin/p1.7b.2d.1/AUDIT-COVERAGE-AND-ROLLBACK-EVIDENCE.md": {
+      "exists": true,
+      "bytes": 8689,
+      "sha256": "1ecb3edb2f129b6c96e1f231039faecc651a14a3dbf8b45a07d0a68e018ac819"
+    },
+    "backend/verification/admin/p1.7b.2d.1/FINAL-INDEPENDENT-ACCEPTANCE.md": {
+      "exists": true,
+      "bytes": 13380,
+      "sha256": "8109736748b4d2880d0bb7a8b7bd7bfb1a28e64b9f63ddbb0a2cbffe0d69b75d"
+    },
+    "backend/verification/admin/p1.7b.2d.1/TEST-EVIDENCE.json": {
+      "exists": true,
+      "bytes": 6277,
+      "sha256": "a78bf039d6ab08be827e67cb28b8be2895d4e4464908c08f51e4a85437d11bf7"
+    },
+    "backend/verification/admin/p1.7b.2d.1/file-inventory.json": {
+      "exists": true,
+      "bytes": 3375,
+      "sha256": "fc96e7a30db41fe41a4d5012a0e8c626db2820e3a93725a0ca547bbf3cbe185b"
+    },
+    "backend/verification/admin/p1.7b.2d.1/git-final.json": {
+      "exists": true,
+      "bytes": 491,
+      "sha256": "660b29ac5fd6bb938fb418a8e10d13b93516b7ab0e3f9a800a1d55ae644ee435"
+    },
+    "backend/verification/admin/p1.7b.2d.1/git-preflight.json": {
+      "exists": true,
+      "bytes": 5427,
+      "sha256": "5333ede5e9d003ca0fbbcde1f1e4d0b6e23fe4a1c04e29acc7d1b65b0e3c5d00"
+    },
+    "backend/verification/admin/p1.7b.2d.1/git-preservation-report.md": {
+      "exists": true,
+      "bytes": 2607,
+      "sha256": "765b18f1c9240609be5f8efc545345382c40ce86d6c04c796025459f4ff369ea"
+    },
+    "backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json": {
+      "exists": true,
+      "bytes": 5591,
+      "sha256": "0c9c71c1d2412846cee7bafbb1c8d0d879565124db2b0e7ca41d7539f2fd28b2"
+    },
+    "backend/verification/admin/p1.7b.2d.1/run-independent-audit-acceptance.cjs": {
+      "exists": true,
+      "bytes": 51717,
+      "sha256": "b82f414a03cfbc33cb926334e0eae4e5cb2157036c360836b59829c2977d8154"
+    },
+    "backend/verification/admin/p1.7b.2d.2/assertion-preservation.json": {
+      "exists": true,
+      "bytes": 124,
+      "sha256": "0ba9d9257c0f4127b17b1f48c7dd557c9b47478ba514fc13d292da68710213c9"
+    },
+    "backend/verification/admin/p1.7b.2d.2/file-inventory.json": {
+      "exists": true,
+      "bytes": 2798,
+      "sha256": "4e7dcdde3896ce149d155e422d93f3a7eb7ef13f28db6ffcfe3e9c853197cf16"
+    },
+    "backend/verification/admin/p1.7b.2d.2/git-final.json": {
+      "exists": true,
+      "bytes": 5843,
+      "sha256": "9bb50fedab86afca465de9adf776bd76fd99b8b5693c27e12d4981a391f23f83"
+    },
+    "backend/verification/admin/p1.7b.2d.2/git-preflight.json": {
+      "exists": true,
+      "bytes": 4202,
+      "sha256": "8f15bb126c7111b5109cce5874c51efd950d989e18ded42fee9688fbe0abed89"
+    },
+    "backend/verification/admin/p1.7b.2d.2/git-preservation-report.md": {
+      "exists": true,
+      "bytes": 1687,
+      "sha256": "fa9f8c94e03ada0708b5e5868741e1a10a3e0e6dcaaf20e40ce9b9d612de5e97"
+    },
+    "backend/verification/admin/p1.7b.2d.2/implementation-report.md": {
+      "exists": true,
+      "bytes": 7148,
+      "sha256": "f9cb727edc2c879e9e5704335d3a6de224ee307f9f3a7a2fb8beb8c66f32509d"
+    },
+    "backend/verification/admin/p1.7b.2d.2/test-evidence.json": {
+      "exists": true,
+      "bytes": 10400,
+      "sha256": "75280e246651cea713947422151b9b12a6c755646746b0c144cafe25a9b6d1cd"
+    }
+  }
+}

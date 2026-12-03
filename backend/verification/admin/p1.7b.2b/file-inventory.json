@@ -1,0 +1,127 @@
+{
+  "scope": "P1.7B.2B only; pre-existing staged work excluded from task-owned inventory.",
+  "files": [
+    {
+      "path": "backend/src/modules/admin/services/teamCapacityService.js",
+      "change": "modified source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\admin\\services\\teamCapacityService.js",
+      "sha256": "248f518c43f9cada93dce4b244d33b2872e79567cfc0a417a0e90c037864a285"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "change": "modified source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\super-admin\\controllers\\superAdminController.js",
+      "sha256": "d941453936d0cd0e44bcd5c7a5afd5bc341750a592fd3f5b8e778c0303c325aa"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "change": "added source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\super-admin\\services\\accountReconciliationService.js",
+      "sha256": "3d0381eace1bad6ea17dbadc11b89adce9c20562fb248366bebb9cf3cb15c6d2"
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "change": "added source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\tests\\admin\\accountMembershipReconciliation.integration.test.js",
+      "sha256": "ab02c0113ec1408b41d4f0f067966e9eefdccfe4cc308b856fd1e269bdc327ab"
+    },
+    {
+      "path": "backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+      "change": "added source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\scripts\\verifyAccountMembershipReconciliation.cjs",
+      "sha256": "2baa8944d5aa2fa4e5af60dd745342ef41a5eeb28b0e5c215ee773304081380f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/CHECKS.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\CHECKS.json",
+      "sha256": "95ff3e48f236415164ad777a7a4c4317007d03f7d21f39744d98bbe7ee78832d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/IMPLEMENTATION-REPORT.md",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\IMPLEMENTATION-REPORT.md",
+      "sha256": "c69c7cf0481f12ae7064126e87d4be195500a324de1f07b926f7f29c583e7d74"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/MEMBERSHIP-RECONCILIATION-MATRIX.md",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\MEMBERSHIP-RECONCILIATION-MATRIX.md",
+      "sha256": "60725e650f1323126a4ab3afd0cbcafa06badda0bd585b9ab5c69aca279c1f93"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/TEST-EVIDENCE.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\TEST-EVIDENCE.json",
+      "sha256": "f156552cf97b89f0970b374ce6494a5650dfac2938eecd935ddb63d75bb1a549"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/TRANSACTION-ROLLBACK-EVIDENCE.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\TRANSACTION-ROLLBACK-EVIDENCE.json",
+      "sha256": "9430afd4fc0ad5eb7e53615c8a430ba58c59c3617fd14ee4800cd552801a3b81"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/cleanup-evidence.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\cleanup-evidence.json",
+      "sha256": "3ee1cae0298920cb3e94df1bb52f7655d3dd63bf6442594d7718e4bb591ad15c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/file-inventory.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\file-inventory.json",
+      "sha256": null
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/focused-tests.tap",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\focused-tests.tap",
+      "sha256": "5b52a76aec74ac39d546cab51afc2aead74c62b66b9ea13a5954629c9289425a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/git-final.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\git-final.json",
+      "sha256": "2913b643b9832cbe1632f426ca4d405267334fba59824c4201a8a823df675e75"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/git-preflight.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\git-preflight.json",
+      "sha256": "88e545ceadadd09e797a9fefb2bc74e572137781a698a371264ac6569116a6f1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/git-preservation-report.md",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2b\\git-preservation-report.md",
+      "sha256": "99804a510f870e06f580eec8e357990c084f2d4f63374b57428c927e85f6c69c"
+    }
+  ],
+  "moved": [],
+  "deleted": [
+    {
+      "path": "backend/verification/admin/p1.7b.2b/initial-focused.tap",
+      "sha256": "0cd27933814dee2bc9df0b982b348d09fbed84c60b0ba2ef46068fbc3a401452",
+      "bytes": 10170,
+      "ownership": "Created by commands in this P1.7B.2B task; exact path verified inside this task evidence directory.",
+      "retainedResult": "Sandbox loopback EACCES; 2 parent tests failed before assertions."
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/focused-development.tap",
+      "sha256": "825ccc7dfd57ff756ef64acdb4217d8515383dd900685bb7626bfaffd42862b5",
+      "bytes": 6318,
+      "ownership": "Created by commands in this P1.7B.2B task; exact path verified inside this task evidence directory.",
+      "retainedResult": "Accepted session suite passed; new fixture failed for missing synthetic password, subsequently corrected."
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/reconciliation-development.tap",
+      "sha256": "d5c87f87a28d3e03fb15aff78f63ff255ee8659a43f4435718a5e6f62ab5d043",
+      "bytes": 13006,
+      "ownership": "Created by commands in this P1.7B.2B task; exact path verified inside this task evidence directory.",
+      "retainedResult": "34 reconciliation tests passed before additional deterministic races and final contract checks."
+    }
+  ],
+  "sourceFilesDeleted": [],
+  "selfHash": "Omitted to avoid self-reference."
+}

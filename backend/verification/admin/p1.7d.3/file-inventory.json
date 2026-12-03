@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-01T20:12:28.172Z",
+  "branch": "fix/superadmin",
+  "head": "f09c23897b46b43f3fcb852d7a6a298b16620494",
+  "count": 23,
+  "files": [
+    {
+      "path": "backend/verification/admin/p1.7d.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 11230,
+      "sha256": "352151d416ec4ec85abf73f8e4a5fa8bcde370ef47faaded47c9c364f7f0d4fa"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/REQUIREMENTS-CLOSURE-MATRIX.md",
+      "bytes": 14388,
+      "sha256": "6a8c94a8a0d454eb86723509c8fa16abb968d5c890e979a0a44cb4fd0f5dbd2f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/TEST-EVIDENCE.json",
+      "bytes": 4210,
+      "sha256": "92a52d73f1ebb8576a4cf3be40fcc9e007532c0ff2526a06d2c7f4e36ad98861"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/angular-affected.log",
+      "bytes": 2550,
+      "sha256": "b7be7e22293970557eb78861c0669e0228df77c1a6847a7a4d037da6ef6fb1f5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/backend-affected.log",
+      "bytes": 16432,
+      "sha256": "197f0eeef0dcc0e32e6162883506d7968ab430405bec34e53fac77c529187f61"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/browser-evidence.json",
+      "bytes": 7401,
+      "sha256": "b511fefc0bbd3c54a831ebf42dfb7c0c37ef4ce226621c16725b586260c559eb"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/build.log",
+      "bytes": 2200,
+      "sha256": "8d5ae79046a88d211bfa160abd810e3a077a9fc0eaf9d08466b6cd2790122540"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/git-final.json",
+      "bytes": 11803,
+      "sha256": "a33e15ee28bebe60342af8256e936a178228190ffca8b0e9a26eeb79f509075f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/git-preflight.json",
+      "bytes": 4135,
+      "sha256": "79aa96aba04a9429f3c0e38622a2c45b38c98aea4e0c1fa209841fd0e45aa29a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/git-preservation-report.md",
+      "bytes": 3228,
+      "sha256": "b1d6c7c65f92d5f233e95672ca6c06b0f06b47f3869d476e568ae6ad9941339a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/independent-parity-evidence.json",
+      "bytes": 1942,
+      "sha256": "baa4d72846d87129fe53bd167340b43f0c3d97fc9ccf498bfef720615b59fb3c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/run-p17d3-independent-parity.cjs",
+      "bytes": 18969,
+      "sha256": "6629269a9d020c5fb6740ed21e435cf755e5ab91e14f91a81c91475073653df0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/01-analytics-desktop-light.png",
+      "bytes": 476874,
+      "sha256": "bd3eb7004776609da4f0ce0ab99fcb3a219c6fd35c03d4efc6d12c8dd3bb9851"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/02-analytics-desktop-dark.png",
+      "bytes": 482418,
+      "sha256": "d0ef1d4dbcaa14119794f75ebfb5dc269e266a39a80e335ed5610eb73360cafc"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/03-analytics-mobile-dark.png",
+      "bytes": 471250,
+      "sha256": "46d26b2ae3bf7e7f17ed1211aca1a36fbd830d20eb87e73be0a32fb229304bb4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/04-org-detail-desktop-light.png",
+      "bytes": 129118,
+      "sha256": "e3245764c11a5b5a06a5f0a64bb45e54d61bd3bfe17829344458439c6720cac0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/05-org-detail-desktop-dark.png",
+      "bytes": 130867,
+      "sha256": "8377e9cf2167d4e6630ace6d80b034e5947529416e80951501c75ca23bfea444"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/06-org-detail-mobile-light.png",
+      "bytes": 102060,
+      "sha256": "74a57aa20324b4f0a985b1425cc5f82474edf9ef67e9cc257f2f727c32d752e8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/07-activity-security-desktop-light.png",
+      "bytes": 184885,
+      "sha256": "b3c7cc7b67b65b037caae0145d8dade55952f9f2fd6159b5bb1b907964278eb2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/08-activity-security-desktop-dark.png",
+      "bytes": 187464,
+      "sha256": "92436d6513a1e7da73777fcf6986a5c74e028167b44d6494bd46ef0368b072b3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/screenshots/09-activity-security-mobile-dark.png",
+      "bytes": 155729,
+      "sha256": "0603037be17ffe9be4403be6ad73172c21418e5fb9809906a3a119668d36f7d6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/static-checks.log",
+      "bytes": 2296,
+      "sha256": "2c405fd4df27a70b1c7d9821908084ad6c5ddfeffe2dfb4f9460abee6576e1e3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7d.3/verify-p17d3-browser.cjs",
+      "bytes": 24208,
+      "sha256": "a310c96dd3dcb5fe0bee0295f792d313f542da78c6d71841b2d44cd35f35204c"
+    }
+  ]
+}

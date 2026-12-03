@@ -93,8 +93,16 @@ function stopJobSourceSyncWorker() {
   timer = null;
   return activeTick;
 }
+function getJobSourceSyncWorkerStatus() {
+  return {
+    running: Boolean(timer),
+    activeRun: Boolean(isRunning),
+    intervalMs: JOB_SYNC_INTERVAL_MS
+  };
+}
 module.exports = {
   stopJobSourceSyncWorker,
   startJobSourceSyncWorker,
-  runJobSourceSync
+  runJobSourceSync,
+  getJobSourceSyncWorkerStatus
 };

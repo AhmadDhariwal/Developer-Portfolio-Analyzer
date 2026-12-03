@@ -1,0 +1,38 @@
+﻿{
+    "applicationSourceModifiedCount":  7,
+    "modifiedFilesOutsideP17d1":  [
+                                      "frontend/src/app/features/super-admin/shared/components/sa-directory-feedback.component.ts",
+                                      "frontend/src/app/features/super-admin/shared/components/sa-membership-status.component.ts",
+                                      "frontend/src/app/features/super-admin/shared/components/sa-modal/sa-modal.component.scss",
+                                      "frontend/src/app/features/super-admin/shared/components/sa-pager/sa-pager.component.ts",
+                                      "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+                                      "frontend/src/app/features/super-admin/shared/platform-read.scss",
+                                      "frontend/src/app/features/super-admin/shared/super-admin.scss"
+                                  ],
+    "branch":  "feature/superadmin-ui",
+    "generatedAt":  "2026-12-01T18:54:13.3096032+05:00",
+    "head":  "34849cc388d6c174dff82087e28f4b2cd4d790ca",
+    "addedFilesInP17d1":  [
+                              "backend/verification/admin/p1.7d.1/browser-evidence.json",
+                              "backend/verification/admin/p1.7d.1/file-inventory.json",
+                              "backend/verification/admin/p1.7d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+                              "backend/verification/admin/p1.7d.1/git-preflight.json",
+                              "backend/verification/admin/p1.7d.1/git-preservation-report.md",
+                              "backend/verification/admin/p1.7d.1/health-failure-recovery-evidence.json",
+                              "backend/verification/admin/p1.7d.1/independent-metric-parity-evidence.json",
+                              "backend/verification/admin/p1.7d.1/REMAINING-LIMITATIONS.md",
+                              "backend/verification/admin/p1.7d.1/REQUIREMENTS-CLOSURE-MATRIX.md",
+                              "backend/verification/admin/p1.7d.1/screenshots/activity-security-light.png",
+                              "backend/verification/admin/p1.7d.1/screenshots/analytics-capacity-dark.png",
+                              "backend/verification/admin/p1.7d.1/screenshots/dashboard-light.png",
+                              "backend/verification/admin/p1.7d.1/screenshots/health-mobile-light.png",
+                              "backend/verification/admin/p1.7d.1/screenshots/health-outage-error.png",
+                              "backend/verification/admin/p1.7d.1/screenshots/health-recovered-system-dark.png",
+                              "backend/verification/admin/p1.7d.1/screenshots/org-detail-capacity-dark.png",
+                              "backend/verification/admin/p1.7d.1/TEST-EVIDENCE.json",
+                              "frontend/src/app/features/super-admin/shared/_super-admin-ui.scss",
+                              "frontend/src/app/features/super-admin/shared/components/sa-kpi-card/sa-kpi-card.component.ts",
+                              "frontend/src/app/features/super-admin/shared/components/sa-page-header/sa-page-header.component.ts",
+                              "frontend/src/app/features/super-admin/shared/components/sa-status-badge/sa-status-badge.component.ts"
+                          ]
+}

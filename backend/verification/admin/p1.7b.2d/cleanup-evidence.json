@@ -1,0 +1,37 @@
+{
+  "deleted": [
+    {
+      "path": "backend/verification/admin/p1.7b.2d/focused-development.tap",
+      "sha256": "aca498affe6d3d96118706e78104392f3ec39d528a6c892b129b4979152f4e99",
+      "ownership": "Created by the current task; exact regular-file path verified inside this evidence directory.",
+      "retainedResult": {
+        "tests": 159,
+        "pass": 159,
+        "fail": 0,
+        "skipped": 0
+      },
+      "retainedDiagnostic": "All assertions passed, but tenant audit fixture teardown could interrupt its request-audit write. Fixture now awaits and asserts pending audit writes before disconnect."
+    }
+  ],
+  "moved": [],
+  "recursiveDeletion": false,
+  "priorDedicatedRun": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0
+  },
+  "initialStartupFailure": "Default disposable Mongo readiness deadline before assertions; rerun used existing readiness override.",
+  "earlierDevelopmentLogsAbsentBeforeCleanup": [
+    {
+      "path": "backend/verification/admin/p1.7b.2d/development-audit.tap",
+      "exists": false,
+      "deletedByThisAgent": false
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/development-audit-retry.tap",
+      "exists": false,
+      "deletedByThisAgent": false
+    }
+  ],
+  "finalVerification": "Rerun after this cleanup; preserve final focused-tests.tap and structured evidence."
+}

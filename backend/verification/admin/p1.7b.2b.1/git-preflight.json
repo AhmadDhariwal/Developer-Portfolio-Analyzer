@@ -1,0 +1,233 @@
+{
+  "capturedAt": "2026-11-30T12:18:03.738Z",
+  "branch": "fix/superadmin",
+  "head": "3bd0c947c099024d8e2a9dce23af62bca464baa3",
+  "headTree": "19bc3b42451cd674fbf4b18082e5451676ec0109",
+  "target": "not applicable",
+  "statusShort": [
+    "M  backend/src/modules/admin/services/teamCapacityService.js",
+    "M  backend/src/modules/super-admin/controllers/superAdminController.js",
+    "A  backend/src/modules/super-admin/services/accountReconciliationService.js",
+    "A  backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+    "A  backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+    "A  backend/verification/admin/p1.7b.2b/CHECKS.json",
+    "A  backend/verification/admin/p1.7b.2b/IMPLEMENTATION-REPORT.md",
+    "A  backend/verification/admin/p1.7b.2b/MEMBERSHIP-RECONCILIATION-MATRIX.md",
+    "A  backend/verification/admin/p1.7b.2b/TEST-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2b/TRANSACTION-ROLLBACK-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2b/cleanup-evidence.json",
+    "A  backend/verification/admin/p1.7b.2b/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.2b/git-final.json",
+    "A  backend/verification/admin/p1.7b.2b/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.2b/git-preservation-report.md"
+  ],
+  "stagedFiles": [
+    "backend/src/modules/admin/services/teamCapacityService.js",
+    "backend/src/modules/super-admin/controllers/superAdminController.js",
+    "backend/src/modules/super-admin/services/accountReconciliationService.js",
+    "backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+    "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+    "backend/verification/admin/p1.7b.2b/CHECKS.json",
+    "backend/verification/admin/p1.7b.2b/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.7b.2b/MEMBERSHIP-RECONCILIATION-MATRIX.md",
+    "backend/verification/admin/p1.7b.2b/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2b/TRANSACTION-ROLLBACK-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2b/cleanup-evidence.json",
+    "backend/verification/admin/p1.7b.2b/file-inventory.json",
+    "backend/verification/admin/p1.7b.2b/git-final.json",
+    "backend/verification/admin/p1.7b.2b/git-preflight.json",
+    "backend/verification/admin/p1.7b.2b/git-preservation-report.md"
+  ],
+  "unstagedFiles": [],
+  "untrackedFiles": [],
+  "baselineFileHashes": {
+    "backend/src/modules/admin/services/teamCapacityService.js": {
+      "bytes": 3990,
+      "sha256": "248f518c43f9cada93dce4b244d33b2872e79567cfc0a417a0e90c037864a285"
+    },
+    "backend/src/modules/super-admin/controllers/superAdminController.js": {
+      "bytes": 32468,
+      "sha256": "d941453936d0cd0e44bcd5c7a5afd5bc341750a592fd3f5b8e778c0303c325aa"
+    },
+    "backend/src/modules/super-admin/services/accountReconciliationService.js": {
+      "bytes": 9622,
+      "sha256": "3d0381eace1bad6ea17dbadc11b89adce9c20562fb248366bebb9cf3cb15c6d2"
+    },
+    "backend/src/scripts/verifyAccountMembershipReconciliation.cjs": {
+      "bytes": 3106,
+      "sha256": "2baa8944d5aa2fa4e5af60dd745342ef41a5eeb28b0e5c215ee773304081380f"
+    },
+    "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js": {
+      "bytes": 39541,
+      "sha256": "ab02c0113ec1408b41d4f0f067966e9eefdccfe4cc308b856fd1e269bdc327ab"
+    },
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js": {
+      "bytes": 11705,
+      "sha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151"
+    },
+    "backend/src/tests/admin/adminRegressionClosure.integration.test.js": {
+      "bytes": 15818,
+      "sha256": "133748cf89fecb889cf69f22bbb9433fe9f0841b960de3b8da0d0dfd06dac434"
+    },
+    "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js": {
+      "bytes": 49802,
+      "sha256": "72647741d08f26718b1b166bb4b9a7d26a88b372eed35ea5fe1402669e67f4db"
+    },
+    "backend/src/tests/admin/adminSecurityRemediation.integration.test.js": {
+      "bytes": 74560,
+      "sha256": "b1babdac769fabf3d74f6eb5f2abf98a26754d0cf6e4b4294cd6b25a5ab78ab3"
+    },
+    "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js": {
+      "bytes": 34590,
+      "sha256": "2ea55929ec8511ea1febdf0add042f682db54ecab099d66ce34aea1624161ba6"
+    },
+    "backend/src/tests/admin/organizationGovernance.integration.test.js": {
+      "bytes": 41211,
+      "sha256": "a8b353696d90323fb203f849cf20e7e1bc90512bc76d4ade0d05ac0a45456dd5"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "bytes": 21876,
+      "sha256": "b870ed092abe3db8a4e333d8407908539d87db9019fff9976273975c73f511d9"
+    },
+    "backend/src/tests/core/platformSettingsSession.integration.test.js": {
+      "bytes": 3015,
+      "sha256": "7c242b38ce420f6abbd2cc24f162e5307082c3e9739d29e95096adf76a0f703f"
+    },
+    "backend/src/tests/core/tenantAudit.integration.test.js": {
+      "bytes": 4091,
+      "sha256": "b18b3b62a14f93e78fe52805c3f6271f8d5c8b5d4ebb324c05b54cb28bf0360f"
+    },
+    "backend/src/tests/profile/profileAccountSecurity.test.js": {
+      "bytes": 7812,
+      "sha256": "474547156d90205d293889eb6b4abacee208106e715eac8fb4b235be89080505"
+    },
+    "backend/src/tests/recruiter/recruiterHttp.integration.test.js": {
+      "bytes": 13917,
+      "sha256": "db92e4edccbde5868321bd0ea901a871eedacf145ab6210b9fe008ec23f9adeb"
+    },
+    "backend/verification/admin/p1.6a.2/raw-audit-inspection.json": {
+      "bytes": 2604,
+      "sha256": "8d709421dfc3ff11a391d347b379916e503fa34127097cdb2567c32e8a933a99"
+    },
+    "backend/verification/admin/p1.6c.3.1/backend-evidence.json": {
+      "bytes": 85285,
+      "sha256": "12adb97ec2e453d750e36adeaeeee257b21aa503dec20946093da217b60e8c77"
+    },
+    "backend/verification/admin/p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md": {
+      "bytes": 12744,
+      "sha256": "712de2566190fec5e5b44e92c855499d6e09ad0428222f7f7ff0e711285c8a88"
+    },
+    "backend/verification/admin/p1.7b.2a.1/TEST-EVIDENCE.json": {
+      "bytes": 7741,
+      "sha256": "e928d91bc315ae2432e4df61c61abe9991aa3f6488210dc848c98070cb25a3f6"
+    },
+    "backend/verification/admin/p1.7b.2a.1/external-worktree-snapshot.json": {
+      "bytes": 968,
+      "sha256": "de79fd78a5b81d18141d6383931e9a75fc3836da0bc1639fc250c27a8689d44d"
+    },
+    "backend/verification/admin/p1.7b.2a.1/file-inventory.json": {
+      "bytes": 4627,
+      "sha256": "563b31c54bfa0517d6d209bec2aeee69a3a4b6bbac40883b3dd7e7d271490ad7"
+    },
+    "backend/verification/admin/p1.7b.2a.1/git-final.json": {
+      "bytes": 873,
+      "sha256": "e9b33ff60e847e57cb854fc4d291dd89d25277acbfa89c2b3733f8f95f748e54"
+    },
+    "backend/verification/admin/p1.7b.2a.1/git-preflight.json": {
+      "bytes": 7196,
+      "sha256": "d2c58072a5b57da4592d4694446e3cdb9293ac0c3921eff80220efdc82c128d0"
+    },
+    "backend/verification/admin/p1.7b.2a.1/git-preservation-report.md": {
+      "bytes": 4376,
+      "sha256": "9eda858b465cf72c93b1d03d429798a8dabc32af26bf4be487c6b9af1799962a"
+    },
+    "backend/verification/admin/p1.7b.2a.1/independent-api-evidence.json": {
+      "bytes": 11329,
+      "sha256": "636f9def4928896c7cfd5c95583d54a1fb591af6bce46b6fff8aca074b1d568c"
+    },
+    "backend/verification/admin/p1.7b.2a.1/raw-audit-inspection.json": {
+      "bytes": 2508,
+      "sha256": "3b3598e13ffc7939ed7bb30f73b9457e91e8438516a23fee911be7baaffba162"
+    },
+    "backend/verification/admin/p1.7b.2a.1/remediation-evidence/backend-evidence.json": {
+      "bytes": 83083,
+      "sha256": "00f25b68dab0d1e1c0f27e214e050130b2e51005b4f8fddadebbe054ddcf1e5d"
+    },
+    "backend/verification/admin/p1.7b.2a.1/run-independent-lifecycle-acceptance.cjs": {
+      "bytes": 42820,
+      "sha256": "164608b503eea059932aa5e18332608ede98c2fdd667dff6e05e7ba20bfc4cb2"
+    },
+    "backend/verification/admin/p1.7b.2a/IMPLEMENTATION-REPORT.md": {
+      "bytes": 4866,
+      "sha256": "1a32e3fe314a5f9648e48d7d5da5ffbdacad83ff2c6b448283d30032c6c7d8c1"
+    },
+    "backend/verification/admin/p1.7b.2a/TEST-EVIDENCE.json": {
+      "bytes": 5459,
+      "sha256": "693558d093f46ce3e35c3b311b67204bf5ae8b8a8c0f99048ed37f8a8ac3bfc2"
+    },
+    "backend/verification/admin/p1.7b.2a/cleanup.json": {
+      "bytes": 331,
+      "sha256": "22f17274a8ef7a589ede9a09ae8fcc8f47261513c65131ccd9d2ce84ea0d4b78"
+    },
+    "backend/verification/admin/p1.7b.2a/file-inventory.json": {
+      "bytes": 5283,
+      "sha256": "5ab10b698c3a2ee307934bc587174ba78d92be10ecc32ccdd27711ae51e27e89"
+    },
+    "backend/verification/admin/p1.7b.2a/git-preflight.json": {
+      "bytes": 2513310,
+      "sha256": "643e90eba1d5e9e1ed480d1c2e64d20d958fb260cb139b270289a1c7be3a2756"
+    },
+    "backend/verification/admin/p1.7b.2a/git-preservation-report.md": {
+      "bytes": 1432,
+      "sha256": "1edc811e88edabca610d2251aaee1b7fd0d9ba035ce84d93267cfbccf0ec16c1"
+    },
+    "backend/verification/admin/p1.7b.2a/node-syntax.json": {
+      "bytes": 48,
+      "sha256": "b65ec456bbf4bac5cf9e4395c66530041c8cd9e4453004cdcf83c131ed73f3aa"
+    },
+    "backend/verification/admin/p1.7b.2a/tenant-final/backend-evidence.json": {
+      "bytes": 85285,
+      "sha256": "3591491fc355ec8a2555b0dae985885e53bc7b7136020d4457596b92fad75805"
+    },
+    "backend/verification/admin/p1.7b.2b/CHECKS.json": {
+      "bytes": 4169,
+      "sha256": "95ff3e48f236415164ad777a7a4c4317007d03f7d21f39744d98bbe7ee78832d"
+    },
+    "backend/verification/admin/p1.7b.2b/IMPLEMENTATION-REPORT.md": {
+      "bytes": 8217,
+      "sha256": "c69c7cf0481f12ae7064126e87d4be195500a324de1f07b926f7f29c583e7d74"
+    },
+    "backend/verification/admin/p1.7b.2b/MEMBERSHIP-RECONCILIATION-MATRIX.md": {
+      "bytes": 9954,
+      "sha256": "60725e650f1323126a4ab3afd0cbcafa06badda0bd585b9ab5c69aca279c1f93"
+    },
+    "backend/verification/admin/p1.7b.2b/TEST-EVIDENCE.json": {
+      "bytes": 12326,
+      "sha256": "f156552cf97b89f0970b374ce6494a5650dfac2938eecd935ddb63d75bb1a549"
+    },
+    "backend/verification/admin/p1.7b.2b/TRANSACTION-ROLLBACK-EVIDENCE.json": {
+      "bytes": 2855,
+      "sha256": "9430afd4fc0ad5eb7e53615c8a430ba58c59c3617fd14ee4800cd552801a3b81"
+    },
+    "backend/verification/admin/p1.7b.2b/cleanup-evidence.json": {
+      "bytes": 1781,
+      "sha256": "3ee1cae0298920cb3e94df1bb52f7655d3dd63bf6442594d7718e4bb591ad15c"
+    },
+    "backend/verification/admin/p1.7b.2b/file-inventory.json": {
+      "bytes": 7438,
+      "sha256": "8ce05737c7e54194d54ea90110327c70e9f9546d11e5ae5749fb0f296e8360de"
+    },
+    "backend/verification/admin/p1.7b.2b/git-final.json": {
+      "bytes": 7327,
+      "sha256": "2913b643b9832cbe1632f426ca4d405267334fba59824c4201a8a823df675e75"
+    },
+    "backend/verification/admin/p1.7b.2b/git-preflight.json": {
+      "bytes": 6630,
+      "sha256": "88e545ceadadd09e797a9fefb2bc74e572137781a698a371264ac6569116a6f1"
+    },
+    "backend/verification/admin/p1.7b.2b/git-preservation-report.md": {
+      "bytes": 2028,
+      "sha256": "99804a510f870e06f580eec8e357990c084f2d4f63374b57428c927e85f6c69c"
+    }
+  }
+}

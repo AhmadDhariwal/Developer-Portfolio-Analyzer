@@ -6,6 +6,9 @@ const grants = new Set([
   'metrics.read',
   'dashboard.read',
   'analytics.read',
+  'capacity.read',
+  'security.read',
+  'health.read',
   'organizations.read',
   'organizations.detail',
   'activityLogs.read',
@@ -35,6 +38,11 @@ const requirePlatformOperation = (operation) => (req, res, next) => {
   ) {
     return res.status(403).json({ message: 'Platform operation is not permitted.' });
   }
+  req.platformAuditContext = Object.freeze({
+    operation,
+    actorId: String(req.user._id),
+    sessionRevision: Number(req.user.sessionRevision || 0)
+  });
   return next();
 };
 

@@ -1,0 +1,726 @@
+{
+  "phase": "P1.7B.3 + P1.7C",
+  "branch": "fix/superadmin",
+  "head": "6bccbb86099d587ec70721c278cd7ba14ccf845a",
+  "selfDigestExcluded": "backend/verification/admin/p1.7b.3-p1.7c/file-inventory.json",
+  "counts": {
+    "backend": 7,
+    "frontend": 39,
+    "verificationArtifacts": 54,
+    "deletedTemporaryFiles": 1,
+    "movedFiles": 0
+  },
+  "backendFiles": [
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "category": "backend",
+      "gitStatus": "M ",
+      "bytes": 5239,
+      "sha256": "0f00b9b5750a14f50c05daf3b205ac5bfbd2ba53d704bc0b24d1087ef8d36db8"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "category": "backend",
+      "gitStatus": "M ",
+      "bytes": 34819,
+      "sha256": "7f125be77ada394bc9eaf6b0efad72a358115093323cfd274f02b5c6c7025d97"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+      "category": "backend",
+      "gitStatus": "M ",
+      "bytes": 4717,
+      "sha256": "43f9c335f05c0f06e05107b2b771c6d50d88134df7d09ad121456c77d473544d"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformDirectoryService.js",
+      "category": "backend",
+      "gitStatus": "A ",
+      "bytes": 3133,
+      "sha256": "411386b538fcd12a15aa0e874727ffce7bdbdc66d6afceeee6b57051eb21ce85"
+    },
+    {
+      "path": "backend/src/scripts/verifySuperAdminWorkspace.cjs",
+      "category": "backend",
+      "gitStatus": "AM",
+      "bytes": 23499,
+      "sha256": "9f01bb38b97452402f3d270ea961040f782e208d06669f882769de8ddea1093f"
+    },
+    {
+      "path": "backend/src/tests/admin/platformOversight.integration.test.js",
+      "category": "backend",
+      "gitStatus": "A ",
+      "bytes": 6916,
+      "sha256": "467e57fdabe606764718c8c4b981b726c9a8582874796115b8da3c2363ef2b72"
+    },
+    {
+      "path": "backend/src/tests/fixtures/platformOversightFixture.js",
+      "category": "backend",
+      "gitStatus": "A ",
+      "bytes": 6224,
+      "sha256": "4bc8171bc9db91b93c9058bbc3b48d3a879842964129ead777875ff93ed8360e"
+    }
+  ],
+  "frontendFiles": [
+    {
+      "path": "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.html",
+      "category": "frontend",
+      "gitStatus": " M",
+      "bytes": 2141,
+      "sha256": "20da0e8bd1b54ac0c2f889e3ef00340458970502ffce991d1b8ec4426270debe"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/admins/sa-admins.component.html",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 3874,
+      "sha256": "8aeab9a39e4ccd3ae4bb7e8943817b9cbfd7c4fa44c2c53b13d796662ff150a5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/admins/sa-admins.component.ts",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 4858,
+      "sha256": "12d88e98c52e1405681b68175708b654068f6b9f49323a5017fcaad86db747d3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.html",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 13172,
+      "sha256": "35332262e909899e40f1f262f954528934e2d887a58b22f77f971d2c299c49e7"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.scss",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 12466,
+      "sha256": "36eb5bed9aaa42e3f8b311be0489a2cb74b2b113cdda9130a6a4c09eafa2ae35"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 20126,
+      "sha256": "6264704c9d65169b0fa697a8bfaf6b0a7a2d2146e595540225d046a20aef2398"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/developers/sa-developers.component.html",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 4445,
+      "sha256": "c58f53709e911d99f41567237eeeab481a38920e4dc83f1f8e30ca456a112da7"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/developers/sa-developers.component.ts",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 5275,
+      "sha256": "ec6d2267fe146f3bac01625a3f520971377b12281b276ef806ba5110efa4083f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 4290,
+      "sha256": "ac4eedff40a37e9ab8b7b9d4f1ea5767954f2cc2127dde558fd58647acd4f7d1"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 4433,
+      "sha256": "c1c0780efffead64ce9026c36b4b61f7bbdd58913865e3d72d1951435b632c75"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organizations.component.html",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 3375,
+      "sha256": "f55f72761e1b22eb29a7394f9e4233e269da234a6dc35d35f05ebba7302d4913"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organizations.component.ts",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 2762,
+      "sha256": "b4cd60f7192ef4d9ddb4a420197e248a81f4ac896acea58655e908c827df93a8"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/platform-read.spec.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 12194,
+      "sha256": "e7361e1a3b351819888281f8950f31942ec5c117ad27f5908d8b94290af50cec"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/sa-recruiters.component.html",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 9509,
+      "sha256": "32e6edb46bd1fe9b08004c6f44425263fd5913c52a8b18152fd5c2fdaa825a87"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/sa-recruiters.component.scss",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 6142,
+      "sha256": "2d9de2bcc4df6e527a92b3bc582592ba1f11bfaa73dfa3aaacbb8d158373ed25"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/sa-recruiters.component.ts",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 9811,
+      "sha256": "2ab4360fb67765620794732c9f8dc9af360ae31594aab48d8d93b70618f19b36"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/sa-shell.component.ts",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 13309,
+      "sha256": "27725c976031e83e055c7067dceb3354d10a4a799e01180403447156757b0ff3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/settings/super-admin-settings.component.html",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 24959,
+      "sha256": "e4c21691e4e322d1ff5dd60fc989f6fa54254f12475d03fbce712af3bbd779ba"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/settings/super-admin-settings.component.scss",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 15606,
+      "sha256": "b4e986c42c9381548d5863e26a312f4fea0656f4ad99132edf22dae29fc2dc60"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/settings/super-admin-settings.component.ts",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 10734,
+      "sha256": "b6b38f0fa66b6de138b3825e3e78af6fb6eefec2dc12bb7280939cb6f6589836"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-directory-feedback.component.ts",
+      "category": "frontend",
+      "gitStatus": "A ",
+      "bytes": 2162,
+      "sha256": "fdd45ff89352f8ce4bdc623c36ea629dfc29d602f67c8abe2af8d8e0ba01e2dd"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-membership-status.component.ts",
+      "category": "frontend",
+      "gitStatus": "A ",
+      "bytes": 1166,
+      "sha256": "c07ea5229f79220c50445d8ee771aaf7452fd30a2084be490319011e8dbc7717"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-modal/sa-modal.component.scss",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 1334,
+      "sha256": "44c080df85b5bffd754014dc122c2bbc71e1ba9b193e957fe12235636ad3ed39"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-pager/sa-pager.component.ts",
+      "category": "frontend",
+      "gitStatus": " M",
+      "bytes": 3413,
+      "sha256": "8be12210ab9ee5ef12dd3f46d33bf048dc673a2c38ff3be1bd48633047416ae5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+      "category": "frontend",
+      "gitStatus": " M",
+      "bytes": 1067,
+      "sha256": "cf38951b5110e51b3f0841f3543fc42cdcf69c997d20ebb75f8cba6879fa5b98"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 6343,
+      "sha256": "2dd98a5a59687e14b9f85e8aea542f0c11cab8e41ebdb4887c5d2b95719eb5fd"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-directory-state.ts",
+      "category": "frontend",
+      "gitStatus": "AM",
+      "bytes": 4469,
+      "sha256": "2b17f8d6ef7e1f0c5e6f89acf40671ec2d3f6e7a2c8b3f8458d57e32ff467c81"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 922,
+      "sha256": "c6412b8becc24f4b25d9689177ca104deb18b1465ac29f5b70e23aa52051131e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.scss",
+      "category": "frontend",
+      "gitStatus": " M",
+      "bytes": 1444,
+      "sha256": "70b1de17dd5f1a6f2688f310935ae617f041ab04a1f6cb83cb58520183b2e0f4"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.scss",
+      "category": "frontend",
+      "gitStatus": "MM",
+      "bytes": 12299,
+      "sha256": "c3a0d9e7dc851107703828155136b5744c13c9c943cfcc057b63228f9c6f554a"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.service.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 4380,
+      "sha256": "12199bab927789f0dd062d8f20f7a45d9c8cd77fec227db84c0e689a4cead016"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.components.spec.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 4222,
+      "sha256": "4fc519294871f3876bdac139725cd71efca2d029f25f7393b724006b66e8edc3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.routes.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 2039,
+      "sha256": "0df712340f82f0432dce99e6ba69dad1aa0fe6a95c00958f535a9947c15a81f5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/teams/sa-teams.component.html",
+      "category": "frontend",
+      "gitStatus": "A ",
+      "bytes": 2851,
+      "sha256": "2a2c1e2db6d4313e3aa3bd7be50f79c45238b2e0e49e308bdc090195a91e864f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/teams/sa-teams.component.ts",
+      "category": "frontend",
+      "gitStatus": "AM",
+      "bytes": 2418,
+      "sha256": "a23acff26623cb1ccd38d44bde8397b97f5e0ec925d5411afa8d73be6ee98c2f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 3453,
+      "sha256": "f6bfaca10f3801526a06df892d69c3a60712e9d85782c3250cae6a9ce00a5116"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.ts",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 2031,
+      "sha256": "d41c9ac4442d5cba8fdcf55916fece5e07a63c201309acac9aec613a75c757a3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/workspace-oversight.spec.ts",
+      "category": "frontend",
+      "gitStatus": "AM",
+      "bytes": 8010,
+      "sha256": "3c47f0bf2a48d72a66dccbeca53aab1d74b0152b42241b53aa572c08f21b8677"
+    },
+    {
+      "path": "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+      "category": "frontend",
+      "gitStatus": "M ",
+      "bytes": 2355,
+      "sha256": "92440d7c899dd2763555ecf7138c4022a773da46e1a30ad4ef6ef5d8c8c49d32"
+    }
+  ],
+  "verificationArtifacts": [
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/GAP-ASSESSMENT.md",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 18597,
+      "sha256": "2f0adc711b7283eaf1a9a2ff8b9ccd668cb86c841006aaa7a504449bd672244a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/IMPLEMENTATION-REPORT.md",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 9374,
+      "sha256": "cf32c070127fd884e1c07cda96cc7706d9dfc276bb55bba0477fcac8dcade1d7"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/REMAINING-LIMITATIONS.md",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 2729,
+      "sha256": "ab910e68589d3717e55a5c1b1aa18b747fbb2255edea8a18ec73774cd383f36d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/TEST-EVIDENCE.json",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 3943,
+      "sha256": "0f36658598bef20c128191fd46a1a7e68ad021b5a9a2c2e06cd0c9a301805c3c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/browser-evidence.json",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 24638,
+      "sha256": "76a6a0ed4c91a96779d022211abab4a90891ee2bbdc95abb6c63e6b30ba59fd6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/activity-logs-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 78115,
+      "sha256": "5b60ae6ed9277aee90140fbdf694dc7144395fb9151e4c4c32a6cee920b55a42"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/activity-logs-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 75106,
+      "sha256": "15219ce156e17fd68b75b3c72a5d5b45f372796bd33664d457aedee9a262ac8d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/activity-logs-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 25116,
+      "sha256": "57ec70feef87c69ce4bf02ed4a28f3f14a52e5358b4c1675b6b543f4edb5f3c9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/activity-logs-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 25079,
+      "sha256": "e1f0c57f6850011f45bd4b59358760a38d04100d5501b1e9eea03fee41598d4c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/admins-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 72614,
+      "sha256": "eae3d127410a75907ae90377c98038eb110b1f2095f6c23737f5527dccb9b305"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/admins-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 69515,
+      "sha256": "b32770f38a19fbd0d08365070d3b6d204cd8e2f3c4b8e9c3b285398ddea5fc1b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/admins-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 27389,
+      "sha256": "77773ca16b0e11f7eaad43ca0990b9545601ad48e58865c4860ff27ecbb22a8a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/admins-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 27215,
+      "sha256": "37377de1b41743bcd7734efe19021a6f42195ef92742f618e9c8392d427f4823"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/dashboard-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 94376,
+      "sha256": "49e665ed175e4cb786397f66d4028a8a79d4c93f902ded3f82e55bdb761155dd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/dashboard-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 90351,
+      "sha256": "9e9914aa9fa37c5a6e79f133b1fc36e25c33e6840ca9155a5e3e168d191a0430"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/dashboard-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 35410,
+      "sha256": "da7fc3a286433403491f0bbc58697de258da62194a9ebae3b9e142c42abbacee"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/dashboard-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 35022,
+      "sha256": "47c29daa7cf6ac412156fbbd6fa62aae0b3ff1cdfea9185cdef7019f68b9ba51"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/developers-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 68265,
+      "sha256": "52cde2141092b8e443d2df68e2523ae1b33ff17c02528335dc579fafe958ff50"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/developers-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 65364,
+      "sha256": "e4d7b44af9e86628e01a5a46aded700e7e666b93cab382bdb6dfa9c8075757cc"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/developers-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 28439,
+      "sha256": "f6bcec0781aa8e55f432376f7723da1389baa28f55f1205591c83780b00fbfda"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/developers-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 28158,
+      "sha256": "48efd48f09a6112239302e09ea9e26e5ca5c307c856d2df97e7fe90e35d6c6bd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 65086,
+      "sha256": "092a1bfe10460b314e2281c54962c8481ed670c4f670f29295b4eaf8c1eeb716"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 62293,
+      "sha256": "f906ce3aed1b6e8b3e0b9413d7bbb60fa6a7bb3403e838ea675c02f80c57077d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 31824,
+      "sha256": "ff895241646eb929e9d1ef678003acf6f2933a789bad651e0eb34b503836be44"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 31287,
+      "sha256": "1a40d77122f55ccdd3a77fa67988f957f60322dd59ecbfa14318244c237505d1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-detail-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 70464,
+      "sha256": "88cd2fa74cc099412fdb70bfe1f5fb58416f79c6cd094cf09caeab340bdd1b76"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-detail-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 67184,
+      "sha256": "1dae1faebca1092d28a7df14a4298f10072e56c199dac2fe63a5e813891369d2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-detail-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 27344,
+      "sha256": "d5b10858ef441c7c6bee094701a6a1164303b9bf1197b0f7b8c2a5609b5cd7f8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/organizations-detail-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 27399,
+      "sha256": "f9625f0b56143a73056ecc8c9f95f21afb2c11f2a7051e05da54d049f872cdd3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/recruiters-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 106053,
+      "sha256": "5ae6a6327ed434fa8e2dc32e6a4d6d691741697d979d63c70183d9ca8e1635f3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/recruiters-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 102888,
+      "sha256": "31bcf440af1dbcc562def737ec95f2e9015ce245fef9947917e498a53bb4b5ed"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/recruiters-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 37406,
+      "sha256": "5af797ca3ab1179ed080f0c349019419a12efd5688107ccb1514c14729526b08"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/recruiters-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 37096,
+      "sha256": "1f13af4a686c4077a12f7686a26e6db922acf41f1170285505031b8e9a88ba31"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/recruiters-error-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 48275,
+      "sha256": "96a6ae62e8204f6b94bb85fcced317d0905d20572a23dc63c47fd252a8c43729"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/settings-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 201417,
+      "sha256": "76df4df4fad0f3832da00a3697aee067ec7fd5b195725c35b7e64031d0d09fd2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/settings-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 210681,
+      "sha256": "847fccae514f2357f5eb9bd79fff860b1785f12c1d95711bda030343aa6522df"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/settings-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 96058,
+      "sha256": "93a67e63873dd4f62c2185306e374793900898e9a86bfef12124c14080bad4f8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/settings-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 101149,
+      "sha256": "069264fb9eb9ad0e133e80b2329d215959ea0e685ca75809a14abbdf8106eacf"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/system-1024-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 120689,
+      "sha256": "9f8bedceddda964592f9cf43cd0a9f6507daa9a6816b5a7ea9536d30fc01adcf"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/system-1024-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 131710,
+      "sha256": "7b1d85147b3669ae2da925319b9de272c78605fa898d80d0d8f44ecd2e5b1075"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/teams-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 57354,
+      "sha256": "63f53baac59dbe68c998d9e99bd57ffaf05cccd7bb9417d384fa2f5cacf34038"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/teams-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 54026,
+      "sha256": "b7e5e7aba1f829ad47864d35c0a0eb7ea95953a81cfa4dac46eae94e95e54c49"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/teams-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 31966,
+      "sha256": "bdb52700509464facde2a56c642642912fce24edb978c31c36a74ef0ec158bb5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/teams-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 31602,
+      "sha256": "bb8436e2ffda935d8567ed5e71439f47370184d53a44cf37764a172968932d80"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/users-detail-1440-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 60280,
+      "sha256": "114a60cac6fb4fcc23328a7c13e970a539391101d80f641b15eea1c49a23243e"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/users-detail-1440-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 56523,
+      "sha256": "6dbe69f3d26512ff3a8d78d909424e78db6ae1fba17de653345956779a4cfc2c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/users-detail-390-dark.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 29029,
+      "sha256": "5ef81720309f2e82a32f4b21903a2a22382625ffcc13e0f68c8b7f71ba09a2ee"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/users-detail-390-light.png",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 28785,
+      "sha256": "176dd65930b749ff1ae39581976c6f50bdba662bd083c5b0c8810cb9058046d0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-run-1/browser-evidence.json",
+      "category": "verification",
+      "gitStatus": "A ",
+      "bytes": 905,
+      "sha256": "91d9cfb152361d801ad2723f4147383c53d4cd5eacc47de00c3ffbee2d1d0225"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-continuation-preflight.json",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 7564,
+      "sha256": "885b62ed7324c5212eac06fd43303e0e5fd370ddd320b7740c90507c217554a4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-final.json",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 8600,
+      "sha256": "b2a01a7a8e0f4ef5ea317facb95afdb888e32d16d31c10e20c950ec1e2d33d1b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-preflight.json",
+      "category": "verification",
+      "gitStatus": "A ",
+      "bytes": 43081,
+      "sha256": "4958b85289ac43a7df87e6a823c0b46cba578f09dee9567bbd07f93af101bb03"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-preservation-report.md",
+      "category": "verification",
+      "gitStatus": "??",
+      "bytes": 4091,
+      "sha256": "9a7add72ca1985325bbc22de217906f0bd8b6f7bae5227c8af707f9b527aea9f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/source-files.json",
+      "category": "verification",
+      "gitStatus": "AM",
+      "bytes": 3851,
+      "sha256": "10a156248b274e9a4e64dcc435016823f1884762eec48f6734c955b3ab0af47c"
+    }
+  ],
+  "movedFiles": [],
+  "deletedTemporaryFiles": [
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/browser-final/screenshots/failure.png",
+      "reason": "Task-owned intermediate Playwright failure screenshot superseded by passing browser-final run (AGENTS.md Rule 5)"
+    }
+  ]
+}

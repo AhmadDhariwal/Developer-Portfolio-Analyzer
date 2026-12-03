@@ -1,0 +1,349 @@
+{
+  "task": "P1.7B.2D.2",
+  "date": "2026-12-01",
+  "timezone": "Asia/Karachi",
+  "nodeVersion": "v24.19.0",
+  "replicaSets": {
+    "fixture": "backend/src/tests/fixtures/disposableRequestMongo.js",
+    "freshPerSuitePerInvocation": true,
+    "loopbackOnly": true,
+    "permanentDataWrites": false
+  },
+  "successfulRuns": [
+    {
+      "log": "backend/verification/admin/p1.7b.2d.2/security-standalone-verified.tap.log",
+      "cwd": "backend",
+      "command": "node --unhandled-rejections=strict --test --test-reporter=tap src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "exitCode": 0,
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "durationMs": 18653.974,
+      "pendingSecurityMiddlewareWritesAtTeardown": 0,
+      "unhandledRejectionOrPostTestActivityDiagnostics": 0,
+      "securityCleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 301,
+        "productionDataUsed": false
+      }
+    },
+    {
+      "log": "backend/verification/admin/p1.7b.2d.2/paired-run-1.tap.log",
+      "cwd": "backend",
+      "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=2 src/tests/admin/superAdminApiSecurity.integration.test.js src/tests/admin/platformStructuredAudit.integration.test.js",
+      "exitCode": 0,
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "durationMs": 20609.0326,
+      "pendingSecurityMiddlewareWritesAtTeardown": 0,
+      "unhandledRejectionOrPostTestActivityDiagnostics": 0,
+      "securityCleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 301,
+        "productionDataUsed": false
+      },
+      "structuredAuditRetryCases": [
+        {
+          "case": "transaction retry",
+          "operation": "organizations.suspend",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "organizations.activate",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "recruiters.assignTeam",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "recruiters.removeTeam",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.create",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.update",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.toggleActive",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.delete",
+          "attempts": 2,
+          "committedEvents": 1
+        }
+      ],
+      "structuredAuditRollbackCases": [
+        {
+          "case": "audit rollback",
+          "operation": "organizations.suspend",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "organizations.activate",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "recruiters.assignTeam",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "recruiters.removeTeam",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.create",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.update",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.toggleActive",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.delete",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        }
+      ],
+      "structuredCleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 208,
+        "productionDataUsed": false
+      }
+    },
+    {
+      "log": "backend/verification/admin/p1.7b.2d.2/paired-run-2.tap.log",
+      "cwd": "backend",
+      "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=2 src/tests/admin/superAdminApiSecurity.integration.test.js src/tests/admin/platformStructuredAudit.integration.test.js",
+      "exitCode": 0,
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "durationMs": 22515.0449,
+      "pendingSecurityMiddlewareWritesAtTeardown": 0,
+      "unhandledRejectionOrPostTestActivityDiagnostics": 0,
+      "securityCleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 301,
+        "productionDataUsed": false
+      },
+      "structuredAuditRetryCases": [
+        {
+          "case": "transaction retry",
+          "operation": "organizations.suspend",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "organizations.activate",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "recruiters.assignTeam",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "recruiters.removeTeam",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.create",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.update",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.toggleActive",
+          "attempts": 2,
+          "committedEvents": 1
+        },
+        {
+          "case": "transaction retry",
+          "operation": "users.delete",
+          "attempts": 2,
+          "committedEvents": 1
+        }
+      ],
+      "structuredAuditRollbackCases": [
+        {
+          "case": "audit rollback",
+          "operation": "organizations.suspend",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "organizations.activate",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "recruiters.assignTeam",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "recruiters.removeTeam",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.create",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.update",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.toggleActive",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        },
+        {
+          "case": "audit rollback",
+          "operation": "users.delete",
+          "status": 500,
+          "mutationAndFencesRestored": true,
+          "successEvents": 0,
+          "failureEvents": 1,
+          "originalSession": 200
+        }
+      ],
+      "structuredCleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 208,
+        "productionDataUsed": false
+      }
+    }
+  ],
+  "excludedEnvironmentAttempt": {
+    "log": "backend/verification/admin/p1.7b.2d.2/security-standalone.tap.log",
+    "exitCode": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "reason": "Sandbox loopback connection EACCES before fixture initialization completed; rerun with local-network permission passed."
+  },
+  "staticChecks": {
+    "evidence": "backend/verification/admin/p1.7b.2d.2/static-checks.log",
+    "changedJavaScriptSyntax": "pass",
+    "prettierWriteThenCheck": "pass",
+    "gitDiffCheck": "pass",
+    "gitCachedDiffCheck": "pass"
+  },
+  "outOfScopeCommandsRun": [],
+  "remainingIssues": []
+}

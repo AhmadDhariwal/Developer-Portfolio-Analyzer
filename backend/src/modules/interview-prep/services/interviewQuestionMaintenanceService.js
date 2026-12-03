@@ -45,7 +45,14 @@ const stopInterviewQuestionMaintenanceScheduler = () => {
   return activeTick;
 };
 
+const getInterviewQuestionMaintenanceStatus = () => ({
+  running: Boolean(schedulerTask),
+  activeRun: Boolean(activeTick),
+  cron: MAINTENANCE_CRON_EXPR
+});
+
 module.exports = {
   stopInterviewQuestionMaintenanceScheduler,
-  startInterviewQuestionMaintenanceScheduler
+  startInterviewQuestionMaintenanceScheduler,
+  getInterviewQuestionMaintenanceStatus
 };

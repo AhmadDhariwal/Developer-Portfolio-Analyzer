@@ -1,20 +1,24 @@
 .sa-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.55);
+  background: rgba(15, 23, 42, 0.56);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 20px;
   z-index: 2000;
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(4px);
+  font-family: var(--dev-font, var(--font-sans));
 }
 
 .sa-modal__panel {
   width: min(760px, 100%);
-  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 40px);
+  background: var(--surface-modal, var(--surface-card, var(--bg-card)));
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
@@ -23,24 +27,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .sa-modal__title {
+  font-family: var(--dev-font, var(--font-heading));
   font-weight: 700;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
 }
 
-.sa-modal__body { padding: 16px; }
+.sa-modal__body {
+  padding: 18px;
+  min-height: 0;
+  overflow-y: auto;
+}
 
 .sa-icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background: rgba(255,255,255,0.04);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--dev-radius-control, 6px);
+  border: 1px solid var(--border-strong, var(--border-color));
+  background: var(--surface-secondary, var(--bg-subtle));
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 18px;
@@ -50,6 +61,19 @@
   justify-content: center;
   transition: all var(--transition-fast);
 
-  &:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
-}
+  &:hover {
+    background: var(--surface-hover, rgba(255, 255, 255, 0.08));
+    border-color: var(--color-primary-border);
+    color: var(--text-primary);
+  }
 
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  @media (max-width: 768px) {
+    width: 44px;
+    height: 44px;
+  }
+}

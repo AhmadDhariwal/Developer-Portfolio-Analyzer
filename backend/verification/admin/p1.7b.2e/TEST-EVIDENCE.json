@@ -1,0 +1,822 @@
+{
+  "task": "P1.7B.2E",
+  "date": "2026-12-01",
+  "timezone": "Asia/Karachi",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "sourceBranch": "fix/superadmin",
+  "targetBranch": "not applicable",
+  "verdict": "PASS for focused lifecycle consolidation; historical raw-log availability limit documented",
+  "applicationSourceChanges": [],
+  "testSourceChanges": [],
+  "freshRun": {
+    "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=1 src/tests/admin/accountSessionLifecycle.integration.test.js src/tests/admin/accountMembershipReconciliation.integration.test.js src/tests/admin/accountDeletionContinuity.integration.test.js",
+    "cwd": "backend",
+    "environment": {
+      "NODE_ENV": "test",
+      "INTEGRATION_TEST_MONGO_READINESS_ATTEMPTS": "150",
+      "REDIS_URL": "set empty by each fixture",
+      "dotenv": "mocked by each fixture"
+    },
+    "exitCode": 0,
+    "tests": 66,
+    "pass": 66,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 62924.9056,
+    "logPath": "backend/verification/admin/p1.7b.2e/cross-lifecycle.tap.log",
+    "logSha256": "3c49296e259d26f21de45d7a2f968148f947b6ddcb2690ec577872b7e12a70bb",
+    "sessionCases": [
+      {
+        "role": "admin",
+        "route": "toggle",
+        "inactiveRevision": 1,
+        "reactivatedRevision": 1,
+        "staleJwtWhileInactive": 401,
+        "staleJwtAfterReactivation": 401,
+        "currentRevisionWhileInactive": 403,
+        "inactiveLogin": 403,
+        "freshLogin": 200,
+        "freshRoleAccess": 200,
+        "platformDenied": 403
+      },
+      {
+        "role": "admin",
+        "route": "update",
+        "inactiveRevision": 1,
+        "reactivatedRevision": 1,
+        "staleJwtWhileInactive": 401,
+        "staleJwtAfterReactivation": 401,
+        "currentRevisionWhileInactive": 403,
+        "inactiveLogin": 403,
+        "freshLogin": 200,
+        "freshRoleAccess": 200,
+        "platformDenied": 403
+      },
+      {
+        "role": "recruiter",
+        "route": "toggle",
+        "inactiveRevision": 1,
+        "reactivatedRevision": 1,
+        "staleJwtWhileInactive": 401,
+        "staleJwtAfterReactivation": 401,
+        "currentRevisionWhileInactive": 403,
+        "inactiveLogin": 403,
+        "freshLogin": 200,
+        "freshRoleAccess": 200,
+        "platformDenied": 403
+      },
+      {
+        "role": "recruiter",
+        "route": "update",
+        "inactiveRevision": 1,
+        "reactivatedRevision": 1,
+        "staleJwtWhileInactive": 401,
+        "staleJwtAfterReactivation": 401,
+        "currentRevisionWhileInactive": 403,
+        "inactiveLogin": 403,
+        "freshLogin": 200,
+        "freshRoleAccess": 200,
+        "platformDenied": 403
+      },
+      {
+        "role": "developer",
+        "route": "toggle",
+        "inactiveRevision": 1,
+        "reactivatedRevision": 1,
+        "staleJwtWhileInactive": 401,
+        "staleJwtAfterReactivation": 401,
+        "currentRevisionWhileInactive": 403,
+        "inactiveLogin": 403,
+        "freshLogin": 200,
+        "freshRoleAccess": 200,
+        "platformDenied": 403
+      },
+      {
+        "role": "developer",
+        "route": "update",
+        "inactiveRevision": 1,
+        "reactivatedRevision": 1,
+        "staleJwtWhileInactive": 401,
+        "staleJwtAfterReactivation": 401,
+        "currentRevisionWhileInactive": 403,
+        "inactiveLogin": 403,
+        "freshLogin": 200,
+        "freshRoleAccess": 200,
+        "platformDenied": 403
+      },
+      {
+        "field": "role",
+        "priorRevision": 0,
+        "currentRevision": 1,
+        "staleJwt": 401,
+        "freshLogin": 200
+      },
+      {
+        "field": "organizationId",
+        "priorRevision": 1,
+        "currentRevision": 2,
+        "staleJwt": 401,
+        "freshLogin": 200
+      },
+      {
+        "field": "email",
+        "priorRevision": 2,
+        "currentRevision": 3,
+        "staleJwt": 401,
+        "freshLogin": 200
+      },
+      {
+        "field": "password",
+        "priorRevision": 3,
+        "currentRevision": 4,
+        "staleJwt": 401,
+        "freshLogin": 200
+      },
+      {
+        "route": "toggle",
+        "concurrentAuthorityChange": 409,
+        "persistedRole": "admin",
+        "persistedRevision": 1
+      },
+      {
+        "route": "update",
+        "concurrentAuthorityChange": 409,
+        "persistedRole": "admin",
+        "persistedRevision": 1
+      }
+    ],
+    "reconciliation": {
+      "cases": [
+        {
+          "case": "organization move",
+          "role": "admin",
+          "destinationStatus": "missing",
+          "obsoleteGrants": "disabled",
+          "validTeam": "active",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "admin",
+          "destinationStatus": "active",
+          "obsoleteGrants": "disabled",
+          "validTeam": "active",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "admin",
+          "destinationStatus": "disabled",
+          "obsoleteGrants": "disabled",
+          "validTeam": "disabled",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "admin",
+          "destinationStatus": "invited",
+          "obsoleteGrants": "disabled",
+          "validTeam": "disabled",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "affiliation removal",
+          "role": "admin",
+          "membershipFallback": 403
+        },
+        {
+          "case": "organization move",
+          "role": "recruiter",
+          "destinationStatus": "missing",
+          "obsoleteGrants": "disabled",
+          "validTeam": "active",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "recruiter",
+          "destinationStatus": "active",
+          "obsoleteGrants": "disabled",
+          "validTeam": "active",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "recruiter",
+          "destinationStatus": "disabled",
+          "obsoleteGrants": "disabled",
+          "validTeam": "disabled",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "recruiter",
+          "destinationStatus": "invited",
+          "obsoleteGrants": "disabled",
+          "validTeam": "disabled",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "affiliation removal",
+          "role": "recruiter",
+          "membershipFallback": 403
+        },
+        {
+          "case": "organization move",
+          "role": "developer",
+          "destinationStatus": "missing",
+          "obsoleteGrants": "disabled",
+          "validTeam": "active",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "developer",
+          "destinationStatus": "active",
+          "obsoleteGrants": "disabled",
+          "validTeam": "active",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "developer",
+          "destinationStatus": "disabled",
+          "obsoleteGrants": "disabled",
+          "validTeam": "disabled",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "organization move",
+          "role": "developer",
+          "destinationStatus": "invited",
+          "obsoleteGrants": "disabled",
+          "validTeam": "disabled",
+          "duplicateRows": 0,
+          "staleJwt": 401
+        },
+        {
+          "case": "affiliation removal",
+          "role": "developer",
+          "membershipFallback": 403
+        },
+        {
+          "case": "role transition",
+          "from": "admin",
+          "to": "recruiter",
+          "elevatedGrants": "member",
+          "validTeamRetained": true
+        },
+        {
+          "case": "role transition",
+          "from": "admin",
+          "to": "developer",
+          "elevatedGrants": "member",
+          "validTeamRetained": true
+        },
+        {
+          "case": "role transition",
+          "from": "recruiter",
+          "to": "admin",
+          "elevatedGrants": "member",
+          "validTeamRetained": true
+        },
+        {
+          "case": "role transition",
+          "from": "recruiter",
+          "to": "developer",
+          "elevatedGrants": "member",
+          "validTeamRetained": true
+        },
+        {
+          "case": "role transition",
+          "from": "developer",
+          "to": "admin",
+          "elevatedGrants": "member",
+          "validTeamRetained": true
+        },
+        {
+          "case": "role transition",
+          "from": "developer",
+          "to": "recruiter",
+          "elevatedGrants": "member",
+          "validTeamRetained": true
+        },
+        {
+          "case": "profile preservation",
+          "combinations": 12,
+          "byteIdenticalMemberships": true,
+          "revisionUnchanged": true
+        },
+        {
+          "case": "creation and validation",
+          "implicitMemberships": 0,
+          "affiliationAdminLegacy": 200,
+          "affiliationAdminGovernance": 403,
+          "missingOrganization": 404,
+          "suspendedOrganization": 403,
+          "invalidRole": 400
+        },
+        {
+          "case": "ownership protection",
+          "rejectedChanges": 4,
+          "status": 409,
+          "atomicRollback": true
+        },
+        {
+          "case": "injected reconciliation failure",
+          "failureAfterMembershipWrite": 1,
+          "status": 500,
+          "allWritesRolledBack": true,
+          "originalSession": 200
+        },
+        {
+          "case": "create persistence failure",
+          "status": 500,
+          "destinationFenceRolledBack": true,
+          "partialAccounts": 0
+        },
+        {
+          "case": "capacity",
+          "rejectedEntryPaths": 5,
+          "concurrentEntrants": [200, 400],
+          "finalUsage": 1,
+          "limit": 1
+        },
+        {
+          "case": "toggle compatibility",
+          "organizationIdShape": "string",
+          "activationRevision": 3,
+          "deactivationRevision": 4,
+          "reactivationRevision": 4,
+          "staleJwt": 401,
+          "membershipsByteIdentical": true
+        },
+        {
+          "case": "platform recruiter policy",
+          "status": 403,
+          "admissionRolledBack": true
+        },
+        {
+          "case": "assignment",
+          "concurrentStatuses": [201, 200],
+          "duplicateRows": 0,
+          "createdRole": "member",
+          "disabledTeam": 409,
+          "disabledDirect": 403,
+          "crossTenant": 404
+        },
+        {
+          "case": "assignment versus move",
+          "assignment": 404,
+          "movement": 200,
+          "oldActiveGrants": 0
+        },
+        {
+          "case": "assignment versus move",
+          "assignment": 404,
+          "movement": 200,
+          "oldActiveGrants": 0
+        },
+        {
+          "case": "assignment versus move",
+          "assignment": 404,
+          "movement": 200,
+          "oldActiveGrants": 0
+        },
+        {
+          "case": "assignment versus move",
+          "assignment": 404,
+          "movement": 200,
+          "oldActiveGrants": 0
+        },
+        {
+          "case": "concurrent membership revocation",
+          "transactionRetried": true,
+          "explicitDisableRetained": true,
+          "activeTeamsDisabled": true,
+          "revision": 1
+        },
+        {
+          "case": "explicit promotion versus account transition",
+          "status": 200,
+          "finalRole": "member",
+          "serialization": "explicit later promotion allowed; earlier promotion attenuated"
+        },
+        {
+          "case": "disabled and missing role transitions",
+          "combinations": 12,
+          "implicitlyActivatedRows": 0,
+          "implicitlyCreatedDirectRows": 0
+        },
+        {
+          "case": "assignment after stale membership read",
+          "assignment": 201,
+          "transactionRetried": true,
+          "newObsoleteGrant": "disabled",
+          "revision": 1
+        },
+        {
+          "case": "concurrent ownership change",
+          "status": 409,
+          "externallyCommittedOwnerPreserved": true,
+          "revision": 0
+        },
+        {
+          "case": "tenant authority after move",
+          "staleActorFence": 403
+        },
+        {
+          "case": "historical preservation",
+          "collections": ["jobs", "jobapplications", "invitations", "auditlogs"],
+          "byteIdentical": true,
+          "suspendedSourceMove": 200,
+          "deletedSourceRemoval": 200
+        }
+      ],
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 195,
+        "productionDataUsed": false
+      }
+    },
+    "deletion": {
+      "cases": [
+        {
+          "case": "platform deletion",
+          "status": 200,
+          "repeatedDeletion": 404,
+          "staleSession": 401,
+          "membershipRows": 0,
+          "pendingRecruiterInvite": "revoked",
+          "historicalInvitesPreserved": true,
+          "jobsApplicationsAuditAndPersonalDataByteIdentical": true,
+          "otherAccountPreserved": true
+        },
+        {
+          "case": "canonical ownership protection",
+          "platformDelete": 409,
+          "profileDeletionTransaction": 409,
+          "patchDeactivation": 409,
+          "toggleDeactivation": 409,
+          "suspendedAndUnaffiliatedOwnersProtected": true,
+          "rollbackByteIdentical": true
+        },
+        {
+          "case": "missing organization cleanup",
+          "status": 200,
+          "staleAdminMemberships": 0
+        },
+        {
+          "case": "Super Admin protection",
+          "selfAndPeerDelete": 403,
+          "selfAndPeerDeactivation": 403
+        },
+        {
+          "case": "administrative continuity",
+          "soleEligibleAdminDeleteAndDeactivate": 409,
+          "inactiveAndTeamOnlyInsufficient": true,
+          "survivingDirectAdminAllowsDeactivationAndDeletion": 200,
+          "deactivationRevision": 1
+        },
+        {
+          "case": "cleanup rollback",
+          "failingModel": "membership",
+          "status": 500,
+          "userMembershipInvitationsIntegrationsAndFencesRestored": true,
+          "originalSession": 200
+        },
+        {
+          "case": "cleanup rollback",
+          "failingModel": "invitation",
+          "status": 500,
+          "userMembershipInvitationsIntegrationsAndFencesRestored": true,
+          "originalSession": 200
+        },
+        {
+          "case": "self-service retention",
+          "accountMembershipAndOwnedAnalysisRemoved": true,
+          "historicalJobRetainedAndClosed": true,
+          "privateApplicationAndAuditByteIdentical": true,
+          "durableCleanupReceiptRetained": true,
+          "externalFileCleanupNotInvoked": true
+        },
+        {
+          "case": "concurrent Admin deactivations",
+          "statuses": [200, 409],
+          "survivingAdmins": 1
+        },
+        {
+          "case": "concurrent Admin deletions",
+          "statuses": [409, 200],
+          "survivingAdmins": 1
+        },
+        {
+          "case": "deletion versus assignment",
+          "deletion": 200,
+          "assignment": 404,
+          "orphanMemberships": 0
+        },
+        {
+          "case": "deletion versus assignment",
+          "deletion": 200,
+          "assignment": 404,
+          "orphanMemberships": 0
+        },
+        {
+          "case": "deletion versus assignment",
+          "deletion": 200,
+          "assignment": 404,
+          "orphanMemberships": 0
+        },
+        {
+          "case": "assignment after stale deletion read",
+          "transactionRetried": true,
+          "orphanMemberships": 0
+        },
+        {
+          "case": "deletion versus recipient acceptance",
+          "deletion": 409,
+          "acceptance": 200,
+          "finalOldAccountExists": false,
+          "orphanMemberships": 0,
+          "staleSession": 401
+        },
+        {
+          "case": "deletion versus recipient acceptance",
+          "deletion": 409,
+          "acceptance": 200,
+          "finalOldAccountExists": false,
+          "orphanMemberships": 0,
+          "staleSession": 401
+        },
+        {
+          "case": "deletion versus recipient acceptance",
+          "deletion": 409,
+          "acceptance": 200,
+          "finalOldAccountExists": false,
+          "orphanMemberships": 0,
+          "staleSession": 401
+        },
+        {
+          "case": "deletion versus inviter authority",
+          "deletion": 200,
+          "acceptance": 403,
+          "oldInviterAuthorityRemoved": true,
+          "acceptedBeforeDeletionGrantsPreserved": true
+        },
+        {
+          "case": "concurrent ownership",
+          "deleteAndDeactivate": 409,
+          "ownerChangePreserved": true,
+          "accountActive": true,
+          "revision": 0
+        },
+        {
+          "case": "stale and repeated deletion",
+          "staleDecision": 409,
+          "concurrentRepeatedStatuses": [200, 404]
+        }
+      ],
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 363,
+        "productionDataUsed": false
+      }
+    },
+    "unhandledOrPostTestDiagnostics": 0,
+    "freshReplicaSets": 3,
+    "permanentDatabaseMutations": false
+  },
+  "reusedAuditSecurityEvidence": {
+    "source": "backend/verification/admin/p1.7b.2d.3/TEST-EVIDENCE.json",
+    "sourceFingerprintEvidence": "backend/verification/admin/p1.7b.2e/source-review.json",
+    "sourceUnchanged": true,
+    "pairedRunsRepeated": false,
+    "acceptedResults": [
+      {
+        "run": 1,
+        "logFile": "backend/verification/admin/p1.7b.2d.3/paired-run-1.tap.log",
+        "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=2 src/tests/admin/superAdminApiSecurity.integration.test.js src/tests/admin/platformStructuredAudit.integration.test.js",
+        "exitCode": 0,
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "tapDurationMs": 29691.4256,
+        "wrapperDurationMs": 29793,
+        "pendingMiddlewareWritesAtTeardown": 0,
+        "unhandledOrPostTestDiagnostics": 0,
+        "structuredRetryCases": 8,
+        "structuredRollbackCases": 8,
+        "cleanup": {
+          "security": {
+            "mongoStopped": true,
+            "temporaryFilesRemoved": 301,
+            "productionDataUsed": false
+          },
+          "structured": {
+            "mongoStopped": true,
+            "temporaryFilesRemoved": 208,
+            "productionDataUsed": false
+          }
+        }
+      },
+      {
+        "run": 2,
+        "logFile": "backend/verification/admin/p1.7b.2d.3/paired-run-2.tap.log",
+        "command": "node --unhandled-rejections=strict --test --test-reporter=tap --test-concurrency=2 src/tests/admin/superAdminApiSecurity.integration.test.js src/tests/admin/platformStructuredAudit.integration.test.js",
+        "exitCode": 0,
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "tapDurationMs": 20849.7699,
+        "wrapperDurationMs": 20983,
+        "pendingMiddlewareWritesAtTeardown": 0,
+        "unhandledOrPostTestDiagnostics": 0,
+        "structuredRetryCases": 8,
+        "structuredRollbackCases": 8,
+        "cleanup": {
+          "security": {
+            "mongoStopped": true,
+            "temporaryFilesRemoved": 301,
+            "productionDataUsed": false
+          },
+          "structured": {
+            "mongoStopped": true,
+            "temporaryFilesRemoved": 208,
+            "productionDataUsed": false
+          }
+        }
+      }
+    ],
+    "rawLogsCurrentlyAvailable": false,
+    "rationale": "Both audit/security source files match D3 exact accepted hashes; production source matches accepted manifests. Reuse explicitly requested for unchanged behavior."
+  },
+  "acceptedEvidence": [
+    {
+      "path": "backend/verification/admin/p1.7b.2a/IMPLEMENTATION-REPORT.md",
+      "sha256": "1a32e3fe314a5f9648e48d7d5da5ffbdacad83ff2c6b448283d30032c6c7d8c1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "712de2566190fec5e5b44e92c855499d6e09ad0428222f7f7ff0e711285c8a88"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/independent-api-evidence.json",
+      "sha256": "636f9def4928896c7cfd5c95583d54a1fb591af6bce46b6fff8aca074b1d568c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/IMPLEMENTATION-REPORT.md",
+      "sha256": "c69c7cf0481f12ae7064126e87d4be195500a324de1f07b926f7f29c583e7d74"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "1185bd7329b6994b088f5e7e6bc072c252c831e8f29674affab7bf494c3a6e3c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+      "sha256": "bc6c2275bc5e2b42a4c4cfa0317764bda67668e9433d634d9ce4852a48e992ad"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/IMPLEMENTATION-REPORT.md",
+      "sha256": "60e0ed4f05061e292f6de761bb6336ee096981ab618a722a96ecdf469e7a904a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "9531202f66e1e43231730b3a1e43edf8828a8fb172af7655fe9e7797c511ff1f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/independent-auth-evidence.json",
+      "sha256": "2884046ed834177f0f23169a172edb41d96b60607c461ed6beaf3aba7b77a0c3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/IMPLEMENTATION-REPORT.md",
+      "sha256": "67da4fc6a57355d8070b596a6aa5fd457e8698984192cae5ee38cf8308318248"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "dfdc1f6242306e38b9bfc2336f15efc7656051b26a0dcd7521cc05a9cbc39b42"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/independent-deletion-evidence.json",
+      "sha256": "5ac02b5b96efb2b9463fed1d1613fd140f1160bd44a34673c494414320fa5c09"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/IMPLEMENTATION-REPORT.md",
+      "sha256": "6ff3f15132300e766f742ff6c3960c1b22e83e16f019e7955818db2d47444485"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/UNSUPPORTED-ATOMICITY.md",
+      "sha256": "2f87bed1772bd02bb81770c645c776502ce5f24b0dbc0b1ed54ade6b9b0050ad"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "8109736748b4d2880d0bb7a8b7bd7bfb1a28e64b9f63ddbb0a2cbffe0d69b75d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json",
+      "sha256": "0c9c71c1d2412846cee7bafbb1c8d0d879565124db2b0e7ca41d7539f2fd28b2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/implementation-report.md",
+      "sha256": "f9cb727edc2c879e9e5704335d3a6de224ee307f9f3a7a2fb8beb8c66f32509d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/assertion-preservation.json",
+      "sha256": "0ba9d9257c0f4127b17b1f48c7dd557c9b47478ba514fc13d292da68710213c9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "sha256": "2fa626275ee6b09b0f16059f350c9eaf4b00859f50724b4bcd7acd97318bee31"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/TEST-EVIDENCE.json",
+      "sha256": "accf7409dca6d77aef4f0d98a484125b05f037ecf4f034218d9c42fb397d5c33"
+    }
+  ],
+  "staticChecks": {
+    "log": "backend/verification/admin/p1.7b.2e/static-checks.log",
+    "sourceChecksReadOnly": true,
+    "sourceSyntaxFiles": [
+      "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "backend/src/tests/admin/accountSessionLifecycle.integration.test.js",
+      "backend/src/modules/admin/services/teamCapacityService.js",
+      "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+      "backend/src/core/middleware/orgMiddleware.js",
+      "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+      "backend/src/modules/auth/services/accountDeletionService.js",
+      "backend/src/modules/admin/services/accountContinuityService.js",
+      "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "backend/src/core/middleware/auditLogMiddleware.js",
+      "backend/src/core/observability/platformAuditEvents.js",
+      "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "backend/src/modules/admin/controllers/adminController.js",
+      "backend/src/modules/admin/controllers/auditLogController.js",
+      "backend/src/modules/admin/services/adminConsoleService.js",
+      "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "backend/src/modules/super-admin/services/platformAuditService.js",
+      "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "backend/src/tests/core/tenantAudit.integration.test.js"
+    ],
+    "sourceSyntaxExitCode": 0,
+    "sourcePrettierExitCode": 0,
+    "artifactPrettierWriteAndCheck": "pass (explicit paths; outputs retained in static-checks.log)",
+    "gitDiffCheckExitCode": 0,
+    "gitCachedDiffCheckExitCode": 0
+  },
+  "unresolvedFindings": [
+    {
+      "id": "H1",
+      "category": "pre-existing hygiene",
+      "blocking": false,
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js:7",
+      "summary": "Unused param import predates A-D, attributed by git blame to 081f8b7c8 (2026-11-17); left unchanged because no integration defect is demonstrated."
+    },
+    {
+      "id": "E1",
+      "category": "historical raw-evidence availability",
+      "blocking": false,
+      "paths": [
+        "backend/verification/admin/p1.7b.2d.3/paired-run-1.tap.log",
+        "backend/verification/admin/p1.7b.2d.3/paired-run-2.tap.log"
+      ],
+      "summary": "Two D3 raw logs appeared in the initial listing but were already absent before retained hash capture. No task deletion was issued; their original bytes/hashes were not captured. Accepted report and structured results remain. All 109 actual baseline-hashed files are preserved."
+    }
+  ],
+  "intentionallyExcluded": [
+    "Redis",
+    "Angular",
+    "browser",
+    "production build",
+    "unrelated backend suites",
+    "P1.7B.3",
+    "P1.7C"
+  ],
+  "permanentDatabaseMutations": false,
+  "stagedByThisTask": false,
+  "commitsPushesDeployments": false
+}

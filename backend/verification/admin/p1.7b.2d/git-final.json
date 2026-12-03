@@ -1,0 +1,181 @@
+{
+  "branch": "fix/superadmin",
+  "head": "df86ce7a3f40f2ef183e13f9b49dd3aeeb7e4ce6",
+  "source": "fix/superadmin",
+  "target": "not applicable; no PR or integration",
+  "branchPreserved": true,
+  "headPreserved": true,
+  "initialWorkingTreeAndIndexClean": true,
+  "initialUserChanges": [],
+  "externalIndexEntries": [
+    {
+      "path": "backend/src/core/middleware/auditLogMiddleware.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 e96e4b153b6874e0871ba98b7d915d7265044eb0 0\tbackend/src/core/middleware/auditLogMiddleware.js"
+    },
+    {
+      "path": "backend/src/core/observability/platformAuditEvents.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 0be49efb1542a766c7948c5638852c1a5a6936c3 0\tbackend/src/core/observability/platformAuditEvents.js"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 a521da663299a1e4e8f22fc2d9cd75095e52123f 0\tbackend/src/modules/admin/controllers/adminConsoleController.js"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminController.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 34ffa7f703e8fd4c736918650353b509623888b1 0\tbackend/src/modules/admin/controllers/adminController.js"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/auditLogController.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 b6ac11b623449f37a68fc79e13bb66145c9e5fe5 0\tbackend/src/modules/admin/controllers/auditLogController.js"
+    },
+    {
+      "path": "backend/src/modules/admin/services/adminConsoleService.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 5d3d653faf9bf55b9989fff674e4aab951f1b353 0\tbackend/src/modules/admin/services/adminConsoleService.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 d6423cca85895fe0bd8deefec8c6e8c17e6f2717 0\tbackend/src/modules/super-admin/controllers/platformReadController.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 70ba9eae861882f3c36dfb02ff105b37b1770fee 0\tbackend/src/modules/super-admin/controllers/superAdminController.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 4748a62efd7cc65747e20021c9a4cabebc463cb4 0\tbackend/src/modules/super-admin/middleware/platformOperation.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 be8931750b71a2c2c61046a41a2f65ddbdfe4651 0\tbackend/src/modules/super-admin/services/accountDeletionService.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 5ebef46da19d664a08ff1ef424cea7f8fdee7b8d 0\tbackend/src/modules/super-admin/services/accountReconciliationService.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformAuditService.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 31734684c72d4a52852c695c2c1afbeba8d14f8a 0\tbackend/src/modules/super-admin/services/platformAuditService.js"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 52e7124a5bf5029bba79ed820890341322be7e7c 0\tbackend/src/modules/super-admin/services/platformLifecycleService.js"
+    },
+    {
+      "path": "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 7cae72476ad295c1d109e8203ab31a32ca9ed319 0\tbackend/src/tests/admin/accountDeletionContinuity.integration.test.js"
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 99c4aae506fb1352a24a57e87e4059bfaa200a57 0\tbackend/src/tests/admin/accountMembershipReconciliation.integration.test.js"
+    },
+    {
+      "path": "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 aa01a68cf7ab2e05d055abb564eb439b9d42b6ab 0\tbackend/src/tests/admin/platformStructuredAudit.integration.test.js"
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "indexPreserved": true,
+      "observedIndex": "100644 bbe417ffb843d15f2ec66057b28dad1754e3defd 0\tbackend/src/tests/admin/superAdminApiSecurity.integration.test.js"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/git-preflight.json",
+      "indexPreserved": true,
+      "observedIndex": "100644 431b9bab19d570308404a16c594badd415b39be4 0\tbackend/verification/admin/p1.7b.2d/git-preflight.json"
+    }
+  ],
+  "externalIndexPreserved": true,
+  "externalStagedDiffPreserved": true,
+  "finalStagedDiffSha256": "64b0698bf60a1c99b042ea20df30ce8ad8c050a538f0ac09664a0d0a361a19e8",
+  "agentIssuedGitMutationCommands": [],
+  "taskSource": [
+    {
+      "path": "backend/src/core/middleware/auditLogMiddleware.js",
+      "sha256": "a580f91d82011e42dda2b6a27179df663556e79d8f5f3445812ed15c3481ad8d"
+    },
+    {
+      "path": "backend/src/core/observability/platformAuditEvents.js",
+      "sha256": "ea7086541b9b50160a74fd3f37d75d18e32baeb4da203325a55e86fcc1a6cc2e"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminConsoleController.js",
+      "sha256": "9978172de9fab1a465c6d4896451feabf6d7d8ae8052f4ae861fba7ad026935c"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/adminController.js",
+      "sha256": "8b600be27844d5a51fd9adc527e9dcff2aeeb1ae13caf0de08e4e79e0f58186a"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/auditLogController.js",
+      "sha256": "5b0ff6ed09a1a8194de86f0f9e51f509cbacead92b673165c3bed58f35f733f1"
+    },
+    {
+      "path": "backend/src/modules/admin/services/adminConsoleService.js",
+      "sha256": "99dd211682c0ab2d0aa9be5f7ea634c681b3d7a15c8f30b038cc4ed4b28cf9e0"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "sha256": "69886eeefd6c0af89b9bbe354f6435e0c4e858b65570b45f5161a3cd9f2d6d92"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "sha256": "f23da5e5fd78e642f7cfe4b9a3b90db739dfeaa21aba0273b64871b488803746"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "sha256": "656d7c095645fadcfb8a9496a26636c9ac3207501beb3f8199604815023043d5"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "sha256": "ec62975e5f0c343cac42aafcc3ae06b54be8c4495c1f973eba185b2656f6f2d5"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "sha256": "f2503cfdcc56dbb086c2009642bed794f23ff0960deb55c80ff2e016bb90370c"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformAuditService.js",
+      "sha256": "4fb63f9e5358260e9851f02011ea1e16ee8f2cf2c2012085aa186ec08f7962e1"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformLifecycleService.js",
+      "sha256": "4a3b6ff58c0524a069c97ad41f25fff3e4b2eed77952be0c4ae5e4c9f863f1c7"
+    },
+    {
+      "path": "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "sha256": "5405182cf69abe1712ffa93c94a376ad00599bd986dd077d2a492f80cad1177c"
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "sha256": "068a5bb831349ae51e6ca88a43cae6b75509d1bb9495c275fcf434c891adf0df"
+    },
+    {
+      "path": "backend/src/tests/admin/platformStructuredAudit.integration.test.js",
+      "sha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867"
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "sha256": "745a1f12483c4eef08302e49787e11690f0d246b0ff4c78e153fc9a23f6f8d27"
+    },
+    {
+      "path": "backend/src/tests/core/tenantAudit.integration.test.js",
+      "sha256": "ef436e35b376190d5dcd2a63abe7036224f9956c924600d72a1704cf4399230b"
+    }
+  ],
+  "status": "M  backend/src/core/middleware/auditLogMiddleware.js\nA  backend/src/core/observability/platformAuditEvents.js\nM  backend/src/modules/admin/controllers/adminConsoleController.js\nM  backend/src/modules/admin/controllers/adminController.js\nM  backend/src/modules/admin/controllers/auditLogController.js\nM  backend/src/modules/admin/services/adminConsoleService.js\nM  backend/src/modules/super-admin/controllers/platformReadController.js\nM  backend/src/modules/super-admin/controllers/superAdminController.js\nM  backend/src/modules/super-admin/middleware/platformOperation.js\nM  backend/src/modules/super-admin/services/accountDeletionService.js\nMM backend/src/modules/super-admin/services/accountReconciliationService.js\nA  backend/src/modules/super-admin/services/platformAuditService.js\nA  backend/src/modules/super-admin/services/platformLifecycleService.js\nM  backend/src/tests/admin/accountDeletionContinuity.integration.test.js\nM  backend/src/tests/admin/accountMembershipReconciliation.integration.test.js\nAM backend/src/tests/admin/platformStructuredAudit.integration.test.js\nMM backend/src/tests/admin/superAdminApiSecurity.integration.test.js\n M backend/src/tests/core/tenantAudit.integration.test.js\nA  backend/verification/admin/p1.7b.2d/git-preflight.json\n?? backend/verification/admin/p1.7b.2d/ATOMICITY-ROLLBACK-EVIDENCE.json\n?? backend/verification/admin/p1.7b.2d/AUDIT-OPERATION-COVERAGE-MATRIX.md\n?? backend/verification/admin/p1.7b.2d/CHECKS.json\n?? backend/verification/admin/p1.7b.2d/IMPLEMENTATION-REPORT.md\n?? backend/verification/admin/p1.7b.2d/TEST-EVIDENCE.json\n?? backend/verification/admin/p1.7b.2d/UNSUPPORTED-ATOMICITY.md\n?? backend/verification/admin/p1.7b.2d/cleanup-evidence.json\n?? backend/verification/admin/p1.7b.2d/external-index-observation.json\n?? backend/verification/admin/p1.7b.2d/file-inventory.json\n?? backend/verification/admin/p1.7b.2d/focused-tests.tap\n?? backend/verification/admin/p1.7b.2d/git-final.json\n?? backend/verification/admin/p1.7b.2d/git-preservation-report.md"
+}

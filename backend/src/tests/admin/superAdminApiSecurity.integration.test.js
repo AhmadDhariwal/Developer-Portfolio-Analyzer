@@ -35,6 +35,17 @@ test(
     process.env.JWT_SECRET = randomBytes(32).toString('hex');
     process.env.REDIS_URL = '';
     const mongo = await startMongo({ replicaSet: 'platform-api-security' });
+    const writes = new Set();
+    const drainAuditWrites = async () => {
+      // Response completion can precede the asynchronous finish listener's write.
+      await new Promise((resolve) => setImmediate(resolve));
+      while (writes.size) {
+        const batch = [...writes];
+        // Retain rejected middleware writes so persistence failures fail assertions.
+        await Promise.all(batch);
+        for (const write of batch) writes.delete(write);
+      }
+    };
     let server;
     t.after(async () => {
       try {
@@ -42,9 +53,16 @@ test(
           server.closeAllConnections();
           await new Promise((resolve) => server.close(resolve));
         }
-        await mongoose.disconnect();
+        await drainAuditWrites();
+        assert.equal(writes.size, 0, 'No middleware audit writes may remain at teardown');
+        console.log('PLATFORM_API_SECURITY_AUDIT_EVIDENCE: pendingMiddlewareWrites=0');
       } finally {
-        await mongo.stop();
+        try {
+          await mongoose.disconnect();
+        } finally {
+          const cleanup = await mongo.stop();
+          console.log('PLATFORM_API_SECURITY_CLEANUP: ' + JSON.stringify(cleanup));
+        }
       }
     });
     await mongoose.connect(mongo.uri);
@@ -132,11 +150,13 @@ test(
       }
     });
     const AuditLog = require('../../modules/admin/models/auditLog');
-    const writes = new Set();
+    await AuditLog.init();
     const auditCreate = AuditLog.create;
     t.mock.method(AuditLog, 'create', (...args) => {
       const write = auditCreate.apply(AuditLog, args);
-      writes.add(write);
+      // The transaction caller owns session-bound failures and retries. Only
+      // fire-and-forget middleware writes belong to this completion barrier.
+      if (!args[1]?.session) writes.add(write);
       return write;
     });
     const app = express();
@@ -162,7 +182,9 @@ test(
       });
       if (path.startsWith('/api/super-admin'))
         assert.equal(response.headers.get('set-cookie'), null);
-      return { status: response.status, data: await response.json() };
+      const result = { status: response.status, data: await response.json() };
+      await drainAuditWrites();
+      return result;
     };
     const api = (actor, path, method, body) => call(actor, '/api/super-admin' + path, method, body);
     const snapshot = () =>
@@ -184,7 +206,7 @@ test(
             }))
           : []
       );
-      assert.equal(registeredOperations.length, 22);
+      assert.equal(registeredOperations.length, 25);
       for (const actor of [
         admin,
         affiliation,
@@ -238,7 +260,11 @@ test(
         '/recruiters?sort=password',
         '/recruiters?sortOrder=up',
         '/recruiters?joinedFrom=2025-02-30',
-        '/analytics?dateFrom=2025-01-02&dateTo=2025-01-01'
+        '/analytics?dateFrom=2025-01-02&dateTo=2025-01-01',
+        '/capacity?status=bogus',
+        '/capacity?limit=101',
+        '/security-summary?dateFrom=2025-01-02&dateTo=2025-01-01',
+        '/health?unexpected=1'
       ])
         assert.equal((await api(platform, path)).status, 400, path);
       assert.equal((await api(platform, '/not-registered')).status, 404);
@@ -289,14 +315,6 @@ test(
         403
       );
       assert.equal(
-        (
-          await api(platform, '/recruiters/' + recruiter._id + '/teams', 'POST', {
-            teamId: String(alphaTeam._id)
-          })
-        ).status,
-        200
-      );
-      assert.equal(
         (await api(platform, '/recruiters?organizationId=' + a._id + '&teamId=' + betaTeam._id))
           .data.total,
         0
@@ -311,10 +329,26 @@ test(
         400
       );
       assert.deepEqual(await snapshot(), before);
-      await Promise.all([...writes]);
+      // Successful idempotent assignment now adds its domain audit and fences;
+      // keep the preceding failed-request snapshot assertion fully byte-exact.
+      assert.equal(
+        (
+          await api(platform, '/recruiters/' + recruiter._id + '/teams', 'POST', {
+            teamId: String(alphaTeam._id)
+          })
+        ).status,
+        200
+      );
+      await drainAuditWrites();
       const logs = await AuditLog.find({}).lean();
       assert.ok(logs.some((log) => log.statusCode === 403));
       for (const log of logs) {
+        if (log.action === 'PLATFORM_RECRUITER_TEAM_ASSIGNED') {
+          assert.deepEqual(log.before.state, log.after.state);
+          assert.equal(String(log.organizationId), String(a._id));
+          assert.equal(String(log.teamId), String(alphaTeam._id));
+          continue;
+        }
         assert.equal(log.before, null);
         assert.equal(log.after, null);
         assert.equal(log.organizationId, null);
@@ -323,12 +357,138 @@ test(
     });
 
     await t.test(
+      'transactional audit retries leave one event and no retained rejection',
+      async (testContext) => {
+        const route = '/api/super-admin/recruiters/' + recruiter._id + '/teams';
+        const filter = { action: 'PLATFORM_RECRUITER_TEAM_ASSIGNED', route };
+        const before = await AuditLog.countDocuments(filter);
+        const insertOne = AuditLog.collection.insertOne;
+        let attempts = 0;
+        const retry = testContext.mock.method(
+          AuditLog.collection,
+          'insertOne',
+          async function (...args) {
+            const result = await insertOne.apply(this, args);
+            if (args[1]?.session && ++attempts === 1) {
+              const error = new mongoose.mongo.MongoServerError({
+                message: 'Synthetic transactional audit retry',
+                code: 112
+              });
+              error.addErrorLabel('TransientTransactionError');
+              throw error;
+            }
+            return result;
+          }
+        );
+        let result;
+        try {
+          result = await api(platform, '/recruiters/' + recruiter._id + '/teams', 'POST', {
+            teamId: String(alphaTeam._id)
+          });
+        } finally {
+          retry.mock.restore();
+        }
+        assert.equal(result.status, 200);
+        assert.equal(attempts, 2);
+        assert.equal(await AuditLog.countDocuments(filter), before + 1);
+        assert.equal(writes.size, 0);
+      }
+    );
+
+    await t.test(
+      'a rejected transactional audit still fails the request and rolls back',
+      async (testContext) => {
+        const before = await snapshot();
+        const route = '/api/super-admin/recruiters/' + recruiter._id + '/teams';
+        const successFilter = { action: 'PLATFORM_RECRUITER_TEAM_ASSIGNED', route };
+        const successesBefore = await AuditLog.countDocuments(successFilter);
+        const failuresBefore = await AuditLog.countDocuments({ route, statusCode: 500 });
+        const insertOne = AuditLog.collection.insertOne;
+        let failures = 0;
+        const fault = testContext.mock.method(
+          AuditLog.collection,
+          'insertOne',
+          async function (...args) {
+            if (args[1]?.session) {
+              failures++;
+              throw new Error('Synthetic transactional audit persistence failure');
+            }
+            return insertOne.apply(this, args);
+          }
+        );
+        let result;
+        try {
+          result = await api(platform, '/recruiters/' + recruiter._id + '/teams', 'POST', {
+            teamId: String(alphaTeam._id)
+          });
+        } finally {
+          fault.mock.restore();
+        }
+        assert.equal(failures, 1);
+        assert.equal(result.status, 500);
+        assert.deepEqual(await snapshot(), before);
+        assert.equal(await AuditLog.countDocuments(successFilter), successesBefore);
+        assert.equal(await AuditLog.countDocuments({ route, statusCode: 500 }), failuresBefore + 1);
+        assert.equal(writes.size, 0);
+      }
+    );
+
+    await t.test(
+      'asynchronous middleware audit failures reach the completion assertion',
+      async (testContext) => {
+        const failure = new Error('Synthetic asynchronous middleware audit failure');
+        const insertOne = AuditLog.collection.insertOne;
+        const fault = testContext.mock.method(
+          AuditLog.collection,
+          'insertOne',
+          async function (...args) {
+            if (!args[1]?.session) {
+              await new Promise((resolve) => setImmediate(resolve));
+              throw failure;
+            }
+            return insertOne.apply(this, args);
+          }
+        );
+        const quiet = testContext.mock.method(console, 'error', () => {});
+        try {
+          await assert.rejects(
+            api(platform, '/settings', 'PUT', { analytics: { refreshIntervalMinutes: 19 } }),
+            (error) => error === failure
+          );
+          assert.equal(writes.size, 1, 'The rejected middleware write must remain observable');
+          const [write] = writes;
+          await assert.rejects(write, (error) => error === failure);
+          // Only this deliberately injected, asserted rejection is consumed here.
+          writes.delete(write);
+          assert.equal(quiet.mock.callCount(), 1);
+        } finally {
+          fault.mock.restore();
+          quiet.mock.restore();
+        }
+        const before = await AuditLog.countDocuments({ route: '/api/super-admin/settings' });
+        assert.equal(
+          (await api(platform, '/settings', 'PUT', { analytics: { refreshIntervalMinutes: 20 } }))
+            .status,
+          200
+        );
+        assert.equal(
+          await AuditLog.countDocuments({ route: '/api/super-admin/settings' }),
+          before + 1
+        );
+        assert.equal(writes.size, 0);
+      }
+    );
+
+    await t.test(
       'response contracts allowlist summary, directory, detail and settings fields',
       async () => {
         for (const path of [
           '/dashboard',
           '/metrics',
           '/analytics',
+          '/capacity',
+          '/security-summary',
+          '/health',
           '/organizations',
           '/admins',
           '/recruiters?sort=name&sortOrder=asc',

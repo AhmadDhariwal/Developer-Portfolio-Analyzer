@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-01T20:57:57.981Z",
+  "phase": "P1.7E",
+  "branch": "fix/superadmin",
+  "head": "4a05a7f873d7a2e9a9c8ad480e08a47dde689389",
+  "count": 26,
+  "files": [
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\browser-evidence.json",
+      "bytes": 38661,
+      "sha256": "8dc7e975584d3efc480e1b2c7be4205bcb5228840645ff8ab3f9af6eea78fad7"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\git-final.json",
+      "bytes": 3447,
+      "sha256": "2b39eeaeeb2d68ea609a8a4fa6150bd21862c232c68031b0376b0665bb2112a1"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\git-preflight.json",
+      "bytes": 1551,
+      "sha256": "5c500d6338e6d155445a0064144082c496d428bd4d8ea3f5e5f5506f764613de"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\git-preservation-report.md",
+      "bytes": 3428,
+      "sha256": "d981b7666d021627e9fa641bcca976f8ce1b7f5f6dae8646fc26e00d5d66ddc7"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\IMPLEMENTATION-FINALIZATION.md",
+      "bytes": 12315,
+      "sha256": "16096802cbdd1d1d1fbc2de2b3170d06ddc4a493f9e7b8bf804c6facbf58276e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\REMAINING-LIMITATIONS.md",
+      "bytes": 4896,
+      "sha256": "2330d3c52f29bc8521f12186bd1dca17e7172259d337d7848365822c969befd9"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\01-dashboard-1440-light.png",
+      "bytes": 310581,
+      "sha256": "f5a78c010105d9069c74f1822cf430efe23b1a68aad1cc80d161c5c78dd2083e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\02-dashboard-1440-dark.png",
+      "bytes": 314888,
+      "sha256": "18dc24cc779e29b5d01019aca19ade2d0f2d56ec8f8f7693b98374b1bd45bee4"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\03-analytics-1440-light.png",
+      "bytes": 462495,
+      "sha256": "38fce58b528dc187e274b82e0dbba54335a326e9ff766e53063e064aeb538b95"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\04-analytics-1440-dark.png",
+      "bytes": 468101,
+      "sha256": "6a0469838e0f35ebb3800bb3353c5be5089f33dc87bf7452ec68d24fea004fc7"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\05-organizations-1440-light.png",
+      "bytes": 113840,
+      "sha256": "dbbbbe82be03c3e31af276cfe5840135a45624c3c31bdaf8f0cd4ee98b789bd5"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\06-org-detail-1440-light.png",
+      "bytes": 128924,
+      "sha256": "f94f53c1c600fcc8e8e3ac18b18934c09ee164a092534a6fed81e10a5eec3484"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\07-org-detail-390-light.png",
+      "bytes": 101016,
+      "sha256": "dc13d599fa7b4aae71a6fca254f404c5f91a40e53e8066c211f4ade55b093241"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\08-org-detail-390-dark.png",
+      "bytes": 102264,
+      "sha256": "d3301989d675e5cca13f825f6c451dda4ce2c7e6f5960d8e6c1c64d9467bc0be"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\09-modal-add-admin-1440-light.png",
+      "bytes": 123600,
+      "sha256": "efe967e619e8d2681672c9b6add674e59904a3cde200e96af529ae0bc322ec1a"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\10-recruiters-1440-light.png",
+      "bytes": 124346,
+      "sha256": "5cfb04ad6714e33fa58bf27d7680b84e095ca8e7df0db870ffcf481a6512df78"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\11-recruiters-1024-light.png",
+      "bytes": 96266,
+      "sha256": "ed24f130a3dd415e48d5cb514d679e73fff2dcbb93af9fd949edab5adc8cfbfe"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\12-developers-1440-light.png",
+      "bytes": 111364,
+      "sha256": "4de0d27d2405d77c2097601dce54f400470c23d0263c163753bcaaa57f44d60f"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\13-health-1440-light.png",
+      "bytes": 319608,
+      "sha256": "a9800fee0f48e7d2932d0c4e5b60c95c222cb6de5d0820df294fcd21f7d87a04"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\14-activity-1440-light.png",
+      "bytes": 134765,
+      "sha256": "177bb1ac609a45440dba05a2c9fcafb3aec913ba474af361c7af0fee5170a4da"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\15-modal-support-detail-1440-light.png",
+      "bytes": 138684,
+      "sha256": "6da40c45de7b6d54332ff0bdf7a40c0cc4bf2638415ee6eb62ee946fb781ae61"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\16-settings-390-light.png",
+      "bytes": 82875,
+      "sha256": "821cd5cad10ff661fae4880e609d0349dcf9d047a606fc0631d5ae5211810cfb"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\screenshots\\17-user-detail-390-light.png",
+      "bytes": 68856,
+      "sha256": "df74ca84256b58af0075652f6d5675dc282fefd8478723fda9e996f91dfcf937"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\SUPER-ADMIN-CLOSURE-MATRIX.md",
+      "bytes": 8033,
+      "sha256": "6a4e31895b3f0d766558d6f2e1acf7b2f3f1fb8ed53e058c32cd01ebfa662580"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\TEST-EVIDENCE.json",
+      "bytes": 3503,
+      "sha256": "2201f19628fccf6b63bcc74bee8cb2c3e05f3c94822b08e12df3390a2ebc2b9b"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e\\verify-p17e-browser.cjs",
+      "bytes": 35237,
+      "sha256": "e070151214df358e8edc80ad3432edee571c9468a8d56f207365fc2febc18fe5"
+    }
+  ]
+}

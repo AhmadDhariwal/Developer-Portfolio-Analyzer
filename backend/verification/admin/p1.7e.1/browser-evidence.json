@@ -1,0 +1,786 @@
+{
+  "phase": "P1.7E.1",
+  "startedAt": "2026-12-01T21:14:18.261Z",
+  "finishedAt": "2026-12-01T21:15:40.763Z",
+  "productionDatabaseUsed": false,
+  "bundleProvenance": {
+    "distDir": "frontend/dist/frontend/browser",
+    "indexHtmlSha256": "388031fcdaff7a6a93565b3e8adc06c47b60267750d4ae355464947edb7440d9",
+    "distBuiltAfterSaShellEdit": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "unexpectedHttpFailures": [],
+  "authorizationAndIsolation": {
+    "unauthSecuritySummaryStatus": 401,
+    "adminOnPlatformDashboardStatus": 403,
+    "superAdminOnTenantOverviewStatus": 403,
+    "signedOutRedirectPath": "/auth/login",
+    "developerRedirectPath": "/app/dashboard"
+  },
+  "mongoParity": {
+    "dashboard": {
+      "has2Orgs": true,
+      "has4AiAnalyses": true
+    },
+    "analytics": {
+      "hasJobClosureRate": true,
+      "has75Pct": true,
+      "hasLegacyHiringSuccess": false,
+      "hasEstDailyAiRecords": true,
+      "has4Of6Ai": true,
+      "hasMojibake": false
+    },
+    "userDetail": {
+      "showsAssignedTeamGrant": true
+    },
+    "health": {
+      "hasMongoPrimaryStore": true,
+      "hasFormattedAiCategory": true,
+      "excludesSecrets": true
+    }
+  },
+  "lifecycleAndMutations": {
+    "organizationSuspension": {
+      "suspendedInDb": true,
+      "reactivatedInDb": true
+    },
+    "recruiterMembershipAndSession": {
+      "teamGrantPersistedInDb": true,
+      "staleJwtAfterDeactivateStatus": 401,
+      "oldJwtAfterReactivateStatus": 401,
+      "freshRecruiterDashboardAfterReactivateStatus": 200
+    },
+    "settingsSave": {
+      "defaultLanguageInDb": "en-US"
+    },
+    "supportReply": {
+      "replyCountInDb": 1,
+      "latestReplyMatches": true
+    }
+  },
+  "privacyAndSecurity": {
+    "activityPage": {
+      "hasSecuritySummary": true,
+      "hasSuspendOp": true,
+      "hasAssignTeamOp": true,
+      "hasAccountStatusOp": true,
+      "hasDeniedRoute": true,
+      "hasValidMiddot": true,
+      "hasMojibake": false,
+      "excludesTenantEvent": true,
+      "excludesArchivedSentinel": true,
+      "excludesTrapIp": true
+    }
+  },
+  "themeAndNavigation": {
+    "themeChecks": {
+      "selectedDark": true,
+      "systemInitDark": true,
+      "autoFollowLight": true,
+      "autoFollowDark": true
+    },
+    "logoutRedirectedTo": "/auth/login",
+    "postLogoutGuardRedirectedTo": "/auth/login"
+  },
+  "surfaces": [
+    {
+      "label": "dashboard-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 2,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 17,
+      "minContrast": 13.84,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700"
+        }
+      }
+    },
+    {
+      "label": "analytics-1440-system-dark",
+      "theme": "dark",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 2,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 18,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700"
+        }
+      }
+    },
+    {
+      "label": "analytics-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 2,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 18,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700"
+        }
+      }
+    },
+    {
+      "label": "organizations-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 13,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 9,
+      "minContrast": 5.21,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "org-detail-390-light",
+      "theme": "light",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "390px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 3,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 9,
+      "minContrast": 7.6,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": null
+      }
+    },
+    {
+      "label": "org-detail-390-dark",
+      "theme": "dark",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "390px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 3,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 9,
+      "minContrast": 7.81,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": null
+      }
+    },
+    {
+      "label": "admins-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 14,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 9,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "developers-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 16,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 9,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "teams-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 9,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 5,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "recruiters-1024-light",
+      "theme": "light",
+      "innerWidth": 1024,
+      "docScrollWidth": 1024,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1024px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 20,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 11,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "22.528px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "recruiters-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 19,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 11,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "user-detail-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 1,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 2,
+      "minContrast": 17.85,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "user-detail-390-light",
+      "theme": "light",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "390px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 2,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 2,
+      "minContrast": 17.85,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "settings-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 3,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 6,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700"
+        }
+      }
+    },
+    {
+      "label": "settings-390-dark",
+      "theme": "dark",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "390px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 4,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 6,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700"
+        }
+      }
+    },
+    {
+      "label": "support-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 14,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 7,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": null,
+        "h3": null
+      }
+    },
+    {
+      "label": "activity-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 2,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 9,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700"
+        }
+      }
+    },
+    {
+      "label": "health-1440-light",
+      "theme": "light",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "1180px",
+      "topbarLeftOverflowX": "visible",
+      "visibleControls": 2,
+      "clippedControls": [],
+      "filterOverlaps": [],
+      "contrastChecks": 11,
+      "minContrast": 6.29,
+      "contrastFailures": [],
+      "fonts": {
+        "sidebar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "topbar": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        "h1": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "800"
+        },
+        "h2": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        },
+        "h3": {
+          "fontFamily": "Manrope, \"Segoe UI\", sans-serif",
+          "fontSize": "19px",
+          "fontWeight": "700"
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "backend/verification/admin/p1.7e.1/screenshots/01-dashboard-desktop-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/02-analytics-desktop-system-dark.png",
+    "backend/verification/admin/p1.7e.1/screenshots/03-analytics-desktop-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/04-org-detail-mobile-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/05-org-detail-mobile-dark.png",
+    "backend/verification/admin/p1.7e.1/screenshots/06-recruiters-tablet-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/07-recruiters-desktop-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/08-user-detail-mobile-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/09-settings-mobile-dark.png",
+    "backend/verification/admin/p1.7e.1/screenshots/10-activity-desktop-light.png",
+    "backend/verification/admin/p1.7e.1/screenshots/11-health-desktop-light.png"
+  ],
+  "summary": {
+    "surfacesVerified": 18,
+    "screenshotsCaptured": 11,
+    "maxOverflowPx": 0,
+    "totalClippedControls": 0,
+    "totalFilterOverlaps": 0,
+    "totalContrastFailures": 0,
+    "minObservedContrast": 5.21
+  }
+}

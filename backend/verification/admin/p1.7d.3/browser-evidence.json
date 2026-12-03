@@ -1,0 +1,279 @@
+{
+  "verifiedAt": "2026-12-01T20:03:10.761Z",
+  "branch": "fix/superadmin",
+  "head": "f09c23897b46b43f3fcb852d7a6a298b16620494",
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "servedBundle": "frontend/dist/frontend/browser",
+  "productionDatabaseUsed": false,
+  "checks": {
+    "analytics": {
+      "hasJobClosureRate": true,
+      "hasClosurePct60": true,
+      "hasClosedTotalRatio": true,
+      "hasLegacyHiringSuccess": false,
+      "hasEstDailyAiRecords": true,
+      "hasAiRatio5Of8": true,
+      "hasEstimateSubtitle": true,
+      "hasMojibake": false
+    },
+    "organizationDetail": {
+      "hasValidMiddot": true,
+      "hasMojibake": false
+    },
+    "activityAndSecurity": {
+      "kpiValues": [
+        {
+          "label": "Total platform events",
+          "value": "6"
+        },
+        {
+          "label": "Successful mutations",
+          "value": "4"
+        },
+        {
+          "label": "Access denials (401 / 403)",
+          "value": "1"
+        },
+        {
+          "label": "Concurrency conflicts (409)",
+          "value": "1"
+        },
+        {
+          "label": "Server failures (5xx)",
+          "value": "0"
+        }
+      ],
+      "hasValidMiddot": true,
+      "hasMojibake": false,
+      "hasSuspendOp": true,
+      "hasReactivateOp": true,
+      "hasAssignTeamOp": true,
+      "hasStatusChangedOp": true,
+      "hasDenialRoutePattern": true,
+      "excludesTenantEvent": true,
+      "excludesSentinel": true
+    }
+  },
+  "overflowChecks": [
+    {
+      "label": "analytics-desktop-light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "culprits": []
+    },
+    {
+      "label": "analytics-desktop-dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "culprits": []
+    },
+    {
+      "label": "analytics-mobile-dark",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "culprits": [
+        {
+          "tag": "table",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 500,
+          "text": "ORGANIZATION\tMEMBERS\tTEAMS\tOPEN JOBS\tMATCHES\nClosureOrgA\t2\t1"
+        },
+        {
+          "tag": "thead",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 500,
+          "text": "ORGANIZATION\tMEMBERS\tTEAMS\tOPEN JOBS\tMATCHES"
+        },
+        {
+          "tag": "tr",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 500,
+          "text": "ORGANIZATION\tMEMBERS\tTEAMS\tOPEN JOBS\tMATCHES"
+        },
+        {
+          "tag": "th",
+          "className": "",
+          "right": 420.3,
+          "scrollWidth": 104,
+          "text": "OPEN JOBS"
+        },
+        {
+          "tag": "th",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 95,
+          "text": "MATCHES"
+        },
+        {
+          "tag": "tbody",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 500,
+          "text": "ClosureOrgA\t2\t1\t2\t0"
+        },
+        {
+          "tag": "tr",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 500,
+          "text": "ClosureOrgA\t2\t1\t2\t0"
+        },
+        {
+          "tag": "td",
+          "className": "",
+          "right": 420.3,
+          "scrollWidth": 104,
+          "text": "2"
+        },
+        {
+          "tag": "td",
+          "className": "",
+          "right": 515,
+          "scrollWidth": 95,
+          "text": "0"
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "right": 693.2,
+          "scrollWidth": 678,
+          "text": "ORGANIZATION\tTEAMS (USED / LIMIT)\tACTIVE RECRUITERS (USED / "
+        }
+      ]
+    },
+    {
+      "label": "org-detail-desktop-light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "culprits": []
+    },
+    {
+      "label": "org-detail-desktop-dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "culprits": []
+    },
+    {
+      "label": "org-detail-mobile-light",
+      "innerWidth": 390,
+      "scrollWidth": 416,
+      "overflowPx": 26,
+      "culprits": [
+        {
+          "tag": "header",
+          "className": "sa-topbar",
+          "right": 416.2,
+          "scrollWidth": 416,
+          "text": "Super Admin\n/\nOrganization details\nLight\nDark\nSystem"
+        },
+        {
+          "tag": "div",
+          "className": "sa-topbar__right",
+          "right": 404.2,
+          "scrollWidth": 89,
+          "text": "Light\nDark\nSystem"
+        },
+        {
+          "tag": "label",
+          "className": "sa-theme-picker",
+          "right": 404.2,
+          "scrollWidth": 89,
+          "text": "Light\nDark\nSystem"
+        },
+        {
+          "tag": "select",
+          "className": "sa-theme-picker__select ng-untouched ng-pristine ng-valid",
+          "right": 404.2,
+          "scrollWidth": 87,
+          "text": "Light\nDark\nSystem"
+        },
+        {
+          "tag": "div",
+          "className": "sa-content",
+          "right": 416.2,
+          "scrollWidth": 416,
+          "text": "Back to organizations\nTENANT PROFILE\nClosureOrgA\nActive\n\nAcc"
+        },
+        {
+          "tag": "app-sa-organization-detail",
+          "className": "",
+          "right": 416.2,
+          "scrollWidth": 0,
+          "text": "Back to organizations\nTENANT PROFILE\nClosureOrgA\nActive\n\nAcc"
+        },
+        {
+          "tag": "div",
+          "className": "read-page sa-org-detail",
+          "right": 416.2,
+          "scrollWidth": 416,
+          "text": "Back to organizations\nTENANT PROFILE\nClosureOrgA\nActive\n\nAcc"
+        },
+        {
+          "tag": "app-sa-page-header",
+          "className": "",
+          "right": 402.2,
+          "scrollWidth": 388,
+          "text": "Back to organizations\nTENANT PROFILE\nClosureOrgA\nActive\n\nAcc"
+        },
+        {
+          "tag": "header",
+          "className": "sa-header",
+          "right": 402.2,
+          "scrollWidth": 386,
+          "text": "Back to organizations\nTENANT PROFILE\nClosureOrgA\nActive\n\nAcc"
+        },
+        {
+          "tag": "sa-directory-feedback",
+          "className": "",
+          "right": 402.2,
+          "scrollWidth": 388,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "activity-desktop-light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "culprits": []
+    },
+    {
+      "label": "activity-desktop-dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "culprits": []
+    },
+    {
+      "label": "activity-mobile-dark",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "culprits": []
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "unexpectedHttpFailures": [],
+  "screenshots": [
+    "screenshots/01-analytics-desktop-light.png",
+    "screenshots/02-analytics-desktop-dark.png",
+    "screenshots/03-analytics-mobile-dark.png",
+    "screenshots/04-org-detail-desktop-light.png",
+    "screenshots/05-org-detail-desktop-dark.png",
+    "screenshots/06-org-detail-mobile-light.png",
+    "screenshots/07-activity-security-desktop-light.png",
+    "screenshots/08-activity-security-desktop-dark.png",
+    "screenshots/09-activity-security-mobile-dark.png"
+  ],
+  "finishedAt": "2026-12-01T20:03:54.577Z"
+}

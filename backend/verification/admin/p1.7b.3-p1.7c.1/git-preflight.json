@@ -1,0 +1,296 @@
+{
+  "capturedAt": "2026-12-01T10:17:33.943Z",
+  "sourceBranch": "fix/superadmin",
+  "currentBranch": "fix/superadmin",
+  "targetBranch": "not applicable (no PR/branch integration)",
+  "head": "1fe7cfec0b9ac976ab301e10e8d5b2b9d6c301d5",
+  "headTree": "6168172edc37a3acf778f9c456f36a0fa33c1bc8",
+  "status": [],
+  "indexEntriesSha256": "cd5711787fd6ba15af5974bdbc634f0428f7ed6781a4ebbea24eeb978e641619",
+  "stagedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "workingDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceAndTestFiles": [
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "bytes": 5239,
+      "sha256": "0f00b9b5750a14f50c05daf3b205ac5bfbd2ba53d704bc0b24d1087ef8d36db8"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "bytes": 34819,
+      "sha256": "7f125be77ada394bc9eaf6b0efad72a358115093323cfd274f02b5c6c7025d97"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+      "bytes": 4717,
+      "sha256": "43f9c335f05c0f06e05107b2b771c6d50d88134df7d09ad121456c77d473544d"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformDirectoryService.js",
+      "bytes": 3133,
+      "sha256": "411386b538fcd12a15aa0e874727ffce7bdbdc66d6afceeee6b57051eb21ce85"
+    },
+    {
+      "path": "backend/src/scripts/verifySuperAdminWorkspace.cjs",
+      "bytes": 23499,
+      "sha256": "9f01bb38b97452402f3d270ea961040f782e208d06669f882769de8ddea1093f"
+    },
+    {
+      "path": "backend/src/tests/admin/platformOversight.integration.test.js",
+      "bytes": 6916,
+      "sha256": "467e57fdabe606764718c8c4b981b726c9a8582874796115b8da3c2363ef2b72"
+    },
+    {
+      "path": "backend/src/tests/fixtures/platformOversightFixture.js",
+      "bytes": 6224,
+      "sha256": "4bc8171bc9db91b93c9058bbc3b48d3a879842964129ead777875ff93ed8360e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.html",
+      "bytes": 2141,
+      "sha256": "20da0e8bd1b54ac0c2f889e3ef00340458970502ffce991d1b8ec4426270debe"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/admins/sa-admins.component.html",
+      "bytes": 3874,
+      "sha256": "8aeab9a39e4ccd3ae4bb7e8943817b9cbfd7c4fa44c2c53b13d796662ff150a5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/admins/sa-admins.component.ts",
+      "bytes": 4858,
+      "sha256": "12d88e98c52e1405681b68175708b654068f6b9f49323a5017fcaad86db747d3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.html",
+      "bytes": 13172,
+      "sha256": "35332262e909899e40f1f262f954528934e2d887a58b22f77f971d2c299c49e7"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.scss",
+      "bytes": 12466,
+      "sha256": "36eb5bed9aaa42e3f8b311be0489a2cb74b2b113cdda9130a6a4c09eafa2ae35"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "bytes": 20126,
+      "sha256": "6264704c9d65169b0fa697a8bfaf6b0a7a2d2146e595540225d046a20aef2398"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/developers/sa-developers.component.html",
+      "bytes": 4445,
+      "sha256": "c58f53709e911d99f41567237eeeab481a38920e4dc83f1f8e30ca456a112da7"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/developers/sa-developers.component.ts",
+      "bytes": 5275,
+      "sha256": "ec6d2267fe146f3bac01625a3f520971377b12281b276ef806ba5110efa4083f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+      "bytes": 4290,
+      "sha256": "ac4eedff40a37e9ab8b7b9d4f1ea5767954f2cc2127dde558fd58647acd4f7d1"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.ts",
+      "bytes": 4433,
+      "sha256": "c1c0780efffead64ce9026c36b4b61f7bbdd58913865e3d72d1951435b632c75"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organizations.component.html",
+      "bytes": 3375,
+      "sha256": "f55f72761e1b22eb29a7394f9e4233e269da234a6dc35d35f05ebba7302d4913"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organizations.component.ts",
+      "bytes": 2762,
+      "sha256": "b4cd60f7192ef4d9ddb4a420197e248a81f4ac896acea58655e908c827df93a8"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/platform-read.spec.ts",
+      "bytes": 12194,
+      "sha256": "e7361e1a3b351819888281f8950f31942ec5c117ad27f5908d8b94290af50cec"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/sa-recruiters.component.html",
+      "bytes": 9509,
+      "sha256": "32e6edb46bd1fe9b08004c6f44425263fd5913c52a8b18152fd5c2fdaa825a87"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/sa-recruiters.component.scss",
+      "bytes": 6142,
+      "sha256": "2d9de2bcc4df6e527a92b3bc582592ba1f11bfaa73dfa3aaacbb8d158373ed25"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/sa-recruiters.component.ts",
+      "bytes": 9811,
+      "sha256": "2ab4360fb67765620794732c9f8dc9af360ae31594aab48d8d93b70618f19b36"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/sa-shell.component.ts",
+      "bytes": 13309,
+      "sha256": "27725c976031e83e055c7067dceb3354d10a4a799e01180403447156757b0ff3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/settings/super-admin-settings.component.html",
+      "bytes": 24959,
+      "sha256": "e4c21691e4e322d1ff5dd60fc989f6fa54254f12475d03fbce712af3bbd779ba"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/settings/super-admin-settings.component.scss",
+      "bytes": 15606,
+      "sha256": "b4e986c42c9381548d5863e26a312f4fea0656f4ad99132edf22dae29fc2dc60"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/settings/super-admin-settings.component.ts",
+      "bytes": 10734,
+      "sha256": "b6b38f0fa66b6de138b3825e3e78af6fb6eefec2dc12bb7280939cb6f6589836"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-directory-feedback.component.ts",
+      "bytes": 2162,
+      "sha256": "fdd45ff89352f8ce4bdc623c36ea629dfc29d602f67c8abe2af8d8e0ba01e2dd"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-membership-status.component.ts",
+      "bytes": 1166,
+      "sha256": "c07ea5229f79220c50445d8ee771aaf7452fd30a2084be490319011e8dbc7717"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-modal/sa-modal.component.scss",
+      "bytes": 1334,
+      "sha256": "44c080df85b5bffd754014dc122c2bbc71e1ba9b193e957fe12235636ad3ed39"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-pager/sa-pager.component.ts",
+      "bytes": 3413,
+      "sha256": "8be12210ab9ee5ef12dd3f46d33bf048dc673a2c38ff3be1bd48633047416ae5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+      "bytes": 1067,
+      "sha256": "cf38951b5110e51b3f0841f3543fc42cdcf69c997d20ebb75f8cba6879fa5b98"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.ts",
+      "bytes": 6343,
+      "sha256": "2dd98a5a59687e14b9f85e8aea542f0c11cab8e41ebdb4887c5d2b95719eb5fd"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-directory-state.ts",
+      "bytes": 4469,
+      "sha256": "2b17f8d6ef7e1f0c5e6f89acf40671ec2d3f6e7a2c8b3f8458d57e32ff467c81"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+      "bytes": 922,
+      "sha256": "c6412b8becc24f4b25d9689177ca104deb18b1465ac29f5b70e23aa52051131e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.scss",
+      "bytes": 1444,
+      "sha256": "70b1de17dd5f1a6f2688f310935ae617f041ab04a1f6cb83cb58520183b2e0f4"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.scss",
+      "bytes": 12299,
+      "sha256": "c3a0d9e7dc851107703828155136b5744c13c9c943cfcc057b63228f9c6f554a"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.service.ts",
+      "bytes": 4380,
+      "sha256": "12199bab927789f0dd062d8f20f7a45d9c8cd77fec227db84c0e689a4cead016"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.components.spec.ts",
+      "bytes": 4222,
+      "sha256": "4fc519294871f3876bdac139725cd71efca2d029f25f7393b724006b66e8edc3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.routes.ts",
+      "bytes": 2039,
+      "sha256": "0df712340f82f0432dce99e6ba69dad1aa0fe6a95c00958f535a9947c15a81f5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/teams/sa-teams.component.html",
+      "bytes": 2851,
+      "sha256": "2a2c1e2db6d4313e3aa3bd7be50f79c45238b2e0e49e308bdc090195a91e864f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/teams/sa-teams.component.ts",
+      "bytes": 2418,
+      "sha256": "a23acff26623cb1ccd38d44bde8397b97f5e0ec925d5411afa8d73be6ee98c2f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+      "bytes": 3453,
+      "sha256": "f6bfaca10f3801526a06df892d69c3a60712e9d85782c3250cae6a9ce00a5116"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.ts",
+      "bytes": 2031,
+      "sha256": "d41c9ac4442d5cba8fdcf55916fece5e07a63c201309acac9aec613a75c757a3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/workspace-oversight.spec.ts",
+      "bytes": 8010,
+      "sha256": "3c47f0bf2a48d72a66dccbeca53aab1d74b0152b42241b53aa572c08f21b8677"
+    },
+    {
+      "path": "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+      "bytes": 2355,
+      "sha256": "92440d7c899dd2763555ecf7138c4022a773da46e1a30ad4ef6ef5d8c8c49d32"
+    }
+  ],
+  "priorDeliverables": [
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/GAP-ASSESSMENT.md",
+      "bytes": 18597,
+      "sha256": "2f0adc711b7283eaf1a9a2ff8b9ccd668cb86c841006aaa7a504449bd672244a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/IMPLEMENTATION-REPORT.md",
+      "bytes": 9374,
+      "sha256": "cf32c070127fd884e1c07cda96cc7706d9dfc276bb55bba0477fcac8dcade1d7"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/REMAINING-LIMITATIONS.md",
+      "bytes": 2729,
+      "sha256": "ab910e68589d3717e55a5c1b1aa18b747fbb2255edea8a18ec73774cd383f36d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/TEST-EVIDENCE.json",
+      "bytes": 3943,
+      "sha256": "0f36658598bef20c128191fd46a1a7e68ad021b5a9a2c2e06cd0c9a301805c3c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/file-inventory.json",
+      "bytes": 28076,
+      "sha256": "bfd5e5dc52100d30ceec8cf1e76e1b999e2a05f1abe1caada79862ef814dae3f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-continuation-preflight.json",
+      "bytes": 7564,
+      "sha256": "885b62ed7324c5212eac06fd43303e0e5fd370ddd320b7740c90507c217554a4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-final.json",
+      "bytes": 8600,
+      "sha256": "b2a01a7a8e0f4ef5ea317facb95afdb888e32d16d31c10e20c950ec1e2d33d1b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-preflight.json",
+      "bytes": 43081,
+      "sha256": "4958b85289ac43a7df87e6a823c0b46cba578f09dee9567bbd07f93af101bb03"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/git-preservation-report.md",
+      "bytes": 4091,
+      "sha256": "9a7add72ca1985325bbc22de217906f0bd8b6f7bae5227c8af707f9b527aea9f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c/source-files.json",
+      "bytes": 3851,
+      "sha256": "10a156248b274e9a4e64dcc435016823f1884762eec48f6734c955b3ab0af47c"
+    }
+  ]
+}

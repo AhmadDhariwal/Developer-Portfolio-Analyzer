@@ -1,183 +1,260 @@
 <div class="sa-page">
-  <div class="sa-header sa-recruiters__header">
-    <div>
-      <h1>Recruiters</h1>
-      <p>All recruiters across the platform.</p>
-    </div>
-    <div class="sa-recruiters__header-actions">
-      <span class="sa-chip">Enterprise recruiter management</span>
-      <span class="sa-chip sa-chip--muted">Live analytics</span>
-    </div>
-  </div>
-
-  <div class="sa-analytics-grid" aria-label="Recruiters analytics">
-    <div class="stat-card" *ngFor="let s of [
-      {label:'Total recruiters', value: total},
-      {label:'Active recruiters', value: recruiters.filter(r => r.isActive).length},
-      {label:'Top performers', value: topPerformers.length},
-      {label:'Total matches generated', value: analyticsData?.matchesGenerated ?? 0},
-      {label:'Avg hiring %', value: analyticsData?.hiringRate ?? 0}
-    ]">
-      <div class="stat-label">{{ s.label }}</div>
-      <div class="stat-value">{{ s.value }}</div>
-      <div class="stat-trend">
-        <span class="stat-trend__bar"></span>
-        <span class="stat-trend__bar stat-trend__bar--soft"></span>
-        <span class="stat-trend__bar stat-trend__bar--accent"></span>
-      </div>
-    </div>
-  </div>
-
-  <div class="sa-filters">
-    <input [(ngModel)]="search" placeholder="Search by name or email..." (keydown.enter)="load(1)" />
-    <select [(ngModel)]="organizationId" (change)="load(1)">
-      <option value="">All organizations</option>
-      <option *ngFor="let o of organizations" [value]="o._id">{{ o.name }}</option>
-    </select>
-    <select [(ngModel)]="teamId" (change)="load(1)">
-      <option value="">All teams</option>
-      <option *ngFor="let t of teams" [value]="t._id">{{ t.name }}</option>
-    </select>
-    <select [(ngModel)]="active" (change)="load(1)">
-      <option value="">All status</option>
-      <option value="true">Active</option>
-      <option value="false">Revoked</option>
-    </select>
-    <button class="primary" (click)="load(1)">Search</button>
-    <button class="ghost" (click)="search=''; load(1)">Reset</button>
-    <input type="date" [(ngModel)]="joinedFrom" (change)="load(1)" placeholder="Joined from" />
-    <input type="date" [(ngModel)]="joinedTo" (change)="load(1)" placeholder="Joined to" />
-    <select [(ngModel)]="sort" (change)="load(1)">
-      <option value="createdAt">Joined Date</option>
-      <option value="name">Name</option>
-      <option value="activityScore">Activity</option>
-      <option value="hiringRate">Hiring Rate</option>
-    </select>
-    <select [(ngModel)]="sortOrder" (change)="load(1)">
-      <option value="desc">Desc</option>
-      <option value="asc">Asc</option>
-    </select>
-    <span class="spacer"></span>
-    <button class="primary" (click)="openCreate()">Add Recruiter</button>
-  </div>
-
-  <div class="sa-full-table">
-    <div class="sa-table-head"><strong>{{ total }} recruiters</strong></div>
-    <div *ngIf="loading" class="sa-recruiters__skeleton">
-      <div class="sa-skeleton-row" *ngFor="let item of [1,2,3,4,5]">
-        <span></span><span></span><span></span><span></span>
-      </div>
-    </div>
-    <table *ngIf="!loading && recruiters.length > 0" class="sa-table-responsive">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Organization</th>
-          <th>Assigned Teams</th>
-          <th>Total Cand</th>
-          <th>Matches</th>
-          <th>Hiring Rate</th>
-          <th>Activity</th>
-          <th>Last Active</th>
-          <th>Status</th>
-          <th>Joined</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let r of recruiters">
-          <td>{{ r.name }}</td>
-          <td>{{ r.email }}</td>
-          <td>{{ r.organizationName || (r.organizationId?.name || '') }}</td>
-          <td>{{ r.assignedTeams?.length ? teamNames(r.assignedTeams) : '-' }}</td>
-          <td>{{ r.totalCandidatesAnalyzed ?? 0 }}</td>
-          <td>{{ r.matchesGenerated ?? 0 }}</td>
-          <td>{{ r.hiringRate ?? 0 }}%</td>
-          <td>{{ r.activityScore ?? 0 }}</td>
-          <td>{{ r.lastActive ? (r.lastActive | date:'medium') : (r.createdAt | date:'medium') }}</td>
-          <td>
-            <span class="badge" [class.badge--green]="r.isActive" [class.badge--red]="!r.isActive">
-              {{ r.isActive ? 'Active' : 'Inactive' }}
-            </span>
-          </td>
-          <td>{{ r.createdAt | date:'mediumDate' }}</td>
-          <td>
-            <div class="sa-row-actions">
-              <a class="action-btn action-btn--primary" [routerLink]="['/super-admin/users', r._id]">Details</a>
-              <button class="action-btn action-btn--edit" (click)="openEdit(r)">Edit</button>
-              <button class="action-btn action-btn--analytics" (click)="viewAnalytics(r)">Analytics</button>
-              <button class="action-btn" [class.action-btn--danger]="r.isActive" [class.action-btn--success]="!r.isActive" (click)="toggle(r)">
-                {{ r.isActive ? 'Deactivate' : 'Activate' }}
-              </button>
-              <button class="action-btn action-btn--danger action-btn--soft" (click)="removeRecruiter(r)">Remove</button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <div *ngIf="!loading && recruiters.length === 0" class="sa-empty">No recruiters found.</div>
-    <sa-pager [page]="page" [totalPages]="totalPages" [total]="total" [pageSize]="pageSize" (change)="load($event)" />
-  </div>
-</div>
-
-<div class="sa-analytics-panel" *ngIf="analyticsPanelOpen">
-  <div class="sa-analytics-panel__backdrop" (click)="closeAnalytics()"></div>
-  <aside class="sa-analytics-panel__sheet">
-    <div class="sa-analytics-panel__head">
-      <div>
-        <h2>{{ selectedRecruiter?.name || 'Recruiter analytics' }}</h2>
-        <p>{{ selectedRecruiter?.email || 'Performance snapshot' }}</p>
-      </div>
-      <button type="button" class="ghost" (click)="closeAnalytics()">Close</button>
-    </div>
-
-    <div *ngIf="analyticsLoading" class="sa-state">Loading analytics...</div>
-    <div *ngIf="!analyticsLoading && analyticsError" class="sa-empty">{{ analyticsError }}</div>
-
-    <ng-container *ngIf="!analyticsLoading && !analyticsError">
-      <div class="sa-analytics-panel__cards">
-        <div class="sa-panel-card">
-          <span>Total candidates</span>
-          <strong>{{ analyticsData?.totalCandidatesAnalyzed ?? 0 }}</strong>
-        </div>
-        <div class="sa-panel-card">
-          <span>Matches</span>
-          <strong>{{ analyticsData?.matchesGenerated ?? 0 }}</strong>
-        </div>
-        <div class="sa-panel-card">
-          <span>Hiring rate</span>
-          <strong>{{ analyticsData?.hiringRate ?? 0 }}%</strong>
-        </div>
-        <div class="sa-panel-card">
-          <span>Activity score</span>
-          <strong>{{ analyticsData?.activityScore ?? 0 }}</strong>
-        </div>
-      </div>
-
-      <div class="sa-analytics-panel__actions">
-        <select [(ngModel)]="selectedTeamId">
-          <option value="">Select team to assign</option>
-          <option *ngFor="let team of teams" [value]="team._id">{{ team.name }}</option>
-        </select>
-        <button type="button" class="primary" [disabled]="!selectedRecruiter?._id || !selectedTeamId" (click)="assignSelectedTeam()">Assign team</button>
-      </div>
-
-      <div class="sa-analytics-panel__teams" *ngIf="selectedRecruiter?.assignedTeams?.length">
-        <div class="sa-analytics-panel__team" *ngFor="let team of selectedRecruiter.assignedTeams">
-          <span>{{ team.name }}</span>
-          <button type="button" class="ghost" (click)="removeSelectedTeam(team._id)">Remove</button>
-        </div>
-      </div>
-
-      <div class="sa-analytics-panel__chart">
-        <div class="sa-analytics-panel__chart-bar" [style.width.%]="analyticsBarWidth(analyticsData?.activityScore ?? 0)"></div>
-        <div class="sa-analytics-panel__chart-bar sa-analytics-panel__chart-bar--secondary" [style.width.%]="analyticsBarWidth(analyticsData?.hiringRate ?? 0)"></div>
-        <div class="sa-analytics-panel__chart-bar sa-analytics-panel__chart-bar--tertiary" [style.width.%]="analyticsBarWidth(analyticsData?.matchesGenerated ?? 0, 10)"></div>
-      </div>
+  <app-sa-page-header
+    eyebrow="Recruiter Operations"
+    title="Recruiters"
+    subtitle="Recruiter accounts, organization affiliations, team assignments, and hiring pipeline telemetry."
+    [loading]="loading"
+    [metaPill]="total === 1 ? '1 recruiter' : total + ' recruiters'"
+  >
+    <ng-container header-actions>
+      <button type="button" class="primary" (click)="openCreate()">Add Recruiter</button>
     </ng-container>
-  </aside>
+  </app-sa-page-header>
+
+  @if (hasLoadedOnce && !feedback.error) {
+    <div class="sa-recruiters__kpi-grid" aria-label="Recruiters analytics">
+      <app-sa-kpi-card
+        label="Matching recruiter accounts"
+        [value]="total"
+        subtitle="Total matching current filters"
+        tone="indigo"
+      />
+      <app-sa-kpi-card
+        label="Active accounts on this page"
+        [value]="activeOnPage"
+        subtitle="Account login enabled"
+        tone="green"
+      />
+      <app-sa-kpi-card
+        label="Active direct memberships on this page"
+        [value]="directActiveOnPage"
+        subtitle="Verified direct organization authority"
+        tone="blue"
+      />
+    </div>
+  }
+
+  <div class="sa-filters sa-recruiters__filters">
+    <div class="field field--search">
+      <label for="sa-rec-search">Search</label>
+      <input
+        id="sa-rec-search"
+        [(ngModel)]="search"
+        aria-label="Search accounts"
+        maxlength="120"
+        placeholder="Search by name or email..."
+        (keydown.enter)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-org">Affiliation</label>
+      <select
+        id="sa-rec-org"
+        aria-label="Account affiliation"
+        [(ngModel)]="organizationId"
+        (change)="load(1)"
+      >
+        <option value="">All account affiliations</option>
+        @for (o of organizations; track o._id) {
+          <option [value]="o._id">{{ o.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-team">Assigned team</label>
+      <select
+        id="sa-rec-team"
+        aria-label="Team membership filter"
+        [(ngModel)]="teamId"
+        (change)="load(1)"
+      >
+        <option value="">All teams</option>
+        @for (t of filterTeams; track t._id) {
+          <option [value]="t._id">{{ t.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-status">Account status</label>
+      <select
+        id="sa-rec-status"
+        aria-label="Account status"
+        [(ngModel)]="active"
+        (change)="load(1)"
+      >
+        <option value="">All account statuses</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-from">Joined from</label>
+      <input
+        id="sa-rec-from"
+        type="date"
+        aria-label="Joined from"
+        [(ngModel)]="joinedFrom"
+        (change)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-to">Joined to</label>
+      <input
+        id="sa-rec-to"
+        type="date"
+        aria-label="Joined to"
+        [(ngModel)]="joinedTo"
+        (change)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-sort">Sort by</label>
+      <select id="sa-rec-sort" aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+        <option value="createdAt">Joined Date</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-order">Direction</label>
+      <select
+        id="sa-rec-order"
+        aria-label="Sort direction"
+        [(ngModel)]="sortOrder"
+        (change)="load(1)"
+      >
+        <option value="desc">Desc</option>
+        <option value="asc">Asc</option>
+      </select>
+    </div>
+
+    <div class="sa-recruiters__filter-actions">
+      <button type="button" class="primary" (click)="load(1)">Search</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
+  </div>
+
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
+
+  <div class="sa-full-table" tabindex="0" role="region" aria-label="Recruiters directory">
+    <div class="sa-table-head">
+      <strong>{{ total }} {{ total === 1 ? 'recruiter' : 'recruiters' }}</strong>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+    </div>
+
+    @if (loading && !hasLoadedOnce) {
+      <div class="sa-recruiters__skeleton" role="status" aria-label="Loading recruiters">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="sa-skeleton sa-recruiters__skeleton-row"></div>
+        }
+      </div>
+    } @else if (!feedback.error && recruiters.length > 0) {
+      <div class="sa-table-scroll">
+        <table class="sa-table-responsive">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Organization</th>
+              <th>Assigned Teams</th>
+              <th>Account</th>
+              <th>Direct organization membership</th>
+              <th>Joined</th>
+              <th class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of recruiters; track r._id) {
+              <tr>
+                <td>
+                  <div class="sa-recruiters__identity">
+                    <strong>{{ r.name }}</strong>
+                    <small class="account-email">{{ r.email }}</small>
+                  </div>
+                </td>
+                <td>{{ r.organizationName || r.organizationId?.name || 'No affiliation' }}</td>
+                <td>{{ r.assignedTeams?.length ? teamNames(r.assignedTeams) : '—' }}</td>
+                <td>
+                  <app-sa-status-badge
+                    [label]="r.isActive !== false ? 'Active' : 'Inactive'"
+                    [tone]="r.isActive !== false ? 'success' : 'danger'"
+                  />
+                </td>
+                <td><sa-membership-status [account]="r" /></td>
+                <td>{{ r.createdAt | date: 'mediumDate' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <a class="action-btn primary" [routerLink]="['/super-admin/users', r._id]">
+                      Details
+                    </a>
+                    <button type="button" class="action-btn" (click)="viewAnalytics(r)">
+                      Analytics
+                    </button>
+                    <button type="button" class="action-btn" (click)="openEdit(r)">Edit</button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      [class.danger]="r.isActive !== false"
+                      [class.success]="r.isActive === false"
+                      [disabled]="feedback.busy"
+                      (click)="toggle(r)"
+                    >
+                      {{ r.isActive !== false ? 'Deactivate' : 'Reactivate' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      [disabled]="feedback.busy"
+                      (click)="removeRecruiter(r)"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!loading && !feedback.error && recruiters.length === 0) {
+      <div class="sa-recruiters__empty-wrap">
+        <div class="sa-empty">
+          <strong>No recruiters found</strong>
+          <p>Try clearing search keywords, date filters, or status filters.</p>
+        </div>
+      </div>
+    }
+
+    @if ((!loading || hasLoadedOnce) && !feedback.error) {
+      <sa-pager
+        [page]="page"
+        [totalPages]="totalPages"
+        [total]="total"
+        [pageSize]="pageSize"
+        (change)="load($event)"
+      />
+    }
+  </div>
 </div>
+
+<app-sa-recruiter-analytics-drawer
+  [open]="analyticsPanelOpen"
+  [loading]="analyticsLoading"
+  [error]="analyticsError"
+  [busy]="feedback.busy"
+  [recruiter]="selectedRecruiter"
+  [data]="analyticsData"
+  [assignmentTeams]="assignmentTeams"
+  [(selectedTeamId)]="selectedTeamId"
+  (close)="closeAnalytics()"
+  (assignTeam)="assignSelectedTeam()"
+  (removeTeam)="removeSelectedTeam($event)"
+/>
 
 <sa-user-form-modal
   [open]="formOpen"
@@ -187,6 +264,6 @@
   [user]="selected"
   [busy]="formBusy"
   [error]="formError"
-  (close)="formOpen=false"
+  (close)="formOpen = false"
   (save)="save($event)"
 />

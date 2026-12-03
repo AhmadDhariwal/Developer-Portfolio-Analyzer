@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-01T10:54:53.300Z",
+  "sourceBranch": "fix/superadmin",
+  "currentBranch": "fix/superadmin",
+  "targetBranch": "not applicable (no PR/branch integration)",
+  "preflightHead": "1fe7cfec0b9ac976ab301e10e8d5b2b9d6c301d5",
+  "finalHead": "1fe7cfec0b9ac976ab301e10e8d5b2b9d6c301d5",
+  "headPreserved": true,
+  "preflightHeadTree": "6168172edc37a3acf778f9c456f36a0fa33c1bc8",
+  "finalHeadTree": "6168172edc37a3acf778f9c456f36a0fa33c1bc8",
+  "headTreePreserved": true,
+  "sourceAndTestFilesChecked": 46,
+  "sourceAndTestFilesModified": 0,
+  "priorDeliverablesChecked": 10,
+  "priorDeliverablesModified": 0,
+  "outsideAcceptanceDirStatusChanges": [],
+  "workingTreeStatusOutsideTask": "clean",
+  "statusLines": [
+    "A  backend/verification/admin/p1.7b.3-p1.7c.1/git-preflight.json",
+    "AM backend/verification/admin/p1.7b.3-p1.7c.1/independent-browser-evidence.json",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.1/run-independent-oversight-acceptance.cjs",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.1/OVERSIGHT-CLOSURE-MATRIX.md",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.1/REMAINING-LIMITATIONS.md",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.1/TEST-EVIDENCE.json",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/"
+  ]
+}

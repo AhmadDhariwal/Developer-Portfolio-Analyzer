@@ -1,0 +1,97 @@
+{
+  "capturedAt": "2026-12-01T12:03:32.286Z",
+  "sourceBranch": "fix/superadmin",
+  "targetBranch": "not applicable (no PR/branch integration)",
+  "head": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "headTree": "9f3e41abc3914cdc3c5b4922a2a468ca8f9da4e2",
+  "indexTree": "5c270016700f573a3f5ed85224f4e11487e21bda",
+  "statusLines": [
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/IMPLEMENTATION-REPORT.md",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/TEST-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/before-after-evidence.json",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/git-final.json",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/git-preservation-report.md",
+    "A  backend/verification/admin/p1.7b.3-p1.7c.2/verify-ui-remediation.cjs",
+    "M  frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+    "M  frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+    "M  frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+    "M  frontend/src/app/features/super-admin/shared/super-admin.scss",
+    "M  frontend/src/app/features/super-admin/support/components/sa-support-detail/sa-support-detail.component.scss",
+    "M  frontend/src/app/features/super-admin/support/sa-support.component.scss",
+    "M  frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+    "M  frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+    "M  frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.2/screenshots/"
+  ],
+  "evaluatedModifiedFiles": [
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+      "bytes": 5378,
+      "sha256": "63f04d3c8673da2a5f86beb97d135c06cd396335776cdfb20b256957d138f982"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+      "bytes": 17973,
+      "sha256": "7e64ab8927cc14f25ed0bd26c0560aa845db1ee0210f343afe4d044db6dc01eb"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+      "bytes": 2282,
+      "sha256": "a10ab7a5ec527ab7ec9e5301fbf64eca96a0ee1d97090d0b142b579f5d6496ab"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.scss",
+      "bytes": 13248,
+      "sha256": "2aa2b4e0d085ee6a923699198b71edf2bb4a0e32a220e970b44c244a40f13c55"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/support/components/sa-support-detail/sa-support-detail.component.scss",
+      "bytes": 2308,
+      "sha256": "76f319dcdeae8e66985b7f678e6d9bef4c3f68a378ac6be9e4a56e2b9279c61e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/support/sa-support.component.scss",
+      "bytes": 954,
+      "sha256": "30bd29d236e32293d232a6f215b30412803a93df575654e5886e9a9044ba49fb"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+      "bytes": 3555,
+      "sha256": "b538b9e16fa3a37f93b8656174b2fd5dba9310d1a8e3b7506924d14317cc1eef"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+      "bytes": 1209,
+      "sha256": "7b29b6acf0f5e2fedbdfec6a5752f65d1d7ded0857373caf6469d1db25059ffe"
+    },
+    {
+      "path": "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+      "bytes": 2606,
+      "sha256": "718230b2dab3b8a60c8b5d0d4d03ee5327774651f3358178c1432611cd77b7d1"
+    }
+  ],
+  "priorAcceptanceDirs": [
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 7052,
+      "sha256": "671a2b2e75cfd7204cb1cb835c6a206dddd5e58c44a1ca5201bef35c4b93c6bd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/IMPLEMENTATION-REPORT.md",
+      "bytes": 5896,
+      "sha256": "ee0be21d142ee1e091a79cf77581b449b1fa5a6f2ac29bf27c2db92d8710b111"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.2/TEST-EVIDENCE.json",
+      "bytes": 3930,
+      "sha256": "f233afe88fbef0877ad74eafb7f693a2d86b7c2b64ff9a4ca2a84c388c19d82f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 6364,
+      "sha256": "3121c6d55756d43112c7be40ae35d2b6805ee4f510214cdb10ed4a786782098c"
+    }
+  ]
+}

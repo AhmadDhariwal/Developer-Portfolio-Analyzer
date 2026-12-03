@@ -146,8 +146,15 @@ const stopInterviewQuestionIngestionScheduler = () => {
   return activeTick;
 };
 
+const getInterviewQuestionIngestionStatus = () => ({
+  running: Boolean(schedulerTask),
+  activeRun: Boolean(activeTick),
+  cron: INGEST_CRON_EXPR
+});
+
 module.exports = {
   stopInterviewQuestionIngestionScheduler,
   runInterviewQuestionIngestion,
-  startInterviewQuestionIngestionScheduler
+  startInterviewQuestionIngestionScheduler,
+  getInterviewQuestionIngestionStatus
 };

@@ -965,8 +965,13 @@
 
   /* ── Modal Dialog ───────────────────────────────────────────────────────── */
   dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
     box-sizing: border-box;
     width: min(640px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    height: fit-content;
     max-height: calc(100dvh - 32px);
     overflow: auto;
     border: 1px solid var(--border-color);
@@ -975,6 +980,14 @@
     color: var(--text-primary);
     padding: 24px;
     box-shadow: 0 20px 50px rgb(15 23 42 / 0.25);
+
+    &:not([open]) {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      padding: 18px;
+    }
   }
 
   dialog::backdrop {
@@ -983,9 +996,13 @@
   }
 
   dialog .close {
-    float: right;
-    min-height: 34px;
-    padding: 6px 12px;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 6px 14px;
+
+    @media (max-width: 768px) {
+      min-height: 44px;
+    }
   }
 
   /* ── Responsive Breakpoints (Tablet & Mobile Zero-Overflow) ─────────────── */

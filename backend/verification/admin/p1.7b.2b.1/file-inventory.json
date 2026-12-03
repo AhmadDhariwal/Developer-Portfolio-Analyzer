@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-11-30T12:36:37.982Z",
+  "slice": "P1.7B.2B.1",
+  "inventoryFile": "backend/verification/admin/p1.7b.2b.1/file-inventory.json",
+  "selfDigestExcluded": true,
+  "applicationSourceModifiedByAudit": false,
+  "existingTestsModifiedByAudit": false,
+  "acceptanceArtifactsCount": 14,
+  "acceptanceArtifacts": [
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "category": "deliverable",
+      "bytes": 14665,
+      "sha256": "1185bd7329b6994b088f5e7e6bc072c252c831e8f29674affab7bf494c3a6e3c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/MEMBERSHIP-AND-AUTHORIZATION-MATRIX.md",
+      "category": "deliverable",
+      "bytes": 12933,
+      "sha256": "6060f3cd62c069669ee772f83610c4bd17f5a4110fd1ab934d3856d1d7ba6d14"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/TEST-EVIDENCE.json",
+      "category": "deliverable",
+      "bytes": 10125,
+      "sha256": "a057997eef790bbbf85b78f835cc674f262d8e31d55169b57a466bbba15555b3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json",
+      "category": "evidence-json",
+      "bytes": 1018,
+      "sha256": "cdfe620e669aab8a089a9ecc25d89e33bb4ef3747535c2ccc958e8682115c015"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/batch1-reconciliation-auth.log",
+      "category": "execution-log",
+      "bytes": 15932,
+      "sha256": "15c91bd6ce5aef60805cebc641b45813112f1956e2a6a6b84dc00f6404c40bd9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/batch2-regressions.log",
+      "category": "execution-log",
+      "bytes": 23401,
+      "sha256": "34c3d105eefbfb8fdf78143884a4fbbfffec85983dc6e45fdba9dbc4f1bd61fa"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-final.json",
+      "category": "git-snapshot",
+      "bytes": 2173,
+      "sha256": "3b2c8a69e682de03f7da3a9275ceff50f3c97100950e004c3a4e243f5d4cbee9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-preflight.json",
+      "category": "git-snapshot",
+      "bytes": 11057,
+      "sha256": "595339e6d29c6fca75f3473788e34cff37f475c26a145f7bb83d274ec518222f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-preservation-report.md",
+      "category": "deliverable",
+      "bytes": 3344,
+      "sha256": "167581ff3cba71b3a7c89d45e5fc197a97eb4f733c1fa2d22c0375e0f18657c6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+      "category": "evidence-json",
+      "bytes": 10738,
+      "sha256": "bc6c2275bc5e2b42a4c4cfa0317764bda67668e9433d634d9ce4852a48e992ad"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation.log",
+      "category": "execution-log",
+      "bytes": 1625,
+      "sha256": "07827853a3dedc201c569a2374d29217ff25fc9ba936aab09ef5099201f45c18"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json",
+      "category": "evidence-json",
+      "bytes": 2508,
+      "sha256": "79828bdbd070e905ea55ad0f8c183f2c5fcf37104b7403aeac274724b19d7d4f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json",
+      "category": "evidence-json",
+      "bytes": 83083,
+      "sha256": "e7ee147f7ce1bcaf24619d7248d17b9a05cf95303c3dc01bb4864d2bd5ceaf03"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs",
+      "category": "verifier-script",
+      "bytes": 41894,
+      "sha256": "27fe59f7c054afb5b85077f0c61ad6f4534b30bad35dde913adf02c745482d53"
+    }
+  ],
+  "auditedP17b2bFilesCount": 5,
+  "auditedP17b2bFiles": [
+    {
+      "path": "backend/src/modules/admin/services/teamCapacityService.js",
+      "role": "Modified P1.7B.2B application service (read-only audited)",
+      "bytes": 3990,
+      "sha256": "248f518c43f9cada93dce4b244d33b2872e79567cfc0a417a0e90c037864a285",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "role": "Modified P1.7B.2B controller (read-only audited)",
+      "bytes": 32468,
+      "sha256": "d941453936d0cd0e44bcd5c7a5afd5bc341750a592fd3f5b8e778c0303c325aa",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "role": "Added P1.7B.2B application service (read-only audited)",
+      "bytes": 9622,
+      "sha256": "3d0381eace1bad6ea17dbadc11b89adce9c20562fb248366bebb9cf3cb15c6d2",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/scripts/verifyAccountMembershipReconciliation.cjs",
+      "role": "Added P1.7B.2B author verification script (read-only audited)",
+      "bytes": 3106,
+      "sha256": "2baa8944d5aa2fa4e5af60dd745342ef41a5eeb28b0e5c215ee773304081380f",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "role": "Added P1.7B.2B integration test suite (read-only audited)",
+      "bytes": 39541,
+      "sha256": "ab02c0113ec1408b41d4f0f067966e9eefdccfe4cc308b856fd1e269bdc327ab",
+      "matchesPreflightHash": true
+    }
+  ]
+}

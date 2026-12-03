@@ -1,0 +1,611 @@
+{
+  "slice": "P1.7B.2C",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=2",
+    "src/tests/admin/accountDeletionContinuity.integration.test.js",
+    "src/tests/admin/accountMembershipReconciliation.integration.test.js",
+    "src/tests/admin/accountSessionLifecycle.integration.test.js",
+    "src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+    "src/tests/admin/adminScopeAndAnalytics.integration.test.js",
+    "src/tests/profile/profileAccountSecurity.test.js"
+  ],
+  "cwd": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend",
+  "exitCode": 0,
+  "summary": {
+    "tests": 105,
+    "suites": 0,
+    "pass": 105,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 82738.6462
+  },
+  "passed": true,
+  "verificationAfterCleanup": true,
+  "environment": {
+    "NODE_ENV": "test",
+    "REDIS_URL": ""
+  },
+  "deletion": {
+    "cases": [
+      {
+        "case": "platform deletion",
+        "status": 200,
+        "repeatedDeletion": 404,
+        "staleSession": 401,
+        "membershipRows": 0,
+        "pendingRecruiterInvite": "revoked",
+        "historicalInvitesPreserved": true,
+        "jobsApplicationsAuditAndPersonalDataByteIdentical": true,
+        "otherAccountPreserved": true
+      },
+      {
+        "case": "canonical ownership protection",
+        "platformDelete": 409,
+        "profileDeletionTransaction": 409,
+        "patchDeactivation": 409,
+        "toggleDeactivation": 409,
+        "suspendedAndUnaffiliatedOwnersProtected": true,
+        "rollbackByteIdentical": true
+      },
+      {
+        "case": "missing organization cleanup",
+        "status": 200,
+        "staleAdminMemberships": 0
+      },
+      {
+        "case": "Super Admin protection",
+        "selfAndPeerDelete": 403,
+        "selfAndPeerDeactivation": 403
+      },
+      {
+        "case": "administrative continuity",
+        "soleEligibleAdminDeleteAndDeactivate": 409,
+        "inactiveAndTeamOnlyInsufficient": true,
+        "survivingDirectAdminAllowsDeactivationAndDeletion": 200,
+        "deactivationRevision": 1
+      },
+      {
+        "case": "cleanup rollback",
+        "failingModel": "membership",
+        "status": 500,
+        "userMembershipInvitationsIntegrationsAndFencesRestored": true,
+        "originalSession": 200
+      },
+      {
+        "case": "cleanup rollback",
+        "failingModel": "invitation",
+        "status": 500,
+        "userMembershipInvitationsIntegrationsAndFencesRestored": true,
+        "originalSession": 200
+      },
+      {
+        "case": "self-service retention",
+        "accountMembershipAndOwnedAnalysisRemoved": true,
+        "historicalJobRetainedAndClosed": true,
+        "privateApplicationAndAuditByteIdentical": true,
+        "durableCleanupReceiptRetained": true,
+        "externalFileCleanupNotInvoked": true
+      },
+      {
+        "case": "concurrent Admin deactivations",
+        "statuses": [200, 409],
+        "survivingAdmins": 1
+      },
+      {
+        "case": "concurrent Admin deletions",
+        "statuses": [200, 409],
+        "survivingAdmins": 1
+      },
+      {
+        "case": "deletion versus assignment",
+        "deletion": 200,
+        "assignment": 404,
+        "orphanMemberships": 0
+      },
+      {
+        "case": "deletion versus assignment",
+        "deletion": 200,
+        "assignment": 404,
+        "orphanMemberships": 0
+      },
+      {
+        "case": "deletion versus assignment",
+        "deletion": 200,
+        "assignment": 404,
+        "orphanMemberships": 0
+      },
+      {
+        "case": "assignment after stale deletion read",
+        "transactionRetried": true,
+        "orphanMemberships": 0
+      },
+      {
+        "case": "deletion versus recipient acceptance",
+        "deletion": 409,
+        "acceptance": 200,
+        "finalOldAccountExists": false,
+        "orphanMemberships": 0,
+        "staleSession": 401
+      },
+      {
+        "case": "deletion versus recipient acceptance",
+        "deletion": 409,
+        "acceptance": 200,
+        "finalOldAccountExists": false,
+        "orphanMemberships": 0,
+        "staleSession": 401
+      },
+      {
+        "case": "deletion versus recipient acceptance",
+        "deletion": 409,
+        "acceptance": 200,
+        "finalOldAccountExists": false,
+        "orphanMemberships": 0,
+        "staleSession": 401
+      },
+      {
+        "case": "deletion versus inviter authority",
+        "deletion": 200,
+        "acceptance": 403,
+        "oldInviterAuthorityRemoved": true,
+        "acceptedBeforeDeletionGrantsPreserved": true
+      },
+      {
+        "case": "concurrent ownership",
+        "deleteAndDeactivate": 409,
+        "ownerChangePreserved": true,
+        "accountActive": true,
+        "revision": 0
+      },
+      {
+        "case": "stale and repeated deletion",
+        "staleDecision": 409,
+        "concurrentRepeatedStatuses": [200, 404]
+      }
+    ],
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 363,
+      "productionDataUsed": false
+    }
+  },
+  "acceptedReconciliation": {
+    "cases": [
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "missing",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "active",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "disabled",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "invited",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "affiliation removal",
+        "role": "admin",
+        "membershipFallback": 403
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "missing",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "active",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "disabled",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "invited",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "affiliation removal",
+        "role": "recruiter",
+        "membershipFallback": 403
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "missing",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "active",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "disabled",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "invited",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "affiliation removal",
+        "role": "developer",
+        "membershipFallback": 403
+      },
+      {
+        "case": "role transition",
+        "from": "admin",
+        "to": "recruiter",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "admin",
+        "to": "developer",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "recruiter",
+        "to": "admin",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "recruiter",
+        "to": "developer",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "developer",
+        "to": "admin",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "developer",
+        "to": "recruiter",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "profile preservation",
+        "combinations": 12,
+        "byteIdenticalMemberships": true,
+        "revisionUnchanged": true
+      },
+      {
+        "case": "creation and validation",
+        "implicitMemberships": 0,
+        "affiliationAdminLegacy": 200,
+        "affiliationAdminGovernance": 403,
+        "missingOrganization": 404,
+        "suspendedOrganization": 403,
+        "invalidRole": 400
+      },
+      {
+        "case": "ownership protection",
+        "rejectedChanges": 4,
+        "status": 409,
+        "atomicRollback": true
+      },
+      {
+        "case": "injected reconciliation failure",
+        "failureAfterMembershipWrite": 1,
+        "status": 500,
+        "allWritesRolledBack": true,
+        "originalSession": 200
+      },
+      {
+        "case": "create persistence failure",
+        "status": 500,
+        "destinationFenceRolledBack": true,
+        "partialAccounts": 0
+      },
+      {
+        "case": "capacity",
+        "rejectedEntryPaths": 5,
+        "concurrentEntrants": [200, 400],
+        "finalUsage": 1,
+        "limit": 1
+      },
+      {
+        "case": "toggle compatibility",
+        "organizationIdShape": "string",
+        "activationRevision": 3,
+        "deactivationRevision": 4,
+        "reactivationRevision": 4,
+        "staleJwt": 401,
+        "membershipsByteIdentical": true
+      },
+      {
+        "case": "platform recruiter policy",
+        "status": 403,
+        "admissionRolledBack": true
+      },
+      {
+        "case": "assignment",
+        "concurrentStatuses": [201, 200],
+        "duplicateRows": 0,
+        "createdRole": "member",
+        "disabledTeam": 409,
+        "disabledDirect": 403,
+        "crossTenant": 404
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 404,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 404,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 404,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 404,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "concurrent membership revocation",
+        "transactionRetried": true,
+        "explicitDisableRetained": true,
+        "activeTeamsDisabled": true,
+        "revision": 1
+      },
+      {
+        "case": "explicit promotion versus account transition",
+        "status": 200,
+        "finalRole": "member",
+        "serialization": "explicit later promotion allowed; earlier promotion attenuated"
+      },
+      {
+        "case": "disabled and missing role transitions",
+        "combinations": 12,
+        "implicitlyActivatedRows": 0,
+        "implicitlyCreatedDirectRows": 0
+      },
+      {
+        "case": "assignment after stale membership read",
+        "assignment": 201,
+        "transactionRetried": true,
+        "newObsoleteGrant": "disabled",
+        "revision": 1
+      },
+      {
+        "case": "concurrent ownership change",
+        "status": 409,
+        "externallyCommittedOwnerPreserved": true,
+        "revision": 0
+      },
+      {
+        "case": "tenant authority after move",
+        "staleActorFence": 403
+      },
+      {
+        "case": "historical preservation",
+        "collections": ["jobs", "jobapplications", "invitations", "auditlogs"],
+        "byteIdentical": true,
+        "suspendedSourceMove": 200,
+        "deletedSourceRemoval": 200
+      }
+    ],
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 195,
+      "productionDataUsed": false
+    }
+  },
+  "acceptedSessionLifecycle": [
+    {
+      "role": "admin",
+      "route": "toggle",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "admin",
+      "route": "update",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "recruiter",
+      "route": "toggle",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "recruiter",
+      "route": "update",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "developer",
+      "route": "toggle",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "role": "developer",
+      "route": "update",
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "staleJwtWhileInactive": 401,
+      "staleJwtAfterReactivation": 401,
+      "currentRevisionWhileInactive": 403,
+      "inactiveLogin": 403,
+      "freshLogin": 200,
+      "freshRoleAccess": 200,
+      "platformDenied": 403
+    },
+    {
+      "field": "role",
+      "priorRevision": 0,
+      "currentRevision": 1,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "field": "organizationId",
+      "priorRevision": 1,
+      "currentRevision": 2,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "field": "email",
+      "priorRevision": 2,
+      "currentRevision": 3,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "field": "password",
+      "priorRevision": 3,
+      "currentRevision": 4,
+      "staleJwt": 401,
+      "freshLogin": 200
+    },
+    {
+      "route": "toggle",
+      "concurrentAuthorityChange": 409,
+      "persistedRole": "admin",
+      "persistedRevision": 1
+    },
+    {
+      "route": "update",
+      "concurrentAuthorityChange": 409,
+      "persistedRole": "admin",
+      "persistedRevision": 1
+    }
+  ],
+  "database": "Disposable loopback MongoDB replica sets only; no permanent database mutations.",
+  "retention": "Platform and self-service inventories remain distinct. Private application/job ownership and historical audit retention verified.",
+  "rawEvidence": "focused-tests.tap",
+  "skippedVerification": [
+    "Redis: unaffected",
+    "Angular/browser/production build: frontend unaffected",
+    "Application-wide regression: outside authorized focused scope"
+  ],
+  "priorDevelopmentResults": "See cleanup-evidence.json"
+}

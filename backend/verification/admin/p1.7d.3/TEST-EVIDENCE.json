@@ -1,0 +1,124 @@
+{
+  "phase": "P1.7D.3",
+  "verdict": "CONDITIONAL PASS",
+  "recommendedDisposition": "Recommend formal closure of P1.7D with minor non-analytics shell CSS and raw staged log hygiene follow-ups",
+  "branch": "fix/superadmin",
+  "head": "f09c23897b46b43f3fcb852d7a6a298b16620494",
+  "productionDatabaseUsed": false,
+  "p17d1BaselineReused": true,
+  "independentParity": {
+    "script": "backend/verification/admin/p1.7d.3/run-p17d3-independent-parity.cjs",
+    "evidenceFile": "backend/verification/admin/p1.7d.3/independent-parity-evidence.json",
+    "verifiedAt": "2026-12-01T19:45:10.805Z",
+    "securitySummaryParity": {
+      "totalEvents": 6,
+      "successfulEvents": 4,
+      "deniedEvents": 1,
+      "conflictEvents": 1,
+      "clientErrorEvents": 0,
+      "serverErrorEvents": 0,
+      "denialsByRoute": [
+        {
+          "method": "GET",
+          "routePattern": "/api/super-admin/users/:id",
+          "statusCode": 403,
+          "count": 1
+        }
+      ],
+      "redactionVerified": true,
+      "trapsExcludedVerified": true
+    },
+    "activityLogsParity": {
+      "totalIn30dWindow": 5,
+      "trapsExcludedVerified": true
+    },
+    "jobClosureParity": {
+      "expectedOverallPct": 60,
+      "actualOverallPct": 60,
+      "expectedEmptyOrgPct": null,
+      "actualEmptyOrgPct": null
+    },
+    "aiCapacityEstimateParity": {
+      "used": 5,
+      "limit": 8,
+      "remaining": 3,
+      "overage": 0,
+      "utilizationPct": 62.5,
+      "status": "within_limit"
+    },
+    "authorizationAndImmutability": {
+      "adminOnSecurity": 403,
+      "devOnSecurity": 403,
+      "unauthOnSecurity": 401,
+      "adminOnCapacity": 403,
+      "superAdminOnTenantAdminOverview": 403,
+      "dbImmutableAfterReads": true
+    }
+  },
+  "automatedSuites": {
+    "backendAffected": {
+      "logFile": "backend/verification/admin/p1.7d.3/backend-affected.log",
+      "suitesPassed": 3,
+      "testsPassed": 55,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "breakdown": {
+        "platformAnalyticsCapacityHealth.integration.test.js": { "pass": 8, "fail": 0, "skip": 0 },
+        "platformStructuredAudit.integration.test.js": { "pass": 33, "fail": 0, "skip": 0 },
+        "superAdminApiSecurity.integration.test.js": { "pass": 14, "fail": 0, "skip": 0 }
+      }
+    },
+    "angularAffected": {
+      "logFile": "backend/verification/admin/p1.7d.3/angular-affected.log",
+      "capturedAtUtc": "2026-12-01T19:49:04Z",
+      "testFilesPassed": 2,
+      "testsPassed": 19,
+      "testsFailed": 0,
+      "breakdown": {
+        "platform-analytics-health.spec.ts": 5,
+        "platform-read.spec.ts": 14
+      },
+      "note": "Executed prior to external UI polish edits saved at 19:51:02Z-20:03:02Z"
+    }
+  },
+  "buildAndStaticChecks": {
+    "tscExit": 0,
+    "ngBuildExit": 0,
+    "ngBuildCompletedAtUtc": "2026-12-01T19:51:41.734Z",
+    "ngBuildLog": "backend/verification/admin/p1.7d.3/build.log",
+    "ngBuildBudgetWarnings": [
+      "bundle initial: 4.19 MB vs 4.00 MB",
+      "jobs.component.scss: 54.40 kB vs 48.00 kB",
+      "public-portfolio.component.scss: 49.97 kB vs 48.00 kB"
+    ],
+    "prettierBackendExit": 0,
+    "prettierFrontendExit": 0,
+    "syntaxCheckFailCount": 0,
+    "gitDiffCheckExit": 0,
+    "gitDiffCachedCheckScopedSourceExit": 0,
+    "gitDiffCachedCheckUnfilteredExit": 2,
+    "gitDiffCachedCheckFailurePath": "backend/verification/admin/p1.7d.2/build.log"
+  },
+  "browserVerification": {
+    "script": "backend/verification/admin/p1.7d.3/verify-p17d3-browser.cjs",
+    "evidenceFile": "backend/verification/admin/p1.7d.3/browser-evidence.json",
+    "startedAt": "2026-12-01T20:03:10.761Z",
+    "finishedAt": "2026-12-01T20:03:54.577Z",
+    "servedBundle": "frontend/dist/frontend/browser",
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "unexpectedHttpFailureCount": 0,
+    "overflowZeroCount": 8,
+    "overflowTotalChecks": 9,
+    "nonZeroOverflow": [
+      {
+        "label": "org-detail-mobile-light",
+        "innerWidth": 390,
+        "scrollWidth": 416,
+        "overflowPx": 26,
+        "rootCause": "Pre-existing sa-shell.component.scss .sa-main grid missing grid-template-columns: minmax(0, 1fr)"
+      }
+    ],
+    "screenshotsCaptured": 9
+  }
+}

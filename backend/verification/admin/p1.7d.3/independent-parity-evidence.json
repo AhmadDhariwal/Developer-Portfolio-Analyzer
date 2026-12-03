@@ -1,0 +1,80 @@
+{
+  "verifiedAt": "2026-12-01T19:45:10.805Z",
+  "branch": "fix/superadmin",
+  "head": "f09c23897b46b43f3fcb852d7a6a298b16620494",
+  "productionDatabaseUsed": false,
+  "securitySummaryParity": {
+    "totals": {
+      "totalEvents": 6,
+      "successfulEvents": 4,
+      "deniedEvents": 1,
+      "conflictEvents": 1,
+      "clientErrorEvents": 0,
+      "serverErrorEvents": 0
+    },
+    "lifecycleLabels": [
+      "Assign recruiter team",
+      "Change account status",
+      "Reactivate organization",
+      "Suspend organization"
+    ],
+    "denialsByRoute": [
+      {
+        "method": "GET",
+        "routePattern": "/api/super-admin/users/:id",
+        "statusCode": 403,
+        "count": 1
+      }
+    ],
+    "redactionVerified": true,
+    "trapsExcludedVerified": true
+  },
+  "activityLogsParity": {
+    "totalIn30dWindow": 5,
+    "labels": [
+      "Update platform settings",
+      "Change account status",
+      "Assign recruiter team",
+      "Reactivate organization",
+      "Suspend organization"
+    ],
+    "trapsExcludedVerified": true
+  },
+  "jobClosureParity": {
+    "expectedOverallPct": 60,
+    "actualOverallPct": 60,
+    "expectedEmptyOrgPct": null,
+    "actualEmptyOrgPct": null
+  },
+  "aiCapacityEstimateParity": {
+    "expected": {
+      "used": 5,
+      "limit": 8,
+      "remaining": 3,
+      "utilizationPct": 62.5,
+      "status": "within_limit"
+    },
+    "actual": {
+      "used": 5,
+      "limit": 8,
+      "remaining": 3,
+      "overage": 0,
+      "utilizationPct": 62.5,
+      "status": "within_limit",
+      "windowStartUtc": "2026-12-01T00:00:00.000Z",
+      "breakdown": {
+        "githubAnalyses": 2,
+        "resumeAnalyses": 1,
+        "recommendations": 2
+      }
+    }
+  },
+  "authorizationAndImmutability": {
+    "adminOnSecurity": 403,
+    "devOnSecurity": 403,
+    "unauthOnSecurity": 401,
+    "adminOnCapacity": 403,
+    "superAdminOnTenantAdminOverview": 403,
+    "dbImmutableAfterReads": true
+  }
+}

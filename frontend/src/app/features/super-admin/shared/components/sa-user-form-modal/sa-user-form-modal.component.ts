@@ -31,22 +31,26 @@ export type SaUserRole = 'admin' | 'recruiter' | 'developer';
 
           <label class="sa-field" *ngIf="mode === 'edit'">
             <span>New Password (optional)</span>
-            <input type="password" formControlName="password" placeholder="Leave empty to keep current" />
+            <input
+              type="password"
+              formControlName="password"
+              placeholder="Leave empty to keep current"
+            />
           </label>
 
           <label class="sa-field">
-            <span>Organization</span>
+            <span>Account affiliation (does not grant membership)</span>
             <select formControlName="organizationId">
               <option value="">(None)</option>
               <option *ngFor="let o of organizations" [value]="o._id">{{ o.name }}</option>
             </select>
           </label>
 
-          <label class="sa-field">
-            <span>Status</span>
+          <label class="sa-field" *ngIf="mode === 'edit'">
+            <span>Account status</span>
             <select formControlName="isActive">
               <option value="true">Active</option>
-              <option value="false">Revoked</option>
+              <option value="false">Inactive</option>
             </select>
           </label>
 
@@ -71,11 +75,13 @@ export type SaUserRole = 'admin' | 'recruiter' | 'developer';
           <div class="sa-form__error" *ngIf="error">{{ error }}</div>
           <div class="sa-form__spacer"></div>
           <button type="button" class="ghost" (click)="close.emit()">Cancel</button>
-          <button type="submit" class="primary" [disabled]="busy || form.invalid">{{ mode === 'create' ? 'Create' : 'Save' }}</button>
+          <button type="submit" class="primary" [disabled]="busy || form.invalid">
+            {{ mode === 'create' ? 'Create' : 'Save' }}
+          </button>
         </div>
       </form>
     </sa-modal>
-  `
+  `,
 })
 export class SaUserFormModalComponent {
   private readonly fb = inject(FormBuilder);
@@ -86,7 +92,9 @@ export class SaUserFormModalComponent {
     this._mode = value || 'create';
     this.updatePasswordValidators();
   }
-  get mode() { return this._mode; }
+  get mode() {
+    return this._mode;
+  }
   @Input() role: SaUserRole = 'admin';
   @Input() organizations: Array<{ _id: string; name: string }> = [];
   @Input() busy = false;
@@ -106,14 +114,23 @@ export class SaUserFormModalComponent {
     organizationId: [''],
     isActive: ['true'],
     careerStack: [''],
-    experienceLevel: ['']
+    experienceLevel: [''],
   });
 
   readonly stacks = ['Frontend', 'Backend', 'Full Stack', 'AI/ML'];
-  readonly levels = ['Student', 'Intern', '0-1 years', '1-2 years', '2-3 years', '3-5 years', '5+ years'];
+  readonly levels = [
+    'Student',
+    'Intern',
+    '0-1 years',
+    '1-2 years',
+    '2-3 years',
+    '3-5 years',
+    '5+ years',
+  ];
 
   get title() {
-    const label = this.role === 'admin' ? 'Admin' : this.role === 'recruiter' ? 'Recruiter' : 'Developer';
+    const label =
+      this.role === 'admin' ? 'Admin' : this.role === 'recruiter' ? 'Recruiter' : 'Developer';
     return this.mode === 'create' ? `Add ${label}` : `Edit ${label}`;
   }
 
@@ -126,7 +143,7 @@ export class SaUserFormModalComponent {
         organizationId: '',
         isActive: 'true',
         careerStack: '',
-        experienceLevel: ''
+        experienceLevel: '',
       });
       this.updatePasswordValidators();
       return;
@@ -139,7 +156,7 @@ export class SaUserFormModalComponent {
       organizationId: value.organizationId?._id || value.organizationId || '',
       isActive: value.isActive !== false ? 'true' : 'false',
       careerStack: value.careerStack || '',
-      experienceLevel: value.experienceLevel || ''
+      experienceLevel: value.experienceLevel || '',
     });
     this.updatePasswordValidators();
   }
@@ -166,7 +183,7 @@ export class SaUserFormModalComponent {
       name: v.name?.trim(),
       email: String(v.email || '').trim(),
       organizationId: v.organizationId || null,
-      isActive: String(v.isActive) === 'true'
+      isActive: String(v.isActive) === 'true',
     };
 
     if (v.password) payload['password'] = v.password;

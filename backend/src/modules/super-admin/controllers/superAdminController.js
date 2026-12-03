@@ -1,4 +1,5 @@
 const dto = require('../dto/platformResponses');
+const directory = require('../services/platformDirectoryService');
 const { escapeRegex } = require('../../../core/utils/validation');
 const { normalizeUserRole } = require('../../../core/middleware/authmiddleware');
 const Organization = require('../../admin/models/organization');
@@ -12,6 +13,12 @@ const {
 } = require('../../recruiter/services/hub/recruiterReportingService');
 const { requireObjectId } = require('../../recruiter/utils/recruiterValidation');
 const bcrypt = require('bcryptjs');
+const lifecycle = require('../services/platformLifecycleService');
+const {
+  createAccount,
+  updateAccount,
+  assignRecruiterTeam
+} = require('../services/accountReconciliationService');
 const { validatePasswordAgainstPolicy } = require('../../auth/utils/passwordPolicy');
 
 const parsePage = (q) => ({
@@ -39,18 +46,6 @@ const findTeamMemberIds = async ({ teamId, organizationId }) => {
   }).distinct('userId');
 };
 
-const recruiterTeamScope = async (recruiterId, teamId) => {
-  const team = await Team.findById(teamId).select('organizationId isActive').lean();
-  if (!team) return null;
-  const recruiter = await User.findOne({
-    _id: recruiterId,
-    role: 'recruiter',
-    organizationId: team.organizationId
-  })
-    .select('isActive')
-    .lean();
-  return recruiter ? { recruiter, team } : null;
-};
 const intersectIdSets = (currentIds = null, nextIds = []) => {
   const normalizedNextIds = (nextIds || []).map((value) => String(value || '')).filter(Boolean);
   if (!currentIds) return normalizedNextIds;
@@ -60,39 +55,41 @@ const intersectIdSets = (currentIds = null, nextIds = []) => {
 const {
   getMonthlyRange,
   countMonthly,
+  buildMetricTrend,
+  getAuthoritativeEntityCounts,
   mapRecentOrganization,
   mapRecentInvite,
   mapRecentDeveloper,
   mapRecentAnalysis,
   getPlatformAnalyticsData
 } = require('../services/superAdminAnalyticsService');
+const RecruiterMatch = require('../../recruiter/models/RecruiterMatch');
+const ResumeAnalysis = require('../../resume/models/resumeAnalysis');
+const Recommendation = require('../../recommendations/models/recommendation');
+const { batchRecruiterMetrics } = require('../services/recruiterDirectoryMetricsService');
 
 // ── GET /metrics ─────────────────────────────────────────────────────────────
 const getPlatformMetrics = async (req, res) => {
   try {
-    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-
     const [
-      totalOrgs,
-      totalAdmins,
-      totalRecruiters,
-      totalDevelopers,
-      totalTeams,
+      entities,
       totalAnalyses,
-      recentOrgs,
-      recentUsers
+      totalResumeAnalyses,
+      totalRecommendations,
+      totalMatches,
+      latestOrgs,
+      topDevelopers,
+      activeAdmins,
+      recentOrganizations,
+      recentRecruiterInvites,
+      recentDeveloperRegistrations,
+      recentAiAnalyses
     ] = await Promise.all([
-      Organization.countDocuments(),
-      User.countDocuments({ role: 'admin' }),
-      User.countDocuments({ role: 'recruiter' }),
-      User.countDocuments({ role: 'developer' }),
-      Team.countDocuments(),
+      getAuthoritativeEntityCounts(),
       Analysis.countDocuments(),
-      Organization.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
-      User.countDocuments({ createdAt: { $gte: thirtyDaysAgo } })
-    ]);
-
-    const [latestOrgs, topDevelopers, activeAdmins] = await Promise.all([
+      ResumeAnalysis.countDocuments(),
+      Recommendation.countDocuments(),
+      RecruiterMatch.countDocuments(),
       Organization.find()
         .select('_id name slug isSuspended createdAt ownerId')
         .sort({ createdAt: -1, _id: -1 })
@@ -104,19 +101,11 @@ const getPlatformMetrics = async (req, res) => {
         .limit(5)
         .select('name score careerStack')
         .lean(),
-      User.find({ role: 'admin', isActive: true })
+      User.find({ role: 'admin', isActive: { $ne: false } })
         .sort({ createdAt: -1, _id: -1 })
         .limit(5)
         .select('name organizationId createdAt')
-        .lean()
-    ]);
-
-    const [
-      recentOrganizations,
-      recentRecruiterInvites,
-      recentDeveloperRegistrations,
-      recentAiAnalyses
-    ] = await Promise.all([
+        .lean(),
       Organization.find()
         .select('_id name slug isSuspended createdAt ownerId')
         .sort({ createdAt: -1, _id: -1 })
@@ -144,15 +133,44 @@ const getPlatformMetrics = async (req, res) => {
     ]);
 
     res.json({
+      generatedAt: new Date().toISOString(),
       metrics: {
-        totalOrgs,
-        totalAdmins,
-        totalRecruiters,
-        totalDevelopers,
-        totalTeams,
+        totalOrgs: entities.organizations.total,
+        activeOrgs: entities.organizations.active,
+        suspendedOrgs: entities.organizations.suspended,
+        totalAdmins: entities.admins.total,
+        activeAdmins: entities.admins.active,
+        inactiveAdmins: entities.admins.inactive,
+        totalRecruiters: entities.recruiters.total,
+        activeRecruiters: entities.recruiters.active,
+        inactiveRecruiters: entities.recruiters.inactive,
+        totalDevelopers: entities.developers.total,
+        activeDevelopers: entities.developers.active,
+        inactiveDevelopers: entities.developers.inactive,
+        totalUsers: entities.accounts.total,
+        activeUsers: entities.accounts.active,
+        inactiveUsers: entities.accounts.inactive,
+        totalTeams: entities.teams.total,
+        activeTeams: entities.teams.active,
+        inactiveTeams: entities.teams.inactive,
+        totalJobs: entities.jobs.total,
+        openJobs: entities.jobs.open,
+        closedJobs: entities.jobs.closed,
+        totalMatches,
         totalAnalyses,
-        recentOrgs,
-        recentUsers
+        totalResumeAnalyses,
+        totalRecommendations,
+        recentOrgs: entities.organizations.recent30d,
+        recentUsers: entities.accounts.recent30d
+      },
+      entityBreakdown: {
+        organizations: entities.organizations,
+        teams: entities.teams,
+        admins: entities.admins,
+        recruiters: entities.recruiters,
+        developers: entities.developers,
+        accounts: entities.accounts,
+        jobs: entities.jobs
       },
       latestOrgs: latestOrgs.map(dto.organization),
       topDevelopers: topDevelopers.map(dto.summaryAccount),
@@ -175,33 +193,34 @@ const getDashboard = async (req, res) => {
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
-    const months = getMonthlyRange();
+    const months = getMonthlyRange(now);
+    const monthStart = months[0].start;
+    const monthEnd = months[months.length - 1].end;
 
     const [
-      totalOrgs,
-      activeOrgs,
-      totalAdmins,
-      totalRecruiters,
-      totalDevelopers,
-      totalTeams,
+      entities,
       totalAnalyses,
+      totalResumeAnalyses,
+      totalRecommendations,
+      totalMatches,
       recentOrgs,
       priorOrgs,
-      recentUsers,
       latestOrgs,
       topDevelopers,
-      activeAdmins
+      activeAdmins,
+      orgMonthly,
+      userMonthlyAgg,
+      analysisMonthly,
+      stackDist,
+      topOrgs
     ] = await Promise.all([
-      Organization.countDocuments(),
-      Organization.countDocuments({ isSuspended: { $ne: true } }),
-      User.countDocuments({ role: 'admin' }),
-      User.countDocuments({ role: 'recruiter' }),
-      User.countDocuments({ role: 'developer' }),
-      Team.countDocuments(),
+      getAuthoritativeEntityCounts(),
       Analysis.countDocuments(),
+      ResumeAnalysis.countDocuments(),
+      Recommendation.countDocuments(),
+      RecruiterMatch.countDocuments(),
       Organization.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
       Organization.countDocuments({ createdAt: { $gte: sixtyDaysAgo, $lt: thirtyDaysAgo } }),
-      User.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
       Organization.find()
         .select('_id name slug isSuspended createdAt ownerId')
         .sort({ createdAt: -1, _id: -1 })
@@ -213,62 +232,101 @@ const getDashboard = async (req, res) => {
         .limit(5)
         .select('name score careerStack experienceLevel')
         .lean(),
-      User.find({ role: 'admin', isActive: true })
+      User.find({ role: 'admin', isActive: { $ne: false } })
         .sort({ createdAt: -1, _id: -1 })
         .limit(5)
         .select('name organizationId createdAt')
-        .lean()
+        .lean(),
+      countMonthly(Organization, {}, months),
+      User.aggregate([
+        {
+          $match: {
+            role: { $in: ['admin', 'recruiter', 'developer'] },
+            createdAt: { $gte: monthStart, $lt: monthEnd }
+          }
+        },
+        {
+          $group: {
+            _id: {
+              month: { $dateToString: { format: '%Y-%m', date: '$createdAt', timezone: 'UTC' } },
+              role: '$role'
+            },
+            count: { $sum: 1 }
+          }
+        }
+      ]),
+      countMonthly(Analysis, {}, months),
+      User.aggregate([
+        { $match: { role: 'developer', careerStack: { $nin: [null, ''] } } },
+        { $group: { _id: '$careerStack', count: { $sum: 1 } } },
+        { $sort: { count: -1, _id: 1 } }
+      ]),
+      Membership.aggregate([
+        { $match: { status: 'active', teamId: null } },
+        { $group: { _id: '$organizationId', memberCount: { $sum: 1 } } },
+        { $lookup: { from: 'organizations', localField: '_id', foreignField: '_id', as: 'org' } },
+        { $unwind: '$org' },
+        { $project: { _id: 0, name: '$org.name', memberCount: 1, isSuspended: '$org.isSuspended' } },
+        { $sort: { memberCount: -1, name: 1 } },
+        { $limit: 5 }
+      ])
     ]);
 
-    const platformGrowth =
-      priorOrgs > 0 ? Math.round(((recentOrgs - priorOrgs) / priorOrgs) * 100) : 0;
+    const userMonthMap = new Map(
+      userMonthlyAgg.map((row) => [`${row._id.role}:${row._id.month}`, row.count])
+    );
+    const adminMonthly = months.map((month) => userMonthMap.get(`admin:${month.key}`) || 0);
+    const recruiterMonthly = months.map((month) => userMonthMap.get(`recruiter:${month.key}`) || 0);
+    const developerMonthly = months.map((month) => userMonthMap.get(`developer:${month.key}`) || 0);
 
-    const [orgMonthly, adminMonthly, recruiterMonthly, developerMonthly, analysisMonthly] =
-      await Promise.all([
-        countMonthly(Organization, {}, months),
-        countMonthly(User, { role: 'admin' }, months),
-        countMonthly(User, { role: 'recruiter' }, months),
-        countMonthly(User, { role: 'developer' }, months),
-        countMonthly(Analysis, {}, months)
-      ]);
+    const platformGrowth = buildMetricTrend(recentOrgs, priorOrgs);
 
-    // Role distribution for pie chart
     const roleDistribution = [
-      { role: 'Admins', count: totalAdmins },
-      { role: 'Recruiters', count: totalRecruiters },
-      { role: 'Developers', count: totalDevelopers }
+      { role: 'Admins', count: entities.admins.total },
+      { role: 'Recruiters', count: entities.recruiters.total },
+      { role: 'Developers', count: entities.developers.total }
     ];
 
-    // Stack distribution
-    const stackDist = await User.aggregate([
-      { $match: { role: 'developer', careerStack: { $ne: null, $ne: '' } } },
-      { $group: { _id: '$careerStack', count: { $sum: 1 } } },
-      { $sort: { count: -1 } }
-    ]).catch(() => []);
-
-    // Top orgs by member count
-    const topOrgs = await Membership.aggregate([
-      { $match: { status: 'active' } },
-      { $group: { _id: '$organizationId', memberCount: { $sum: 1 } } },
-      { $lookup: { from: 'organizations', localField: '_id', foreignField: '_id', as: 'org' } },
-      { $unwind: '$org' },
-      { $project: { _id: 0, name: '$org.name', memberCount: 1, isSuspended: '$org.isSuspended' } },
-      { $sort: { memberCount: -1 } },
-      { $limit: 5 }
-    ]).catch(() => []);
-
     res.json({
+      generatedAt: now.toISOString(),
       metrics: {
-        totalOrgs,
-        activeOrgs,
-        totalAdmins,
-        totalRecruiters,
-        totalDevelopers,
-        totalTeams,
+        totalOrgs: entities.organizations.total,
+        activeOrgs: entities.organizations.active,
+        suspendedOrgs: entities.organizations.suspended,
+        totalAdmins: entities.admins.total,
+        activeAdmins: entities.admins.active,
+        inactiveAdmins: entities.admins.inactive,
+        totalRecruiters: entities.recruiters.total,
+        activeRecruiters: entities.recruiters.active,
+        inactiveRecruiters: entities.recruiters.inactive,
+        totalDevelopers: entities.developers.total,
+        activeDevelopers: entities.developers.active,
+        inactiveDevelopers: entities.developers.inactive,
+        totalUsers: entities.accounts.total,
+        activeUsers: entities.accounts.active,
+        inactiveUsers: entities.accounts.inactive,
+        totalTeams: entities.teams.total,
+        activeTeams: entities.teams.active,
+        inactiveTeams: entities.teams.inactive,
+        totalJobs: entities.jobs.total,
+        openJobs: entities.jobs.open,
+        closedJobs: entities.jobs.closed,
+        totalMatches,
         totalAnalyses,
+        totalResumeAnalyses,
+        totalRecommendations,
         recentOrgs,
-        recentUsers,
+        recentUsers: entities.accounts.recent30d,
         platformGrowth
+      },
+      entityBreakdown: {
+        organizations: entities.organizations,
+        teams: entities.teams,
+        admins: entities.admins,
+        recruiters: entities.recruiters,
+        developers: entities.developers,
+        accounts: entities.accounts,
+        jobs: entities.jobs
       },
       latestOrgs: latestOrgs.map(dto.organization),
       topDevelopers: topDevelopers.map(dto.summaryAccount),
@@ -314,7 +372,10 @@ const getAllOrganizations = async (req, res) => {
     const [organizations, total] = await Promise.all([
       Organization.find(filter)
         .select('_id name slug isSuspended createdAt ownerId')
-        .sort({ createdAt: -1, _id: -1 })
+        .sort({
+          [req.query.sort || 'createdAt']: req.query.sortOrder === 'asc' ? 1 : -1,
+          _id: req.query.sortOrder === 'asc' ? 1 : -1
+        })
         .skip((page - 1) * limit)
         .limit(limit)
         .populate('ownerId', 'name')
@@ -322,7 +383,7 @@ const getAllOrganizations = async (req, res) => {
       Organization.countDocuments(filter)
     ]);
     res.json({
-      organizations: organizations.map(dto.organization),
+      organizations: await directory.describeOrganizations(organizations),
       total,
       page,
       totalPages: Math.ceil(total / limit) || 1
@@ -334,28 +395,30 @@ const getAllOrganizations = async (req, res) => {
 
 const suspendOrganization = async (req, res) => {
   try {
-    const org = await Organization.findByIdAndUpdate(
+    const org = await lifecycle.setOrganizationSuspended(
       req.params.id,
-      { isSuspended: true },
-      { returnDocument: 'after' }
-    ).lean();
-    if (!org) return res.status(404).json({ message: 'Organization not found.' });
+      true,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ organization: dto.organization(org) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to suspend organization' });
   }
 };
 
 const activateOrganization = async (req, res) => {
   try {
-    const org = await Organization.findByIdAndUpdate(
+    const org = await lifecycle.setOrganizationSuspended(
       req.params.id,
-      { isSuspended: false },
-      { returnDocument: 'after' }
-    ).lean();
-    if (!org) return res.status(404).json({ message: 'Organization not found.' });
+      false,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ organization: dto.organization(org) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to activate organization' });
   }
 };
@@ -365,13 +428,17 @@ const getAllAdmins = async (req, res) => {
   try {
     const { page, limit } = parsePage(req.query);
     const filter = { role: 'admin' };
+    if (req.query.affiliationId) filter.organizationId = req.query.affiliationId;
     if (req.query.search)
       filter.$or = [
         { name: { $regex: escapeRegex(req.query.search), $options: 'i' } },
         { email: { $regex: escapeRegex(req.query.search), $options: 'i' } }
       ];
-    if (req.query.organizationId) filter.organizationId = req.query.organizationId;
-    if (isTruthy(req.query.active)) filter.isActive = true;
+    if (req.query.organizationId) {
+      filter.organizationId = req.query.organizationId;
+      if (req.query.affiliationId) filter.$and = [{ organizationId: req.query.affiliationId }];
+    }
+    if (isTruthy(req.query.active)) filter.isActive = { $ne: false };
     if (isFalsy(req.query.active)) filter.isActive = false;
     if (req.query.teamId) {
       const teamMemberIds = await findTeamMemberIds(req.query);
@@ -382,14 +449,17 @@ const getAllAdmins = async (req, res) => {
       User.find(filter)
         .select(dto.directoryProjection)
         .populate('organizationId', 'name')
-        .sort({ createdAt: -1, _id: -1 })
+        .sort({
+          [req.query.sort || 'createdAt']: req.query.sortOrder === 'asc' ? 1 : -1,
+          _id: req.query.sortOrder === 'asc' ? 1 : -1
+        })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       User.countDocuments(filter)
     ]);
     res.json({
-      admins: admins.map(dto.account),
+      admins: await directory.describeAccounts(admins),
       total,
       page,
       totalPages: Math.ceil(total / limit) || 1
@@ -404,6 +474,7 @@ const getAllRecruiters = async (req, res) => {
   try {
     const { page, limit } = parsePage(req.query);
     const filter = { role: 'recruiter' };
+    if (req.query.affiliationId) filter.organizationId = req.query.affiliationId;
     let scopedIds = null;
     // basic text search
     if (req.query.search)
@@ -411,7 +482,7 @@ const getAllRecruiters = async (req, res) => {
         { name: { $regex: escapeRegex(req.query.search), $options: 'i' } },
         { email: { $regex: escapeRegex(req.query.search), $options: 'i' } }
       ];
-    if (isTruthy(req.query.active)) filter.isActive = true;
+    if (isTruthy(req.query.active)) filter.isActive = { $ne: false };
     if (isFalsy(req.query.active)) filter.isActive = false;
     // organization scope
     if (req.query.organizationId) {
@@ -439,49 +510,97 @@ const getAllRecruiters = async (req, res) => {
     const sortOrder = req.query.sortOrder === 'asc' ? 1 : -1;
     if (scopedIds) filter._id = { $in: scopedIds };
 
-    const [recruiters, total] = await Promise.all([
-      User.find(filter)
-        .select(dto.directoryProjection)
-        .populate('organizationId', 'name')
-        .sort({ [sortField]: sortOrder, _id: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit)
-        .lean(),
-      User.countDocuments(filter)
-    ]);
+    const isDerivedSort = sortField === 'activityScore' || sortField === 'hiringRate';
+    let recruiters = [];
+    let total = 0;
+    let metricsById = null;
 
-    // enrich each recruiter with analytics-like data
-    const enriched = await Promise.all(
-      recruiters.map(async (rec) => {
-        const recruiterId = rec._id;
-        // assigned teams
-        const memberships = await Membership.find({
-          userId: recruiterId,
-          organizationId: rec.organizationId?._id || null,
-          status: 'active'
-        })
-          .populate({
-            path: 'teamId',
-            select: 'name',
-            match: { organizationId: rec.organizationId?._id || null }
+    if (isDerivedSort) {
+      const candidates = await User.find(filter)
+        .select('_id name organizationId createdAt')
+        .lean();
+      total = candidates.length;
+      if (total > 0) {
+        metricsById = await batchRecruiterMetrics(candidates);
+        candidates.sort((left, right) => {
+          const leftScore = Number(metricsById.get(String(left._id))?.[sortField] ?? 0);
+          const rightScore = Number(metricsById.get(String(right._id))?.[sortField] ?? 0);
+          if (leftScore !== rightScore) return (leftScore - rightScore) * sortOrder;
+          const nameCmp = String(left.name || '').localeCompare(String(right.name || ''));
+          if (nameCmp !== 0) return nameCmp;
+          return String(left._id).localeCompare(String(right._id));
+        });
+        const pageIds = candidates
+          .slice((page - 1) * limit, page * limit)
+          .map((candidate) => candidate._id);
+        const hydrated = pageIds.length
+          ? await User.find({ _id: { $in: pageIds } })
+              .select(dto.directoryProjection)
+              .populate('organizationId', 'name')
+              .lean()
+          : [];
+        const byId = new Map(hydrated.map((row) => [String(row._id), row]));
+        recruiters = pageIds.map((id) => byId.get(String(id))).filter(Boolean);
+      }
+    } else {
+      [recruiters, total] = await Promise.all([
+        User.find(filter)
+          .select(dto.directoryProjection)
+          .populate('organizationId', 'name')
+          .sort({ [sortField]: sortOrder, _id: sortOrder })
+          .skip((page - 1) * limit)
+          .limit(limit)
+          .lean(),
+        User.countDocuments(filter)
+      ]);
+      metricsById = await batchRecruiterMetrics(recruiters);
+    }
+
+    // enrich each recruiter in two bounded queries instead of N+1 per-row queries
+    const pageRecruiterIds = recruiters.map((rec) => rec._id);
+    const [accounts, teamMemberships] = await Promise.all([
+      directory.describeAccounts(recruiters),
+      pageRecruiterIds.length
+        ? Membership.find({
+            userId: { $in: pageRecruiterIds },
+            teamId: { $ne: null },
+            status: 'active'
           })
-          .lean();
-        const assignedTeams = memberships
-          .map((m) => (m.teamId ? { _id: m.teamId._id, name: m.teamId.name } : null))
-          .filter(Boolean);
+            .populate('teamId', 'name organizationId')
+            .lean()
+        : Promise.resolve([])
+    ]);
+    const teamsByRecruiter = new Map();
+    for (const membership of teamMemberships) {
+      if (!membership.teamId) continue;
+      const orgKey = String(membership.organizationId || '');
+      const teamOrgKey = String(membership.teamId.organizationId || '');
+      if (!orgKey || orgKey !== teamOrgKey) continue;
+      const key = `${membership.userId}:${orgKey}`;
+      if (!teamsByRecruiter.has(key)) teamsByRecruiter.set(key, []);
+      teamsByRecruiter.get(key).push({ _id: membership.teamId._id, name: membership.teamId.name });
+    }
 
-        const analytics = await getRecruiterReportingSnapshot(rec);
+    const enriched = recruiters.map((rec, index) => {
+      const orgId = rec.organizationId?._id ? String(rec.organizationId._id) : null;
+      const assignedTeams = orgId ? teamsByRecruiter.get(`${rec._id}:${orgId}`) || [] : [];
+      const analytics = metricsById?.get(String(rec._id)) || {
+        totalCandidatesAnalyzed: 0,
+        matchesGenerated: 0,
+        hiringRate: 0,
+        activityScore: 0,
+        lastActive: rec.createdAt || null
+      };
 
-        return {
-          ...dto.account(rec),
-          organizationName: rec?.organizationId?.name,
-          assignedTeams,
-          ...dto.reporting(analytics),
-          status: rec.isActive ? 'Active' : 'Inactive',
-          applicationRoute: '/super-admin/users/' + rec._id
-        };
-      })
-    );
+      return {
+        ...accounts[index],
+        organizationName: rec?.organizationId?.name,
+        assignedTeams,
+        ...dto.reporting(analytics),
+        status: rec.isActive !== false ? 'Active' : 'Inactive',
+        applicationRoute: '/super-admin/users/' + rec._id
+      };
+    });
 
     res.json({ recruiters: enriched, total, page, totalPages: Math.ceil(total / limit) || 1 });
   } catch (err) {
@@ -511,42 +630,18 @@ const getRecruiterAnalytics = async (req, res) => {
 // ── POST /recruiters/:id/teams ───────────────────────────────────────────────
 const assignTeamToRecruiter = async (req, res) => {
   try {
-    const recruiterId = req.params.id;
-    const { teamId } = req.body;
-    const scope = await recruiterTeamScope(recruiterId, teamId);
-    if (!scope) return res.status(404).json({ message: 'Recruiter or team not found in scope.' });
-    const { recruiter, team } = scope;
-    if (
-      recruiter.isActive === false ||
-      team.isActive === false ||
-      !(await Organization.exists({ _id: team.organizationId, isSuspended: { $ne: true } })) ||
-      (await Membership.exists({
-        userId: recruiterId,
-        organizationId: team.organizationId,
-        teamId: null,
-        status: { $ne: 'active' }
-      }))
-    ) {
-      return res.status(403).json({ message: 'Team assignment is unavailable.' });
-    }
-
-    // Retain the legacy idempotent response for an existing active grant.
-    const exist = await Membership.findOne({
-      organizationId: team.organizationId,
-      userId: recruiterId,
-      teamId,
-      status: 'active'
-    }).lean();
-    if (exist) return res.json({ message: 'Already assigned', membership: dto.membership(exist) });
-    const membership = await Membership.create({
-      organizationId: team.organizationId,
-      teamId,
-      userId: recruiterId,
-      role: 'member',
-      status: 'active'
+    const result = await assignRecruiterTeam(
+      req.params.id,
+      req.body.teamId,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
+    return res.status(result.existing ? 200 : 201).json({
+      ...(result.existing ? { message: 'Already assigned' } : {}),
+      membership: dto.membership(result.membership)
     });
-    res.status(201).json({ membership: dto.membership(membership) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     if (err.code === 11000)
       return res.status(409).json({ message: 'The record conflicts with existing data.' });
     if (err.name === 'ValidationError')
@@ -558,17 +653,11 @@ const assignTeamToRecruiter = async (req, res) => {
 // ── DELETE /recruiters/:id/teams/:teamId ───────────────────────────────────
 const removeRecruiterTeam = async (req, res) => {
   try {
-    const recruiterId = req.params.id;
-    const teamId = req.params.teamId;
-    const scope = await recruiterTeamScope(recruiterId, teamId);
-    if (!scope) return res.status(404).json({ message: 'Recruiter or team not found in scope.' });
-    await Membership.deleteOne({
-      userId: recruiterId,
-      teamId,
-      organizationId: scope.team.organizationId
-    });
+    await lifecycle.removeRecruiterTeam(req.params.id, req.params.teamId, req.platformAuditContext);
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ success: true });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to remove recruiter from team' });
   }
 };
@@ -576,27 +665,23 @@ const removeRecruiterTeam = async (req, res) => {
 // ── DELETE /users/:id ────────────────────────────────────────────────
 const deleteUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select(dto.directoryProjection).lean();
+    const user = await User.findById(req.params.id)
+      .select(dto.directoryProjection + ' sessionRevision')
+      .lean();
     if (!user) return res.status(404).json({ message: 'User not found.' });
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot delete super admin.' });
 
-    await require('../../integrations/services/integrationPersistenceService').deleteAccount(
-      user._id,
-      async (session) => {
-        await User.deleteOne({ _id: user._id }, { session });
-      }
+    await require('../services/accountDeletionService').deleteAccount(
+      user,
+      req.platformAuditContext
     );
-    await Promise.all([
-      Membership.deleteMany({ userId: user._id }),
-      Invitation.updateMany(
-        { email: user.email, role: 'recruiter', status: 'pending' },
-        { $set: { status: 'revoked' } }
-      )
-    ]);
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
 
     return res.json({ message: 'User deleted successfully.' });
   } catch (err) {
+    const status = err.statusCode || err.status;
+    if ([403, 404, 409].includes(status)) return res.status(status).json({ message: err.message });
     return res.status(500).json({ message: 'Failed to delete user.' });
   }
 };
@@ -606,6 +691,7 @@ const getAllDevelopers = async (req, res) => {
   try {
     const { page, limit } = parsePage(req.query);
     const filter = { role: 'developer' };
+    if (req.query.affiliationId) filter.organizationId = req.query.affiliationId;
     let scopedIds = null;
     if (req.query.search)
       filter.$or = [
@@ -614,7 +700,7 @@ const getAllDevelopers = async (req, res) => {
       ];
     if (req.query.careerStack) filter.careerStack = req.query.careerStack;
     if (req.query.experienceLevel) filter.experienceLevel = req.query.experienceLevel;
-    if (isTruthy(req.query.active)) filter.isActive = true;
+    if (isTruthy(req.query.active)) filter.isActive = { $ne: false };
     if (isFalsy(req.query.active)) filter.isActive = false;
     if (req.query.organizationId) {
       const ids = await Membership.find({
@@ -632,14 +718,18 @@ const getAllDevelopers = async (req, res) => {
     const [developers, total] = await Promise.all([
       User.find(filter)
         .select(dto.directoryProjection)
-        .sort({ score: -1, createdAt: -1, _id: -1 })
+        .populate('organizationId', 'name')
+        .sort({
+          [req.query.sort || 'score']: req.query.sortOrder === 'asc' ? 1 : -1,
+          _id: req.query.sortOrder === 'asc' ? 1 : -1
+        })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       User.countDocuments(filter)
     ]);
     res.json({
-      developers: developers.map(dto.account),
+      developers: await directory.describeAccounts(developers),
       total,
       page,
       totalPages: Math.ceil(total / limit) || 1
@@ -660,7 +750,10 @@ const getAllTeams = async (req, res) => {
     const [teams, total] = await Promise.all([
       Team.find(filter)
         .select('_id name slug isActive createdAt organizationId')
-        .sort({ createdAt: -1, _id: -1 })
+        .sort({
+          [req.query.sort || 'createdAt']: req.query.sortOrder === 'asc' ? 1 : -1,
+          _id: req.query.sortOrder === 'asc' ? 1 : -1
+        })
         .skip((page - 1) * limit)
         .limit(limit)
         .populate('organizationId', 'name')
@@ -668,7 +761,7 @@ const getAllTeams = async (req, res) => {
       Team.countDocuments(filter)
     ]);
     res.json({
-      teams: teams.map(dto.team),
+      teams: await directory.describeTeams(teams),
       total,
       page,
       totalPages: Math.ceil(total / limit) || 1
@@ -679,17 +772,6 @@ const getAllTeams = async (req, res) => {
 };
 
 // ── PATCH /users/:id/toggle-active ───────────────────────────────────────────
-// Fence the account state used to decide session invalidation. Legacy accounts
-// without a revision have the same revision-zero semantics as existing JWTs.
-const accountSessionFilter = (user) => ({
-  _id: user._id,
-  role: user.role,
-  isActive: user.isActive === false ? false : { $ne: false },
-  ...(Number(user.sessionRevision || 0) === 0
-    ? { $or: [{ sessionRevision: 0 }, { sessionRevision: { $exists: false } }] }
-    : { sessionRevision: user.sessionRevision })
-});
-
 const toggleUserActive = async (req, res) => {
   try {
     const user = await User.findById(req.params.id)
@@ -699,19 +781,18 @@ const toggleUserActive = async (req, res) => {
     if (normalizeUserRole(user.role) === 'super_admin')
       return res.status(403).json({ message: 'Cannot deactivate super admin.' });
     const deactivating = user.isActive !== false;
-    const updated = await User.findOneAndUpdate(
-      accountSessionFilter(user),
-      {
-        $set: { isActive: !deactivating },
-        ...(deactivating ? { $inc: { sessionRevision: 1 } } : {})
-      },
-      { returnDocument: 'after' }
-    )
-      .select(dto.directoryProjection)
-      .lean();
-    if (!updated) return res.status(409).json({ message: 'Account changed. Please retry.' });
+    const updated = await updateAccount({
+      before: user,
+      update: { isActive: !deactivating },
+      invalidatesSessions: deactivating,
+      projection: dto.directoryProjection,
+      populateOrganization: false,
+      audit: req.platformAuditContext
+    });
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
     res.json({ user: dto.account(updated) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     res.status(500).json({ message: 'Failed to toggle user status' });
   }
 };
@@ -732,8 +813,14 @@ const getUserDetails = async (req, res) => {
       .sort({ updatedAt: -1 })
       .lean();
 
+    const [account] = await directory.describeAccounts([user]);
     return res.json({
-      user: dto.accountDetail(user),
+      user: {
+        ...dto.accountDetail(user),
+        hasDirectOrganizationMembership: account.hasDirectOrganizationMembership,
+        directOrganizationMembershipStatus: account.directOrganizationMembershipStatus,
+        directOrganizationMembershipRole: account.directOrganizationMembershipRole
+      },
       memberships: memberships.map(dto.membership)
     });
   } catch (err) {
@@ -756,9 +843,6 @@ const createUser = async (req, res) => {
 
     if (!name) return res.status(400).json({ message: 'Name is required.' });
     if (!email) return res.status(400).json({ message: 'Email is required.' });
-    if (organizationId && !(await Organization.exists({ _id: organizationId }))) {
-      return res.status(404).json({ message: 'Organization not found.' });
-    }
     const passwordPolicy = validatePasswordAgainstPolicy(password);
     if (!passwordPolicy.valid) return res.status(400).json({ message: passwordPolicy.message });
 
@@ -767,43 +851,26 @@ const createUser = async (req, res) => {
 
     const hashed = await bcrypt.hash(password, 10);
 
-    const user = await User.create({
-      name,
-      email,
-      password: hashed,
-      role,
-      isVerified: true,
-      isActive: true,
-      organizationId: organizationId || null,
-      careerStack: req.body.careerStack || undefined,
-      experienceLevel: req.body.experienceLevel || undefined
-    });
+    const created = await createAccount(
+      {
+        name,
+        email,
+        password: hashed,
+        role,
+        isVerified: true,
+        isActive: true,
+        organizationId: organizationId || null,
+        careerStack: req.body.careerStack || undefined,
+        experienceLevel: req.body.experienceLevel || undefined
+      },
+      dto.directoryProjection,
+      req.platformAuditContext
+    );
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
 
-    // Best-effort membership for org-scoped access and filtering
-    if (organizationId) {
-      const membershipRole = role === 'admin' ? 'admin' : 'member';
-      await Membership.updateOne(
-        { organizationId, userId: user._id, teamId: null },
-        {
-          $setOnInsert: {
-            organizationId,
-            userId: user._id,
-            teamId: null,
-            role: membershipRole,
-            status: 'active',
-            invitedBy: req.user?._id || null
-          }
-        },
-        { upsert: true }
-      );
-    }
-
-    const created = await User.findById(user._id)
-      .select(dto.directoryProjection)
-      .populate('organizationId', 'name')
-      .lean();
     return res.status(201).json({ user: dto.account(created) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     if (err.code === 11000)
       return res.status(409).json({ message: 'The record conflicts with existing data.' });
     if (err.name === 'ValidationError')
@@ -849,9 +916,6 @@ const updateUser = async (req, res) => {
 
     const nextOrgId =
       req.body.organizationId === undefined ? user.organizationId : req.body.organizationId || null;
-    if (req.body.organizationId && !(await Organization.exists({ _id: nextOrgId }))) {
-      return res.status(404).json({ message: 'Organization not found.' });
-    }
     update.organizationId = nextOrgId;
 
     if (req.body.password) {
@@ -873,38 +937,18 @@ const updateUser = async (req, res) => {
       String(nextOrgId || '') !== String(user.organizationId || '') ||
       (update.email !== undefined && update.email !== user.email) ||
       update.password !== undefined;
-    const updated = await User.findOneAndUpdate(
-      accountSessionFilter(user),
-      { $set: update, ...(invalidatesSessions ? { $inc: { sessionRevision: 1 } } : {}) },
-      { returnDocument: 'after' }
-    )
-      .select(dto.directoryProjection)
-      .populate('organizationId', 'name')
-      .lean();
-    if (!updated) return res.status(409).json({ message: 'Account changed. Please retry.' });
-
-    // Best-effort membership sync if org is set
-    if (nextOrgId) {
-      const effectiveRole = String(updated.role || user.role);
-      const membershipRole = effectiveRole === 'admin' ? 'admin' : 'member';
-      await Membership.updateOne(
-        { organizationId: nextOrgId, userId: updated._id, teamId: null },
-        {
-          $setOnInsert: {
-            organizationId: nextOrgId,
-            userId: updated._id,
-            teamId: null,
-            role: membershipRole,
-            status: 'active',
-            invitedBy: req.user?._id || null
-          }
-        },
-        { upsert: true }
-      );
-    }
+    const updated = await updateAccount({
+      before: user,
+      update,
+      invalidatesSessions,
+      projection: dto.directoryProjection,
+      audit: req.platformAuditContext
+    });
+    req.platformAuditRecorded = Boolean(req.platformAuditContext);
 
     return res.json({ user: dto.account(updated) });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ message: err.message });
     if (err.code === 11000)
       return res.status(409).json({ message: 'The record conflicts with existing data.' });
     if (err.name === 'ValidationError')

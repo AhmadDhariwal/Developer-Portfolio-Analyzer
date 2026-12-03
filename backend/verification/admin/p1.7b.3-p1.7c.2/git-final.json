@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-12-01T11:38:12.332Z",
+  "sourceBranch": "fix/superadmin",
+  "currentBranch": "fix/superadmin",
+  "targetBranch": "not applicable (no PR/branch integration)",
+  "preflightHead": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "finalHead": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "headPreserved": true,
+  "preflightHeadTree": "9f3e41abc3914cdc3c5b4922a2a468ca8f9da4e2",
+  "finalHeadTree": "9f3e41abc3914cdc3c5b4922a2a468ca8f9da4e2",
+  "headTreePreserved": true,
+  "historicalEvidenceChecked": 5,
+  "historicalEvidenceModified": 0,
+  "stagedFilesCount": 0,
+  "modifiedSourceFiles": [
+    "frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+    "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+    "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+    "frontend/src/app/features/super-admin/shared/super-admin.scss",
+    "frontend/src/app/features/super-admin/support/components/sa-support-detail/sa-support-detail.component.scss",
+    "frontend/src/app/features/super-admin/support/sa-support.component.scss",
+    "frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+    "frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+    "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss"
+  ],
+  "unexpectedChangesOutsideScope": [],
+  "statusLines": [
+    " M frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+    " M frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+    " M frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+    " M frontend/src/app/features/super-admin/shared/super-admin.scss",
+    " M frontend/src/app/features/super-admin/support/components/sa-support-detail/sa-support-detail.component.scss",
+    " M frontend/src/app/features/super-admin/support/sa-support.component.scss",
+    " M frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+    " M frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+    " M frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+    "?? backend/verification/admin/p1.7b.3-p1.7c.2/"
+  ]
+}

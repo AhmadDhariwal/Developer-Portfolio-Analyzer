@@ -1,4 +1,5 @@
 const AuditLog = require('../models/auditLog');
+const { tenantAuditBoundary } = require('../../../core/observability/platformAuditEvents');
 const User = require('../../auth/models/user');
 const Membership = require('../models/membership');
 const Team = require('../models/team');
@@ -9,7 +10,22 @@ const { normalizeUserRole } = require('../../../core/middleware/authmiddleware')
 const MAX_DATE_RANGE_DAYS = 90;
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 100;
-const ACTION_CATEGORY_OPTIONS = ['auth', 'organization', 'team', 'job', 'candidate', 'invitation', 'ai', 'email', 'settings', 'admin', 'recruiter', 'developer', 'system', 'other'];
+const ACTION_CATEGORY_OPTIONS = [
+  'auth',
+  'organization',
+  'team',
+  'job',
+  'candidate',
+  'invitation',
+  'ai',
+  'email',
+  'settings',
+  'admin',
+  'recruiter',
+  'developer',
+  'system',
+  'other'
+];
 const SENSITIVE_KEY_PATTERNS = [
   /password/i,
   /token/i,
@@ -38,8 +54,10 @@ const toInclusiveEndDate = (value) => {
 
 const isObjectId = (value) => mongoose.Types.ObjectId.isValid(String(value || ''));
 const literalActorSearch = (value) => new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-const uniqueIds = (values = []) => Array.from(new Set(values.map((value) => String(value || '')).filter(Boolean)));
-const hasSensitiveKey = (key) => SENSITIVE_KEY_PATTERNS.some((pattern) => pattern.test(String(key || '')));
+const uniqueIds = (values = []) =>
+  Array.from(new Set(values.map((value) => String(value || '')).filter(Boolean)));
+const hasSensitiveKey = (key) =>
+  SENSITIVE_KEY_PATTERNS.some((pattern) => pattern.test(String(key || '')));
 
 const maskSensitiveData = (value) => {
   if (Array.isArray(value)) {
@@ -82,48 +100,91 @@ const normalizeStatusCode = (value) => {
 };
 
 const normalizeMethod = (value) => {
-  const method = String(value || '').trim().toUpperCase();
+  const method = String(value || '')
+    .trim()
+    .toUpperCase();
   return method || '';
 };
 
 const normalizeActionCategory = (value) => {
-  const category = String(value || '').trim().toLowerCase();
+  const category = String(value || '')
+    .trim()
+    .toLowerCase();
   return ACTION_CATEGORY_OPTIONS.includes(category) ? category : '';
 };
 
 const buildActionCategoryClause = (category) => {
   switch (category) {
     case 'auth':
-      return { $or: [{ action: /login|logout|auth|password|session|token|otp/i }, { route: /login|logout|auth|password|session|token|otp/i }] };
+      return {
+        $or: [
+          { action: /login|logout|auth|password|session|token|otp/i },
+          { route: /login|logout|auth|password|session|token|otp/i }
+        ]
+      };
     case 'organization':
-      return { $or: [{ action: /organization|tenant|console|company/i }, { route: /organization|tenant|console|company/i }] };
+      return {
+        $or: [
+          { action: /organization|tenant|console|company/i },
+          { route: /organization|tenant|console|company/i }
+        ]
+      };
     case 'team':
       return { $or: [{ action: /team|membership/i }, { route: /team|membership/i }] };
     case 'job':
       return { $or: [{ action: /job|jobs|role/i }, { route: /job|jobs|role/i }] };
     case 'candidate':
-      return { $or: [{ action: /candidate|portfolio|resume|github/i }, { route: /candidate|portfolio|resume|github/i }] };
+      return {
+        $or: [
+          { action: /candidate|portfolio|resume|github/i },
+          { route: /candidate|portfolio|resume|github/i }
+        ]
+      };
     case 'invitation':
       return { $or: [{ action: /invite|invitation/i }, { route: /invite|invitation/i }] };
     case 'ai':
-      return { $or: [{ action: /ai-rank|match|analysis|ai\b|openai/i }, { route: /ai-rank|match|analysis|ai\b|openai/i }] };
+      return {
+        $or: [
+          { action: /ai-rank|match|analysis|ai\b|openai/i },
+          { route: /ai-rank|match|analysis|ai\b|openai/i }
+        ]
+      };
     case 'email':
       return { $or: [{ action: /email|mail|delivery/i }, { route: /email|mail|delivery/i }] };
     case 'settings':
-      return { $or: [{ action: /setting|preference|config/i }, { route: /setting|preference|config/i }] };
+      return {
+        $or: [{ action: /setting|preference|config/i }, { route: /setting|preference|config/i }]
+      };
     case 'admin':
       return { $or: [{ action: /admin|audit/i }, { route: /admin|audit/i }] };
     case 'recruiter':
       return { $or: [{ action: /recruiter/i }, { route: /recruiter/i }] };
     case 'developer':
-      return { $or: [{ action: /developer|public-profile|profile/i }, { route: /developer|public-profile|profile/i }] };
+      return {
+        $or: [
+          { action: /developer|public-profile|profile/i },
+          { route: /developer|public-profile|profile/i }
+        ]
+      };
     case 'system':
-      return { $or: [{ actor: null }, { action: /system|health|cron|background/i }, { route: /system|health|cron|background/i }] };
+      return {
+        $or: [
+          { actor: null },
+          { action: /system|health|cron|background/i },
+          { route: /system|health|cron|background/i }
+        ]
+      };
     case 'other':
       return {
         $nor: [
-          { action: /login|logout|auth|password|session|token|otp|organization|tenant|console|company|team|membership|job|jobs|role|candidate|portfolio|resume|github|invite|invitation|ai-rank|match|analysis|ai\b|openai|email|mail|delivery|setting|preference|config|admin|audit|recruiter|developer|public-profile|profile|system|health|cron|background/i },
-          { route: /login|logout|auth|password|session|token|otp|organization|tenant|console|company|team|membership|job|jobs|role|candidate|portfolio|resume|github|invite|invitation|ai-rank|match|analysis|ai\b|openai|email|mail|delivery|setting|preference|config|admin|audit|recruiter|developer|public-profile|profile|system|health|cron|background/i },
+          {
+            action:
+              /login|logout|auth|password|session|token|otp|organization|tenant|console|company|team|membership|job|jobs|role|candidate|portfolio|resume|github|invite|invitation|ai-rank|match|analysis|ai\b|openai|email|mail|delivery|setting|preference|config|admin|audit|recruiter|developer|public-profile|profile|system|health|cron|background/i
+          },
+          {
+            route:
+              /login|logout|auth|password|session|token|otp|organization|tenant|console|company|team|membership|job|jobs|role|candidate|portfolio|resume|github|invite|invitation|ai-rank|match|analysis|ai\b|openai|email|mail|delivery|setting|preference|config|admin|audit|recruiter|developer|public-profile|profile|system|health|cron|background/i
+          },
           { actor: null }
         ]
       };
@@ -139,7 +200,12 @@ const sanitizeAuditLog = (log) => ({
   actionCategory: deriveActionCategory(log || {})
 });
 
-const loadOrganizationActorScope = async ({ organizationId, teamId, requesterRole, requesterId }) => {
+const loadOrganizationActorScope = async ({
+  organizationId,
+  teamId,
+  requesterRole,
+  requesterId
+}) => {
   if (teamId) {
     if (!isObjectId(teamId)) {
       const error = new Error('teamId is invalid.');
@@ -204,7 +270,8 @@ const loadOrganizationActorScope = async ({ organizationId, teamId, requesterRol
     orgUsers.forEach((user) => {
       const uid = String(user?._id || '');
       if (!uid) return;
-      if (requesterRole === 'manager' && String(user.role || '') === 'admin' && uid !== requesterId) return;
+      if (requesterRole === 'manager' && String(user.role || '') === 'admin' && uid !== requesterId)
+        return;
       if (!allowedUserIds.includes(uid)) {
         allowedUserIds.push(uid);
       }
@@ -262,7 +329,13 @@ const resolveRequestedActorIds = async ({ actorTerm, organizationId, allowedUser
   return matchingUsers.map((user) => String(user._id));
 };
 
-const loadSuperAdminActorScope = async ({ requesterId, organizationId, teamId, actorTerm, roleFilter }) => {
+const loadSuperAdminActorScope = async ({
+  requesterId,
+  organizationId,
+  teamId,
+  actorTerm,
+  roleFilter
+}) => {
   let effectiveOrganizationId = organizationId;
 
   if (teamId) {
@@ -312,7 +385,9 @@ const loadSuperAdminActorScope = async ({ requesterId, organizationId, teamId, a
       status: 'active',
       ...(effectiveOrganizationId ? { organizationId: effectiveOrganizationId } : {}),
       ...(teamId ? { teamId } : {})
-    }).select('userId').lean();
+    })
+      .select('userId')
+      .lean();
 
     memberships.forEach((membership) => {
       if (membership?.userId) scopedUserIds.add(String(membership.userId));
@@ -320,7 +395,9 @@ const loadSuperAdminActorScope = async ({ requesterId, organizationId, teamId, a
   }
 
   if (effectiveOrganizationId && !teamId) {
-    const orgUsers = await User.find({ organizationId: effectiveOrganizationId }).select('_id').lean();
+    const orgUsers = await User.find({ organizationId: effectiveOrganizationId })
+      .select('_id')
+      .lean();
     orgUsers.forEach((user) => {
       if (user?._id) scopedUserIds.add(String(user._id));
     });
@@ -372,7 +449,9 @@ const loadSuperAdminActorScope = async ({ requesterId, organizationId, teamId, a
 };
 
 const buildActionOptions = async (filter) => {
-  const actions = await AuditLog.distinct('action', { ...filter, deleted: { $ne: true } }).catch(() => []);
+  const actions = await AuditLog.distinct('action', { ...filter, deleted: { $ne: true } }).catch(
+    () => []
+  );
   return actions
     .map((value) => String(value || '').trim())
     .filter(Boolean)
@@ -409,9 +488,10 @@ const buildAuditQueryFilter = ({
   actionCategory,
   timestamp,
   includeScopeFallback = false,
-  includeTeamActorFallback = false
+  includeTeamActorFallback = false,
+  excludePlatform = false
 }) => {
-  const filter = { deleted: { $ne: true } };
+  const filter = { deleted: { $ne: true }, ...(excludePlatform ? tenantAuditBoundary() : {}) };
   if (action) filter.action = String(action).trim();
   if (method) filter.method = normalizeMethod(method);
   if (statusCode) filter.statusCode = statusCode;
@@ -426,10 +506,7 @@ const buildAuditQueryFilter = ({
   }
 
   if (includeTeamActorFallback && teamId && actorFilter) {
-    filter.$or = [
-      { actor: actorFilter },
-      { teamId }
-    ];
+    filter.$or = [{ actor: actorFilter }, { teamId }];
     return filter;
   }
 
@@ -602,7 +679,9 @@ const getAuditLogs = async (req, res) => {
     const { actor, from, to } = req.query;
     const validDate = (value) =>
       value === undefined ||
-      (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(?:T.+)?$/.test(value) && Number.isFinite(Date.parse(value)));
+      (typeof value === 'string' &&
+        /^\d{4}-\d{2}-\d{2}(?:T.+)?$/.test(value) &&
+        Number.isFinite(Date.parse(value)));
     if (
       (actor !== undefined && (typeof actor !== 'string' || actor.length > 100)) ||
       !validDate(from) ||
@@ -615,12 +694,16 @@ const getAuditLogs = async (req, res) => {
       return res.status(400).json({ message: 'Invalid audit filters.' });
     }
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
-    const limit = Math.max(1, Math.min(MAX_LIMIT, Number.parseInt(req.query.limit, 10) || DEFAULT_LIMIT));
+    const limit = Math.max(
+      1,
+      Math.min(MAX_LIMIT, Number.parseInt(req.query.limit, 10) || DEFAULT_LIMIT)
+    );
     const requesterId = String(req.user._id);
     const requesterRole = normalizeUserRole(req.user?.role);
-    const organizationId = requesterRole === 'super_admin'
-      ? String(req.query.organizationId || '').trim()
-      : String(req.organizationId || req.user.organizationId || '').trim();
+    const organizationId =
+      requesterRole === 'super_admin'
+        ? String(req.query.organizationId || '').trim()
+        : String(req.organizationId || req.user.organizationId || '').trim();
     const teamId = String(req.query.teamId || '').trim();
     const actorTerm = String(req.query.actor || '').trim();
     const roleFilter = String(req.query.role || '').trim();
@@ -628,27 +711,30 @@ const getAuditLogs = async (req, res) => {
     const statusCode = normalizeStatusCode(req.query.statusCode);
     const actionCategory = normalizeActionCategory(req.query.actionCategory);
 
-    const scope = requesterRole === 'super_admin'
-      ? await loadSuperAdminActorScope({
-          requesterId,
-          organizationId,
-          teamId,
-          actorTerm,
-          roleFilter
-        })
-      : await resolveAuditActorScope({
-          req,
-          organizationId,
-          teamId,
-          actorTerm,
-          requesterId
-        });
+    const scope =
+      requesterRole === 'super_admin'
+        ? await loadSuperAdminActorScope({
+            requesterId,
+            organizationId,
+            teamId,
+            actorTerm,
+            roleFilter
+          })
+        : await resolveAuditActorScope({
+            req,
+            organizationId,
+            teamId,
+            actorTerm,
+            requesterId
+          });
     const timestamp = capDateRange(req.query);
     const includeScopeFallback = requesterRole === 'super_admin' && !actorTerm && !roleFilter;
-    const includeTeamActorFallback = requesterRole !== 'super_admin' && !!teamId && !!scope.actorFilter;
+    const includeTeamActorFallback =
+      requesterRole !== 'super_admin' && !!teamId && !!scope.actorFilter;
     const filter = buildAuditQueryFilter({
       actorFilter: scope.actorFilter,
-      organizationId: requesterRole === 'super_admin' ? scope.effectiveOrganizationId : organizationId,
+      organizationId:
+        requesterRole === 'super_admin' ? scope.effectiveOrganizationId : organizationId,
       teamId: requesterRole === 'super_admin' ? scope.effectiveTeamId : teamId,
       action: req.query.action,
       method,
@@ -656,18 +742,21 @@ const getAuditLogs = async (req, res) => {
       actionCategory,
       timestamp,
       includeScopeFallback,
-      includeTeamActorFallback
+      includeTeamActorFallback,
+      excludePlatform: requesterRole !== 'super_admin'
     });
     const optionsFilter = buildAuditQueryFilter({
       actorFilter: scope.actorFilter,
-      organizationId: requesterRole === 'super_admin' ? scope.effectiveOrganizationId : organizationId,
+      organizationId:
+        requesterRole === 'super_admin' ? scope.effectiveOrganizationId : organizationId,
       teamId: requesterRole === 'super_admin' ? scope.effectiveTeamId : teamId,
       method,
       statusCode,
       actionCategory,
       timestamp,
       includeScopeFallback,
-      includeTeamActorFallback
+      includeTeamActorFallback,
+      excludePlatform: requesterRole !== 'super_admin'
     });
 
     const [logs, total, actionOptions] = await Promise.all([
@@ -692,7 +781,8 @@ const getAuditLogs = async (req, res) => {
       actionOptions,
       actionCategoryOptions: ACTION_CATEGORY_OPTIONS,
       filters: {
-        organizationId: requesterRole === 'super_admin' ? scope.effectiveOrganizationId : organizationId,
+        organizationId:
+          requesterRole === 'super_admin' ? scope.effectiveOrganizationId : organizationId,
         teamId: requesterRole === 'super_admin' ? scope.effectiveTeamId : teamId,
         actor: actorTerm,
         action: String(req.query.action || '').trim(),
@@ -705,7 +795,9 @@ const getAuditLogs = async (req, res) => {
     });
   } catch (error) {
     console.error('Get audit logs error:', error.message);
-    res.status(error.statusCode || 500).json({ message: error.message || 'Failed to fetch audit logs.' });
+    res
+      .status(error.statusCode || 500)
+      .json({ message: error.message || 'Failed to fetch audit logs.' });
   }
 };
 
@@ -719,6 +811,7 @@ const deleteAuditLog = async (req, res) => {
     const organizationId = req.organizationId || req.user.organizationId;
     const filter = { _id: req.params.id, deleted: { $ne: true } };
     if (!isSuperAdmin) {
+      Object.assign(filter, tenantAuditBoundary());
       if (organizationId) filter.organizationId = organizationId;
       else if (requesterRole !== 'admin') {
         filter.organizationId = null;

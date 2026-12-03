@@ -1,1 +1,86 @@
-@use '../shared/super-admin.scss' as *;
+.sa-devs__filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.35fr) repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.field--search {
+  min-width: 0;
+}
+
+.sa-devs__filter-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sa-table-scroll table {
+  width: 100%;
+}
+
+.sa-table-scroll th,
+.sa-table-scroll td {
+  padding: 10px 8px;
+}
+
+.sa-table-scroll th {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.sa-table-scroll td {
+  overflow-wrap: anywhere;
+}
+
+.sa-table-scroll .row-actions {
+  flex-wrap: nowrap;
+  gap: 4px;
+
+  .action-btn {
+    padding: 5px 8px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 1199px) {
+  .sa-table-scroll table {
+    min-width: 920px;
+  }
+}
+
+.sa-devs__skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sa-devs__skeleton-row {
+  height: 44px;
+}
+
+.sa-devs__empty-wrap {
+  padding: 18px;
+}
+
+@media (max-width: 1120px) {
+  .sa-devs__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sa-devs__filter-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .sa-devs__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-devs__filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

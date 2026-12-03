@@ -31,7 +31,8 @@ async function directoryPage(model, filter, projection, page = 1) {
 const getOrganizationDetail = async (req, res) => {
   try {
     const organization = await Organization.findById(req.params.id)
-      .select('_id name slug description industry isSuspended createdAt')
+      .select('_id name slug description industry isSuspended createdAt ownerId')
+      .populate('ownerId', 'name')
       .lean();
     if (!organization) return res.status(404).json({ message: 'Organization not found.' });
 
@@ -46,7 +47,7 @@ const getOrganizationDetail = async (req, res) => {
     const memberships = await Membership.find({
       organizationId: organization._id,
       teamId: null,
-      userId: { $in: admins.records.map(({ _id }) => _id) }
+      userId: { $in: [...admins.records, ...recruiters.records].map(({ _id }) => _id) }
     })
       .select('userId status')
       .lean();
@@ -73,7 +74,7 @@ const getOrganizationDetail = async (req, res) => {
       },
       teams: mapDirectory(teams),
       admins: mapDirectory(admins, true),
-      recruiters: mapDirectory(recruiters),
+      recruiters: mapDirectory(recruiters, true),
       statistics: { openJobs }
     });
   } catch (_error) {
@@ -81,23 +82,40 @@ const getOrganizationDetail = async (req, res) => {
   }
 };
 
-// Platform mutation audits share storage with tenant audits. Match only recognized
-// mutation routes with no tenant scope and emit a static event label, never the raw URL.
-const platformEvents = [
-  ['PATCH', '/organizations/[a-f0-9]{24}/suspend', 'Suspend organization'],
-  ['PATCH', '/organizations/[a-f0-9]{24}/activate', 'Reactivate organization'],
-  ['POST', '/recruiters/[a-f0-9]{24}/teams', 'Assign recruiter team'],
-  ['DELETE', '/recruiters/[a-f0-9]{24}/teams/[a-f0-9]{24}', 'Remove recruiter team'],
-  ['POST', '/users', 'Create account'],
-  ['PATCH', '/users/[a-f0-9]{24}', 'Update account'],
-  ['PATCH', '/users/[a-f0-9]{24}/toggle-active', 'Change account status'],
-  ['DELETE', '/users/[a-f0-9]{24}', 'Delete account'],
-  ['PUT', '/settings', 'Update platform settings']
-].map(([method, route, action]) => ({
-  method,
-  route: new RegExp('^/api/super-admin' + route + '/?$', 'i'),
-  action
-}));
+const {
+  buildStructuredPlatformEventClauses,
+  platformEvents
+} = require('../../../core/observability/platformAuditEvents');
+const { getPlatformCapacitySnapshot } = require('../services/platformCapacityService');
+const { getPlatformSecuritySummary } = require('../services/platformSecuritySummaryService');
+const { getPlatformSystemHealth } = require('../services/platformHealthService');
+
+const getPlatformCapacity = async (req, res) => {
+  try {
+    const payload = await getPlatformCapacitySnapshot(req.query);
+    return res.json(payload);
+  } catch (_error) {
+    return res.status(500).json({ message: 'Failed to load platform capacity metrics.' });
+  }
+};
+
+const getPlatformSecurity = async (req, res) => {
+  try {
+    const payload = await getPlatformSecuritySummary(req.query);
+    return res.json(payload);
+  } catch (_error) {
+    return res.status(500).json({ message: 'Failed to load platform security summary.' });
+  }
+};
+
+const getPlatformHealth = async (_req, res) => {
+  try {
+    const payload = await getPlatformSystemHealth();
+    return res.json(payload);
+  } catch (_error) {
+    return res.status(500).json({ message: 'Failed to load platform system health.' });
+  }
+};
 
 const getPlatformActivityLogs = async (req, res) => {
   try {
@@ -106,10 +124,15 @@ const getPlatformActivityLogs = async (req, res) => {
     const limit = Number(req.query.limit ?? 20);
     const events = platformEvents.filter((event) => !method || event.method === method);
     const filter = {
-      organizationId: null,
-      teamId: null,
       deleted: { $ne: true },
-      $or: events.map(({ method, route }) => ({ method, route }))
+      $or: [
+        {
+          organizationId: null,
+          teamId: null,
+          $or: events.map(({ method, route }) => ({ method, route }))
+        },
+        ...buildStructuredPlatformEventClauses(events)
+      ]
     };
     if (outcome) filter.statusCode = outcome === 'success' ? { $lt: 400 } : { $gte: 400 };
     if (dateFrom || dateTo) {
@@ -132,7 +155,7 @@ const getPlatformActivityLogs = async (req, res) => {
     return res.json({
       logs: records.map(({ _id, method, route, statusCode, timestamp }) => ({
         _id: String(_id),
-        action: events.find((event) => event.method === method && event.route.test(route)).action,
+        action: events.find((event) => event.method === method && event.route.test(route)).label,
         method,
         statusCode,
         timestamp
@@ -146,4 +169,10 @@ const getPlatformActivityLogs = async (req, res) => {
   }
 };
 
-module.exports = { getOrganizationDetail, getPlatformActivityLogs };
+module.exports = {
+  getOrganizationDetail,
+  getPlatformActivityLogs,
+  getPlatformCapacity,
+  getPlatformSecurity,
+  getPlatformHealth
+};

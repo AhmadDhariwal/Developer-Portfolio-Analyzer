@@ -139,6 +139,44 @@ describe('Organization directories and read models rendered contracts', () => {
     expect(fixture.nativeElement.textContent).toContain('current organization Admin');
     expect(fixture.componentInstance.loading()).toBe(false);
   });
+  it('opens and closes the member details dialog with structured header, scopes, and actions', async () => {
+    const fixture = TestBed.createComponent(OrganizationMembersComponent);
+    fixture.detectChanges();
+    http
+      .expectOne((request) => request.url.endsWith('/members'))
+      .flush({ members: [member('r1', 'Ahmad Hassan')], total: 1 });
+    await fixture.whenStable();
+
+    const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
+    const showModal = vi.fn();
+    const closeDialog = vi.fn();
+    dialog.showModal = showModal;
+    dialog.close = closeDialog;
+
+    const nameBtn = fixture.nativeElement.querySelector(
+      'tbody button.text-button',
+    ) as HTMLButtonElement;
+    nameBtn.click();
+    await fixture.whenStable();
+
+    expect(showModal).toHaveBeenCalledTimes(1);
+    expect(dialog.querySelector('.dialog-header #member-details-title')?.textContent).toContain(
+      'Ahmad Hassan',
+    );
+    expect(dialog.querySelector('.dialog-header .close')).toBeTruthy();
+    expect(dialog.querySelector('.dialog-body .kv-grid')).toBeTruthy();
+    expect(dialog.querySelector('.dialog-team-list')?.textContent).toContain('Team team-a');
+    expect(dialog.querySelector('.dialog-actions')?.textContent).toContain(
+      'Manage team assignments',
+    );
+
+    const closeBtn = dialog.querySelector('button.close') as HTMLButtonElement;
+    closeBtn.click();
+    await fixture.whenStable();
+
+    expect(closeDialog).toHaveBeenCalledTimes(1);
+    expect(fixture.componentInstance.selected()).toBeNull();
+  });
   it('loads all invitation statuses once, uses human attribution, and filters locally without requesting tokens', async () => {
     const fixture = TestBed.createComponent(OrganizationInvitationsComponent);
     fixture.detectChanges();

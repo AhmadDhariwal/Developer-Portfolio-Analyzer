@@ -1,0 +1,165 @@
+{
+  "capturedAt": "2026-11-30T10:35:39.418Z",
+  "requestedBranch": "fix/super-admin",
+  "confirmedBranch": "fix/superadmin",
+  "head": "18fd8f32ba03781aa7bab3ba39f7bc9ebe56a54b",
+  "remoteRef": "origin/fix/super-admin",
+  "remoteHead": "10fb6e96d5d445fadb82ff86a2f676c76e7b76a5",
+  "headTree": "2abf5d05e691003193811054efd838f31d66d7ea",
+  "remoteTree": "2abf5d05e691003193811054efd838f31d66d7ea",
+  "treeMatchesOriginFixSuperAdmin": true,
+  "target": "not applicable",
+  "statusShort": [],
+  "stagedFiles": [],
+  "unstagedFiles": [],
+  "baselineFileHashes": {
+    "backend/src/modules/super-admin/controllers/superAdminController.js": {
+      "bytes": 36456,
+      "sha256": "7ab51814b8383acddfec84375807488042ec93674d4ab52c4c440bd09376c19c"
+    },
+    "backend/src/core/middleware/authmiddleware.js": {
+      "bytes": 6291,
+      "sha256": "a6012155e6d7bfa7a074fd492d69fda238e5ca139776bda3db367050f7af40a3"
+    },
+    "backend/src/core/middleware/orgMiddleware.js": {
+      "bytes": 6601,
+      "sha256": "83ce82132ec921064ceea9f39fd668ae2684781fdeb60fcf48b657c775facfe4"
+    },
+    "backend/src/core/middleware/storedImageMiddleware.js": {
+      "bytes": 4480,
+      "sha256": "553c21d74798c5aa87f0b97afbba4b20a866b09f27c923558d8cf3fec88e2ef3"
+    },
+    "backend/src/modules/auth/authcontroller.js": {
+      "bytes": 32930,
+      "sha256": "b1ccb103fced9bb066dee651cd9aaefb5eff524dd2e6b6a0e12e35d45893f5c9"
+    },
+    "backend/src/modules/auth/utils/authSessionToken.js": {
+      "bytes": 787,
+      "sha256": "a87d4380e2cd25bc56fff389cd63f43b63e19b5318795ce2cb050bbe63ad7b3b"
+    },
+    "backend/src/modules/auth/models/user.js": {
+      "bytes": 5274,
+      "sha256": "88b58a952010f2cc9d395b0e3e608e71b76d1c956b674b4f6ddfc8dc425d1245"
+    },
+    "backend/src/modules/admin/models/membership.js": {
+      "bytes": 1222,
+      "sha256": "c2bbcf78804a695900eda085eb1a4830c567049a223c87957ed844081656c121"
+    },
+    "backend/src/modules/admin/models/organization.js": {
+      "bytes": 2710,
+      "sha256": "6ef8dbb09a49b14bdae73a094896ceab93cfc2444606da37269cbb9c453fca74"
+    },
+    "backend/src/modules/admin/middleware/requireAdminAccountRole.js": {
+      "bytes": 373,
+      "sha256": "cb89f6b5d22ecf07b81f72223b1724885a4f5b6f3727a68b74acc28810a27e48"
+    },
+    "backend/src/modules/recruiter/middleware/requireRecruiterTenant.js": {
+      "bytes": 426,
+      "sha256": "dd7b9532fe8ec58dfd0789b869b59da85856ed8109465790876975d478c4f884"
+    },
+    "backend/src/modules/super-admin/middleware/platformOperation.js": {
+      "bytes": 1118,
+      "sha256": "be286d45d78ff0ade7e086fcd261cf523aacf4fa1b50a742c62a3bcc8381746d"
+    },
+    "backend/src/modules/super-admin/middleware/platformRequest.js": {
+      "bytes": 4485,
+      "sha256": "04bb5efff7120b1db26a9025329824da0c68d13c220026698f4ef4d05ab5c6ef"
+    },
+    "backend/src/modules/super-admin/dto/platformResponses.js": {
+      "bytes": 2455,
+      "sha256": "cf8502e0aaa8c3b4ac6ec46b6fc6e2b3362f43f576b6f3df068323d78c8010b6"
+    },
+    "backend/src/modules/super-admin/routes/super-admin.routes.js": {
+      "bytes": 3357,
+      "sha256": "b2b0ee47c0ec0d8e6221714bbcfd681bcd5cf0d3592d276d4b823f91ee909276"
+    },
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js": {
+      "bytes": 11705,
+      "sha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "bytes": 21876,
+      "sha256": "b870ed092abe3db8a4e333d8407908539d87db9019fff9976273975c73f511d9"
+    },
+    "backend/src/tests/admin/adminSecurityRemediation.integration.test.js": {
+      "bytes": 74560,
+      "sha256": "b1babdac769fabf3d74f6eb5f2abf98a26754d0cf6e4b4294cd6b25a5ab78ab3"
+    },
+    "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js": {
+      "bytes": 49802,
+      "sha256": "72647741d08f26718b1b166bb4b9a7d26a88b372eed35ea5fe1402669e67f4db"
+    },
+    "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js": {
+      "bytes": 34590,
+      "sha256": "2ea55929ec8511ea1febdf0add042f682db54ecab099d66ce34aea1624161ba6"
+    },
+    "backend/src/tests/admin/organizationGovernance.integration.test.js": {
+      "bytes": 41211,
+      "sha256": "a8b353696d90323fb203f849cf20e7e1bc90512bc76d4ade0d05ac0a45456dd5"
+    },
+    "backend/src/tests/admin/adminRegressionClosure.integration.test.js": {
+      "bytes": 15818,
+      "sha256": "133748cf89fecb889cf69f22bbb9433fe9f0841b960de3b8da0d0dfd06dac434"
+    },
+    "backend/src/tests/core/platformSettingsSession.integration.test.js": {
+      "bytes": 3015,
+      "sha256": "7c242b38ce420f6abbd2cc24f162e5307082c3e9739d29e95096adf76a0f703f"
+    },
+    "backend/src/tests/core/tenantAudit.integration.test.js": {
+      "bytes": 4091,
+      "sha256": "b18b3b62a14f93e78fe52805c3f6271f8d5c8b5d4ebb324c05b54cb28bf0360f"
+    },
+    "backend/src/tests/profile/profileAccountSecurity.test.js": {
+      "bytes": 7812,
+      "sha256": "474547156d90205d293889eb6b4abacee208106e715eac8fb4b235be89080505"
+    },
+    "backend/src/tests/recruiter/recruiterHttp.integration.test.js": {
+      "bytes": 13917,
+      "sha256": "db92e4edccbde5868321bd0ea901a871eedacf145ab6210b9fe008ec23f9adeb"
+    },
+    "backend/verification/admin/p1.6a.2/raw-audit-inspection.json": {
+      "bytes": 2604,
+      "sha256": "8d709421dfc3ff11a391d347b379916e503fa34127097cdb2567c32e8a933a99"
+    },
+    "backend/verification/admin/p1.6c.3.1/backend-evidence.json": {
+      "bytes": 85285,
+      "sha256": "12adb97ec2e453d750e36adeaeeee257b21aa503dec20946093da217b60e8c77"
+    },
+    "frontend/verification/admin/p1.6c.3/qa-backend-evidence.json": {
+      "bytes": 53165,
+      "sha256": "389fe704ed77e68c9eb616cba774f76ff32260810d9f98c0f6f4e34e6344b838"
+    },
+    "backend/verification/admin/p1.7b.2a/cleanup.json": {
+      "bytes": 331,
+      "sha256": "22f17274a8ef7a589ede9a09ae8fcc8f47261513c65131ccd9d2ce84ea0d4b78"
+    },
+    "backend/verification/admin/p1.7b.2a/file-inventory.json": {
+      "bytes": 5283,
+      "sha256": "5ab10b698c3a2ee307934bc587174ba78d92be10ecc32ccdd27711ae51e27e89"
+    },
+    "backend/verification/admin/p1.7b.2a/git-preflight.json": {
+      "bytes": 2513310,
+      "sha256": "643e90eba1d5e9e1ed480d1c2e64d20d958fb260cb139b270289a1c7be3a2756"
+    },
+    "backend/verification/admin/p1.7b.2a/git-preservation-report.md": {
+      "bytes": 1432,
+      "sha256": "1edc811e88edabca610d2251aaee1b7fd0d9ba035ce84d93267cfbccf0ec16c1"
+    },
+    "backend/verification/admin/p1.7b.2a/IMPLEMENTATION-REPORT.md": {
+      "bytes": 4866,
+      "sha256": "1a32e3fe314a5f9648e48d7d5da5ffbdacad83ff2c6b448283d30032c6c7d8c1"
+    },
+    "backend/verification/admin/p1.7b.2a/node-syntax.json": {
+      "bytes": 48,
+      "sha256": "b65ec456bbf4bac5cf9e4395c66530041c8cd9e4453004cdcf83c131ed73f3aa"
+    },
+    "backend/verification/admin/p1.7b.2a/TEST-EVIDENCE.json": {
+      "bytes": 5459,
+      "sha256": "693558d093f46ce3e35c3b311b67204bf5ae8b8a8c0f99048ed37f8a8ac3bfc2"
+    },
+    "backend/verification/admin/p1.7b.2a/tenant-final/backend-evidence.json": {
+      "bytes": 85285,
+      "sha256": "3591491fc355ec8a2555b0dae985885e53bc7b7136020d4457596b92fad75805"
+    }
+  }
+}

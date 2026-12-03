@@ -1,0 +1,94 @@
+{
+  "phase": "P1.7B.3 + P1.7C.3",
+  "acceptanceId": "p1.7b.3-p1.7c.3",
+  "branch": "fix/superadmin",
+  "baselineCommit": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "verdict": "PASS",
+  "closureRecommended": true,
+  "reusedBaselineEvidence": {
+    "oversightAcceptanceReport": "backend/verification/admin/p1.7b.3-p1.7c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backendIntegrationTests": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "suites": [
+        "backend/src/tests/admin/platformOversight.integration.test.js",
+        "backend/src/tests/admin/superAdminApiSecurity.integration.test.js"
+      ]
+    },
+    "authServiceAngularSpecs": {
+      "passed": 13,
+      "failed": 0,
+      "file": "frontend/src/app/shared/services/auth.service.spec.ts"
+    },
+    "combinedAngularSpecCoverage": {
+      "files": 7,
+      "passed": 59
+    },
+    "priorPhase17b2Closure": "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md"
+  },
+  "checksExecuted": [
+    {
+      "name": "changed_files_prettier_readonly",
+      "command": "node frontend/node_modules/prettier/bin/prettier.cjs --check <9 modified frontend files>",
+      "exitCode": 0,
+      "filesChecked": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "name": "frontend_typecheck",
+      "command": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+      "exitCode": 0
+    },
+    {
+      "name": "git_whitespace_checks",
+      "commands": ["git diff --check", "git diff --cached --check"],
+      "exitCode": 0
+    },
+    {
+      "name": "directly_affected_angular_specs",
+      "command": "npm test -- --watch=false --include \"src/app/features/super-admin/**/*.spec.ts\" --include \"src/app/shared/services/theme.service.spec.ts\"",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "testFilesPassed": 6,
+      "total": 46,
+      "passed": 46,
+      "failed": 0,
+      "durationSeconds": 12.8
+    },
+    {
+      "name": "frontend_production_build",
+      "command": "npm run build",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 78.336,
+      "outputLocation": "frontend/dist/frontend",
+      "superAdminChunk": "chunk-CLWWYGFW.js",
+      "superAdminRawSize": "358.30 kB",
+      "preExistingBudgetWarnings": 3
+    },
+    {
+      "name": "independent_compiled_ui_acceptance",
+      "command": "NODE_ENV=test REDIS_URL='' INTEGRATION_TEST_MONGO_READINESS_ATTEMPTS=150 node backend/verification/admin/p1.7b.3-p1.7c.3/run-independent-ui-acceptance.cjs",
+      "exitCode": 0,
+      "result": "PASS",
+      "measurementsCount": 27,
+      "screenshotsCount": 23,
+      "minOverallContrast": 4.83,
+      "pageOverflowCount": 0,
+      "clippedCount": 0,
+      "contrastFailureCount": 0,
+      "runtimeErrors": 0,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 235,
+        "productionDataUsed": false,
+        "pendingAuditWrites": 0
+      },
+      "evidenceFile": "backend/verification/admin/p1.7b.3-p1.7c.3/contrast-layout-measurements.json"
+    }
+  ]
+}

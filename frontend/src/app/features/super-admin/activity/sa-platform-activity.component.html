@@ -1,60 +1,225 @@
-<div class="read-page">
-  <header>
-    <h1>Activity Logs</h1>
-    <p>Platform administration events. Dates are interpreted in UTC.</p>
-  </header>
-  <form class="activity-filters" (ngSubmit)="apply()">
-    <label
-      >Method
-      <select name="method" [(ngModel)]="filters.method">
+<div class="read-page sa-activity">
+  <app-sa-page-header
+    eyebrow="Governance & Audit"
+    title="Activity Logs & Security Summary"
+    subtitle="Platform administration events and privileged security activity. Dates are interpreted in UTC."
+    [loading]="loading() || securityLoading()"
+    [metaPill]="
+      securitySummary() ? securitySummary()!.window.days + 'd UTC window' : 'UTC audit stream'
+    "
+  >
+    <ng-container header-actions>
+      <button type="button" class="primary" (click)="apply()">Refresh telemetry</button>
+    </ng-container>
+  </app-sa-page-header>
+
+  @if (securityLoading() && !securitySummary()) {
+    <section class="sa-activity__skeleton" role="status" aria-label="Loading security summary">
+      <p class="sr-only">Loading platform security summary…</p>
+      <div class="sa-activity__skeleton-kpis">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="read-skeleton sa-activity__skeleton-card"></div>
+        }
+      </div>
+    </section>
+  } @else if (securityError()) {
+    <section class="read-alert sa-activity__alert" role="alert">
+      <span>{{ securityError() }}</span>
+      <button type="button" (click)="reloadSecurity()">Retry security summary</button>
+    </section>
+  } @else if (securitySummary(); as summary) {
+    <section class="read-section" aria-label="Security and privileged activity summary">
+      <div class="read-section__head">
+        <div>
+          <h2>Security & Privileged Activity Summary</h2>
+          <p>{{ summary.scopeNote }}</p>
+        </div>
+      </div>
+
+      <div class="sa-activity__kpi-grid">
+        <app-sa-kpi-card
+          label="Total platform events"
+          [value]="summary.totals.totalEvents"
+          subtitle="Audited events in window"
+          tone="indigo"
+        />
+        <app-sa-kpi-card
+          label="Successful mutations"
+          [value]="summary.totals.successfulEvents"
+          subtitle="Committed admin writes"
+          tone="green"
+        />
+        <app-sa-kpi-card
+          label="Access denials (401 / 403)"
+          [value]="summary.totals.deniedEvents"
+          subtitle="Rejected unauthorized calls"
+          [tone]="summary.totals.deniedEvents > 0 ? 'orange' : 'teal'"
+        />
+        <app-sa-kpi-card
+          label="Concurrency conflicts (409)"
+          [value]="summary.totals.conflictEvents"
+          subtitle="Optimistic lock collisions"
+          [tone]="summary.totals.conflictEvents > 0 ? 'orange' : 'neutral'"
+        />
+        <app-sa-kpi-card
+          label="Server failures (5xx)"
+          [value]="summary.totals.serverErrorEvents"
+          subtitle="Unhandled internal errors"
+          [tone]="summary.totals.serverErrorEvents > 0 ? 'red' : 'teal'"
+        />
+      </div>
+
+      <div class="directory-grid sa-activity__panels">
+        <article class="read-card sa-activity__panel">
+          <header class="sa-activity__panel-head">
+            <h3>Lifecycle Operations</h3>
+            <span class="sa-activity__count">{{ summary.lifecycleOperations.length }} actions</span>
+          </header>
+
+          @if (summary.lifecycleOperations.length) {
+            <ul class="sa-activity__op-list">
+              @for (item of summary.lifecycleOperations; track item.action) {
+                <li class="sa-activity__op-item">
+                  <div class="sa-activity__op-top">
+                    <strong>{{ item.label }}</strong>
+                    <span class="sa-activity__op-count">{{ item.count }}</span>
+                  </div>
+                  <div class="sa-activity__op-bar" role="presentation">
+                    <span
+                      class="sa-activity__op-fill"
+                      [style.width.%]="operationPct(item.count, summary.lifecycleOperations)"
+                    ></span>
+                  </div>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="read-empty">No committed lifecycle mutations in selected window.</p>
+          }
+        </article>
+
+        <article class="read-card sa-activity__panel">
+          <header class="sa-activity__panel-head">
+            <h3>Access Denials by Route</h3>
+            <span class="sa-activity__count">{{ summary.denialsByRoute.length }} routes</span>
+          </header>
+
+          @if (summary.denialsByRoute.length) {
+            <ul class="sa-activity__denial-list">
+              @for (
+                item of summary.denialsByRoute;
+                track item.method + item.routePattern + item.statusCode
+              ) {
+                <li class="sa-activity__denial-item">
+                  <div class="sa-activity__denial-route">
+                    <app-sa-status-badge
+                      [label]="item.method"
+                      [tone]="methodTone(item.method)"
+                      [compact]="true"
+                      [dot]="false"
+                    />
+                    <strong>{{ item.routePattern }}</strong>
+                  </div>
+                  <span class="sa-activity__denial-code">
+                    HTTP {{ item.statusCode }} · {{ item.count }}
+                  </span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="read-empty">No access denials recorded in selected window.</p>
+          }
+        </article>
+      </div>
+    </section>
+  }
+
+  <form class="activity-filters sa-activity__filters" (ngSubmit)="apply()">
+    <label class="sa-activity__filter-field">
+      <span>Method</span>
+      <select aria-label="Method" name="method" [(ngModel)]="filters.method">
         <option value="">All methods</option>
         @for (method of methods; track method) {
           <option [value]="method">{{ method }}</option>
         }
       </select>
     </label>
-    <label
-      >Outcome
-      <select name="outcome" [(ngModel)]="filters.outcome">
+
+    <label class="sa-activity__filter-field">
+      <span>Outcome</span>
+      <select aria-label="Outcome" name="outcome" [(ngModel)]="filters.outcome">
         <option value="">All outcomes</option>
         <option value="success">Successful</option>
         <option value="failure">Failed or denied</option>
       </select>
     </label>
-    <label>From <input type="date" name="dateFrom" [(ngModel)]="filters.dateFrom" /></label>
-    <label>To <input type="date" name="dateTo" [(ngModel)]="filters.dateTo" /></label>
-    <button type="submit">Apply filters</button>
-    <button type="button" (click)="reset()">Reset</button>
+
+    <label class="sa-activity__filter-field">
+      <span>From (UTC)</span>
+      <input aria-label="From" type="date" name="dateFrom" [(ngModel)]="filters.dateFrom" />
+    </label>
+
+    <label class="sa-activity__filter-field">
+      <span>To (UTC)</span>
+      <input aria-label="To" type="date" name="dateTo" [(ngModel)]="filters.dateTo" />
+    </label>
+
+    <div class="sa-activity__filter-actions">
+      <button type="submit" class="primary">Apply filters</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
   </form>
-  @if (loading()) {
-    <p role="status">Loading activity logs…</p>
+
+  @if (loading() && !page()) {
+    <div class="read-card" role="status">Loading activity logs…</div>
   } @else if (error()) {
-    <div role="alert">{{ error() }}</div>
-    <button type="button" (click)="load()">Retry</button>
+    <div class="read-alert sa-activity__alert" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="load()">Retry</button>
+    </div>
   } @else if (page(); as result) {
-    @if (result.logs.length) {
-      <ul class="events" aria-label="Platform events">
-        @for (event of result.logs; track event._id) {
-          <li>
-            <strong>{{ event.action }}</strong>
-            <span>{{ event.method }} · HTTP {{ event.statusCode }}</span>
-            <time [attr.datetime]="event.timestamp"
-              >{{ event.timestamp | date: 'medium' : 'UTC' }} UTC</time
-            >
-          </li>
-        }
-      </ul>
-    } @else {
-      <p>No platform activity matches these filters.</p>
-    }
-    @if (result.totalPages > 1) {
-      <sa-pager
-        [page]="result.page"
-        [totalPages]="result.totalPages"
-        [total]="result.total"
-        [pageSize]="limit"
-        (change)="load($event)"
-      />
-    }
+    <section class="read-section" aria-label="Audit trail">
+      @if (result.logs.length) {
+        <ul class="events" aria-label="Platform events">
+          @for (event of result.logs; track event._id) {
+            <li class="sa-activity__event-card">
+              <div class="sa-activity__event-main">
+                <strong>{{ event.action }}</strong>
+                <div class="sa-activity__event-badges">
+                  <app-sa-status-badge
+                    [label]="event.method"
+                    [tone]="methodTone(event.method)"
+                    [compact]="true"
+                    [dot]="false"
+                  />
+                  <app-sa-status-badge
+                    [label]="'HTTP ' + event.statusCode"
+                    [tone]="statusTone(event.statusCode)"
+                    [compact]="true"
+                  />
+                </div>
+              </div>
+              <time class="sa-activity__event-time" [attr.datetime]="event.timestamp">
+                {{ event.timestamp | date: 'medium' : 'UTC' }} UTC
+              </time>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="read-empty">No platform activity matches these filters.</p>
+      }
+
+      @if (result.totalPages > 1) {
+        <div class="read-table-card">
+          <sa-pager
+            [page]="result.page"
+            [totalPages]="result.totalPages"
+            [total]="result.total"
+            [pageSize]="limit"
+            (change)="load($event)"
+          />
+        </div>
+      }
+    </section>
   }
 </div>
