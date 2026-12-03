@@ -45,7 +45,8 @@ async function loadRecruiterMetricFacts({
   teamId,
   jobIds,
   window,
-  jobScope = {}
+  jobScope = {},
+  hubTotals
 }) {
   if (!organizationId && !platform) throw new TypeError('Reporting requires an authorized scope.');
   const asId = (value) => new mongoose.Types.ObjectId(String(value));
@@ -69,18 +70,20 @@ async function loadRecruiterMetricFacts({
       ])
     )[0] || { total: 0 };
   const [jobs, matches, shortlists, applications, analysisEvents] = await Promise.all([
-    rollup(
-      Job,
-      {
-        ...records,
-        ...(jobScope.stack && { stack: jobScope.stack }),
-        ...(jobScope.status && { status: jobScope.status })
-      },
-      { closed: countWhen({ $eq: ['$status', 'closed'] }) }
-    ),
-    rollup(RecruiterMatch, linkedRecords, {
-      shortlisted: countWhen({ $eq: ['$status', 'shortlisted'] })
-    }),
+    hubTotals?.jobs ??
+      rollup(
+        Job,
+        {
+          ...records,
+          ...(jobScope.stack && { stack: jobScope.stack }),
+          ...(jobScope.status && { status: jobScope.status })
+        },
+        { closed: countWhen({ $eq: ['$status', 'closed'] }) }
+      ),
+    hubTotals?.matches ??
+      rollup(RecruiterMatch, linkedRecords, {
+        shortlisted: countWhen({ $eq: ['$status', 'shortlisted'] })
+      }),
     rollup(
       RecruiterShortlist,
       { ...linkedRecords, ...(teamId && !jobIds && { jobId: { $ne: null } }) },

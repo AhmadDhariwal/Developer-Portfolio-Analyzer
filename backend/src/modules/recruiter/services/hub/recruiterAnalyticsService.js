@@ -1,3 +1,4 @@
+const { Types } = require('mongoose');
 const Job = require('../../models/Job');
 const RecruiterMatch = require('../../models/RecruiterMatch');
 const RecruiterShortlist = require('../../models/RecruiterShortlist');
@@ -11,6 +12,77 @@ const { getRecruiterScope } = require('../../utils/hub/recruiterAccess');
 const { bucketByDay, topCounts } = require('../../utils/hub/recruiterAnalyticsBuilder');
 const { getRecruiterSummary } = require('./recruiterSummaryCache');
 const { loadRecruiterMetricFacts, reportingPercentage } = require('./recruiterReportingService');
+
+const jobFields =
+  'title stack status location employmentType requiredSkills preferredSkills updatedAt createdAt';
+const matchFields = 'candidateId jobId matchScore confidenceScore status updatedAt createdAt';
+const dateValue = (input) => ({ $convert: { input, to: 'date', onError: null, onNull: null } });
+const recentRows = (limit) => [
+  {
+    $set: {
+      widgetDate: { $ifNull: [dateValue('$updatedAt'), dateValue('$createdAt'), new Date(0)] }
+    }
+  },
+  { $sort: { widgetDate: -1, updatedAt: -1, _id: 1 } },
+  { $limit: limit },
+  { $unset: 'widgetDate' }
+];
+
+const readFollowUps = (scope) =>
+  RecruiterShortlist.aggregate([
+    {
+      $match: {
+        ...scope,
+        applicationId: null,
+        status: { $in: ['shortlisted', 'reviewing', 'contacted'] }
+      }
+    },
+    ...recentRows(6)
+  ]);
+
+async function readDashboardMatches(scope) {
+  const [result] = await RecruiterMatch.aggregate([
+    { $match: scope },
+    { $project: Object.fromEntries(matchFields.split(' ').map((field) => [field, 1])) },
+    {
+      $facet: {
+        counts: [
+          {
+            $group: {
+              _id: null,
+              total: { $sum: 1 },
+              shortlisted: { $sum: { $cond: [{ $eq: ['$status', 'shortlisted'] }, 1, 0] } }
+            }
+          }
+        ],
+        trend: [
+          {
+            $project: {
+              date: {
+                $dateToString: {
+                  format: '%Y-%m-%d',
+                  date: dateValue({
+                    $cond: [{ $eq: [{ $type: '$createdAt' }, 'null'] }, new Date(0), '$createdAt']
+                  })
+                }
+              }
+            }
+          },
+          { $match: { date: { $ne: null } } },
+          { $group: { _id: '$date', count: { $sum: 1 } } },
+          { $sort: { _id: 1 } },
+          { $project: { _id: 0, date: '$_id', count: 1 } }
+        ],
+        recent: recentRows(5)
+      }
+    }
+  ]);
+  return {
+    counts: result.counts[0] || { total: 0, shortlisted: 0 },
+    trend: result.trend,
+    recent: result.recent
+  };
+}
 
 const bucketByMonth = (items = [], dateSelector, count = 6) => {
   const now = new Date();
@@ -77,30 +149,48 @@ const countTeamRecruiters = async ({ recruiterId, organizationId, teamIds = [] }
   });
 };
 
-const listRecruiterAnalytics = async (req, scope) => {
+const listRecruiterAnalytics = async (req, scope, { dashboard = false } = {}) => {
   scope ??= await getRecruiterScope(req);
   const { recruiterId, organizationId, sessionRevision, teams, teamIds } = scope;
-  const [jobs, matches, shortlists, logs, teamRecruiters, reporting] = await Promise.all([
-    Job.find({ recruiterId, organizationId }).lean(),
-    RecruiterMatch.find({ recruiterId, organizationId })
-      .select('candidateId jobId matchScore confidenceScore status breakdown updatedAt createdAt')
-      .lean(),
-    RecruiterShortlist.find({ recruiterId, organizationId, applicationId: null }).lean(),
+  const own = {
+    recruiterId: new Types.ObjectId(recruiterId),
+    organizationId: new Types.ObjectId(organizationId)
+  };
+  const [jobs, matchRead, followUpRows, logs, teamRecruiters] = await Promise.all([
+    Job.find(own).select(jobFields).lean(),
+    dashboard
+      ? readDashboardMatches(own)
+      : RecruiterMatch.find(own)
+          .select(matchFields + ' breakdown.matchedSkills')
+          .lean(),
+    readFollowUps(own),
     AuditLog.find({ actor: recruiterId, organizationId })
       .select('action method route statusCode timestamp')
       .sort({ timestamp: -1 })
       .limit(500)
       .lean(),
-    countTeamRecruiters({ recruiterId, organizationId, teamIds }),
-    loadRecruiterMetricFacts({ organizationId, actorIds: [recruiterId] })
+    countTeamRecruiters({ recruiterId, organizationId, teamIds })
   ]);
 
-  const { candidates, ...population } = await readCandidateAnalytics({
-    organizationId,
-    recruiterId,
-    sessionRevision,
-    jobs
-  });
+  const jobCounts = { open: 0, draft: 0, closed: 0 };
+  for (const job of jobs) {
+    if (Object.hasOwn(jobCounts, job.status)) jobCounts[job.status]++;
+  }
+  const matchCounts = dashboard
+    ? matchRead.counts
+    : {
+        total: matchRead.length,
+        shortlisted: matchRead.filter((match) => match.status === 'shortlisted').length
+      };
+  const [candidateAnalytics, reporting] = await Promise.all([
+    readCandidateAnalytics({ organizationId, recruiterId, sessionRevision, jobs }),
+    loadRecruiterMetricFacts({
+      organizationId,
+      actorIds: [recruiterId],
+      hubTotals: { jobs: { total: jobs.length, closed: jobCounts.closed }, matches: matchCounts }
+    })
+  ]);
+  const { candidates, ...population } = candidateAnalytics;
   const totalCandidates = population.total;
   const allDemandSkills = jobs.flatMap((job) => [
     ...(job.requiredSkills || []),
@@ -111,11 +201,10 @@ const listRecruiterAnalytics = async (req, scope) => {
     new Date(right.updatedAt || right.createdAt || 0) -
     new Date(left.updatedAt || left.createdAt || 0);
   const jobById = new Map(jobs.map((job) => [String(job._id), mapJobSummary(job)]));
-  const recentMatchRows = [...matches].sort(byRecent).slice(0, 5);
-  const followUpRows = shortlists
-    .filter((entry) => ['shortlisted', 'reviewing', 'contacted'].includes(entry.status))
-    .sort(byRecent)
-    .slice(0, 6);
+  const recentMatchRows = dashboard ? matchRead.recent : [...matchRead].sort(byRecent).slice(0, 5);
+  const matchGenerationTrend = dashboard
+    ? matchRead.trend
+    : bucketByDay(matchRead, (item) => item.createdAt);
   const visible = await getRecruiterCandidatesByIds(
     [...recentMatchRows, ...followUpRows].map((item) => item.candidateId),
     organizationId
@@ -136,14 +225,11 @@ const listRecruiterAnalytics = async (req, scope) => {
 
   const viewed = logs.filter((log) => log.action === 'RECRUITER_CANDIDATE_VIEWED').length;
   const analyzed = logs.filter((log) => log.action === 'RECRUITER_CANDIDATE_ANALYZED').length;
-  const successRate =
-    reportingPercentage(
-      matches.filter((match) => match.status === 'shortlisted').length,
-      matches.length
-    ) ?? 0;
+  const successRate = reportingPercentage(matchCounts.shortlisted, matchCounts.total) ?? 0;
+  const shortlistTotal = reporting.shortlists.candidate;
   const activityScore = Math.min(
     100,
-    viewed * 3 + analyzed * 5 + jobs.length * 4 + shortlists.length * 4 + matches.length * 2
+    viewed * 3 + analyzed * 5 + jobs.length * 4 + shortlistTotal * 4 + matchCounts.total * 2
   );
 
   const summary = await getRecruiterSummary(
@@ -153,12 +239,13 @@ const listRecruiterAnalytics = async (req, scope) => {
       teamIds,
       revision: [
         jobs,
-        matches,
-        shortlists.length,
+        matchCounts,
+        matchGenerationTrend,
+        shortlistTotal,
         logs,
         totalCandidates,
         teamRecruiters,
-        'complete-population-v1',
+        'complete-population-v2',
         population
       ]
     },
@@ -166,16 +253,16 @@ const listRecruiterAnalytics = async (req, scope) => {
       metrics: {
         totalCandidates,
         avgCandidateScore: population.avgCandidateScore,
-        openJobs: jobs.filter((job) => job.status === 'open').length,
-        draftJobs: jobs.filter((job) => job.status === 'draft').length,
-        closedJobs: jobs.filter((job) => job.status === 'closed').length,
+        openJobs: jobCounts.open,
+        draftJobs: jobCounts.draft,
+        closedJobs: jobCounts.closed,
         teamRecruiters,
         assignedTeams: teams.length,
         candidatesViewed: viewed,
         candidatesAnalyzed: analyzed,
-        activeJobs: jobs.filter((job) => job.status === 'open').length,
-        matchesGenerated: matches.length,
-        shortlistedCandidates: shortlists.length,
+        activeJobs: jobCounts.open,
+        matchesGenerated: matchCounts.total,
+        shortlistedCandidates: shortlistTotal,
         recruiterActivityScore: activityScore,
         successRate
       },
@@ -190,7 +277,7 @@ const listRecruiterAnalytics = async (req, scope) => {
           logs.filter((log) => /CANDIDATE_VIEWED|CANDIDATE_ANALYZED/.test(String(log.action))),
           (log) => log.timestamp
         ),
-        matchGenerationTrend: bucketByDay(matches, (item) => item.createdAt),
+        matchGenerationTrend,
         weeklyRecruiterActivity: bucketByDay(logs, (log) => log.timestamp),
         aiUsageGraph: bucketByDay(
           logs.filter((log) => /ANALYZED|MATCH/.test(String(log.action))),
@@ -247,14 +334,16 @@ const listRecruiterAnalytics = async (req, scope) => {
         ]
       }
     },
-    highlights: {
-      mostMatchedSkills: topCounts(
-        matches.flatMap((match) => match.breakdown?.matchedSkills || []),
-        (skill) => skill
-      ),
-      mostActiveJobs: topCounts(jobs, (job) => job.title),
-      recentActivity: logs.slice(0, 10)
-    },
+    ...(!dashboard && {
+      highlights: {
+        mostMatchedSkills: topCounts(
+          matchRead.flatMap((match) => match.breakdown?.matchedSkills || []),
+          (skill) => skill
+        ),
+        mostActiveJobs: topCounts(jobs, (job) => job.title),
+        recentActivity: logs.slice(0, 10)
+      }
+    }),
     widgets: {
       recentJobs: [...jobs]
         .sort(
