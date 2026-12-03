@@ -1,0 +1,145 @@
+{
+  "task": "DPA P1.8B1.1",
+  "verdict": "CONDITIONAL PASS",
+  "checkout": {
+    "branch": "fix/architecture",
+    "head": "e6172c09c22afeacef91bc4df626562e39d136af",
+    "tree": "129f9aa0e14c78cd3ff71b9abae355191b43c5f8",
+    "indexSha256": "82DCAA0B5D5BC9FFE30160806AEF9B7387431D58757B473DAC43FFFA18A14E3C",
+    "prTarget": null
+  },
+  "changes": {
+    "added": [
+      "backend/verification/platform/p1.8b1.1/AUTHORIZATION-CLOSURE-MATRIX.md",
+      "backend/verification/platform/p1.8b1.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "backend/verification/platform/p1.8b1.1/file-inventory.json",
+      "backend/verification/platform/p1.8b1.1/git-preservation-report.md",
+      "backend/verification/platform/p1.8b1.1/test-evidence.json"
+    ],
+    "modified": [],
+    "moved": [],
+    "deleted": []
+  },
+  "preservedPreExistingChanges": [
+    {
+      "path": "backend/src/core/middleware/orgMiddleware.js",
+      "sha256": "8FABD517F0D6AFA1ED58A149E821D2D04E2C97D2E4DF1742AED25DA8CC70CEA6",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/modules/admin/services/organizationGovernanceService.js",
+      "sha256": "A84F0F18A30DF1BF0F060D9FE660589B5662AB3EEED9A0A22625DF3A98F835E8",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/applicationShortlistService.js",
+      "sha256": "130D696E2429F688155CA57D6E46ED6072C81855DC6F1B60CEFE474A1EE743A7",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/candidateDiscoveryService.js",
+      "sha256": "392F6A180A72E9815FEE629EB7230A11FE6ED0BD5745CF884790816A5FE193E0",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/modules/recruiter/utils/hub/recruiterEvaluationAccess.js",
+      "sha256": "BFBC4DDC108172F12EB42EB7BA2091DE2595974D45C9B5511AEF980E81F16204",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/modules/recruiter/utils/hub/recruiterJobAccess.js",
+      "sha256": "7A248A777D5DA2CD3F1FD76E8984F61D3469EBE1A86641AC49FFC55899149EE8",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+      "sha256": "5943E8059F92C58FCE15C83F25FDC2CCA426EEE652D168DAD3FD9F8114E1094F",
+      "tracked": true
+    },
+    {
+      "path": "backend/src/core/middleware/organizationContextResolver.js",
+      "sha256": "F4E31E6D0B1AAD933E8932F0AB3A0A4BCAD7DF9976F59D2E88FD39AE73B30FB9",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a.1/APPROVED-IMPLEMENTATION-ROADMAP.md",
+      "sha256": "9693C9CA283FD06B87257107DDAD6F001CAE67645E62503DCDAAF6A5C181C2CA",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a.1/FINAL-INDEPENDENT-ARCHITECTURE-ACCEPTANCE.md",
+      "sha256": "B91F8A9FE301B82793350BAFCA01BBFE1A641AA8ED7701D6489199CBD964D0B5",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a.1/FINDINGS-AND-RECOMMENDATIONS.md",
+      "sha256": "D63E5BB92CD2309466277B9E9B2CBE057101B6DD41F548ECD3814F00FD63607C",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a.1/file-inventory.json",
+      "sha256": "0CCB39F84D3AB8475AC52631C9C3CD0B26D9BAFF9849DCB25676DB5B428F3DBA",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a.1/git-preservation-report.md",
+      "sha256": "F66028C17734A5E5C1F448CA914E21EEDA259B746350627EAC778FAE47C4D5E1",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a/ARCHITECTURE-ASSESSMENT.md",
+      "sha256": "8512B770EFC06165F9B6E46A74390C5B9D4047C244DF18A98EB3F45E4022E2CE",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a/CROSS-MODULE-DEPENDENCY-MAP.md",
+      "sha256": "5ED7C7714112D8F508A3347D4DFA48F78EFFFA7E2E92336D3C065A52E45F6BA2",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a/PRIORITIZED-IMPLEMENTATION-ROADMAP.md",
+      "sha256": "683F75D7B6CB30A09FD095D3B446EA247DAD9CCA86A200AD06E172D0199D3E47",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a/SOLUTION-DESIGN.md",
+      "sha256": "8DE5B5DA7C8C47199542937992FABF6029C42F7732AE9E2000075345E6169106",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a/file-inventory.json",
+      "sha256": "7C8ED6A3E64C75B59372AACD6D03743946D47C3966607A24D701DEEF9CEECF83",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8a/git-preservation-report.md",
+      "sha256": "3E375C34621BA74BF706755B2A55DE71E33C46C8E53EAC2F302A76CDE896C6D7",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8b1/AUTHORIZATION-MATRIX.md",
+      "sha256": "3C1D03A86876D40BA7DD2868A847D6C8BB541BA7FFC2D55E0488A7689E8A3683",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8b1/IMPLEMENTATION-REPORT.md",
+      "sha256": "09363391CB861CDC31B3C9A083749343504F99A3DB8218138ACE45AE0A46A92F",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8b1/file-inventory.json",
+      "sha256": "5BB54A1D6139D3C72B50F465B36C4A7BB6F119485B3548B7A384ECB584A1DE0D",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8b1/git-preservation-report.md",
+      "sha256": "1C0177922A512669DA84E05F05A3CEDEB237C04D4615C0E756D4070D8191D2E9",
+      "tracked": false
+    },
+    {
+      "path": "backend/verification/platform/p1.8b1/test-evidence.json",
+      "sha256": "2D5AF422434F24EB42E868229E9F79717C53295370E8080F3027DFF98C207BF4",
+      "tracked": false
+    }
+  ]
+}
