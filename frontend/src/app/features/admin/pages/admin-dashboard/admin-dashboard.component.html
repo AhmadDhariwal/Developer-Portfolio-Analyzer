@@ -190,22 +190,22 @@
       ></app-admin-stat-card>
 
       <app-admin-stat-card
-        label="Candidates Analyzed"
+        label="Visible candidate analyses"
         [value]="performance.candidateAnalytics?.candidatesAnalyzed ?? 0"
-        [hint]="(performance.candidateAnalytics?.aiEnhancedCandidates ?? 0) + ' AI-enhanced'"
+        hint="Recorded analyses with visible candidate evidence"
         tone="indigo"
         [interactive]="true"
         (cardClick)="openPerformanceView()"
       ></app-admin-stat-card>
 
       <app-admin-stat-card
-        label="Matches Generated"
+        label="Match runs"
         [value]="
           performance.summary.matchesGenerated ?? performance.aiEffectiveness?.matchCalls ?? 0
         "
         [hint]="
           (performance.summary.aiRankUsage ?? performance.aiEffectiveness?.aiRankCalls ?? 0) +
-          ' AI rank calls'
+          ' rank / analysis events'
         "
         tone="amber"
         [interactive]="true"
@@ -247,7 +247,7 @@
                 class="score-ring"
                 [style.--score-pct]="scorePct(team.performanceScore || team.engagementScore)"
                 [attr.title]="
-                  'Hiring Performance Composite: ' + (team.performanceScore || team.engagementScore)
+                  'Team performance composite: ' + (team.performanceScore || team.engagementScore)
                 "
               >
                 <span>{{ team.performanceScore || team.engagementScore }}</span>
@@ -276,7 +276,7 @@
                 <strong>{{ team.candidatesAnalyzed || 0 }}</strong>
               </div>
               <div class="mini-stats__item">
-                <span>AI Usage</span>
+                <span>Rank / analysis events</span>
                 <strong>{{ team.aiUsage || 0 }}</strong>
               </div>
             </div>
@@ -285,7 +285,7 @@
 
         <div class="funnel-section">
           <div class="funnel-section__head">
-            <h3>Hiring Funnel</h3>
+            <h3>Job status and recruiter invitations</h3>
             <span>Jobs and accepted invitations</span>
           </div>
           <div class="funnel-donut-row" *ngIf="hasHiringFunnelData; else noHiringFunnelData">
@@ -337,7 +337,7 @@
             </div>
 
             <div class="metric-line">
-              <span>Hiring Performance</span>
+              <span>Job closure rate</span>
               <div class="metric-line__track">
                 <div
                   class="metric-line__fill metric-line__fill--indigo"
@@ -796,10 +796,10 @@
             <span>Candidates Analyzed</span><strong>{{ team.candidatesAnalyzed || 0 }}</strong>
           </div>
           <div>
-            <span>AI Usage</span><strong>{{ team.aiUsage || 0 }}</strong>
+            <span>Rank / analysis events</span><strong>{{ team.aiUsage || 0 }}</strong>
           </div>
           <div>
-            <span>Matches Generated</span><strong>{{ team.matchesGenerated || 0 }}</strong>
+            <span>Match runs</span><strong>{{ team.matchesGenerated || 0 }}</strong>
           </div>
           <div>
             <span>Performance Score</span
@@ -867,7 +867,7 @@
             <span>Jobs Created</span><strong>{{ metric.totalJobs }}</strong>
           </div>
           <div>
-            <span>Matches Generated</span><strong>{{ metric.matchesGenerated }}</strong>
+            <span>Match runs</span><strong>{{ metric.matchesGenerated }}</strong>
           </div>
           <div>
             <span>Candidates Analyzed</span><strong>{{ metric.candidatesAnalyzed }}</strong>

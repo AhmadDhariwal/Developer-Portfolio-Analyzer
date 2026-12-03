@@ -58,12 +58,22 @@ export class RecruiterAnalyticsComponent implements OnInit {
   }
 
   get successGaugeItems(): Array<{ label: string; value: number }> {
-    return [{ label: 'Success', value: Number(this.analytics?.metrics?.successRate || 0) }];
+    const value = this.analytics?.reporting
+      ? this.analytics.reporting.matches.shortlistConversion
+      : this.analytics?.metrics?.successRate;
+    return typeof value === 'number' ? [{ label: 'Shortlisted matches', value }] : [];
+  }
+
+  get shortlistConversionLabel(): string {
+    const value = this.successGaugeItems[0]?.value;
+    return value === undefined ? 'No matches' : `${value}%`;
   }
 
   get successRateHint(): string {
-    const shortlistCount = Number(this.analytics?.metrics?.shortlistedCandidates || 0);
-    return `${shortlistCount} shortlisted`;
+    const shortlistCount = this.analytics?.reporting?.matches?.shortlisted;
+    return shortlistCount === undefined
+      ? 'Share of matches marked shortlisted'
+      : `${shortlistCount} matches marked shortlisted`;
   }
 
   get hasSupplyDemandDemand(): boolean {
@@ -127,6 +137,7 @@ export class RecruiterAnalyticsComponent implements OnInit {
     const payload = response?.analytics || response || {};
     const defaults = this.defaultAnalytics();
     return {
+      reporting: payload?.reporting || null,
       meta: payload?.meta || {},
       metrics: {
         ...defaults.metrics,

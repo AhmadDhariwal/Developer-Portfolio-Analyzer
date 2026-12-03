@@ -2,7 +2,14 @@ const User = require('../../auth/models/user');
 const Team = require('../models/team');
 const Membership = require('../models/membership');
 const Job = require('../../recruiter/models/Job');
-const { aggregateUsage, listAnalyzedCandidates } = require('../../recruiter/services/hub/recruiterReportingService');
+const {
+  aggregateUsage,
+  listAnalyzedCandidates,
+  utcReportingWindow,
+  recordedTeam,
+  recordedActivityTeam,
+  reportingPercentage
+} = require('../../recruiter/services/hub/recruiterReportingService');
 const AuditLog = require('../models/auditLog');
 
 const DEFAULT_DASHBOARD_DATE_RANGE = 30;
@@ -31,15 +38,16 @@ const pushLimited = (map, key, value, limit = 5) => {
  * @returns {Promise<object>} Map of team metrics, lists, and metadata.
  */
 const computeOrgTeamsMetrics = async (orgId) => {
-  const days = DEFAULT_DASHBOARD_DATE_RANGE;
-  const now = new Date();
-  const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
-  const previousSince = new Date(since.getTime() - days * 24 * 60 * 60 * 1000);
+  const { since, until, previousSince } = utcReportingWindow(DEFAULT_DASHBOARD_DATE_RANGE);
 
   // 1. Fetch main entities
   const [recruiters, teams, memberships] = await Promise.all([
-    User.find({ role: 'recruiter', organizationId: orgId }).select('_id name email isActive createdAt').lean(),
-    Team.find({ organizationId: orgId }).select('_id name isActive description slug createdAt').lean(),
+    User.find({ role: 'recruiter', organizationId: orgId })
+      .select('_id name email isActive createdAt')
+      .lean(),
+    Team.find({ organizationId: orgId })
+      .select('_id name isActive description slug createdAt')
+      .lean(),
     Membership.find({ organizationId: orgId, status: 'active', teamId: { $ne: null } })
       .populate('userId', 'name email role isActive')
       .lean()
@@ -47,11 +55,12 @@ const computeOrgTeamsMetrics = async (orgId) => {
 
   // Map of teamId -> Array of member details
   const membersByTeam = new Map();
-  const teamByRecruiter = new Map();
+  const tenantTeams = new Set(teams.map((team) => String(team._id)));
 
   memberships.forEach((m) => {
     if (!m.teamId || !m.userId) return;
-    const teamIdStr = String(m.teamId);
+    const teamIdStr = recordedTeam(m.teamId, tenantTeams);
+    if (!teamIdStr) return;
     const recruiterIdStr = String(m.userId._id || m.userId);
 
     // Add to members list
@@ -66,9 +75,6 @@ const computeOrgTeamsMetrics = async (orgId) => {
       });
       membersByTeam.set(teamIdStr, currentList);
     }
-
-    // Map recruiter -> team
-    teamByRecruiter.set(recruiterIdStr, teamIdStr);
   });
 
   const recruiterById = recruiters.reduce((map, recruiter) => {
@@ -76,10 +82,11 @@ const computeOrgTeamsMetrics = async (orgId) => {
     return map;
   }, new Map());
 
-  const allRecruiterIds = recruiters.map((recruiter) => String(recruiter._id));
   const recruiterObjectIds = recruiters.map((recruiter) => recruiter._id);
   const activeRecruiterIdSet = new Set(
-    recruiters.filter((recruiter) => recruiter.isActive !== false).map((recruiter) => String(recruiter._id))
+    recruiters
+      .filter((recruiter) => recruiter.isActive !== false)
+      .map((recruiter) => String(recruiter._id))
   );
 
   // 2. Fetch activity & records
@@ -91,45 +98,43 @@ const computeOrgTeamsMetrics = async (orgId) => {
       organizationId: orgId,
       actorIds: recruiterObjectIds,
       visibleOnly: true,
-      since: previousSince
+      since: previousSince,
+      until
     }),
     AuditLog.find({
       organizationId: orgId,
       deleted: { $ne: true },
       actor: { $in: recruiterObjectIds },
-      timestamp: { $gte: since }
+      timestamp: { $gte: since, $lt: until }
     })
       .select('_id actor teamId action method route statusCode timestamp')
       .lean(),
-    aggregateUsage({ organizationId: orgId, actorIds: recruiterObjectIds, since, previousSince, visibleOnly: true })
+    aggregateUsage({
+      organizationId: orgId,
+      actorIds: recruiterObjectIds,
+      since,
+      previousSince,
+      until,
+      visibleOnly: true,
+      groupByTeam: true
+    })
   ]);
 
   // 3. Process jobs
-  const jobsByRecruiter = new Map();
-  const openJobsByRecruiter = new Map();
-  const closedJobsByRecruiter = new Map();
   const openJobsByTeam = new Map();
   const closedJobsByTeam = new Map();
   const jobsByTeam = new Map();
   const recentJobsListByTeam = new Map();
 
   allJobs.forEach((job) => {
-    const recruiterId = String(job.recruiterId || '');
-    if (!recruiterId) return;
-
-    const teamId = String(job.teamId || teamByRecruiter.get(recruiterId) || '');
-
-    // Track by recruiter
-    jobsByRecruiter.set(recruiterId, (jobsByRecruiter.get(recruiterId) || 0) + 1);
-    if (job.status === 'open') openJobsByRecruiter.set(recruiterId, (openJobsByRecruiter.get(recruiterId) || 0) + 1);
-    if (job.status === 'closed')
-      closedJobsByRecruiter.set(recruiterId, (closedJobsByRecruiter.get(recruiterId) || 0) + 1);
+    const teamId = recordedTeam(job.teamId, tenantTeams);
 
     // Track by team
     if (teamId) {
       jobsByTeam.set(teamId, (jobsByTeam.get(teamId) || 0) + 1);
       if (job.status === 'open') openJobsByTeam.set(teamId, (openJobsByTeam.get(teamId) || 0) + 1);
-      if (job.status === 'closed') closedJobsByTeam.set(teamId, (closedJobsByTeam.get(teamId) || 0) + 1);
+      if (job.status === 'closed')
+        closedJobsByTeam.set(teamId, (closedJobsByTeam.get(teamId) || 0) + 1);
 
       const jobSummary = {
         _id: job._id,
@@ -140,23 +145,14 @@ const computeOrgTeamsMetrics = async (orgId) => {
         updatedAt: job.updatedAt || job.createdAt
       };
 
-      if (isWithinWindow(job.createdAt, since)) {
+      if (isWithinWindow(job.createdAt, since, until)) {
         pushLimited(recentJobsListByTeam, teamId, jobSummary);
       }
     }
   });
 
   // 4. Process AI usages
-  const recentAnalysesByRecruiter = new Map();
-  const matchCallsByRecruiter = new Map();
-  const aiRankCallsByRecruiter = new Map();
-
-  periodAnalysisUsage.forEach((item) => {
-    const recruiterId = String(item._id || '');
-    recentAnalysesByRecruiter.set(recruiterId, Number(item.currentCount || 0));
-    matchCallsByRecruiter.set(recruiterId, Number(item.currentMatchCalls || 0));
-    aiRankCallsByRecruiter.set(recruiterId, Number(item.currentAiRankCalls || 0));
-  });
+  const usageByTeam = new Map(periodAnalysisUsage.map((item) => [String(item._id), item]));
 
   // 5. Process activity & timeline
   const recentActivityByTeam = new Map();
@@ -168,7 +164,7 @@ const computeOrgTeamsMetrics = async (orgId) => {
 
     const recruiter = recruiterById.get(recruiterId);
     const route = String(log.route || '');
-    const teamId = String(log.teamId || teamByRecruiter.get(recruiterId) || '');
+    const teamId = recordedActivityTeam(log, tenantTeams);
     if (!teamId) return;
 
     // Determine Timeline Action Event
@@ -211,19 +207,14 @@ const computeOrgTeamsMetrics = async (orgId) => {
   });
 
   // 6. Process candidates
-  const candidatesByRecruiter = new Map();
   const recentCandidatesByTeam = new Map();
   const candidatesByTeam = new Map();
 
   candidateWindow.forEach((candidate) => {
-    const recruiterId = String(candidate.createdBy || '');
-    if (!recruiterId) return;
-
-    const teamId = String(teamByRecruiter.get(recruiterId) || '');
+    const teamId = recordedTeam(candidate.reportingTeamId, tenantTeams);
     if (!teamId) return;
 
-    if (isWithinWindow(candidate.createdAt, since)) {
-      candidatesByRecruiter.set(recruiterId, (candidatesByRecruiter.get(recruiterId) || 0) + 1);
+    if (isWithinWindow(candidate.createdAt, since, until)) {
       candidatesByTeam.set(teamId, (candidatesByTeam.get(teamId) || 0) + 1);
 
       const candidateSummary = {
@@ -239,7 +230,9 @@ const computeOrgTeamsMetrics = async (orgId) => {
   const teamMetrics = teams.map((team) => {
     const teamId = String(team._id);
     const teamMembers = membersByTeam.get(teamId) || [];
-    const recruiterIdsForTeam = teamMembers.map((m) => String(m._id)).filter((id) => activeRecruiterIdSet.has(id));
+    const recruiterIdsForTeam = teamMembers
+      .map((m) => String(m._id))
+      .filter((id) => activeRecruiterIdSet.has(id));
 
     // Stats
     const openJobs = openJobsByTeam.get(teamId) || 0;
@@ -247,8 +240,8 @@ const computeOrgTeamsMetrics = async (orgId) => {
     const totalJobs = jobsByTeam.get(teamId) || 0;
 
     const candidatesAnalyzed = candidatesByTeam.get(teamId) || 0;
-    const aiUsage = recruiterIdsForTeam.reduce((sum, rId) => sum + (aiRankCallsByRecruiter.get(rId) || 0), 0);
-    const matchesGenerated = recruiterIdsForTeam.reduce((sum, rId) => sum + (matchCallsByRecruiter.get(rId) || 0), 0);
+    const aiUsage = usageByTeam.get(teamId)?.currentAiRankCalls || 0;
+    const matchesGenerated = usageByTeam.get(teamId)?.currentMatchCalls || 0;
     const activeMembers = teamMembers.filter((m) => activeRecruiterIdSet.has(String(m._id))).length;
 
     const teamRecentActions = recentActivityByTeam.get(teamId) || [];
@@ -289,6 +282,7 @@ const computeOrgTeamsMetrics = async (orgId) => {
       totalJobs,
       openJobs,
       closedJobs,
+      jobClosureRate: reportingPercentage(closedJobs, totalJobs),
       candidatesAnalyzed,
       aiUsage,
       matchesGenerated,

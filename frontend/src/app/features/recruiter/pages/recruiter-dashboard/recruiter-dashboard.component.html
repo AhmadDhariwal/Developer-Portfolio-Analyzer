@@ -22,7 +22,7 @@
     <div class="page-header__actions">
       <span class="success-pill">
         <span class="dot" aria-hidden="true"></span>
-        {{ dashboard.metrics.successRate || 0 }}% Match-to-Shortlist
+        {{ successRateLabel }}
       </span>
       <button type="button" class="btn-secondary" (click)="loadDashboard()" [disabled]="loading">
         Refresh

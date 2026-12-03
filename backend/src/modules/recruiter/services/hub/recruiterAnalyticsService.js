@@ -10,6 +10,7 @@ const { CARD_POOL_LIMIT } = require('../../utils/hub/candidateAnalyticsPipeline'
 const { getRecruiterScope } = require('../../utils/hub/recruiterAccess');
 const { bucketByDay, topCounts } = require('../../utils/hub/recruiterAnalyticsBuilder');
 const { getRecruiterSummary } = require('./recruiterSummaryCache');
+const { loadRecruiterMetricFacts, reportingPercentage } = require('./recruiterReportingService');
 
 const bucketByMonth = (items = [], dateSelector, count = 6) => {
   const now = new Date();
@@ -79,7 +80,7 @@ const countTeamRecruiters = async ({ recruiterId, organizationId, teamIds = [] }
 const listRecruiterAnalytics = async (req, scope) => {
   scope ??= await getRecruiterScope(req);
   const { recruiterId, organizationId, sessionRevision, teams, teamIds } = scope;
-  const [jobs, matches, shortlists, logs, teamRecruiters] = await Promise.all([
+  const [jobs, matches, shortlists, logs, teamRecruiters, reporting] = await Promise.all([
     Job.find({ recruiterId, organizationId }).lean(),
     RecruiterMatch.find({ recruiterId, organizationId })
       .select('candidateId jobId matchScore confidenceScore status breakdown updatedAt createdAt')
@@ -90,7 +91,8 @@ const listRecruiterAnalytics = async (req, scope) => {
       .sort({ timestamp: -1 })
       .limit(500)
       .lean(),
-    countTeamRecruiters({ recruiterId, organizationId, teamIds })
+    countTeamRecruiters({ recruiterId, organizationId, teamIds }),
+    loadRecruiterMetricFacts({ organizationId, actorIds: [recruiterId] })
   ]);
 
   const { candidates, ...population } = await readCandidateAnalytics({
@@ -135,11 +137,10 @@ const listRecruiterAnalytics = async (req, scope) => {
   const viewed = logs.filter((log) => log.action === 'RECRUITER_CANDIDATE_VIEWED').length;
   const analyzed = logs.filter((log) => log.action === 'RECRUITER_CANDIDATE_ANALYZED').length;
   const successRate =
-    matches.length > 0
-      ? Math.round(
-          (matches.filter((match) => match.status === 'shortlisted').length / matches.length) * 100
-        )
-      : 0;
+    reportingPercentage(
+      matches.filter((match) => match.status === 'shortlisted').length,
+      matches.length
+    ) ?? 0;
   const activityScore = Math.min(
     100,
     viewed * 3 + analyzed * 5 + jobs.length * 4 + shortlists.length * 4 + matches.length * 2
@@ -210,6 +211,7 @@ const listRecruiterAnalytics = async (req, scope) => {
 
   return {
     ...summary,
+    reporting,
     meta: {
       candidatePopulation: {
         mode: 'exact',

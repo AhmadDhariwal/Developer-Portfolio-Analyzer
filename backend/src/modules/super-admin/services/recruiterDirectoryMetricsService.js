@@ -1,7 +1,10 @@
 const AuditLog = require('../../admin/models/auditLog');
 const Job = require('../../recruiter/models/Job');
 const RecruiterMatch = require('../../recruiter/models/RecruiterMatch');
-const { CANDIDATE_ANALYZED } = require('../../recruiter/services/hub/recruiterReportingService');
+const {
+  successfulAnalysisFilter,
+  reportingPercentage
+} = require('../../recruiter/services/hub/recruiterReportingService');
 
 const relationId = (value) => (value?._id ? String(value._id) : value ? String(value) : null);
 const scopeKey = (userId, orgId) => `${String(userId)}:${String(orgId || '')}`;
@@ -20,7 +23,7 @@ async function batchRecruiterMetrics(recruiters = []) {
       {
         $match: {
           actor: { $in: recruiterIds },
-          action: CANDIDATE_ANALYZED,
+          ...successfulAnalysisFilter,
           organizationId: { $ne: null }
         }
       },
@@ -87,7 +90,7 @@ async function batchRecruiterMetrics(recruiters = []) {
     const matchesGenerated = Number(matches?.matchesGenerated || 0);
     const totalJobs = Number(jobs?.totalJobs || 0);
     const closedJobs = Number(jobs?.closedJobs || 0);
-    const hiringRate = totalJobs > 0 ? Math.round((closedJobs / totalJobs) * 100) : 0;
+    const hiringRate = reportingPercentage(closedJobs, totalJobs) ?? 0;
 
     const lastActive =
       [analysis?.lastAnalysisAt, jobs?.lastJobAt, recruiter.createdAt]

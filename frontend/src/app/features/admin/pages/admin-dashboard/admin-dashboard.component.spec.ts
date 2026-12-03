@@ -569,7 +569,9 @@ describe('AdminDashboardPageComponent', () => {
     const headings = Array.from(html.querySelectorAll('h2, h3')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(headings.filter((text) => text === 'Hiring Funnel')).toHaveLength(1);
+    expect(headings.filter((text) => text === 'Job status and recruiter invitations')).toHaveLength(
+      1,
+    );
     expect(headings).toContain('Invitations & Stack Demand');
     const overviewLabels = Array.from(html.querySelectorAll('.overview-band__label')).map((el) =>
       el.textContent?.trim(),

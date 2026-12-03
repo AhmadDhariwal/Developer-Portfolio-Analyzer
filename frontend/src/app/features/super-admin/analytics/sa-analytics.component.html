@@ -187,12 +187,7 @@
             <div class="sa-mini-row">
               <span>Job closure rate</span>
               <strong>
-                {{
-                  data?.summary?.recruiterPerformance?.hiringSuccessPct !== null &&
-                  data?.summary?.recruiterPerformance?.hiringSuccessPct !== undefined
-                    ? data.summary.recruiterPerformance.hiringSuccessPct + '%'
-                    : 'No jobs in scope'
-                }}
+                {{ jobClosureRate === null ? 'No jobs in scope' : jobClosureRate + '%' }}
               </strong>
             </div>
           </div>

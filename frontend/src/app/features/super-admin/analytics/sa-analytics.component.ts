@@ -273,9 +273,17 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
   }
 
+  get jobClosureRate(): number | null {
+    const summary = this.data?.summary?.recruiterPerformance;
+    return summary?.reporting
+      ? summary.reporting.jobs.closureRate
+      : (summary?.hiringSuccessPct ?? null);
+  }
+
   get recruiterCards(): AnalyticsCard[] {
     const summary = this.data?.summary?.recruiterPerformance || {};
-    const hiring = summary.hiringSuccessPct;
+    const closure = this.jobClosureRate;
+    const jobs = summary.reporting?.jobs;
     return [
       {
         label: 'Active recruiters',
@@ -284,9 +292,9 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
         tone: 'green',
       },
       {
-        label: 'Candidates analyzed',
-        value: summary.candidatesAnalyzed ?? 0,
-        sub: 'Pipeline activity in range',
+        label: 'Candidate analyses',
+        value: summary.reporting?.analysisEvents ?? summary.candidatesAnalyzed ?? 0,
+        sub: 'Successful recorded analysis events',
         trend: summary.trendPct,
         tone: 'blue',
       },
@@ -298,8 +306,8 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       {
         label: 'Job closure rate',
-        value: hiring === null || hiring === undefined ? 'No jobs' : `${hiring}%`,
-        sub: `${summary.closedJobs ?? 0} closed / ${summary.totalJobs ?? 0} jobs`,
+        value: closure === null ? 'No jobs' : `${closure}%`,
+        sub: `${jobs?.closed ?? summary.closedJobs ?? 0} closed / ${jobs?.total ?? summary.totalJobs ?? 0} jobs`,
         tone: 'orange',
       },
     ];

@@ -19,6 +19,7 @@ const getRecruiterDashboard = async (req) => {
 
   return {
     metrics: analytics.metrics,
+    reporting: analytics.reporting,
     charts: analytics.charts,
     widgets: {
       assignedTeams: scope.teams,
