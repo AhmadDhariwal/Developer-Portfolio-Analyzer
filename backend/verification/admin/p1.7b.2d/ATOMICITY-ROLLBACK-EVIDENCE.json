@@ -1,0 +1,245 @@
+{
+  "slice": "P1.7B.2D",
+  "source": "TEST-EVIDENCE.json",
+  "exitCode": 0,
+  "summary": {
+    "tests": 159,
+    "suites": 0,
+    "pass": 159,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 92713.0699
+  },
+  "lifecycleResults": [
+    {
+      "case": "structured success",
+      "operation": "organizations.suspend",
+      "status": 200,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "organizations.suspend",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "organizations.suspend",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "organizations.activate",
+      "status": 200,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "organizations.activate",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "organizations.activate",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "recruiters.assignTeam",
+      "status": 201,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "recruiters.assignTeam",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "recruiters.assignTeam",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "recruiters.removeTeam",
+      "status": 200,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "recruiters.removeTeam",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "recruiters.removeTeam",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "users.create",
+      "status": 201,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "users.create",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "users.create",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "users.update",
+      "status": 200,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "users.update",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "users.update",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "users.toggleActive",
+      "status": 200,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "users.toggleActive",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "users.toggleActive",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "structured success",
+      "operation": "users.delete",
+      "status": 200,
+      "events": 1,
+      "middlewareDuplicates": 0,
+      "trustedActor": true,
+      "verifiedOrganization": true,
+      "sensitiveValuesAbsent": true
+    },
+    {
+      "case": "audit rollback",
+      "operation": "users.delete",
+      "status": 500,
+      "mutationAndFencesRestored": true,
+      "successEvents": 0,
+      "failureEvents": 1,
+      "originalSession": 200
+    },
+    {
+      "case": "transaction retry",
+      "operation": "users.delete",
+      "attempts": 2,
+      "committedEvents": 1
+    },
+    {
+      "case": "idempotent lifecycle requests",
+      "assignmentStatuses": [201, 200],
+      "assignmentEvents": 2,
+      "grantByteIdenticalOnRepeat": true,
+      "removalStatuses": [200, 200],
+      "removalEvents": 2
+    },
+    {
+      "case": "persisted actor revocation",
+      "status": 403,
+      "targetUnchanged": true,
+      "structuredSuccessEvents": 0
+    }
+  ],
+  "unsupportedSettingsAtomicity": {
+    "case": "unsupported settings atomicity",
+    "settingsCasPreserved": true,
+    "requestSuccessEvents": 1,
+    "structuredLifecycleEvent": false,
+    "auditMutationAtomicitySupported": false,
+    "settingsRemainCommittedOnExistingRequestAuditFailure": true
+  },
+  "disposableCleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 208,
+    "productionDataUsed": false
+  },
+  "atomicity": "Each of the eight lifecycle writes and its domain audit insert share one transaction. Failed audit writes abort mutation and fences; aborted retry events are not retained. Middleware duplicate suppression occurs only after commit."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "backend/verification/admin/p1.6a.2/raw-audit-inspection.json",
+    "retained": "backend/verification/admin/p1.7b.1.3/recovered-run-raw-audit-inspection.json",
+    "runHash": "1ffd67c73ff5e34ae1eb20af7c5ff7bb461c8bae952e5104d2bd5a3cdc70f38e",
+    "recoveredSha256": "6fafb33d9984ee3a483658959d0cacad832cf1a6039bd4650fc8029fac6ac436",
+    "source": "HEAD, clean at initial preflight; digest corroborated by retained historical inventories"
+  },
+  {
+    "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+    "retained": "backend/verification/admin/p1.7b.1.3/recovered-run-backend-evidence.json",
+    "runHash": "5d818bff98da941d5398825ef7213e6d0f7bd7c4f47c725e8273e5e588d4996b",
+    "recoveredSha256": "ce0a66769862ca1e612d80a473b5c1130c6230ba26942b04fd838d43985c6299",
+    "source": "HEAD, clean at initial preflight; digest corroborated by retained historical inventories"
+  },
+  {
+    "path": "backend/verification/notifications/integration-results.json",
+    "retained": "backend/verification/admin/p1.7b.1.3/recovered-run-integration-results.json",
+    "runHash": "cc76ed8256cae84f4e0004af621495552382b91b049453f7f7699b22e6c70846",
+    "recoveredSha256": "0392a069c5f7d06f5a722f98941857430e051167faff07f48d10f896e6213001",
+    "source": "HEAD, clean at initial preflight; digest corroborated by retained historical inventories"
+  },
+  {
+    "path": "backend/verification/architecture/request-flow-governance-results.json",
+    "retained": "backend/verification/admin/p1.7b.1.3/recovered-run-request-flow-governance-results.json",
+    "runHash": "95d5c188559b70d15108a7b4b90fa666e1e29bc925bfc07765e10a7fb84d2027",
+    "recoveredSha256": "d6662b72cc22715009291d78f85667924a96ca9e39c2e5dffba123675bd89d50",
+    "source": "HEAD, clean at initial preflight; digest corroborated by retained historical inventories"
+  },
+  {
+    "path": "backend/verification/jobs-hub/p1.4b-workflow-tests.json",
+    "retained": "backend/verification/admin/p1.7b.1.3/recovered-run-p1.4b-workflow-tests.json",
+    "runHash": "7599d8b4a17417c65c5ecbbc97e12446e1d96e1a90787c8906207514149fa9bf",
+    "recoveredSha256": "294d436750146d0aaf86007fbaa1a716f32c8e6cc57d9e49df801fdb75ad02ea",
+    "source": "HEAD, clean at initial preflight; digest corroborated by retained historical inventories"
+  },
+  {
+    "path": "backend/verification/jobs-hub/p1.5b/concurrency-tests.json",
+    "retained": "backend/verification/admin/p1.7b.1.3/recovered-run-concurrency-tests.json",
+    "runHash": "18a4b9d9f0f36980d2144ef08682caae023cfb3763979a4f7fa62b4b207c5646",
+    "recoveredSha256": "570f39cf6a521fc8ad987d7f4f47bbe1315518ee093f24b28332b84d71473621",
+    "source": "HEAD, clean at initial preflight; digest corroborated by retained historical inventories"
+  }
+]

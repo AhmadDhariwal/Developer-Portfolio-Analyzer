@@ -1,0 +1,245 @@
+<app-organization-shell
+  title="Members & access"
+  description="Internal organization users, account states and scoped memberships. Public Developer discovery remains separate."
+  [loading]="loading()"
+  [error]="error()"
+  (refresh)="load()"
+>
+  @if (!error()) {
+    <div class="metrics">
+      <section class="card card--metric">
+        <strong class="stat-value">{{ total() }}</strong>
+        <p>Server directory total</p>
+      </section>
+      <section class="card card--metric">
+        <strong class="stat-value">{{ rows().length }}</strong>
+        <p>Unique loaded members</p>
+      </section>
+      <section class="card card--metric">
+        <strong class="stat-value">{{ activeCount() }}</strong>
+        <p>Active accounts</p>
+      </section>
+      <section class="card card--metric">
+        <strong class="stat-value">{{ filtered().length }}</strong>
+        <p>Matching current filters</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Directory & access scopes</h2>
+      </div>
+      <div class="toolbar toolbar--three">
+        <label
+          >Search members<input
+            type="search"
+            [ngModel]="search()"
+            (ngModelChange)="search.set($event); page.set(1)"
+            placeholder="Name, email or team"
+        /></label>
+        <label
+          >Account role<select
+            [ngModel]="accountRole()"
+            (ngModelChange)="accountRole.set($event); page.set(1)"
+          >
+            <option value="">All account roles</option>
+            @for (role of accountRoles(); track role) {
+              <option [value]="role">{{ role }}</option>
+            }
+          </select></label
+        >
+        <label
+          >Direct or team role<select
+            [ngModel]="membershipRole()"
+            (ngModelChange)="membershipRole.set($event); page.set(1)"
+          >
+            <option value="">All membership roles</option>
+            @for (role of ['admin', 'manager', 'member']; track role) {
+              <option [value]="role">{{ role }}</option>
+            }
+          </select></label
+        >
+        <label
+          >Membership state<select
+            [ngModel]="membershipStatus()"
+            (ngModelChange)="membershipStatus.set($event); page.set(1)"
+          >
+            <option value="">All membership states</option>
+            @for (status of ['active', 'invited', 'disabled']; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select></label
+        >
+        <label
+          >Team<select [ngModel]="team()" (ngModelChange)="team.set($event); page.set(1)">
+            <option value="">All teams</option>
+            @for (option of teamOptions(); track option.teamId) {
+              <option [value]="option.teamId">{{ option.name }}</option>
+            }
+          </select></label
+        >
+        <label
+          >Account state<select
+            [ngModel]="accountStatus()"
+            (ngModelChange)="accountStatus.set($event); page.set(1)"
+          >
+            <option value="">All accounts</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select></label
+        >
+      </div>
+      <div class="toolbar-meta">
+        <span>
+          {{ filtered().length }} filtered / {{ total() }} server total. Filters and 20-row pages
+          run locally over the authorized dataset.
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table class="directory-table">
+          <caption>
+            Internal members and access scopes
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Member</th>
+              <th scope="col">Account</th>
+              <th scope="col">Direct membership</th>
+              <th scope="col">Team assignments</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of visible(); track row._id) {
+              <tr>
+                <td data-label="Member">
+                  <div class="cell-stack">
+                    <button type="button" class="text-button" (click)="show(row)">
+                      {{ row.name }}
+                    </button>
+                    <small>{{ row.email }}</small>
+                    @if (row.isOwner) {
+                      <span class="badge">Organization owner</span>
+                    }
+                  </div>
+                </td>
+                <td data-label="Account">
+                  <div class="cell-stack">
+                    <span class="badge badge--neutral">{{ row.accountRole }}</span>
+                    <small>{{ row.isActive ? 'Active account' : 'Inactive account' }}</small>
+                  </div>
+                </td>
+                <td data-label="Direct membership">
+                  <div class="cell-stack">
+                    <span>{{
+                      row.organizationMembership?.role || 'No direct membership record'
+                    }}</span>
+                    <small>{{
+                      row.organizationMembership?.status ||
+                        'Legacy affiliation or owner access is checked by the server'
+                    }}</small>
+                  </div>
+                </td>
+                <td data-label="Team assignments">
+                  <div class="cell-stack">
+                    <span>{{ row.teams.length }} team memberships</span>
+                    <button
+                      type="button"
+                      class="btn-sm"
+                      (click)="show(row)"
+                      [attr.aria-label]="'View access details for ' + row.name"
+                    >
+                      View details
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4">
+                  {{ loading() ? 'Loading members…' : 'No members match these filters.' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button type="button" [disabled]="page() <= 1" (click)="page.set(page() - 1)">
+          Previous</button
+        ><span aria-live="polite">Page {{ page() }} of {{ pages() }}</span
+        ><button type="button" [disabled]="page() >= pages()" (click)="page.set(page() + 1)">
+          Next
+        </button>
+      </div>
+    </section>
+  }
+</app-organization-shell>
+
+<dialog #details aria-labelledby="member-details-title" (close)="selected.set(null)">
+  <div class="dialog-body">
+    <header class="dialog-header">
+      <div class="dialog-header__copy">
+        @if (selected(); as member) {
+          <h2 id="member-details-title">{{ member.name }}</h2>
+          <p class="dialog-header__subtitle">{{ member.email }}</p>
+        }
+      </div>
+      <button class="close" type="button" (click)="close()" aria-label="Close member details">
+        Close
+      </button>
+    </header>
+    @if (selected(); as member) {
+      <dl class="kv-grid">
+        <div class="kv-item">
+          <dt>Account</dt>
+          <dd>{{ member.accountRole }} · {{ member.isActive ? 'Active' : 'Inactive' }}</dd>
+        </div>
+        <div class="kv-item">
+          <dt>Organization owner</dt>
+          <dd>{{ member.isOwner ? 'Yes' : 'No' }}</dd>
+        </div>
+        <div class="kv-item field--full">
+          <dt>Direct organization membership</dt>
+          <dd>
+            {{ member.organizationMembership?.role || 'No direct membership record' }} ·
+            {{ member.organizationMembership?.status || 'Not recorded' }}
+          </dd>
+        </div>
+      </dl>
+      <section class="dialog-section" aria-label="Team memberships">
+        <h3>Team memberships</h3>
+        <div class="dialog-team-list">
+          @for (team of member.teams; track team._id) {
+            <div class="kv-item">
+              <strong>{{ team.name }}</strong>
+              <p>
+                {{ team.role }} · {{ team.status }} membership ·
+                {{ team.isActive ? 'Active team' : 'Inactive team' }}
+              </p>
+            </div>
+          } @empty {
+            <p class="dialog-empty">No team memberships.</p>
+          }
+        </div>
+      </section>
+      <p class="muted dialog-note">
+        Account roles, direct membership roles and team roles are separate. Management actions use
+        the existing authorized workflows.
+      </p>
+      <div class="actions dialog-actions">
+        @if (member.accountRole === 'recruiter') {
+          <a
+            class="button"
+            routerLink="/app/admin/recruiters"
+            [queryParams]="{ member: member._id }"
+            (click)="close()"
+            >Manage this Recruiter</a
+          >
+        }
+        <a class="button" routerLink="/app/admin/teams" (click)="close()"
+          >Manage team assignments</a
+        >
+      </div>
+    }
+  </div>
+</dialog>

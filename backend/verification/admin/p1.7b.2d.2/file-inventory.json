@@ -1,0 +1,74 @@
+{
+  "scope": "P1.7B.2D.2",
+  "files": [
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "action": "modified",
+      "purpose": "Test fixture, audit promise tracking and three focused regressions"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/git-preflight.json",
+      "action": "added",
+      "purpose": "Original branch, HEAD, index/status and hashes of historical evidence"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/assertion-preservation.json",
+      "action": "added",
+      "purpose": "AST comparison preserving all 85 original assertions"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/security-standalone.tap.log",
+      "action": "added",
+      "purpose": "Retained sandbox loopback failure evidence"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/security-standalone-verified.tap.log",
+      "action": "added",
+      "purpose": "Passing affected suite: 14 checks"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/paired-run-1.tap.log",
+      "action": "added",
+      "purpose": "First clean concurrent paired run: 47 checks"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/paired-run-2.tap.log",
+      "action": "added",
+      "purpose": "Second clean concurrent paired run: 47 checks"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/implementation-report.md",
+      "action": "added",
+      "purpose": "Implementation, verification and finalization report"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/test-evidence.json",
+      "action": "added",
+      "purpose": "Machine-readable commands, TAP totals, retry/rollback and cleanup evidence"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/git-preservation-report.md",
+      "action": "added",
+      "purpose": "Git and historical work preservation report"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/git-final.json",
+      "action": "added",
+      "purpose": "Final source scope, unchanged HEAD/index and historical hashes"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/file-inventory.json",
+      "action": "added",
+      "purpose": "Exact task-owned file inventory including this manifest"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/static-checks.log",
+      "action": "added",
+      "purpose": "Retained formatter, syntax, whitespace and preservation checks"
+    }
+  ],
+  "moved": [],
+  "deleted": [],
+  "productionFilesChanged": [],
+  "note": "Raw logs are retained evidence and are not reformatted. Disposable database files outside the repository are removed by the existing fixture; successful-run cleanup counts are in test-evidence.json."
+}

@@ -1,0 +1,307 @@
+{
+  "branch": "fix/super-admin",
+  "head": "9fde4fa51cb17d8cce1ad90e0e14ae7928411da7",
+  "scope": "Task source, tests and retained evidence. The inventory omits its own digest.",
+  "files": [
+    {
+      "path": "backend/src/modules/super-admin/controllers/platformReadController.js",
+      "bytes": 5093,
+      "sha256": "c046262d8f06749799344f33d553a40c195f6934c38937336b5ec92d11fce49f"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformOperation.js",
+      "bytes": 1077,
+      "sha256": "723f61ae05f9fca770146ff307887f3653ae26b324b470a8e496c2f730a25182"
+    },
+    {
+      "path": "backend/src/modules/super-admin/middleware/platformRequest.js",
+      "bytes": 4363,
+      "sha256": "a295efafd7e99c18f2883d4ef0f6491e37648e1373705f1de1d033e927f61912"
+    },
+    {
+      "path": "backend/src/modules/super-admin/routes/super-admin.routes.js",
+      "bytes": 3283,
+      "sha256": "4fc594aeba6e078c0a40c8407b52623a874cc5f50e81efaf98ad24671a8ded84"
+    },
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "bytes": 18854,
+      "sha256": "54facd0e0cfc722a3eb690b56e31a69d8146b831d34fef9cb8704a50d248efe6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/API-TEST-EVIDENCE.json",
+      "bytes": 986,
+      "sha256": "f4646286db5f18848f1b4a1b9f45a12b1d345c48ae47aa730db45db142671462"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/IMPLEMENTATION-REPORT.md",
+      "bytes": 5540,
+      "sha256": "b60122c85010b330ccf5405ffc134b623388eb3d45f5b3b6462e7603373e3972"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/admin-scope-rerun.log",
+      "bytes": 3264,
+      "sha256": "5013b6d9e50fe76b67480e8c7e78496e83dc89a59ba4fcfeb4723f60e6284e7c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/angular-focused.log",
+      "bytes": 1635,
+      "sha256": "8667266809f70e7dc2899f44d7bd59b2f80fe6b889ef18965c5b7b1f292e1345"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/angular-full.log",
+      "bytes": 126066,
+      "sha256": "1ead2061e5ec3167031646c4fa288ce5bb1e22483855ab347cfee570357042ac"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/backend-evidence.json",
+      "bytes": 83083,
+      "sha256": "a2cb9ee565fe7ca1417f024e6ce40c460244d1a4a443c04a8c2ccb2e3ce00333"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/backend-regressions.log",
+      "bytes": 24923,
+      "sha256": "4324b28cc73b2e9e0cfe12693f58453a9f146cee1bee860df6cb47ede62f248c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final.log",
+      "bytes": 370,
+      "sha256": "5598929301ac50f5e64f29d2f8e6fcca5001c419b3b4486b95c5c38962f5bd6c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/browser-evidence.json",
+      "bytes": 2483,
+      "sha256": "d136d036232ee50deeff970bad799f7b7a1ec80a3218910d8e84b4a88c9b275c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/activity-1440-dark.png",
+      "bytes": 73668,
+      "sha256": "7ca43806a74c99c5345ff6d4e0c9794fc0fc8db31f7476bfd8888b8c574d28a0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/activity-390-dark.png",
+      "bytes": 115754,
+      "sha256": "96ffa013382b5a099a324ab934ec7bd0945f059b7859f9853335a63dc969b780"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/activity-390-light.png",
+      "bytes": 37562,
+      "sha256": "ee97a189eb34bdb9db91f6114326ac5e5d077b4d89d83415782ff6b106fbaa9a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-1440-dark.png",
+      "bytes": 48860,
+      "sha256": "aa0a4c02eca7c3a26d3d1fcfe9d565fceb7e54c384f2d56b38c77b7f1e99a470"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-390-dark.png",
+      "bytes": 51181,
+      "sha256": "36f622bc6fe354fd708996ec9bc7a8c3abe5d2f0c4f1e872b76b100cc994d486"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-390-light.png",
+      "bytes": 49113,
+      "sha256": "764867cf5d71c74f6bf0b7f22943560c1e47d3d16593b9fd761b770661d2fc83"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-details-desktop-light.png",
+      "bytes": 47070,
+      "sha256": "eaaa46663d4ca558b67373930ff4a9549e8c0a230a5463c6d92ffe6f77db7ebc"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-loading.png",
+      "bytes": 25739,
+      "sha256": "169be947a6562fcc9a325c7e6c02f342bc4f1233ab40b9c3be8098ea974864d1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/organization-transport-failure.png",
+      "bytes": 26828,
+      "sha256": "5837d0980e5289fcc621729de62086f33924568a774a6b8f554cc7aceabf52ea"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-desktop-light.png",
+      "bytes": 107033,
+      "sha256": "b5b66e67f98442e5f7d6e8c4403519962c6506bb3c47d98bc5a5e58b833302fd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-filter-empty.png",
+      "bytes": 37469,
+      "sha256": "cdac98a6503d2e34499acc8da14af567ff04c055cf1cdb08d985dad154bc6a3d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-loading.png",
+      "bytes": 37146,
+      "sha256": "51530db70af2024c1419a3948902670f07ba37df9a8d74b1715753b38dd12c37"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser-final/screenshots/platform-activity-transport-failure.png",
+      "bytes": 38400,
+      "sha256": "b1667aaed0b0d85270b66028a995209799328b7cae7d9d5297b7559b5185c6fd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser.log",
+      "bytes": 1277,
+      "sha256": "9ba3ed68fcbb4a7608c6f7b8fcad958e8ded7ccf79e6d74b880f2b3f0cb8f1a4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser/browser-evidence.json",
+      "bytes": 651,
+      "sha256": "c7bd1da8e70150f63f4f7dd4c47b1c8c48393f5324c055a6d3a7e7860296f039"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/browser/screenshots/failure.png",
+      "bytes": 38524,
+      "sha256": "25350517552b4bdb11569569a44fc1983deed61957d1784d4e6c9cab6588c507"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/build.log",
+      "bytes": 1854,
+      "sha256": "6a5591af9c632e9e76478cde0c2f80a10caf032ec5aea5982bcd63ab4cd173fb"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/git-final.json",
+      "bytes": 20334,
+      "sha256": "052c6bc16af0a365f3f1564ae4c7172adffc0c39eaa73d928c43168e5429a6e5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/git-preflight.json",
+      "bytes": 39747,
+      "sha256": "64740b2915fba78cd8909add3eb013215a4957935a11eab362c584f934b5a65c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/git-preservation-report.md",
+      "bytes": 856,
+      "sha256": "0e8e29511c1a82b918bca651543fa0d4ac57a4a24adbb050267d9de13569b819"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/git-whitespace.log",
+      "bytes": 1775,
+      "sha256": "468a00eed4f3adf6ee85d2f53ff3e92c72a5fa9793a3f5596b0985569f3ea017"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/node-syntax.log",
+      "bytes": 427,
+      "sha256": "65af176b85d18f0eea716cb204da1a9c0dd5b35f1154d622640ee279ddc8866c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/notifications/integration-results.json",
+      "bytes": 1480,
+      "sha256": "664464f39d5e1fa16ca08295b69119c4b1a0e4c58fbbdd1360e479f832db6e0d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/notifications/retention-results.json",
+      "bytes": 1113,
+      "sha256": "4a892f7c63fe7cab2eb6f2ba3fbdcfa9b0245bae50d509bcdd159817139b953f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/platform-api.log",
+      "bytes": 2037,
+      "sha256": "2443bf49e26926f9247b4f3f222f217c1a15af0b4c42efad1275705b0823ffbf"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/prettier-backend.log",
+      "bytes": 82,
+      "sha256": "1b1a2410573ac56f4a577b11115205847e8dc0f023bff64013da31f3c40e5804"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/prettier-frontend.log",
+      "bytes": 82,
+      "sha256": "1b1a2410573ac56f4a577b11115205847e8dc0f023bff64013da31f3c40e5804"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/raw-audit-evidence.json",
+      "bytes": 2508,
+      "sha256": "582f3ca15a18ea1cecc7d8769589811f3bff9d69e41939f4e62f558d1868117e"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/typescript-final.log",
+      "bytes": 14,
+      "sha256": "78e1eefdd5b61c51d0683723752d200301095922e4bb612ea6dd3ea448d410bf"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/typescript.log",
+      "bytes": 14,
+      "sha256": "78e1eefdd5b61c51d0683723752d200301095922e4bb612ea6dd3ea448d410bf"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.1.1/verify-browser.cjs",
+      "bytes": 12252,
+      "sha256": "3ae382de411c21362d0d84294470067b0b7fe3c3d8c807721550ee48b3a0091b"
+    },
+    {
+      "path": "frontend/src/app/app.routes.ts",
+      "bytes": 9855,
+      "sha256": "80b358fba5b5e4ed2607024aeb83de1d705a7d97201af16f7c99f6c2816848cb"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.html",
+      "bytes": 2044,
+      "sha256": "7dbf2ffd8fc4ffbd4011956415a2eaf91cac161f46766dcf4ff21a128fe90a54"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.ts",
+      "bytes": 2389,
+      "sha256": "4a93861bb1050cc7d7dff0047d6417eaae76be319386cefb5b844262382807a2"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html",
+      "bytes": 2299,
+      "sha256": "dcc620f8f5bf11d8c6ac1d9d6e41088e789e2c15c7c11a664df8e56a546e80f5"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.ts",
+      "bytes": 3677,
+      "sha256": "86342c830c3fecb99990c08bf8bb480a56f1fe507d892d974a2eddb8780e62a8"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organizations.component.html",
+      "bytes": 2444,
+      "sha256": "ef1889c845b2fc622d80a6d826ed73ee6c55ed741a29191daf99a52e530384a6"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/organizations/sa-organizations.component.ts",
+      "bytes": 2155,
+      "sha256": "3fcb08444716506781a6fc2c4580a18895153a6624bec5d679f48ce9d7097f4e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+      "bytes": 17038,
+      "sha256": "d392957857bd5904c9ecd007526302113c81dcfef859d78586990cec6350cf2f"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/platform-read.spec.ts",
+      "bytes": 9469,
+      "sha256": "f58ad4144ff05686f641f410bee10c6c5cfd9d3c6651da651a72e5aa11278e28"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/sa-shell.component.ts",
+      "bytes": 9936,
+      "sha256": "62497e309a752c391e68953ef5900496d92cf5d4030b811863b8080e4b2261aa"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-directory-pages.ts",
+      "bytes": 764,
+      "sha256": "8c9438ad039edbcf2cb7c6994604abe8a4887ad506182d76588b8ec5b827e2f3"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+      "bytes": 724,
+      "sha256": "c6716a10d6217fcdb21471e4c8000059181355ddaab3ebfabf7c715fd4cb9103"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.scss",
+      "bytes": 1445,
+      "sha256": "800d65916899b7380351c13a49062b5b011d1c0ab5e22715e3601cff1344bb90"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.service.ts",
+      "bytes": 3761,
+      "sha256": "bbe7423a5ea92ce4c9e63c601bd92a48d69fb1552b949becc0b57298842aaa51"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.routes.ts",
+      "bytes": 1922,
+      "sha256": "f548d6e1688d0236890c39f10ed23715df65981c48f7e7847ac9bd4490cc0cfd"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# DPA P1.7D.2 — Narrow Metric-Definition Decisions
+
+## 1. Security Summary Scope (`GET /api/super-admin/security-summary`)
+
+- **Previous behavior:** `platformSecuritySummaryService.js` filtered `AuditLog` with `{ organizationId: null, deleted: { $ne: true }, $or: [{ route: PLATFORM_ROUTE }, { action: { $in: platformActions } }] }`.
+- **Inconsistency established:** `recordPlatformAudit` (`platformAuditService.js`) intentionally persists recognized platform lifecycle events (`PLATFORM_ORGANIZATION_SUSPENDED`, `PLATFORM_ORGANIZATION_ACTIVATED`, `PLATFORM_RECRUITER_TEAM_ASSIGNED`, `PLATFORM_RECRUITER_TEAM_REMOVED`, `PLATFORM_ACCOUNT_*`) with verified `organizationId` and `teamId` references. While `platformReadController.js` (`getPlatformActivityLogs`) already included those structured events, `platformSecuritySummaryService.js` dropped every non-null `organizationId` record.
+- **Decision & Change:** Extracted `buildStructuredPlatformEventClauses()` and exported `platformRoute` in [platformAuditEvents.js](../../../src/core/observability/platformAuditEvents.js), reused them in [platformReadController.js](../../../src/modules/super-admin/controllers/platformReadController.js), and aligned `scopeFilter` in [platformSecuritySummaryService.js](../../../src/modules/super-admin/services/platformSecuritySummaryService.js) to accept:
+  1. Unscoped platform requests (`organizationId: null`, `teamId: null`, matching `platformRoute` or `platformActions`), OR
+  2. Exact `{ action, method, route }` tuples matching recognized structured platform lifecycle events (excluding `deleted: true`).
+  - Actual tenant events, forged `/api/super-admin/...` routes under non-null org scope without a structured platform lifecycle action, forged structured actions on tenant routes, raw IPs, credentials, and `before`/`after` payloads remain excluded.
+
+## 2. `hiringSuccessPct` Label Semantics
+
+- **Backend calculation verified:** `superAdminAnalyticsService.js` (line 838–839) computes `hiringSuccessPct = scopedTotalJobs > 0 ? round1((scopedClosedJobs / scopedTotalJobs) * 100) : null` using `Job.status` (`'draft' | 'open' | 'closed'`). There is no application/hire/offer outcome model powering this ratio.
+- **Inconsistency established:** Super Admin Analytics labeled this metric `Hiring success` / `Hiring success %` and `hiring efficiency`, implying verified hiring outcomes rather than job closure rate.
+- **Decision & Change:** Kept the backend response field `summary.recruiterPerformance.hiringSuccessPct` and its formula unchanged to preserve API contracts without fabricating hiring outcomes, and updated all displayed Super Admin Analytics UI labels ([sa-analytics.component.ts](../../../../frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts), [sa-analytics.component.html](../../../../frontend/src/app/features/super-admin/analytics/sa-analytics.component.html)) from `Hiring success` / `Hiring success %` to **`Job closure rate`**.
+
+## 3. Daily AI Utilization (`aiDailyUsage` vs `ai.usageLimitPerDay`)
+
+- **Backend semantics verified:** Cross-repository search across `backend/src/` (non-test modules) confirmed `settings.ai.usageLimitPerDay` is read by `platformSettingsService.js` (normalization/defaults) and `platformCapacityService.js` (capacity reporting), and is **not enforced** by `aiProviderManager.js` or `getAiSnapshotSync()` as a runtime hard request quota. In `platformCapacityService.js`, `aiDailyUsage.used` sums persisted UTC day documents across `Analysis`, `ResumeAnalysis`, and `Recommendation`.
+- **Inconsistency established:** `sa-capacity-panel.component.ts` presented `Daily AI Usage (UTC Today)` with remaining count against a `UTC daily AI budget` / `quota`, implying enforced quota consumption.
+- **Decision & Change:** Kept the backend `platformCapacityService.js` API schema (`aiDailyUsage`, `aiUsageLimitPerDay`) unchanged and updated the UI labels in [sa-capacity-panel.component.ts](../../../../frontend/src/app/features/super-admin/analytics/components/sa-capacity-panel.component.ts) and [sa-analytics.component.html](../../../../frontend/src/app/features/super-admin/analytics/sa-analytics.component.html) to label the card **`Est. Daily AI Records (UTC)`** with subtitle **`Document-count estimate vs configured target · <remaining> below target (<status>)`**, while reserving enforced quota wording for organization teams and active recruiters.

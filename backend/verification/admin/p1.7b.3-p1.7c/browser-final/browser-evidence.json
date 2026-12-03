@@ -1,0 +1,1040 @@
+{
+  "productionDataUsed": false,
+  "servedBundleDir": "frontend/dist/frontend/browser",
+  "checks": [
+    "Real UI password login using production Express authentication",
+    "Affiliation filter includes missing/disabled/invited direct memberships; pagination survives refresh and history",
+    "Cancel performs no lifecycle write; deactivate/reactivate keeps old JWT invalid and permits a current session",
+    "Profile edit preserves revision; assignment choices exclude foreign teams; idempotent assignment and removal persist",
+    "Existing create/delete account controls use real lifecycle APIs and preserve empty/success states",
+    "Ownership conflict remains actionable; organization suspend/reactivate uses confirmation and accepted audited APIs",
+    "Settings save retains CAS behavior; Activity Logs filter successful audited actions without private payloads",
+    "organizations: loading, error and retry recovery",
+    "admins: loading, error and retry recovery",
+    "recruiters: loading, error and retry recovery",
+    "developers: loading, error and retry recovery",
+    "teams: loading, error and retry recovery",
+    "settings: loading, error and retry recovery",
+    "activity-logs: loading, error and retry recovery",
+    "dashboard: loading, error and retry recovery",
+    "Mobile sidebar navigation and direct refresh; System follows live OS appearance changes"
+  ],
+  "layouts": [
+    {
+      "route": "dashboard",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "organizations",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "organizations/:id",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "admins",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "recruiters",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": [
+        {
+          "left": 1176.59375,
+          "right": 1239.625,
+          "width": 63.03125
+        },
+        {
+          "left": 1252.40625,
+          "right": 1299.328125,
+          "width": 46.921875
+        },
+        {
+          "left": 1312.109375,
+          "right": 1386.984375,
+          "width": 74.875
+        },
+        {
+          "left": 1176.59375,
+          "right": 1257.75,
+          "width": 81.15625
+        },
+        {
+          "left": 1270.53125,
+          "right": 1338.234375,
+          "width": 67.703125
+        }
+      ]
+    },
+    {
+      "route": "developers",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "teams",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "settings",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "activity-logs",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "users/:id",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "dashboard",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "organizations",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "organizations/:id",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "admins",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "recruiters",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": [
+        {
+          "left": 1176.59375,
+          "right": 1239.625,
+          "width": 63.03125
+        },
+        {
+          "left": 1252.40625,
+          "right": 1299.328125,
+          "width": 46.921875
+        },
+        {
+          "left": 1312.109375,
+          "right": 1386.984375,
+          "width": 74.875
+        },
+        {
+          "left": 1176.59375,
+          "right": 1257.75,
+          "width": 81.15625
+        },
+        {
+          "left": 1270.53125,
+          "right": 1338.234375,
+          "width": 67.703125
+        }
+      ]
+    },
+    {
+      "route": "developers",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "teams",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "settings",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "activity-logs",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "users/:id",
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "dashboard",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "organizations",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "organizations/:id",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "admins",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "recruiters",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": [
+        {
+          "left": 143.390625,
+          "right": 206.421875,
+          "width": 63.03125
+        },
+        {
+          "left": 219.203125,
+          "right": 266.125,
+          "width": 46.921875
+        },
+        {
+          "left": 278.90625,
+          "right": 353.78125,
+          "width": 74.875
+        },
+        {
+          "left": 143.390625,
+          "right": 224.546875,
+          "width": 81.15625
+        },
+        {
+          "left": 237.328125,
+          "right": 305.03125,
+          "width": 67.703125
+        }
+      ]
+    },
+    {
+      "route": "developers",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "teams",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "settings",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "activity-logs",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "users/:id",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "light",
+      "actions": []
+    },
+    {
+      "route": "dashboard",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "organizations",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "organizations/:id",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "admins",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "recruiters",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": [
+        {
+          "left": 143.390625,
+          "right": 206.421875,
+          "width": 63.03125
+        },
+        {
+          "left": 219.203125,
+          "right": 266.125,
+          "width": 46.921875
+        },
+        {
+          "left": 278.90625,
+          "right": 353.78125,
+          "width": 74.875
+        },
+        {
+          "left": 143.390625,
+          "right": 224.546875,
+          "width": 81.15625
+        },
+        {
+          "left": 237.328125,
+          "right": 305.03125,
+          "width": 67.703125
+        }
+      ]
+    },
+    {
+      "route": "developers",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "teams",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "settings",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "activity-logs",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    },
+    {
+      "route": "users/:id",
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390,
+      "theme": "dark",
+      "actions": []
+    }
+  ],
+  "contrast": [
+    {
+      "route": "dashboard",
+      "width": 1440,
+      "theme": "light",
+      "checks": [
+        {
+          "text": "Organizations",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "2",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Recruiters",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "34",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Developers",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "1",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "AI Analyses",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "0",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Platform Growth",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "+100%",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "System Health",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "100%",
+          "ratio": 17.85253496299567
+        }
+      ]
+    },
+    {
+      "route": "recruiters",
+      "width": 1440,
+      "theme": "light",
+      "checks": [
+        {
+          "text": "Matching recruiter accounts",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "34",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Active accounts on this page",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "29",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Active direct memberships on this page",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "1",
+          "ratio": 17.85253496299567
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "width": 1440,
+      "theme": "light",
+      "checks": [
+        {
+          "text": "Sections",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Choose a category to configure.",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "Branding",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Defaults",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Maintenance",
+          "ratio": 17.85253496299567
+        }
+      ]
+    },
+    {
+      "route": "dashboard",
+      "width": 1440,
+      "theme": "dark",
+      "checks": [
+        {
+          "text": "Organizations",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "2",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Recruiters",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "34",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Developers",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "1",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "AI Analyses",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "0",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Platform Growth",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "+100%",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "System Health",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "100%",
+          "ratio": 16.17254948193366
+        }
+      ]
+    },
+    {
+      "route": "recruiters",
+      "width": 1440,
+      "theme": "dark",
+      "checks": [
+        {
+          "text": "Matching recruiter accounts",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "34",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Active accounts on this page",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "29",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Active direct memberships on this page",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "1",
+          "ratio": 16.17254948193366
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "width": 1440,
+      "theme": "dark",
+      "checks": [
+        {
+          "text": "Sections",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Choose a category to configure.",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "Branding",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Defaults",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Maintenance",
+          "ratio": 16.17254948193366
+        }
+      ]
+    },
+    {
+      "route": "dashboard",
+      "width": 390,
+      "theme": "light",
+      "checks": [
+        {
+          "text": "Organizations",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "2",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Recruiters",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "34",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Developers",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "1",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "AI Analyses",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "0",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Platform Growth",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "+100%",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "System Health",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "100%",
+          "ratio": 17.85253496299567
+        }
+      ]
+    },
+    {
+      "route": "recruiters",
+      "width": 390,
+      "theme": "light",
+      "checks": [
+        {
+          "text": "Matching recruiter accounts",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "34",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Active accounts on this page",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "29",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Active direct memberships on this page",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "1",
+          "ratio": 17.85253496299567
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "width": 390,
+      "theme": "light",
+      "checks": [
+        {
+          "text": "Sections",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Choose a category to configure.",
+          "ratio": 7.577663953533317
+        },
+        {
+          "text": "Branding",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Defaults",
+          "ratio": 17.85253496299567
+        },
+        {
+          "text": "Maintenance",
+          "ratio": 17.85253496299567
+        }
+      ]
+    },
+    {
+      "route": "dashboard",
+      "width": 390,
+      "theme": "dark",
+      "checks": [
+        {
+          "text": "Organizations",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "2",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Recruiters",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "34",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Developers",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "1",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "AI Analyses",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "0",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Platform Growth",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "+100%",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "System Health",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "100%",
+          "ratio": 16.17254948193366
+        }
+      ]
+    },
+    {
+      "route": "recruiters",
+      "width": 390,
+      "theme": "dark",
+      "checks": [
+        {
+          "text": "Matching recruiter accounts",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "34",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Active accounts on this page",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "29",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Active direct memberships on this page",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "1",
+          "ratio": 16.17254948193366
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "width": 390,
+      "theme": "dark",
+      "checks": [
+        {
+          "text": "Sections",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Choose a category to configure.",
+          "ratio": 11.39686265564021
+        },
+        {
+          "text": "Branding",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Defaults",
+          "ratio": 16.17254948193366
+        },
+        {
+          "text": "Maintenance",
+          "ratio": 16.17254948193366
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "browser-final/screenshots/recruiters-error-light.png",
+    "browser-final/screenshots/dashboard-1440-light.png",
+    "browser-final/screenshots/organizations-1440-light.png",
+    "browser-final/screenshots/organizations-detail-1440-light.png",
+    "browser-final/screenshots/admins-1440-light.png",
+    "browser-final/screenshots/recruiters-1440-light.png",
+    "browser-final/screenshots/developers-1440-light.png",
+    "browser-final/screenshots/teams-1440-light.png",
+    "browser-final/screenshots/settings-1440-light.png",
+    "browser-final/screenshots/activity-logs-1440-light.png",
+    "browser-final/screenshots/users-detail-1440-light.png",
+    "browser-final/screenshots/dashboard-1440-dark.png",
+    "browser-final/screenshots/organizations-1440-dark.png",
+    "browser-final/screenshots/organizations-detail-1440-dark.png",
+    "browser-final/screenshots/admins-1440-dark.png",
+    "browser-final/screenshots/recruiters-1440-dark.png",
+    "browser-final/screenshots/developers-1440-dark.png",
+    "browser-final/screenshots/teams-1440-dark.png",
+    "browser-final/screenshots/settings-1440-dark.png",
+    "browser-final/screenshots/activity-logs-1440-dark.png",
+    "browser-final/screenshots/users-detail-1440-dark.png",
+    "browser-final/screenshots/dashboard-390-light.png",
+    "browser-final/screenshots/organizations-390-light.png",
+    "browser-final/screenshots/organizations-detail-390-light.png",
+    "browser-final/screenshots/admins-390-light.png",
+    "browser-final/screenshots/recruiters-390-light.png",
+    "browser-final/screenshots/developers-390-light.png",
+    "browser-final/screenshots/teams-390-light.png",
+    "browser-final/screenshots/settings-390-light.png",
+    "browser-final/screenshots/activity-logs-390-light.png",
+    "browser-final/screenshots/users-detail-390-light.png",
+    "browser-final/screenshots/dashboard-390-dark.png",
+    "browser-final/screenshots/organizations-390-dark.png",
+    "browser-final/screenshots/organizations-detail-390-dark.png",
+    "browser-final/screenshots/admins-390-dark.png",
+    "browser-final/screenshots/recruiters-390-dark.png",
+    "browser-final/screenshots/developers-390-dark.png",
+    "browser-final/screenshots/teams-390-dark.png",
+    "browser-final/screenshots/settings-390-dark.png",
+    "browser-final/screenshots/activity-logs-390-dark.png",
+    "browser-final/screenshots/users-detail-390-dark.png",
+    "browser-final/screenshots/system-1024-light.png",
+    "browser-final/screenshots/system-1024-dark.png"
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "expected": true,
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "apiErrors": [
+    {
+      "expected": true,
+      "path": "/api/super-admin/users/6b0e91676499e5d321ff7a13/toggle-active",
+      "status": 409
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/organizations",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/admins",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/recruiters",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/developers",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/teams",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/settings",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/activity-logs",
+      "status": 500
+    },
+    {
+      "expected": true,
+      "path": "/api/super-admin/dashboard",
+      "status": 500
+    }
+  ],
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 222,
+    "productionDataUsed": false,
+    "pendingAuditWrites": 0
+  },
+  "result": "PASS"
+}

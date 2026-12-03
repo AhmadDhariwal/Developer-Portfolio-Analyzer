@@ -1,0 +1,42 @@
+{
+  "deletedFiles": [
+    {
+      "path": "backend/verification/admin/p1.7b.2b/initial-focused.tap",
+      "sha256": "0cd27933814dee2bc9df0b982b348d09fbed84c60b0ba2ef46068fbc3a401452",
+      "bytes": 10170,
+      "ownership": "Created by commands in this P1.7B.2B task; exact path verified inside this task evidence directory.",
+      "retainedResult": "Sandbox loopback EACCES; 2 parent tests failed before assertions."
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/focused-development.tap",
+      "sha256": "825ccc7dfd57ff756ef64acdb4217d8515383dd900685bb7626bfaffd42862b5",
+      "bytes": 6318,
+      "ownership": "Created by commands in this P1.7B.2B task; exact path verified inside this task evidence directory.",
+      "retainedResult": "Accepted session suite passed; new fixture failed for missing synthetic password, subsequently corrected."
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/reconciliation-development.tap",
+      "sha256": "d5c87f87a28d3e03fb15aff78f63ff255ee8659a43f4435718a5e6f62ab5d043",
+      "bytes": 13006,
+      "ownership": "Created by commands in this P1.7B.2B task; exact path verified inside this task evidence directory.",
+      "retainedResult": "34 reconciliation tests passed before additional deterministic races and final contract checks."
+    }
+  ],
+  "movedFiles": [],
+  "recursiveDeletion": false,
+  "precedingFocusedRun": {
+    "summary": {
+      "tests": 110,
+      "suites": 0,
+      "pass": 110,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 60605.8059
+    },
+    "exitCode": 0
+  },
+  "preservedUserWork": "No baseline user file deleted by this task.",
+  "finalVerification": "Rerun after this cleanup; see CHECKS.json and TEST-EVIDENCE.json."
+}

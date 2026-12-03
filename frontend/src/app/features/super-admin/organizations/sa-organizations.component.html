@@ -1,0 +1,168 @@
+<div class="sa-page">
+  <app-sa-page-header
+    eyebrow="Tenant Directory"
+    title="Organizations"
+    subtitle="Search, monitor member and team footprints, and govern tenant organization suspension status."
+    [loading]="loading"
+    [metaPill]="total === 1 ? '1 organization' : total + ' organizations'"
+  >
+    <ng-container header-actions>
+      <a class="secondary" routerLink="../analytics">Capacity telemetry</a>
+    </ng-container>
+  </app-sa-page-header>
+
+  <div class="sa-filters sa-orgs__filters">
+    <div class="field field--search">
+      <label for="sa-orgs-search">Search</label>
+      <input
+        id="sa-orgs-search"
+        [(ngModel)]="search"
+        aria-label="Search organizations"
+        maxlength="120"
+        placeholder="Search by organization name..."
+        (keydown.enter)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-orgs-status">Status</label>
+      <select id="sa-orgs-status" title="status" [(ngModel)]="suspended" (change)="load(1)">
+        <option value="">All statuses</option>
+        <option value="false">Active</option>
+        <option value="true">Suspended</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-orgs-sort">Sort by</label>
+      <select id="sa-orgs-sort" aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+        <option value="createdAt">Created date</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-orgs-order">Direction</label>
+      <select
+        id="sa-orgs-order"
+        aria-label="Sort direction"
+        [(ngModel)]="sortOrder"
+        (change)="load(1)"
+      >
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select>
+    </div>
+
+    <div class="sa-orgs__filter-actions">
+      <button type="button" class="primary" (click)="load(1)">Search</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
+  </div>
+
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
+
+  <div class="sa-full-table">
+    <div class="sa-table-head">
+      <strong>{{ total }} organizations</strong>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+    </div>
+
+    @if (loading && !hasLoadedOnce) {
+      <div class="sa-orgs__skeleton" role="status" aria-label="Loading organizations">
+        @for (row of [1, 2, 3, 4, 5]; track row) {
+          <div class="sa-skeleton sa-orgs__skeleton-row"></div>
+        }
+      </div>
+    } @else if (!feedback.error && organizations.length > 0) {
+      <div class="sa-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Slug</th>
+              <th>Owner</th>
+              <th>Affiliated accounts / teams</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (org of organizations; track org._id) {
+              <tr>
+                <td>
+                  <a class="sa-link" [routerLink]="[org._id]">{{ org.name }}</a>
+                </td>
+                <td>
+                  <span class="sa-orgs__slug">{{ org.slug }}</span>
+                </td>
+                <td>{{ org.ownerId?.name || '—' }}</td>
+                <td>
+                  <span class="sa-orgs__counts">
+                    {{ org.counts?.admins ?? 0 }}
+                    {{ (org.counts?.admins ?? 0) === 1 ? 'admin' : 'admins' }} ·
+                    {{ org.counts?.recruiters ?? 0 }}
+                    {{ (org.counts?.recruiters ?? 0) === 1 ? 'recruiter' : 'recruiters' }} ·
+                    {{ org.counts?.developers ?? 0 }}
+                    {{ (org.counts?.developers ?? 0) === 1 ? 'developer' : 'developers' }} ·
+                    {{ org.counts?.teams ?? 0 }}
+                    {{ (org.counts?.teams ?? 0) === 1 ? 'team' : 'teams' }}
+                  </span>
+                </td>
+                <td>
+                  <app-sa-status-badge
+                    [label]="org.isSuspended ? 'Suspended' : 'Active'"
+                    [tone]="org.isSuspended ? 'danger' : 'success'"
+                  />
+                </td>
+                <td>{{ org.createdAt | date: 'mediumDate' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <a class="action-btn" [routerLink]="[org._id]">Details</a>
+                    @if (!org.isSuspended) {
+                      <button
+                        type="button"
+                        class="action-btn danger"
+                        [disabled]="feedback.busy"
+                        (click)="toggleSuspend(org)"
+                      >
+                        Suspend
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="action-btn success"
+                        [disabled]="feedback.busy"
+                        (click)="toggleSuspend(org)"
+                      >
+                        Reactivate
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!loading && !feedback.error && organizations.length === 0) {
+      <div class="sa-orgs__empty-wrap">
+        <div class="sa-empty">
+          <strong>No organizations found</strong>
+          <p>Try clearing your search query or switching the suspension status filter.</p>
+        </div>
+      </div>
+    }
+
+    @if ((!loading || hasLoadedOnce) && !feedback.error) {
+      <sa-pager
+        [page]="page"
+        [totalPages]="totalPages"
+        [total]="total"
+        [pageSize]="pageSize"
+        (change)="load($event)"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,95 @@
+{
+  "phase": "P1.7E",
+  "title": "Final Super Admin Implementation Consolidation",
+  "status": "CONSOLIDATED_AND_VERIFIED_FOR_INDEPENDENT_ACCEPTANCE",
+  "independentAcceptanceClaimed": false,
+  "productionReadinessClaimed": false,
+  "branch": "fix/superadmin",
+  "head": "4a05a7f873d7a2e9a9c8ad480e08a47dde689389",
+  "headTree": "dbde5de3c55543c17ad7a8fcda194a24cf40c1f2",
+  "productionDatabaseUsed": false,
+  "backendSourceChanged": false,
+  "backendSuitesReusedFrom": [
+    "backend/verification/admin/p1.7b.2e.1/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.3-p1.7c.3/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "backend/verification/admin/p1.7d.3/TEST-EVIDENCE.json"
+  ],
+  "frontendFilesAuditedSinceF09c2389": 48,
+  "p17eSourceModifications": [
+    "frontend/src/app/features/super-admin/sa-shell.component.scss"
+  ],
+  "focusedAngularSpecs": {
+    "command": "npx ng test --watch=false --include=\"src/app/features/super-admin/**/*.spec.ts\" --include=\"src/app/shared/services/theme.service.spec.ts\"",
+    "executedAtUtc": "2026-12-01T20:48:34Z",
+    "durationSeconds": 15.47,
+    "testFilesPassed": 8,
+    "testFilesFailed": 0,
+    "testsPassed": 54,
+    "testsFailed": 0,
+    "breakdown": {
+      "sa-shell.component.spec.ts": 3,
+      "platform-read.spec.ts": 14,
+      "platform-analytics-health.spec.ts": 5,
+      "workspace-oversight.spec.ts": 9,
+      "super-admin.components.spec.ts": 5,
+      "sa-support.component.spec.ts": 5,
+      "sa-support-detail.component.spec.ts": 6,
+      "theme.service.spec.ts": 7
+    }
+  },
+  "buildAndStaticChecks": {
+    "prettierChangedFrontendFilesChecked": 48,
+    "prettierExit": 0,
+    "tscCommand": "node frontend/node_modules/typescript/bin/tsc --noEmit --incremental false -p frontend/tsconfig.app.json",
+    "tscExit": 0,
+    "ngBuildCommand": "npm run build",
+    "ngBuildCompletedAtUtc": "2026-12-01T20:50:05.168Z",
+    "ngBuildDurationSeconds": 70.732,
+    "ngBuildExit": 0,
+    "ngBuildSuperAdminChunk": "chunk-DZYCV22C.js (686.26 kB raw / 56.66 kB transfer)",
+    "ngBuildPreExistingWarnings": [
+      "bundle initial: 4.19 MB vs 4.00 MB",
+      "public-portfolio.component.scss: 49.97 kB vs 48.00 kB",
+      "jobs.component.scss: 54.40 kB vs 48.00 kB"
+    ],
+    "mojibakeSourceScanHits": 0,
+    "mojibakeSpecGuardHits": 4,
+    "nodeCheckVerifyScriptExit": 0,
+    "gitDiffCheckExit": 0,
+    "gitDiffCachedCheckExit": 0
+  },
+  "browserVerification": {
+    "script": "backend/verification/admin/p1.7e/verify-p17e-browser.cjs",
+    "evidenceFile": "backend/verification/admin/p1.7e/browser-evidence.json",
+    "servedBundle": "frontend/dist/frontend/browser",
+    "surfacesVerified": 26,
+    "screenshotsCaptured": 17,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "unexpectedHttpFailureCount": 0,
+    "maxOverflowPx": 0,
+    "totalClippedControls": 0,
+    "totalFilterOverlaps": 0,
+    "totalContrastFailures": 0,
+    "minObservedContrast": 5.21,
+    "orgDetailMobile390Light": {
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "390px",
+      "topbarLeftOverflowX": "visible",
+      "minContrast": 7.6
+    },
+    "orgDetailMobile390Dark": {
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "saMainGridTemplateColumns": "390px",
+      "topbarLeftOverflowX": "visible",
+      "minContrast": 7.81
+    },
+    "navigationChecks": {
+      "desktopCollapseToggle": true,
+      "mobileDrawerOpenAndEscapeClose": true
+    }
+  }
+}

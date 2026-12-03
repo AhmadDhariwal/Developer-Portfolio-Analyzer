@@ -1,0 +1,21 @@
+{
+  "productionDataUsed": false,
+  "checks": [
+    "Real UI password login using production Express authentication",
+    "Affiliation filter includes missing/disabled/invited direct memberships; pagination survives refresh and history"
+  ],
+  "layouts": [],
+  "contrast": [],
+  "screenshots": [],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 204,
+    "productionDataUsed": false,
+    "pendingAuditWrites": 0
+  },
+  "result": "FAIL",
+  "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('tbody tr').filter({ hasText: 'Active Direct' }).first().getByRole('button', { name: 'Reactivate', exact: true }) to be visible\u001b[22m\n\n    at main (C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\scripts\\verifySuperAdminWorkspace.cjs:165:10)"
+}

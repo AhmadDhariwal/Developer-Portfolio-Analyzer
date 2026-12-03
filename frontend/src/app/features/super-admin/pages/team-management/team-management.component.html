@@ -1,0 +1,326 @@
+<div class="page">
+  <header class="page-header">
+    <div class="page-header__copy">
+      <div class="page-header__eyebrow">
+        <span class="eyebrow-dot"></span>
+        Workspace Governance
+      </div>
+      <h1>User Management</h1>
+      <p>Manage organizations, teams, invitations, and role-based access from one workspace.</p>
+    </div>
+    <div class="page-header__actions" *ngIf="currentOrgRole">
+      <div class="role-chip" [ngClass]="roleBadgeClass(currentOrgRole)">
+        Your role: {{ currentOrgRole }}
+      </div>
+    </div>
+  </header>
+
+  <div class="status" *ngIf="status" role="status">{{ status }}</div>
+
+  <div class="grid two">
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h3>Create Organization</h3>
+          <p class="card-subtitle">Start a new workspace and assign your initial structure.</p>
+        </div>
+      </div>
+      <div class="field-stack">
+        <input [(ngModel)]="orgForm.name" placeholder="Organization name" />
+        <textarea
+          [(ngModel)]="orgForm.description"
+          rows="3"
+          placeholder="Description (optional)"
+        ></textarea>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="btn-primary" (click)="createOrganization()">
+          Create Organization
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h3>Select Organization</h3>
+          <p class="card-subtitle">
+            Pick the active organization context for teams and invitations.
+          </p>
+        </div>
+      </div>
+      <div class="field-stack">
+        <select
+          [(ngModel)]="selectedOrganizationId"
+          (change)="onOrganizationChange()"
+          title="Select organization"
+        >
+          <option value="">Choose organization</option>
+          <option *ngFor="let org of organizations" [value]="org._id">
+            {{ org.name }} ({{ org.myRole }})
+          </option>
+        </select>
+
+        <div class="org-quick-select" *ngIf="organizations.length > 0">
+          <span class="quick-label">Available organizations:</span>
+          <div class="quick-pills">
+            <button
+              class="btn-secondary btn-sm"
+              type="button"
+              *ngFor="let org of organizations"
+              [class.btn-active]="selectedOrganizationId === org._id"
+              (click)="selectOrganization(org._id)"
+            >
+              {{ org.name }}
+            </button>
+          </div>
+        </div>
+
+        <div class="inline" *ngIf="selectedOrganizationId && canCreateTeam">
+          <input [(ngModel)]="teamForm.name" placeholder="New team name" />
+          <button type="button" class="btn-primary" (click)="createTeam()">Create Team</button>
+        </div>
+        <textarea
+          *ngIf="selectedOrganizationId && canCreateTeam"
+          [(ngModel)]="teamForm.description"
+          rows="2"
+          placeholder="Team description (optional)"
+        ></textarea>
+        <div class="empty" *ngIf="selectedOrganizationId && !canCreateTeam">
+          Only admin/manager can create teams.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="empty org-hint" *ngIf="!selectedOrganizationId">
+    Select organization from dropdown to load users, teams, invitations, and analytics.
+  </div>
+
+  <div class="grid two" *ngIf="selectedOrganizationId">
+    <section class="card" *ngIf="canInvite; else inviteLocked">
+      <div class="section-head">
+        <div>
+          <h3>Invite Member</h3>
+          <p class="card-subtitle">
+            Email-based invites include automatic retry if delivery fails.
+          </p>
+        </div>
+      </div>
+      <div class="field-stack">
+        <input [(ngModel)]="inviteForm.email" placeholder="user@email.com" />
+        <div class="inline-two">
+          <select [(ngModel)]="inviteForm.role" title="Select invite role">
+            <option
+              *ngFor="let role of roleOptions"
+              [value]="role"
+              [disabled]="!canAssignRole(role)"
+            >
+              {{ role }}
+            </option>
+          </select>
+          <select [(ngModel)]="selectedTeamId" (change)="onTeamChange()" title="Select team scope">
+            <option value="">Organization level</option>
+            <option *ngFor="let team of teams" [value]="team._id">{{ team.name }}</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" (click)="inviteMember()">
+            Send Email Invitation
+          </button>
+        </div>
+
+        <div class="invite-link-box" *ngIf="invitationLink">
+          <label>Share this invitation link manually:</label>
+          <div class="link-row">
+            <input [value]="invitationLink" readonly />
+            <button class="btn-secondary btn-sm" type="button" (click)="copyInviteLink()">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <h4>Pending Invitations</h4>
+        <div class="empty" *ngIf="invitations.length === 0">No pending invitations.</div>
+        <div class="chip-list" *ngIf="invitations.length > 0">
+          <div class="chip-row" *ngFor="let invitation of invitations">
+            <div class="chip-row__meta">
+              <strong>{{ invitation.email }}</strong>
+              <span class="muted">
+                {{ invitation.role }} · Expires {{ invitation.expiresAt | date: 'shortDate' }} ·
+                Email delivery pending
+              </span>
+            </div>
+            <button
+              type="button"
+              class="btn-danger btn-sm"
+              (click)="revokeInvitation(invitation._id)"
+            >
+              Withdraw
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ng-template #inviteLocked>
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h3>Invite Member</h3>
+            <p class="card-subtitle">Invitations are permission-gated.</p>
+          </div>
+        </div>
+        <div class="empty">Only admin/manager can invite users.</div>
+      </section>
+    </ng-template>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h3>Organization Members</h3>
+          <p class="card-subtitle">Review org-level role assignment and adjust access safely.</p>
+        </div>
+      </div>
+      <div class="empty" *ngIf="members.length === 0">No members found.</div>
+      <div class="table-wrap" *ngIf="members.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Org Role</th>
+              <th>Assign</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let member of members">
+              <td>{{ member.user.name }}</td>
+              <td>{{ member.user.email }}</td>
+              <td>
+                <span class="role-pill" [class]="roleBadgeClass(member.orgRole)">{{
+                  member.orgRole
+                }}</span>
+              </td>
+              <td>
+                <select
+                  [ngModel]="member.orgRole"
+                  (ngModelChange)="updateOrgRole(member, $event)"
+                  title="Assign organization role"
+                >
+                  <option
+                    *ngFor="let role of roleOptions"
+                    [value]="role"
+                    [disabled]="!canAssignRole(role)"
+                  >
+                    {{ role }}
+                  </option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid two" *ngIf="selectedTeamId">
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h3>Team Members</h3>
+          <p class="card-subtitle">Assign team-scoped role permissions.</p>
+        </div>
+      </div>
+      <div class="empty" *ngIf="teamMembers.length === 0">No team members found.</div>
+      <div class="table-wrap" *ngIf="teamMembers.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Assign</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let member of teamMembers">
+              <td>{{ member.userId.name }}</td>
+              <td>{{ member.userId.email }}</td>
+              <td>
+                <span class="role-pill" [class]="roleBadgeClass(member.role)">{{
+                  member.role
+                }}</span>
+              </td>
+              <td>
+                <select
+                  [ngModel]="member.role"
+                  (ngModelChange)="updateTeamRole(member._id, $event)"
+                  title="Assign team role"
+                >
+                  <option
+                    *ngFor="let role of roleOptions"
+                    [value]="role"
+                    [disabled]="!canAssignRole(role)"
+                  >
+                    {{ role }}
+                  </option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h3>Team Analytics</h3>
+          <p class="card-subtitle">
+            Quick operational snapshot for readiness and repository metrics.
+          </p>
+        </div>
+      </div>
+      <div *ngIf="!teamAnalytics" class="empty">Select a team to view analytics.</div>
+      <div *ngIf="teamAnalytics" class="stats">
+        <div class="stat-box">
+          <span class="stat-label">Total Members</span>
+          <strong>{{ teamAnalytics.totalMembers }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Avg Readiness</span>
+          <strong>{{ teamAnalytics.averageReadinessScore }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Repositories</span>
+          <strong>{{ teamAnalytics.totals.repositories }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Stars</span>
+          <strong>{{ teamAnalytics.totals.stars }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Forks</span>
+          <strong>{{ teamAnalytics.totals.forks }}</strong>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <h4>Shared Dashboard Snapshot</h4>
+        <div class="empty" *ngIf="teamDashboardMembers.length === 0">
+          No shared dashboard data yet.
+        </div>
+        <div class="snapshot-list" *ngIf="teamDashboardMembers.length > 0">
+          <div class="snapshot" *ngFor="let item of teamDashboardMembers">
+            <strong>{{ item.user.name }}</strong>
+            <span class="role-pill badge-member">{{ item.role }}</span>
+            <span class="muted">Readiness {{ item.readinessScore }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

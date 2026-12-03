@@ -1,0 +1,215 @@
+{
+  "executedAt": "2026-12-01T07:17:18.607Z",
+  "replicaSet": "p17b2d1-independent-audit",
+  "productionDataUsed": false,
+  "lifecycleOperations": [
+    {
+      "operation": "users.create",
+      "status": 201,
+      "auditCount": 1,
+      "action": "PLATFORM_ACCOUNT_CREATED",
+      "organizationId": "6b0e748431e9287c60815c41"
+    },
+    {
+      "operation": "users.update",
+      "status": 200,
+      "auditCount": 1,
+      "profilePreservedSession": true,
+      "passwordInvalidatedSession": true,
+      "reconciledOldMemberships": true,
+      "unaffiliatedRetainedPriorOrgScope": true
+    },
+    {
+      "operation": "users.toggleActive",
+      "deactivateAuditCount": 1,
+      "reactivateAuditCount": 1,
+      "oldJwtAfterDeactivate": 401,
+      "oldJwtAfterReactivate": 401,
+      "newJwtAfterReactivate": 200
+    },
+    {
+      "operation": "organizations.suspend",
+      "status": 200,
+      "auditCount": 1
+    },
+    {
+      "operation": "organizations.activate",
+      "status": 200,
+      "auditCount": 1
+    },
+    {
+      "operation": "recruiters.assignTeam",
+      "initialStatus": 201,
+      "idempotentStatus": 200,
+      "auditCounts": [1, 1]
+    },
+    {
+      "operation": "recruiters.removeTeam",
+      "status": 200,
+      "auditCount": 1
+    },
+    {
+      "operation": "users.delete",
+      "status": 200,
+      "auditCount": 1,
+      "deletedUserGone": true,
+      "membershipsDeleted": true,
+      "inviteRevoked": true,
+      "integrationsCleaned": true
+    }
+  ],
+  "rollbackChecks": [
+    {
+      "operation": "organizations.suspend",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "organizations.activate",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "recruiters.assignTeam",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "recruiters.removeTeam",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "users.create",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "users.update",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "users.toggleActive",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    },
+    {
+      "operation": "users.delete",
+      "status": 500,
+      "domainStateAndFencesRestored": true,
+      "structuredSuccessEvents": 0,
+      "middlewareFailureEvents": 1
+    }
+  ],
+  "retryChecks": [
+    {
+      "operation": "organizations.suspend",
+      "transientErrorsInjected": 1,
+      "status": 200,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "organizations.activate",
+      "transientErrorsInjected": 1,
+      "status": 200,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "recruiters.assignTeam",
+      "transientErrorsInjected": 1,
+      "status": 201,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "recruiters.removeTeam",
+      "transientErrorsInjected": 1,
+      "status": 200,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "users.create",
+      "transientErrorsInjected": 1,
+      "status": 201,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "users.update",
+      "transientErrorsInjected": 1,
+      "status": 200,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "users.toggleActive",
+      "transientErrorsInjected": 1,
+      "status": 200,
+      "committedAuditEvents": 1
+    },
+    {
+      "operation": "users.delete",
+      "transientErrorsInjected": 1,
+      "status": 200,
+      "committedAuditEvents": 1
+    }
+  ],
+  "denialAndSecurityChecks": {
+    "nonSuperAdmin403Audited": true,
+    "forgedBodyRejected400": true,
+    "midTxActorRevocationStatus": 403,
+    "midTxTargetRestored": true
+  },
+  "platformActivityLogs": {
+    "totalItemsFetched": 33,
+    "expectedLabelsPresent": [
+      "Suspend organization",
+      "Reactivate organization",
+      "Assign recruiter team",
+      "Remove recruiter team",
+      "Create account",
+      "Update account",
+      "Change account status",
+      "Delete account",
+      "Update platform settings"
+    ],
+    "failureFilterCount": 11,
+    "patchSuccessFilterCount": 12,
+    "projectionAllowlisted": true
+  },
+  "tenantIsolationChecks": {
+    "tenantAuditExcludesPlatform": true,
+    "tenantCategoryFilterExcludesPlatform": true,
+    "tenantDeletePlatformAuditStatus": 404,
+    "recruiterAuditStatus": 403,
+    "developerAuditStatus": 403,
+    "adminOverviewExcludesPlatform": true,
+    "adminConsoleActivityExcludesPlatform": true,
+    "superAdminAuditIncludesPlatformCategory": true
+  },
+  "lifecycleRegressions": {
+    "ownerDeactivateBlocked": 409,
+    "ownerDeleteBlocked": 409,
+    "superAdminDeleteBlocked": 403,
+    "soleDirectAdminDeleteBlocked": 409,
+    "affiliationOnlyAdminOverviewStatus": 200,
+    "recruiterLimitEnforcedStatus": 400
+  },
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 233,
+    "productionDataUsed": false
+  }
+}

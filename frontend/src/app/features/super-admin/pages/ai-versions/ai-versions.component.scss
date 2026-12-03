@@ -1,0 +1,259 @@
+@use '../../../admin/styles/admin-ui' as admin;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.page {
+  @include admin.page-shell;
+}
+
+.page-header {
+  @include admin.canvas-header;
+  align-items: center;
+
+  &__copy {
+    @include admin.header-copy;
+  }
+
+  &__eyebrow {
+    @include admin.eyebrow;
+  }
+
+  &__actions {
+    @include admin.header-actions;
+  }
+
+  h1 {
+    @include admin.page-title;
+  }
+
+  p {
+    @include admin.page-subtitle;
+  }
+}
+
+.eyebrow-dot {
+  @include admin.eyebrow-dot;
+}
+
+.progress-track {
+  @include admin.progress-track;
+}
+
+.count-pill {
+  @include admin.status-pill(neutral);
+}
+
+.source-pill {
+  @include admin.status-pill(primary);
+}
+
+.card {
+  @include admin.card-surface(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+
+.section-head {
+  @include admin.section-head;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar {
+  padding: 16px 20px;
+
+  &__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+input,
+select {
+  @include admin.field-control;
+}
+
+.btn-primary {
+  @include admin.btn-primary;
+}
+
+.btn-secondary {
+  @include admin.btn-secondary;
+}
+
+.btn-sm {
+  @include admin.btn-sm;
+}
+
+.btn-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text, var(--color-primary));
+}
+
+.status-banner {
+  @include admin.alert-banner(info);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  gap: 6px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+}
+
+.empty-inline {
+  padding: 20px 16px;
+  border-radius: var(--dev-radius-control, 6px);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-subtle, transparent);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.version-list {
+  display: grid;
+  gap: 10px;
+}
+
+.version-item {
+  padding: 12px 14px;
+  border-radius: var(--dev-radius-control, 6px);
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle, transparent);
+  display: grid;
+  gap: 10px;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+  }
+
+  &__date {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+}
+
+.version-pill {
+  @include admin.status-pill(primary);
+  min-height: 22px;
+  padding: 2px 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.diff-table {
+  border: 1px solid var(--border-color);
+  border-radius: var(--dev-radius-control, 6px);
+  overflow: hidden;
+
+  .row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding: 8px 12px;
+    align-items: start;
+    color: var(--text-primary);
+    font-size: 0.8rem;
+  }
+
+  .row.header {
+    border-top: none;
+    background: var(--surface-subtle, transparent);
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+.line-num {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+pre {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  background: var(--surface-subtle, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: var(--dev-radius-control, 6px);
+  padding: 6px 8px;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar__controls,
+  .selectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

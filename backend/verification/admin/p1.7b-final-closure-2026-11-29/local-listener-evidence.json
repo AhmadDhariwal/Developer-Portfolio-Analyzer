@@ -1,0 +1,14 @@
+{
+  "observedUtc": "2026-11-29T12:46:06.181Z",
+  "port": 5000,
+  "processes": [
+    {
+      "port": 5000,
+      "pid": 26584,
+      "startUtc": "2026-11-28T17:07:07.7665090Z",
+      "mentionsBackendIndex": true
+    }
+  ],
+  "sourceReadOnlyUriConfigured": false,
+  "userDecision": "Left PID 26584 untouched per user confirmation; checked-out HEAD verified on disposable replica set only."
+}

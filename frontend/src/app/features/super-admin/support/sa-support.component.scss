@@ -1,0 +1,99 @@
+.sa-support__filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.35fr) repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.field--search {
+  min-width: 0;
+}
+
+.sa-support__filter-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sa-table-scroll table {
+  min-width: 900px;
+}
+
+.sa-table-scroll .row-actions {
+  flex-wrap: nowrap;
+}
+
+.sa-support__skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sa-support__skeleton-row {
+  height: 44px;
+}
+
+.sa-support__alert-wrap,
+.sa-support__empty-wrap {
+  padding: 18px;
+}
+
+// Priority + status badge colours mapped onto theme-aware semantic tokens
+.badge {
+  text-transform: capitalize;
+
+  &--low,
+  &--closed {
+    background: var(--color-neutral-soft);
+    color: var(--color-neutral-text);
+    border-color: var(--color-neutral-border);
+  }
+
+  &--medium,
+  &--open {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    border-color: var(--color-primary-border);
+  }
+
+  &--high,
+  &--in_progress {
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+    border-color: var(--color-warning-border);
+  }
+
+  &--urgent {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+    border-color: var(--color-danger-border);
+  }
+
+  &--resolved {
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+    border-color: var(--color-success-border);
+  }
+}
+
+@media (max-width: 1120px) {
+  .sa-support__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sa-support__filter-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .sa-support__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-support__filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

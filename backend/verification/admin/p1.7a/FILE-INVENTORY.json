@@ -1,0 +1,226 @@
+{
+  "phase": "P1.7A",
+  "date": "2026-11-29",
+  "timezone": "Asia/Karachi",
+  "branch": "fix/super-admin",
+  "head": "2a49e431ed40130ed6f42858f582d84fe264374a",
+  "targetBranch": null,
+  "targetBranchReason": "Documentation-only preflight with no branch integration",
+  "added": [
+    "backend/verification/admin/p1.7a/SUPER-ADMIN-ARCHITECTURE.md",
+    "backend/verification/admin/p1.7a/IMPLEMENTATION-ROADMAP.md",
+    "backend/verification/admin/p1.7a/FILE-INVENTORY.json"
+  ],
+  "modifiedExisting": [],
+  "moved": [],
+  "deleted": [],
+  "temporaryFiles": [],
+  "before": {
+    "status": [
+      "M  backend/src/modules/profile/profilecontroller.js",
+      "A  backend/src/scripts/seedExpandedTestingData.js",
+      "M  backend/src/tests/profile/profileSettingsProduction.test.js",
+      "M  backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "M  backend/verification/architecture/request-flow-governance-results.json",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.html",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.scss",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.html",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.scss",
+      "A  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.spec.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.ts",
+      "M  frontend/src/app/features/recruiter/components/activity-timeline/activity-timeline.component.ts",
+      "M  frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.html",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/shared/styles/_activity-logs-shared.scss",
+      "A  frontend/src/app/shared/utils/audit-action.utils.spec.ts",
+      "A  frontend/src/app/shared/utils/audit-action.utils.ts"
+    ],
+    "indexSha256": "f9322a8fdcbb89fb9995e26b260a34573131ca54061b0f33a41d0cff0f1cb445",
+    "workingDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stagedDiffSha256": "b2a9d7b132e909287cad5f33161a9a459a32d180f56d5c0025941c8243714358",
+    "existingChangedFileHashes": [
+      {
+        "path": "backend/src/modules/profile/profilecontroller.js",
+        "sha256": "1f5af08242af8de00bf180887ee5cb4fc269ecdc17428b9f15db072fda2ca4e1"
+      },
+      {
+        "path": "backend/src/scripts/seedExpandedTestingData.js",
+        "sha256": "8f1d6cc3406e2a534a3a402e13b73d3115484bdd3cf93c473716b091d0d8555c"
+      },
+      {
+        "path": "backend/src/tests/profile/profileSettingsProduction.test.js",
+        "sha256": "a5493aa5f49a07421cdd930780ca6bce011180abafcd841ec39348c76920d938"
+      },
+      {
+        "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+        "sha256": "d224fd0dae71e99c70b6fa0b74ef9133df98e8bd4afbfd9f2d20476594a5b4e6"
+      },
+      {
+        "path": "backend/verification/architecture/request-flow-governance-results.json",
+        "sha256": "d6662b72cc22715009291d78f85667924a96ca9e39c2e5dffba123675bd89d50"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.html",
+        "sha256": "54c011e690469adb385cb8da22f7a2ff4880c4e4d470115e1861193b6137eafa"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts",
+        "sha256": "c9cf4af890c1ad7951f5b42551a04eb9970fd0b4ace40a475e33df89659c551c"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.ts",
+        "sha256": "5fa7e0c2ee61eef5926df666bbaceb2765dde125fa727a395e8df2335e88cf72"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.html",
+        "sha256": "025c6d9497792c1f788800fcef6015492d1d2d84202bb90b187dc338858d8966"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.scss",
+        "sha256": "183610fa176c8024aaaa4a62d7bacc82daabca99051fa890dc4c36928f9407b4"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+        "sha256": "f5b12382c9f796cc192568d463fc90d991b7e5dc506954121c9687ac8e143099"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+        "sha256": "d9b84151e83871e7375af190843c7465a4c4210909186b480337ef22bc4c2c46"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+        "sha256": "425de28ac40dc39455d801cf8367419fa33686429e42479d1dade89913a41469"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.html",
+        "sha256": "7b7fa7e968c83d6ef29158e0289cce848dba6eca61469e9a09f74d9de43c3a47"
+      },
+      {
+        "path": "frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.ts",
+        "sha256": "5d79522939909a7d934b9c313d17654eabea6660f08c51e98cd9d2f328de3579"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.html",
+        "sha256": "211dd695752d98ee953f2de4429a7ded59cd220ebc563694bdf1cbd0bdd96c35"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.scss",
+        "sha256": "f04ce26923f13710781c83e97a8391349603534d749611ca2eca57e0bf29174a"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.spec.ts",
+        "sha256": "6718d810731eede935bfa55032ef24f3b7d8683570190ce61f7e66b640175f0b"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.ts",
+        "sha256": "fc45b5cd5c96cd7c666a0b87500487eac7fc577e7683695511d5122668768a66"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/profile.component.html",
+        "sha256": "0ba829faec6cc57e2aac37853b785d6126f315170a69465aee37e6e6a1eefce7"
+      },
+      {
+        "path": "frontend/src/app/features/developer/pages/profile/profile.component.ts",
+        "sha256": "b8e120906712d083f9ce5737431e738a2d5e0bbbaba4577fdc0e282af62293b8"
+      },
+      {
+        "path": "frontend/src/app/features/recruiter/components/activity-timeline/activity-timeline.component.ts",
+        "sha256": "d8ff00cec6753f727b640d8424e694fcd19afaa7bc76ec40aeb39f51c3f8d771"
+      },
+      {
+        "path": "frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+        "sha256": "29aa6f241386f93ad434113e7e3ee98a6803f8e739370acf4a0891fc3f1b4244"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.html",
+        "sha256": "f9efbd31271845e34a750a6a9899e1fbd127ce09ff101f4cb5d1cbbe2bc35567"
+      },
+      {
+        "path": "frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+        "sha256": "0ee88e5fe8dd5d3bf5d2b93cbbfd1cee94e8ee01e1276d9158efd047801cfcb7"
+      },
+      {
+        "path": "frontend/src/app/shared/styles/_activity-logs-shared.scss",
+        "sha256": "84e1d44b75af53871219134b4e755cdf57c7d165b609ffcfeb14c9036d288c7c"
+      },
+      {
+        "path": "frontend/src/app/shared/utils/audit-action.utils.spec.ts",
+        "sha256": "e2bd8bbe7604479d0aca72cf6c17be905568818a3c1035e41cf4bfee145b405c"
+      },
+      {
+        "path": "frontend/src/app/shared/utils/audit-action.utils.ts",
+        "sha256": "6687280be140659e6951fa5c555d8a4809ad6c265c2feb364613a0d5c298d4d3"
+      }
+    ]
+  },
+  "validation": {
+    "scope": "Static repository audit and document verification",
+    "applicationTestsBuildAndTypecheck": "Not run because application source is unchanged",
+    "productionDataAccess": false,
+    "applicationSourceEdits": false,
+    "expectedStagedEntries": 28,
+    "gitWhitespace": "Working tree and index passed",
+    "links": "All local Markdown links resolved",
+    "formatting": "Prettier write and check on all three deliverables"
+  },
+  "after": {
+    "status": [
+      "M  backend/src/modules/profile/profilecontroller.js",
+      "A  backend/src/scripts/seedExpandedTestingData.js",
+      "M  backend/src/tests/profile/profileSettingsProduction.test.js",
+      "M  backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "M  backend/verification/architecture/request-flow-governance-results.json",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.html",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.spec.ts",
+      "M  frontend/src/app/features/admin/pages/activity-logs/admin-activity-logs.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.scss",
+      "M  frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "M  frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.html",
+      "M  frontend/src/app/features/admin/pages/organization-overview/organization-overview.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.scss",
+      "A  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.spec.ts",
+      "M  frontend/src/app/features/developer/pages/profile/components/profile-visibility-settings/profile-visibility-settings.component.ts",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.html",
+      "M  frontend/src/app/features/developer/pages/profile/profile.component.ts",
+      "M  frontend/src/app/features/recruiter/components/activity-timeline/activity-timeline.component.ts",
+      "M  frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.html",
+      "M  frontend/src/app/features/super-admin/pages/activity-logs/activity-logs.component.ts",
+      "M  frontend/src/app/shared/styles/_activity-logs-shared.scss",
+      "A  frontend/src/app/shared/utils/audit-action.utils.spec.ts",
+      "A  frontend/src/app/shared/utils/audit-action.utils.ts",
+      "?? backend/verification/admin/p1.7a/FILE-INVENTORY.json",
+      "?? backend/verification/admin/p1.7a/IMPLEMENTATION-ROADMAP.md",
+      "?? backend/verification/admin/p1.7a/SUPER-ADMIN-ARCHITECTURE.md"
+    ],
+    "indexSha256": "f9322a8fdcbb89fb9995e26b260a34573131ca54061b0f33a41d0cff0f1cb445",
+    "workingDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stagedDiffSha256": "b2a9d7b132e909287cad5f33161a9a459a32d180f56d5c0025941c8243714358",
+    "preExistingFileHashesMatched": 28,
+    "addedMarkdownSha256": [
+      {
+        "path": "backend/verification/admin/p1.7a/IMPLEMENTATION-ROADMAP.md",
+        "sha256": "76ddd29709434ec7018cd1358249d531637f452b9651c2a34d2fce3a460e0ee1"
+      },
+      {
+        "path": "backend/verification/admin/p1.7a/SUPER-ADMIN-ARCHITECTURE.md",
+        "sha256": "c589e8e5a1cc86f3429e36141e4bdf91ba1f200dd63e654eebfa728a6b868e3d"
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+<div class="sa-page">
+  <app-sa-page-header
+    [backLink]="
+      user
+        ? [
+            '/super-admin',
+            user.role === 'admin'
+              ? 'admins'
+              : user.role === 'recruiter'
+                ? 'recruiters'
+                : 'developers',
+          ]
+        : ['/super-admin/dashboard']
+    "
+    [backLabel]="user ? 'Back to lists' : 'Back to dashboard'"
+    eyebrow="Account Governance"
+    [title]="user?.name || 'User Details'"
+    subtitle="Account details, profile attributes, and independent organization membership authority."
+    [loading]="loading"
+    [metaPill]="user ? (user.role | titlecase) : ''"
+  >
+    <ng-container header-actions>
+      @if (user; as u) {
+        <app-sa-status-badge
+          [label]="u.isActive !== false ? 'Active' : 'Inactive'"
+          [tone]="u.isActive !== false ? 'success' : 'danger'"
+        />
+      }
+    </ng-container>
+  </app-sa-page-header>
+
+  @if (loading) {
+    <div class="sa-state" role="status">Loading account details…</div>
+  }
+
+  @if (!loading && error) {
+    <div class="sa-alert sa-alert--danger" role="alert">
+      <span>{{ error }}</span>
+      <button type="button" class="secondary sm" (click)="refresh()">Retry</button>
+    </div>
+  }
+
+  @if (!loading && user; as u) {
+    <div class="sa-details">
+      <section class="sa-details__card">
+        <div class="sa-table-head">
+          <strong>Account profile</strong>
+          <span>Identity & attributes</span>
+        </div>
+
+        <div class="sa-kv">
+          <div class="sa-kv__item">
+            <span>Email</span>
+            <strong>{{ u.email }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Role</span>
+            <strong>{{ u.role | titlecase }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Account affiliation</span>
+            <strong>{{ u.organizationId?.name || 'No affiliation' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Direct organization membership</span>
+            <sa-membership-status [account]="u" />
+          </div>
+          <div class="sa-kv__item">
+            <span>Joined</span>
+            <strong>{{ u.createdAt | date: 'medium' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Phone</span>
+            <strong>{{ u.countryCode || '' }} {{ u.phoneNumber || '—' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>GitHub</span>
+            <strong>{{ u.githubUsername || '—' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Career Stack</span>
+            <strong>{{ u.careerStack || '—' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Experience</span>
+            <strong>{{ u.experienceLevel || '—' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>LinkedIn</span>
+            <strong>{{ u.linkedin || '—' }}</strong>
+          </div>
+          <div class="sa-kv__item">
+            <span>Website</span>
+            <strong>{{ u.website || '—' }}</strong>
+          </div>
+          <div class="sa-kv__item sa-kv__full">
+            <span>Bio</span>
+            <strong>{{ u.bio || '—' }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="sa-details__card">
+        <div class="sa-table-head">
+          <strong>Active memberships</strong>
+          <span>{{ memberships.length }} {{ memberships.length === 1 ? 'grant' : 'grants' }}</span>
+        </div>
+
+        @if (memberships.length > 0) {
+          <div class="sa-details__table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Organization</th>
+                  <th>Team</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (m of memberships; track m._id || m.organizationId?._id || $index) {
+                  <tr>
+                    <td>{{ m.organizationId?.name || '—' }}</td>
+                    <td>{{ m.teamId?.name || '—' }}</td>
+                    <td>{{ m.role | titlecase }}</td>
+                    <td>
+                      <app-sa-status-badge
+                        [label]="m.status | titlecase"
+                        [tone]="m.status === 'active' ? 'success' : 'neutral'"
+                        [compact]="true"
+                      />
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="sa-details__empty-wrap">
+            <div class="sa-empty">No active memberships.</div>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

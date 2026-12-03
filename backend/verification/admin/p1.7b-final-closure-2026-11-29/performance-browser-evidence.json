@@ -1,0 +1,156 @@
+{
+  "verifiedAt": "2026-11-29T12:25:47.163Z",
+  "gitRevision": "84139a8d0893cce5d4b8f2ce30890373c188986c",
+  "checkedModules": {
+    "backend/index.js": "8c15bfa312d940ee12eb6033c51d7fac6ea46a3b71d2d2b719006e3a8dce61c5",
+    "backend/src/modules/recruiter/services/matching/matchingService.js": "e8daaddde7729b96eb2c45f3c28d88875b707a5e5e566829126d41443c177cb8",
+    "backend/src/modules/admin/controllers/adminConsoleController.js": "7cb1ccbe5dfe5fc4bd35ef46f5af684b9407a2a9dabac3397956a56426c1c93f",
+    "backend/src/modules/admin/services/adminConsoleService.js": "05dbca841cac9e4acbb07a147125d292eca7b2933670a771445db1177a52a4b3",
+    "backend/src/modules/admin/services/teamAnalyticsService.js": "1b485bc91552d4f5afea0c93e4acb564e35f5e53f1c6354ce3e7539edcdacf6b"
+  },
+  "startupConfiguration": {
+    "mode": "--api-only",
+    "nodeEnv": "development",
+    "redisEnabled": false,
+    "workersDisabledConfirmed": true,
+    "rateLimitsWeakened": false
+  },
+  "productionDatabaseUsed": false,
+  "disposableDatabaseName": "dpa_p17b_final_closure",
+  "playwrightResolvedFrom": "C:\\Users\\Ahmad\\AppData\\Local\\npm-cache\\_npx\\e058441c325e062a\\node_modules\\playwright-core",
+  "browserExecutablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "performanceMatrixVerified": {
+    "populatedSkillGapTrends": [
+      {
+        "skill": "Kubernetes",
+        "count": 2
+      },
+      {
+        "skill": "GraphQL",
+        "count": 1
+      },
+      {
+        "skill": "System Design",
+        "count": 1
+      }
+    ],
+    "allTeamsInitialDefault": true,
+    "individualTeamPopulatedAndEmpty": {
+      "populatedTeam": "Platform Team",
+      "emptyTeam": "Quiet Product Team"
+    },
+    "orgSwitchEmptyStateVerified": true,
+    "orgSwitchSingleTeamVerified": true,
+    "suspendedOrgStatus": 403,
+    "staleResponseProtected": true,
+    "slowTeamRequestTriggered": true,
+    "loadingStateVerified": true,
+    "errorAndRetryRecoveryVerified": true,
+    "ui1440": {
+      "titleFontWeight": "600",
+      "titleFontSize": "28px",
+      "selectCount": 5,
+      "selectRowSpreadPx": 0
+    },
+    "ui1280": {
+      "titleFontWeight": "600",
+      "titleFontSize": "28px",
+      "selectCount": 5,
+      "selectRowSpreadPx": 0
+    }
+  },
+  "layoutChecksCount": 7,
+  "overflowFailureCount": 0,
+  "layoutChecks": [
+    {
+      "label": "performance-populated-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-populated-1280-light",
+      "theme": "light",
+      "docClientWidth": 1280,
+      "docScrollWidth": 1280,
+      "innerWidth": 1280,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-1440-dark",
+      "theme": "dark",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-390-dark",
+      "theme": "dark",
+      "docClientWidth": 390,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-390-light",
+      "theme": "light",
+      "docClientWidth": 390,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-org-empty-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    },
+    {
+      "label": "performance-single-team-1440-light",
+      "theme": "light",
+      "docClientWidth": 1440,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clippedSample": []
+    }
+  ],
+  "screenshots": [
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-populated-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-populated-1280-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-team-populated-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-team-empty-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-stale-protected-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-loading-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-error-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-recovered-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-1440-dark.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-390-dark.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-390-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-org-empty-1440-light.png",
+    "backend/verification/admin/p1.7b-final-closure-2026-11-29/screenshots/performance-single-team-1440-light.png"
+  ],
+  "consoleErrorCount": 0,
+  "runtimeErrorCount": 0,
+  "unexpectedApiErrorCount": 0,
+  "expectedNegativeProbeCount": 2,
+  "apiTotalRequests": 35
+}

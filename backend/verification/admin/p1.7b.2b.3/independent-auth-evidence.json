@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-11-30T12:58:28.755Z",
+  "productionDatabaseUsed": false,
+  "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+  "legacyAndHubDirectStates": [
+    {
+      "state": "missing",
+      "allowed": true,
+      "contextResolved": true,
+      "legacyChecked": 5,
+      "hubChecked": 6,
+      "allMatchedExpected": true
+    },
+    {
+      "state": "active",
+      "allowed": true,
+      "contextResolved": true,
+      "legacyChecked": 5,
+      "hubChecked": 6,
+      "allMatchedExpected": true
+    },
+    {
+      "state": "disabled",
+      "allowed": false,
+      "contextResolved": false,
+      "legacyChecked": 10,
+      "hubChecked": 8,
+      "allMatchedExpected": true
+    },
+    {
+      "state": "invited",
+      "allowed": false,
+      "contextResolved": false,
+      "legacyChecked": 10,
+      "hubChecked": 8,
+      "allMatchedExpected": true
+    },
+    {
+      "state": "disabled-with-team",
+      "allowed": false,
+      "contextResolved": false,
+      "legacyChecked": 10,
+      "hubChecked": 8,
+      "allMatchedExpected": true
+    },
+    {
+      "state": "invited-with-team",
+      "allowed": false,
+      "contextResolved": false,
+      "legacyChecked": 10,
+      "hubChecked": 8,
+      "allMatchedExpected": true
+    }
+  ],
+  "teamBypassAndFallback": [
+    {
+      "case": "fallback_non_active_disabled_with_active_team",
+      "deniedStatus": 403,
+      "organizationIdUnchangedNull": true,
+      "zeroDbMutations": true
+    },
+    {
+      "case": "fallback_non_active_invited_with_active_team",
+      "deniedStatus": 403,
+      "organizationIdUnchangedNull": true,
+      "zeroDbMutations": true
+    },
+    {
+      "case": "fallback_missing_direct_with_active_team",
+      "legacyStatus": 200,
+      "hubStatus": 200,
+      "membershipRolePreserved": "manager",
+      "membershipsUnchanged": true
+    }
+  ],
+  "organizationMoves": [
+    {
+      "destinationDirectState": "missing",
+      "preMoveTokenStatus": 401,
+      "sourceActiveMembershipsAfterMove": 0,
+      "legacyAndHubExpectedStatus": 200,
+      "deniedZeroDbMutations": false
+    },
+    {
+      "destinationDirectState": "active",
+      "preMoveTokenStatus": 401,
+      "sourceActiveMembershipsAfterMove": 0,
+      "legacyAndHubExpectedStatus": 200,
+      "deniedZeroDbMutations": false
+    },
+    {
+      "destinationDirectState": "disabled",
+      "preMoveTokenStatus": 401,
+      "sourceActiveMembershipsAfterMove": 0,
+      "legacyAndHubExpectedStatus": 403,
+      "deniedZeroDbMutations": true
+    },
+    {
+      "destinationDirectState": "invited",
+      "preMoveTokenStatus": 401,
+      "sourceActiveMembershipsAfterMove": 0,
+      "legacyAndHubExpectedStatus": 403,
+      "deniedZeroDbMutations": true
+    }
+  ],
+  "roleContractsUnchanged": {
+    "suspendedActiveRecruiterStatus": 403,
+    "adminMatrix": {
+      "missing": {
+        "adminOverview": 200,
+        "adminConsoleOverview": 200,
+        "adminGovernance": 403,
+        "recruiterDashboard": 403
+      },
+      "active": {
+        "adminOverview": 200,
+        "adminConsoleOverview": 200,
+        "adminGovernance": 200,
+        "recruiterDashboard": 403
+      },
+      "disabled": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "adminGovernance": 403,
+        "recruiterDashboard": 403
+      },
+      "invited": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "adminGovernance": 403,
+        "recruiterDashboard": 403
+      }
+    },
+    "developerGenericContextStatus": 200,
+    "developerTenantRoutesStatus": 403,
+    "superAdminGenericContextStatus": 200,
+    "superAdminGenericContextOrgId": null,
+    "superAdminTenantRoutesStatus": 403
+  },
+  "authorizedLegacyCrud": [
+    {
+      "directState": "missing",
+      "createStatus": 201,
+      "updateStatus": 200,
+      "deleteStatus": 200,
+      "membershipsUnchanged": true
+    },
+    {
+      "directState": "active",
+      "createStatus": 201,
+      "updateStatus": 200,
+      "deleteStatus": 200,
+      "membershipsUnchanged": true
+    }
+  ],
+  "zeroUnintendedDbMutations": true,
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 240,
+    "productionDataUsed": false
+  }
+}

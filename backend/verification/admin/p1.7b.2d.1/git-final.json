@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-01T07:20:06.385Z",
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "headTree": "a5e0a10c4642cc95475119298cb423021349ad27",
+  "headMatchesPreflight": true,
+  "headTreeMatchesPreflight": true,
+  "baselineChecked": 25,
+  "baselineMatched": 25,
+  "baselineMismatched": 0,
+  "baselineMissing": 0,
+  "discrepancies": [],
+  "stagedFiles": [],
+  "unstagedFiles": [],
+  "untrackedEntries": ["backend/verification/admin/p1.7b.2d.1/"]
+}

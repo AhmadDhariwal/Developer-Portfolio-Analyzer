@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-01T21:01:19.068Z",
+  "branch": "fix/superadmin",
+  "head": "4a05a7f873d7a2e9a9c8ad480e08a47dde689389",
+  "headTree": "dbde5de3c55543c17ad7a8fcda194a24cf40c1f2",
+  "stagedCount": 4,
+  "stagedFiles": [
+    "frontend/src/app/features/super-admin/sa-shell.component.scss",
+    "frontend/src/app/features/super-admin/settings/super-admin-settings.component.scss",
+    "frontend/src/app/features/super-admin/shared/_super-admin-ui.scss",
+    "frontend/src/app/features/super-admin/teams/sa-teams.component.html"
+  ],
+  "unstagedCount": 1,
+  "unstagedFiles": [
+    "frontend/src/app/features/super-admin/sa-shell.component.scss"
+  ],
+  "untrackedFiles": [
+    "backend/verification/admin/p1.7e/IMPLEMENTATION-FINALIZATION.md",
+    "backend/verification/admin/p1.7e/REMAINING-LIMITATIONS.md",
+    "backend/verification/admin/p1.7e/SUPER-ADMIN-CLOSURE-MATRIX.md",
+    "backend/verification/admin/p1.7e/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7e/browser-evidence.json",
+    "backend/verification/admin/p1.7e/file-inventory.json",
+    "backend/verification/admin/p1.7e/git-final.json",
+    "backend/verification/admin/p1.7e/git-preflight.json",
+    "backend/verification/admin/p1.7e/git-preservation-report.md",
+    "backend/verification/admin/p1.7e/screenshots/01-dashboard-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/02-dashboard-1440-dark.png",
+    "backend/verification/admin/p1.7e/screenshots/03-analytics-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/04-analytics-1440-dark.png",
+    "backend/verification/admin/p1.7e/screenshots/05-organizations-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/06-org-detail-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/07-org-detail-390-light.png",
+    "backend/verification/admin/p1.7e/screenshots/08-org-detail-390-dark.png",
+    "backend/verification/admin/p1.7e/screenshots/09-modal-add-admin-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/10-recruiters-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/11-recruiters-1024-light.png",
+    "backend/verification/admin/p1.7e/screenshots/12-developers-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/13-health-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/14-activity-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/15-modal-support-detail-1440-light.png",
+    "backend/verification/admin/p1.7e/screenshots/16-settings-390-light.png",
+    "backend/verification/admin/p1.7e/screenshots/17-user-detail-390-light.png",
+    "backend/verification/admin/p1.7e/verify-p17e-browser.cjs"
+  ],
+  "fileHashes": {
+    "frontend/src/app/features/super-admin/sa-shell.component.scss": "bb6e0e29c11d47fd9f6d0c0aee3951f46e1016cd9f7abb6722be8ac64e64771c",
+    "frontend/src/app/features/super-admin/settings/super-admin-settings.component.scss": "f7b6990ff152fb40fdddadc6ffbbfa6288500e5a7c1b7486c1ca0ca087cf21e2",
+    "frontend/src/app/features/super-admin/shared/_super-admin-ui.scss": "0a7ecc775a18af31185947d9e1ec3d9e2064c0ccdabcdef40af34229b6c356c3",
+    "frontend/src/app/features/super-admin/teams/sa-teams.component.html": "1120dc71d00f223e6d9dc5a5b3ea645dfe0708dee34f29bb5d94a6a270c25a95"
+  },
+  "p17eInventoryCheck": {
+    "expected": 26,
+    "matched": 26,
+    "mismatched": []
+  }
+}

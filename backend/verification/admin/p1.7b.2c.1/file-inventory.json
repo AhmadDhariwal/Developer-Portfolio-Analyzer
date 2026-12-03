@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-11-30T14:03:29.665Z",
+  "slice": "P1.7B.2C.1",
+  "inventoryFile": "backend/verification/admin/p1.7b.2c.1/file-inventory.json",
+  "selfDigestExcluded": true,
+  "applicationSourceModifiedByAudit": false,
+  "existingTestsModifiedByAudit": false,
+  "acceptanceArtifactsCount": 10,
+  "acceptanceArtifacts": [
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "category": "deliverable",
+      "bytes": 11897,
+      "sha256": "dfdc1f6242306e38b9bfc2336f15efc7656051b26a0dcd7521cc05a9cbc39b42"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/TEST-EVIDENCE.json",
+      "category": "deliverable",
+      "bytes": 3825,
+      "sha256": "2715e3c9f4a9b840a65510251f238ae98f26caf010f5b2b0a065ce81d1f7df1f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/TRANSACTION-AND-CONCURRENCY-EVIDENCE.md",
+      "category": "deliverable",
+      "bytes": 7463,
+      "sha256": "f80f010c0aede17f9b9dc3fc2d0cfb7478ce28f7f4e1e9b9335cc5f918ba19ae"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/focused-suites.log",
+      "category": "execution-log",
+      "bytes": 57540,
+      "sha256": "2f4d61ace5e48e957f20e1ec6ab662830fff7a20615fdc360b06ca5b68664d08"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/git-final.json",
+      "category": "git-snapshot",
+      "bytes": 3407,
+      "sha256": "72019616bb119efb55e8b316c61caf23af9f6bc1b5db2b6e957498f39d4e1d37"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/git-preflight.json",
+      "category": "git-snapshot",
+      "bytes": 6660,
+      "sha256": "15ee180d0d704b6e0f755f4eaa8d00f3a1b1c5c3373471e58715141d4bc93b33"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/git-preservation-report.md",
+      "category": "deliverable",
+      "bytes": 2407,
+      "sha256": "90f2c306a6e251da6e7c898a17fc2a33cbde29a5f95be96a00f5d418a933c119"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/independent-deletion-evidence.json",
+      "category": "evidence-json",
+      "bytes": 4286,
+      "sha256": "5ac02b5b96efb2b9463fed1d1613fd140f1160bd44a34673c494414320fa5c09"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/independent-deletion.log",
+      "category": "execution-log",
+      "bytes": 5460,
+      "sha256": "456a7d6a05bbbf0b0d6f44b48dcb979eb5ed47db3c88dec069f5316198191ca7"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/run-independent-deletion-acceptance.cjs",
+      "category": "verifier-script",
+      "bytes": 30591,
+      "sha256": "7278baf2fc5d1d3b9d28362fbb7ee82fc78e04561ca61175fc7a353b3d5028ac"
+    }
+  ],
+  "auditedP17b2cFilesCount": 6,
+  "auditedP17b2cFiles": [
+    {
+      "path": "backend/src/modules/admin/services/accountContinuityService.js",
+      "role": "Added P1.7B.2C shared continuity service (read-only audited)",
+      "bytes": 3811,
+      "sha256": "048e6ab74bb4555e236ca9d0d64dcc1305d0e227c049d775d841773f4f0e64a6",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/modules/auth/services/accountDeletionService.js",
+      "role": "Modified P1.7B.2C self-service deletion service (read-only audited)",
+      "bytes": 8996,
+      "sha256": "9a015a29c2a00ee239e82a4168c7760437a40ea241bb7096a5de134b4fed4e57",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "role": "Modified P1.7B.2C Super Admin controller (read-only audited)",
+      "bytes": 32286,
+      "sha256": "8f46d39427967598fce9fcc9390d2db172443a5f1971774ab6ced7b56faf28b4",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "role": "Added P1.7B.2C Super Admin deletion service (read-only audited)",
+      "bytes": 1611,
+      "sha256": "0e2a836b41e5af686082c997fad2c2f617237797c3d42cc90634debb1d6e3cde",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "role": "Modified P1.7B.2C account reconciliation service (read-only audited)",
+      "bytes": 10003,
+      "sha256": "275734b1f8eecc55282f694bb62516c628ae09a50dc53fd19d6b6565d2730f3d",
+      "matchesPreflightHash": true
+    },
+    {
+      "path": "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "role": "Added P1.7B.2C integration test suite (read-only audited)",
+      "bytes": 29005,
+      "sha256": "3e77ad2d081ed7445e01fa3115bec23b759a6ee0298040af4d9264b11b4b2caa",
+      "matchesPreflightHash": true
+    }
+  ]
+}

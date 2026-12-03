@@ -1,0 +1,381 @@
+{
+  "generatedAt": "2026-11-30T12:31:52.749Z",
+  "productionDatabaseUsed": false,
+  "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+  "organizationMoves": [
+    {
+      "role": "admin",
+      "destStatus": "missing",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 200,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 200,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "admin",
+      "destStatus": "active",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 200,
+      "destOrgMemberStatus": 200,
+      "adminOverviewStatus": 200,
+      "adminGovernanceStatus": 200,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "admin",
+      "destStatus": "disabled",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 403,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "admin",
+      "destStatus": "invited",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 403,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "recruiter",
+      "destStatus": "missing",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 200,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 200,
+      "recruiterHubJobsStatus": 200,
+      "recruiterHubCandidatesStatus": 200,
+      "recruiterHubAnalyticsStatus": 200,
+      "recruiterHubCapabilitiesStatus": 200
+    },
+    {
+      "role": "recruiter",
+      "destStatus": "active",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 200,
+      "destOrgMemberStatus": 200,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 200,
+      "recruiterHubJobsStatus": 200,
+      "recruiterHubCandidatesStatus": 200,
+      "recruiterHubAnalyticsStatus": 200,
+      "recruiterHubCapabilitiesStatus": 200
+    },
+    {
+      "role": "recruiter",
+      "destStatus": "disabled",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 403,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 200,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "recruiter",
+      "destStatus": "invited",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 403,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 200,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "developer",
+      "destStatus": "missing",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 200,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "developer",
+      "destStatus": "active",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 200,
+      "destOrgMemberStatus": 200,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "developer",
+      "destStatus": "disabled",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 403,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    },
+    {
+      "role": "developer",
+      "destStatus": "invited",
+      "oldJwtStatus": 401,
+      "sourceOrgAccess": 403,
+      "sourceTeamAccess": 403,
+      "foreignOrgAccess": 403,
+      "destTeamAccess": 403,
+      "destOrgMemberStatus": 403,
+      "adminOverviewStatus": 403,
+      "adminGovernanceStatus": 403,
+      "recruiterDashboardStatus": 403,
+      "recruiterHubJobsStatus": 403,
+      "recruiterHubCandidatesStatus": 403,
+      "recruiterHubAnalyticsStatus": 403,
+      "recruiterHubCapabilitiesStatus": 403
+    }
+  ],
+  "affiliationRemovals": [
+    {
+      "role": "admin",
+      "activeMembershipsRemaining": 0,
+      "oldJwtStatus": 401,
+      "orgAccessAfterRemoval": 403,
+      "teamAccessAfterRemoval": 403
+    },
+    {
+      "role": "recruiter",
+      "activeMembershipsRemaining": 0,
+      "oldJwtStatus": 401,
+      "orgAccessAfterRemoval": 403,
+      "teamAccessAfterRemoval": 403
+    },
+    {
+      "role": "developer",
+      "activeMembershipsRemaining": 0,
+      "oldJwtStatus": 401,
+      "orgAccessAfterRemoval": 403,
+      "teamAccessAfterRemoval": 403
+    }
+  ],
+  "roleTransitions": [
+    {
+      "fromRole": "admin",
+      "toRole": "recruiter",
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403
+    },
+    {
+      "fromRole": "admin",
+      "toRole": "developer",
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403
+    },
+    {
+      "fromRole": "recruiter",
+      "toRole": "admin",
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403
+    },
+    {
+      "fromRole": "recruiter",
+      "toRole": "developer",
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403
+    },
+    {
+      "fromRole": "developer",
+      "toRole": "admin",
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403
+    },
+    {
+      "fromRole": "developer",
+      "toRole": "recruiter",
+      "directRoleAfter": "member",
+      "teamRoleAfter": "member",
+      "disabledRowPreserved": true,
+      "teamManagerDeniedStatus": 403,
+      "governanceDeniedStatus": 403
+    }
+  ],
+  "disabledAndMissingPreservation": [
+    {
+      "fromRole": "admin",
+      "toRole": "recruiter",
+      "missingDirectSynthesizedCount": 0
+    },
+    {
+      "fromRole": "admin",
+      "toRole": "developer",
+      "missingDirectSynthesizedCount": 0
+    },
+    {
+      "fromRole": "recruiter",
+      "toRole": "admin",
+      "missingDirectSynthesizedCount": 0
+    },
+    {
+      "fromRole": "recruiter",
+      "toRole": "developer",
+      "missingDirectSynthesizedCount": 0
+    },
+    {
+      "fromRole": "developer",
+      "toRole": "admin",
+      "missingDirectSynthesizedCount": 0
+    },
+    {
+      "fromRole": "developer",
+      "toRole": "recruiter",
+      "missingDirectSynthesizedCount": 0
+    }
+  ],
+  "affiliationOnlyAdminCompatibility": {
+    "createdMembershipsCount": 0,
+    "legacyAdminOverviewStatus": 200,
+    "governanceDeniedStatus": 403,
+    "orgMemberDeniedStatus": 403,
+    "unrelatedUpdatePreservedRawMemberships": true
+  },
+  "ownershipProtection": {
+    "rejectedMutations": 5,
+    "status": 409,
+    "statePreserved": true
+  },
+  "capacityEnforcement": {
+    "rejectedEntryPaths": 6,
+    "concurrentStatuses": [
+      200,
+      400
+    ],
+    "policyDisabledStatus": 403
+  },
+  "atomicRollback": {
+    "status": 500,
+    "userRestored": true,
+    "membershipsRestored": true,
+    "organizationsRestored": true,
+    "teamRestored": true,
+    "originalTokenStillValid": 200
+  },
+  "concurrencyCases": [
+    {
+      "name": "concurrent_promotion_vs_role_transition",
+      "status": 200
+    },
+    {
+      "name": "concurrent_account_conflict",
+      "status": 409
+    }
+  ],
+  "teamAssignmentCases": {
+    "concurrentAssignStatuses": [
+      200,
+      201
+    ],
+    "duplicateMemberships": 0,
+    "disabledTeamRejectedStatus": 409
+  },
+  "privateApplicationIsolation": {
+    "jobAndApplicationByteIdentical": true,
+    "movedRecruiterPrivateAppStatus": 404,
+    "peerRecruiterPrivateAppStatus": 404,
+    "applicantMyApplicationsStatus": 200,
+    "movedRecruiterOldOrgGovernanceStatus": 403
+  },
+  "dtoPrivacy": {
+    "patchResponseClean": true,
+    "assignResponseClean": true,
+    "userDetailsResponseClean": true
+  },
+  "auditErrorsCount": 0
+}

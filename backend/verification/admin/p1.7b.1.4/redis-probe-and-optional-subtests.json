@@ -1,0 +1,75 @@
+{
+  "startedAt": "2026-11-29T20:23:57.328Z",
+  "branch": "fix/super-admin",
+  "head": "ffbf683779ebab33e96a58a9ffd719d7d16716f0",
+  "sharedRedisBefore": {
+    "reachable": true,
+    "ping": "PONG",
+    "dbSize": 38
+  },
+  "sharedRedisAfter": {
+    "reachable": true,
+    "ping": "PONG",
+    "dbSize": 38
+  },
+  "sharedRedisUntouched": true,
+  "localhost100x100Reproduction": {
+    "disposablePort": 51270,
+    "apiPort": 51289,
+    "reproduced100x100Failure": false,
+    "poll100Attempts": 100,
+    "poll100ElapsedMs": 8431,
+    "firstObservedResponse": {
+      "attempt": 63,
+      "status": 503,
+      "elapsedMs": 8431
+    },
+    "disposableRedisAfter": {
+      "reachable": true,
+      "ping": "PONG",
+      "dbSize": 1
+    }
+  },
+  "optionalRedisSubtests": [
+    {
+      "name": "cacheFreshness",
+      "file": "backend/src/tests/core/cacheFreshness.test.js",
+      "disposablePort": 51503,
+      "exitCode": 0,
+      "durationMs": 2693,
+      "disposableRedisAfter": {
+        "reachable": true,
+        "ping": "PONG",
+        "dbSize": 0
+      },
+      "recoveredBaselineFiles": []
+    },
+    {
+      "name": "recruiterSummaryRedis",
+      "file": "backend/src/tests/recruiter/recruiterSummaryRedis.integration.test.js",
+      "disposablePort": 51517,
+      "exitCode": 0,
+      "durationMs": 12332,
+      "disposableRedisAfter": {
+        "reachable": true,
+        "ping": "PONG",
+        "dbSize": 2
+      },
+      "recoveredBaselineFiles": []
+    },
+    {
+      "name": "recruiterAcceptanceWithRedis",
+      "file": "backend/src/tests/recruiter/recruiterAcceptance.integration.test.js",
+      "disposablePort": 51549,
+      "exitCode": 0,
+      "durationMs": 22285,
+      "disposableRedisAfter": {
+        "reachable": true,
+        "ping": "PONG",
+        "dbSize": 3
+      },
+      "recoveredBaselineFiles": []
+    }
+  ],
+  "finishedAt": "2026-11-29T20:24:51.907Z"
+}

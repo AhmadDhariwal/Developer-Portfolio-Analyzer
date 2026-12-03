@@ -1,0 +1,144 @@
+{
+  "phase": "P1.7E.1",
+  "title": "Final Independent Super Admin Acceptance",
+  "verdict": "PASS",
+  "formalClosureRecommendation": "Formally close P1.7 (P1.7A-P1.7E) and the Super Admin module within agreed local/disposable functional acceptance scope",
+  "productionReadinessDeclared": false,
+  "externalOrgAdminDbAcceptanceIndependent": true,
+  "branch": "fix/superadmin",
+  "head": "4a05a7f873d7a2e9a9c8ad480e08a47dde689389",
+  "headTree": "dbde5de3c55543c17ad7a8fcda194a24cf40c1f2",
+  "sourceOrExistingTestFilesModifiedInP17E1": 0,
+  "permanentDatabaseUsed": false,
+  "newlyExecutedInP17E1": {
+    "staticAndBuildChecks": {
+      "backendDiffSince4a05a7f8Count": 0,
+      "prettierCheckedFrontendFiles": 48,
+      "prettierExit": 0,
+      "tscCommand": "node frontend/node_modules/typescript/bin/tsc --noEmit --incremental false -p frontend/tsconfig.app.json",
+      "tscExit": 0,
+      "ngBuildCommand": "npm run build",
+      "ngBuildCompletedAtUtc": "2026-12-01T21:05:43.341Z",
+      "ngBuildDurationSeconds": 67.641,
+      "ngBuildExit": 0,
+      "ngBuildSuperAdminChunk": "chunk-DZYCV22C.js (686.26 kB raw / 56.66 kB transfer)",
+      "ngBuildPreExistingNonSuperAdminWarnings": [
+        "bundle initial: 4.19 MB vs 4.00 MB",
+        "public-portfolio.component.scss: 49.97 kB vs 48.00 kB",
+        "jobs.component.scss: 54.40 kB vs 48.00 kB"
+      ],
+      "gitDiffCheckExit": 0,
+      "gitDiffCachedCheckExit": 0
+    },
+    "directlyAffectedAngularSpecs": {
+      "command": "npx ng test --watch=false --include=\"src/app/features/super-admin/**/*.spec.ts\" --include=\"src/app/shared/services/theme.service.spec.ts\"",
+      "executedAtUtc": "2026-12-01T21:04:12Z",
+      "durationSeconds": 17.84,
+      "testFilesPassed": 8,
+      "testFilesFailed": 0,
+      "testsPassed": 54,
+      "testsFailed": 0,
+      "breakdown": {
+        "sa-shell.component.spec.ts": 3,
+        "platform-read.spec.ts": 14,
+        "platform-analytics-health.spec.ts": 5,
+        "workspace-oversight.spec.ts": 9,
+        "super-admin.components.spec.ts": 5,
+        "sa-support.component.spec.ts": 5,
+        "sa-support-detail.component.spec.ts": 6,
+        "theme.service.spec.ts": 7
+      }
+    },
+    "integratedRealStackJourney": {
+      "script": "backend/verification/admin/p1.7e.1/run-p17e1-acceptance.cjs",
+      "evidenceFile": "backend/verification/admin/p1.7e.1/browser-evidence.json",
+      "executedAtUtc": "2026-12-01T21:15:43Z",
+      "productionDatabaseUsed": false,
+      "bundleProvenance": {
+        "distDir": "frontend/dist/frontend/browser",
+        "indexHtmlSha256": "388031fcdaff7a6a93565b3e8adc06c47b60267750d4ae355464947edb7440d9",
+        "distBuiltAfterSaShellEdit": true
+      },
+      "authorizationAndIsolation": {
+        "unauthSecuritySummaryStatus": 401,
+        "adminOnPlatformDashboardStatus": 403,
+        "superAdminOnTenantOverviewStatus": 403,
+        "signedOutRedirectPath": "/auth/login",
+        "developerRedirectPath": "/app/dashboard"
+      },
+      "mongoParityChecks": {
+        "jobClosureRatePctExpected": 75,
+        "jobClosureRateVerified": true,
+        "legacyHiringSuccessAbsent": true,
+        "aiDailyEstimateExpected": "4 / 6",
+        "aiDailyEstimateVerified": true,
+        "userDetailAssignedTeamVisible": true,
+        "systemHealthMongoAndFormattedAiVerified": true
+      },
+      "liveMutationsAndLifecycleVerified": {
+        "orgSuspendedAndReactivatedInDb": true,
+        "recruiterTeamGrantPersistedInDb": true,
+        "staleJwtAfterDeactivateStatus": 401,
+        "oldJwtAfterReactivateStatus": 401,
+        "freshRecruiterDashboardAfterReactivateStatus": 200,
+        "settingsDefaultLanguageInDb": "en-US",
+        "supportReplyPersistedInDb": true
+      },
+      "privacyAndSecurityChecks": {
+        "allLifecycleOperationsRendered": true,
+        "deniedRouteNormalized": "/api/super-admin/users/:id",
+        "validMiddotPresent": true,
+        "mojibakeAbsent": true,
+        "tenantEventExcluded": true,
+        "archivedSentinelExcluded": true,
+        "rawIpExcluded": true
+      },
+      "uiSurfaceAndThemeChecks": {
+        "surfacesVerified": 18,
+        "screenshotsCaptured": 11,
+        "maxOverflowPx": 0,
+        "orgDetailMobileLightOverflowPx": 0,
+        "orgDetailMobileDarkOverflowPx": 0,
+        "totalClippedControls": 0,
+        "totalFilterOverlaps": 0,
+        "totalContrastFailures": 0,
+        "minObservedContrast": 5.21,
+        "systemThemeOsAutoFollowVerified": true,
+        "logoutRedirectedTo": "/auth/login",
+        "postLogoutGuardRedirectedTo": "/auth/login",
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "unexpectedHttpFailures": 0
+      }
+    }
+  },
+  "reusedAcceptedEvidenceUnchangedSource": {
+    "note": "Historical suites below are strictly reused because git diff on backend/src since P1.7D.3 (and on lifecycle services since P1.7B.2E) is empty; they are NOT counted as newly executed P1.7E.1 runs.",
+    "references": [
+      {
+        "phase": "P1.7B.2E.1",
+        "verdict": "PASS",
+        "report": "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+        "scope": "Combined lifecycle smoke + P1.7B.2A.1 (105/105), P1.7B.2B.3 (61/61), P1.7B.2C.1 (144/144), P1.7B.2D.3 (47/47 x2)"
+      },
+      {
+        "phase": "P1.7B.3+P1.7C.3",
+        "verdict": "PASS",
+        "report": "backend/verification/admin/p1.7b.3-p1.7c.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+        "scope": "Super Admin UI oversight, forms, dialogs, system theme transitions"
+      },
+      {
+        "phase": "P1.7D.1",
+        "verdict": "CONDITIONAL PASS (mojibake fixed in P1.7D.2)",
+        "report": "backend/verification/admin/p1.7d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+        "scope": "Health outage/recovery simulation (Mongo, Redis, workers, AI, Email), query plans, platformOversight (6/6)"
+      },
+      {
+        "phase": "P1.7D.3",
+        "verdict": "CONDITIONAL PASS (conditions closed in P1.7E)",
+        "report": "backend/verification/admin/p1.7d.3/TEST-EVIDENCE.json",
+        "scope": "platformAnalyticsCapacityHealth (8/8), platformStructuredAudit (33/33), superAdminApiSecurity (14/14), independent parity traps & redaction"
+      }
+    ]
+  }
+}

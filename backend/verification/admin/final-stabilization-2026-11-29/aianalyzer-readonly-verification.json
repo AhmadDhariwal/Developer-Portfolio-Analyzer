@@ -1,0 +1,3595 @@
+{
+  "checkedAt": "2026-11-29T07:01:55.311Z",
+  "database": "aianalyzer",
+  "readOnly": true,
+  "permanentDatabaseWrites": 0,
+  "apiMethod": "GET only; short-lived in-memory JWT; no login endpoint used",
+  "apiOrigin": "http://localhost:5000",
+  "dateWindowDays": 30,
+  "organizationCount": 16,
+  "organizationCountMatchesExpected": true,
+  "teamCount": 50,
+  "recruiterCount": 48,
+  "jobCount": 141,
+  "invitationCount": 66,
+  "auditLogCount": 2739,
+  "singleTeamOrganization": null,
+  "multiTeamOrganization": {
+    "id": "6a30e660288567c12b4f2d16",
+    "name": "AetherWorks Labs",
+    "teamCount": 2
+  },
+  "duplicateOrgSlugs": [],
+  "duplicateTeamSlugRecords": 0,
+  "organizationsWithInvalidOrInactiveDefaultTeam": [],
+  "teamAnalyticsComparisons": [
+    {
+      "organization": "AetherWorks Labs",
+      "team": "Full-Stack Development",
+      "status": 200,
+      "actual": {
+        "recruiterCount": 2,
+        "pendingInvitations": 1,
+        "totalJobs": 6,
+        "openJobs": 6,
+        "draftJobs": 0,
+        "closedJobs": 0
+      },
+      "mongodb": {
+        "recruiterCount": 2,
+        "pendingInvitations": 1,
+        "totalJobs": 6,
+        "openJobs": 6,
+        "draftJobs": 0,
+        "closedJobs": 0
+      },
+      "matches": true
+    },
+    {
+      "organization": "AetherWorks Labs",
+      "team": "DevOps and Cloud",
+      "status": 200,
+      "actual": {
+        "recruiterCount": 2,
+        "pendingInvitations": 0,
+        "totalJobs": 6,
+        "openJobs": 6,
+        "draftJobs": 0,
+        "closedJobs": 0
+      },
+      "mongodb": {
+        "recruiterCount": 2,
+        "pendingInvitations": 0,
+        "totalJobs": 6,
+        "openJobs": 6,
+        "draftJobs": 0,
+        "closedJobs": 0
+      },
+      "matches": true
+    }
+  ],
+  "apiComparisonFailureCount": 10,
+  "apiComparisonFailures": [
+    {
+      "organizationId": "6a30e660288567c12b4f2d16",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "69d1fa6074e593fe951186c9",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "6a192b604419026021eb2de8",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "69ba3f6019fff133eaf7473d",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "6a48a160109abac769b38a4c",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "69e9b5604e1b457caf12a0e6",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "698ac960a5580458523b61b1",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "6a01706022fdcc7c61654907",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "69a28460e5661225f731f21e",
+      "issue": "mismatch-skillGapTrends"
+    },
+    {
+      "organizationId": "69be8916c7d458c7654858ec",
+      "issue": "mismatch-skillGapTrends"
+    }
+  ],
+  "expectedSuspended403Organizations": [
+    "6a605c60653af1ff3269cf0e"
+  ],
+  "apiCoverageUnavailableOrganizations": [
+    "69bf9751f3b0acf1d6de8366",
+    "69be90b3d0d5ccaac6844490",
+    "69be859b8b994b3f25de2d55"
+  ],
+  "candidateAnalyticsMethod": "Read-only MongoDB joins matching recruiter candidate hydration (user aliases and candidate sources)",
+  "organizations": [
+    {
+      "id": "6a30e660288567c12b4f2d16",
+      "name": "AetherWorks Labs",
+      "slug": "aetherworks-labs-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 2,
+      "activeTeamCount": 2,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 5,
+      "activeRecruiterCount": 5,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 12,
+      "jobStatusCounts": {
+        "open": 12,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 59,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "6a34dae0736708f55640b0da",
+          "name": "Full-Stack Development",
+          "slug": "fullstack-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 2,
+          "jobCount": 6,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "6a38cf604e4b84e0cf54b17f",
+          "name": "DevOps and Cloud",
+          "slug": "devops-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 2,
+          "jobCount": 6,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 12,
+              "open": 12,
+              "draft": 0,
+              "closed": 0
+            },
+            "mongodb": {
+              "total": 12,
+              "open": 12,
+              "draft": 0,
+              "closed": 0
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 2,
+              "Backend": 3,
+              "Frontend": 3,
+              "Full Stack": 4
+            },
+            "mongodb": {
+              "AI/ML": 2,
+              "Backend": 3,
+              "Frontend": 3,
+              "Full Stack": 4
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 18
+              },
+              {
+                "skill": "Deployment",
+                "count": 18
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 18
+              },
+              {
+                "skill": "API Versioning",
+                "count": 16
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 16
+              },
+              {
+                "skill": "Documentation",
+                "count": 15
+              },
+              {
+                "skill": "Accessibility",
+                "count": 11
+              },
+              {
+                "skill": "AWS",
+                "count": 8
+              },
+              {
+                "skill": "System Design",
+                "count": 5
+              },
+              {
+                "skill": "Monitoring and Observability",
+                "count": 5
+              },
+              {
+                "skill": "CI/CD",
+                "count": 5
+              },
+              {
+                "skill": "Testing",
+                "count": 3
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 83,
+              "avgResumeScore": 74,
+              "avgGrowthPotential": 45,
+              "sampleSize": 24
+            },
+            "mongodb": {
+              "avgGithubScore": 83,
+              "avgResumeScore": 74,
+              "avgGrowthPotential": 45,
+              "sampleSize": 24
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e700d32d88d77b3c4ce2",
+              "6b07e700c7040504adc8889d",
+              "6b07e700c2d672855beba95c",
+              "6b07e700671c7bd020190eef",
+              "6b07e7005742984fafd87757",
+              "6b07e700562e7e58e5021bc3",
+              "6b07e7002b4f076308648ecc",
+              "6b07e70017a2c47017b297b6"
+            ],
+            "mongodb": [
+              "6b07e700d32d88d77b3c4ce2",
+              "6b07e700c7040504adc8889d",
+              "6b07e700c2d672855beba95c",
+              "6b07e700671c7bd020190eef",
+              "6b07e7005742984fafd87757",
+              "6b07e700562e7e58e5021bc3",
+              "6b07e7002b4f076308648ecc",
+              "6b07e70017a2c47017b297b6"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 12,
+            "mongodb": 12,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "a95165ecd1a4cbd9b8385eac",
+      "name": "Aurelia Cloud Tech",
+      "slug": "aurelia-cloud-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 2,
+      "activeTeamCount": 2,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 1,
+      "activeRecruiterCount": 1,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 3,
+      "jobStatusCounts": {
+        "open": 1,
+        "draft": 1,
+        "closed": 1
+      },
+      "invitationStatuses": {
+        "pending": 0,
+        "accepted": 0,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 0,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "0bb9f61ba4875f4c8b22e132",
+          "name": "Core Platform",
+          "slug": "core-platform",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "6a175189d70ceb5e9d3d77b4",
+          "name": "Applied AI",
+          "slug": "applied-ai",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 0,
+            "mongodb": 0,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 3,
+              "open": 1,
+              "draft": 1,
+              "closed": 1
+            },
+            "mongodb": {
+              "total": 3,
+              "open": 1,
+              "draft": 1,
+              "closed": 1
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 0,
+              "pending": 0,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 0,
+              "pending": 0,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 1,
+              "Frontend": 1,
+              "Full Stack": 1
+            },
+            "mongodb": {
+              "AI/ML": 1,
+              "Frontend": 1,
+              "Full Stack": 1
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 3,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 3,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [],
+            "matches": true
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 0,
+              "avgResumeScore": 0,
+              "avgGrowthPotential": 0,
+              "sampleSize": 0
+            },
+            "mongodb": {
+              "avgGithubScore": 0,
+              "avgResumeScore": 0,
+              "avgGrowthPotential": 0,
+              "sampleSize": 0
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [],
+            "mongodb": [],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "69bf9751f3b0acf1d6de8366",
+      "name": "Beer",
+      "slug": "beer",
+      "suspended": false,
+      "dashboardConfig": {
+        "defaultTeamId": null
+      },
+      "teamCount": 0,
+      "activeTeamCount": 0,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 0,
+      "activeRecruiterCount": 0,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 0,
+      "jobStatusCounts": {
+        "open": 0,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 0,
+        "accepted": 0,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 2,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": null,
+        "performanceStatus": null,
+        "reason": "No active organization admin account was available for a read-only API token.",
+        "comparison": "unavailable"
+      }
+    },
+    {
+      "id": "69d1fa6074e593fe951186c9",
+      "name": "CloudBridge Labs",
+      "slug": "cloudbridge-labs-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 4,
+      "activeTeamCount": 4,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 4,
+      "activeRecruiterCount": 4,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 16,
+      "jobStatusCounts": {
+        "open": 12,
+        "draft": 2,
+        "closed": 2
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 57,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69d5eee04c569855f59d8654",
+          "name": "DevOps and Cloud",
+          "slug": "devops-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "69d9e3605d042d85f5adaae7",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69ddd7e0cf2e4e05d6d2b40a",
+          "name": "Quality Assurance",
+          "slug": "qa-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69e1cc60f0fff677f51e5a51",
+          "name": "Product Engineering",
+          "slug": "product-team",
+          "active": true,
+          "activeMemberCount": 3,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 16,
+              "open": 12,
+              "draft": 2,
+              "closed": 2
+            },
+            "mongodb": {
+              "total": 16,
+              "open": 12,
+              "draft": 2,
+              "closed": 2
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 3,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 1
+            },
+            "mongodb": {
+              "total": 3,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 1
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 2,
+              "Backend": 4,
+              "Frontend": 4,
+              "Full Stack": 6
+            },
+            "mongodb": {
+              "AI/ML": 2,
+              "Backend": 4,
+              "Frontend": 4,
+              "Full Stack": 6
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 1,
+              "Sep 26": 3
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 1,
+              "Sep 26": 3
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 21
+              },
+              {
+                "skill": "API Versioning",
+                "count": 20
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 20
+              },
+              {
+                "skill": "Deployment",
+                "count": 19
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 19
+              },
+              {
+                "skill": "Accessibility",
+                "count": 13
+              },
+              {
+                "skill": "Documentation",
+                "count": 12
+              },
+              {
+                "skill": "CI/CD",
+                "count": 11
+              },
+              {
+                "skill": "AWS",
+                "count": 6
+              },
+              {
+                "skill": "Monitoring and Observability",
+                "count": 6
+              },
+              {
+                "skill": "Docker",
+                "count": 5
+              },
+              {
+                "skill": "REST APIs",
+                "count": 5
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 70,
+              "avgGrowthPotential": 33,
+              "sampleSize": 24
+            },
+            "mongodb": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 70,
+              "avgGrowthPotential": 33,
+              "sampleSize": 24
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e700d76c2798953dc573",
+              "6b07e700cd2dbd69b2fcd3bf",
+              "6b07e70071df1cd3a29c43d2",
+              "6b07e70019a9825c01378918",
+              "6b069580dac313f4fc9146e3",
+              "6b03f280f5b6c80b19d394cc",
+              "6b03f280ec8fa51ea71fde87",
+              "6b03f280c5c010851288c20b"
+            ],
+            "mongodb": [
+              "6b07e700d76c2798953dc573",
+              "6b07e700cd2dbd69b2fcd3bf",
+              "6b07e70071df1cd3a29c43d2",
+              "6b07e70019a9825c01378918",
+              "6b069580dac313f4fc9146e3",
+              "6b03f280f5b6c80b19d394cc",
+              "6b03f280ec8fa51ea71fde87",
+              "6b03f280c5c010851288c20b"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 16,
+            "mongodb": 16,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "6a192b604419026021eb2de8",
+      "name": "DataSphere AI",
+      "slug": "datasphere-ai-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 3,
+      "activeTeamCount": 3,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 3,
+      "activeRecruiterCount": 3,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 9,
+      "jobStatusCounts": {
+        "open": 9,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 43,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "6a1d1fe0334569b90ce21e76",
+          "name": "AI and Machine Learning",
+          "slug": "aiml-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "6a211460146613cd5f75e818",
+          "name": "Data Engineering",
+          "slug": "data-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "6a2508e09e64075e2220c985",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 2,
+          "recruiterCount": 2,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 9,
+              "open": 9,
+              "draft": 0,
+              "closed": 0
+            },
+            "mongodb": {
+              "total": 9,
+              "open": 9,
+              "draft": 0,
+              "closed": 0
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 2,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 2,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 1,
+              "Backend": 1,
+              "Frontend": 3,
+              "Full Stack": 4
+            },
+            "mongodb": {
+              "AI/ML": 1,
+              "Backend": 1,
+              "Frontend": 3,
+              "Full Stack": 4
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 9,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 9,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "API Versioning",
+                "count": 11
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 11
+              },
+              {
+                "skill": "Cloud Basics",
+                "count": 11
+              },
+              {
+                "skill": "Accessibility",
+                "count": 9
+              },
+              {
+                "skill": "Deployment",
+                "count": 8
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 8
+              },
+              {
+                "skill": "AWS",
+                "count": 5
+              },
+              {
+                "skill": "Documentation",
+                "count": 5
+              },
+              {
+                "skill": "GraphQL Federation",
+                "count": 4
+              },
+              {
+                "skill": "Testing",
+                "count": 4
+              },
+              {
+                "skill": "System Design",
+                "count": 3
+              },
+              {
+                "skill": "Monitoring and Observability",
+                "count": 3
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 83,
+              "avgResumeScore": 77,
+              "avgGrowthPotential": 51,
+              "sampleSize": 18
+            },
+            "mongodb": {
+              "avgGithubScore": 83,
+              "avgResumeScore": 77,
+              "avgGrowthPotential": 51,
+              "sampleSize": 18
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e700e92c57ad481ee8ec",
+              "6b07e700d1e8c2e4d52b909b",
+              "6b07e700be658c9edbcbca50",
+              "6b069580fae0873303b1ef2a",
+              "6b03f2808539d69bd3af2d1c",
+              "6b03f2802625e2f7c4574f1b",
+              "6b03f2801115a6b9a12c4efa",
+              "6b02a1009f6b40aa0d3ac669"
+            ],
+            "mongodb": [
+              "6b07e700e92c57ad481ee8ec",
+              "6b07e700d1e8c2e4d52b909b",
+              "6b07e700be658c9edbcbca50",
+              "6b069580fae0873303b1ef2a",
+              "6b03f2808539d69bd3af2d1c",
+              "6b03f2802625e2f7c4574f1b",
+              "6b03f2801115a6b9a12c4efa",
+              "6b02a1009f6b40aa0d3ac669"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 9,
+            "mongodb": 9,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "69ba3f6019fff133eaf7473d",
+      "name": "Finora Systems",
+      "slug": "finora-systems-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 5,
+      "activeTeamCount": 5,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 5,
+      "activeRecruiterCount": 4,
+      "inactiveRecruiterCount": 1,
+      "jobCount": 16,
+      "jobStatusCounts": {
+        "open": 12,
+        "draft": 2,
+        "closed": 2
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 67,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69be33e0afdb2f032e6c7aa8",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "69c228604a0361bc84bab111",
+          "name": "Full-Stack Development",
+          "slug": "fullstack-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69c61ce0a2b0b4943afc70b1",
+          "name": "Quality Assurance",
+          "slug": "qa-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 2,
+          "jobCount": 6,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69ca1160f8c313374bccb853",
+          "name": "Data Engineering",
+          "slug": "data-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69ce05e070d781d7c4b44394",
+          "name": "DevOps and Cloud",
+          "slug": "devops-team",
+          "active": true,
+          "activeMemberCount": 2,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 1
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 16,
+              "open": 12,
+              "draft": 2,
+              "closed": 2
+            },
+            "mongodb": {
+              "total": 16,
+              "open": 12,
+              "draft": 2,
+              "closed": 2
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 3,
+              "Backend": 4,
+              "Frontend": 4,
+              "Full Stack": 5
+            },
+            "mongodb": {
+              "AI/ML": 3,
+              "Backend": 4,
+              "Frontend": 4,
+              "Full Stack": 5
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 4,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 4,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 20
+              },
+              {
+                "skill": "Deployment",
+                "count": 19
+              },
+              {
+                "skill": "API Versioning",
+                "count": 18
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 18
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 16
+              },
+              {
+                "skill": "AWS",
+                "count": 12
+              },
+              {
+                "skill": "Accessibility",
+                "count": 10
+              },
+              {
+                "skill": "Documentation",
+                "count": 10
+              },
+              {
+                "skill": "CI/CD",
+                "count": 8
+              },
+              {
+                "skill": "Testing",
+                "count": 7
+              },
+              {
+                "skill": "Node.js",
+                "count": 4
+              },
+              {
+                "skill": "Jest",
+                "count": 4
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 80,
+              "avgResumeScore": 76,
+              "avgGrowthPotential": 33,
+              "sampleSize": 24
+            },
+            "mongodb": {
+              "avgGithubScore": 80,
+              "avgResumeScore": 76,
+              "avgGrowthPotential": 33,
+              "sampleSize": 24
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b093880e8f48d3265e3b413",
+              "6b093880923a78c9fc300954",
+              "6b09388016a99590180dfaa0",
+              "6b0695803ede4c8a25df054b",
+              "6b03f28019ad1c300bdb0dd5",
+              "6b07e700d3251e4f65eccea8",
+              "6b07e700ca3da1a329dc7999",
+              "6b07e700b513af94f029ff81"
+            ],
+            "mongodb": [
+              "6b093880e8f48d3265e3b413",
+              "6b093880923a78c9fc300954",
+              "6b09388016a99590180dfaa0",
+              "6b0695803ede4c8a25df054b",
+              "6b03f28019ad1c300bdb0dd5",
+              "6b07e700d3251e4f65eccea8",
+              "6b07e700ca3da1a329dc7999",
+              "6b07e700b513af94f029ff81"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 16,
+            "mongodb": 16,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "2dd415bad2de87cab41a78df",
+      "name": "Kinetix Robotics",
+      "slug": "kinetix-robotics-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 2,
+      "activeTeamCount": 2,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 1,
+      "activeRecruiterCount": 1,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 3,
+      "jobStatusCounts": {
+        "open": 1,
+        "draft": 1,
+        "closed": 1
+      },
+      "invitationStatuses": {
+        "pending": 0,
+        "accepted": 0,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 0,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "ae6b6f5edc52db6097877e2b",
+          "name": "Core Platform",
+          "slug": "core-platform",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "8f97f59d4cd702284ad67c76",
+          "name": "Applied AI",
+          "slug": "applied-ai",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 0,
+            "mongodb": 0,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 3,
+              "open": 1,
+              "draft": 1,
+              "closed": 1
+            },
+            "mongodb": {
+              "total": 3,
+              "open": 1,
+              "draft": 1,
+              "closed": 1
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 0,
+              "pending": 0,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 0,
+              "pending": 0,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 1,
+              "Frontend": 1,
+              "Full Stack": 1
+            },
+            "mongodb": {
+              "AI/ML": 1,
+              "Frontend": 1,
+              "Full Stack": 1
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 3,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 3,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [],
+            "matches": true
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 0,
+              "avgResumeScore": 0,
+              "avgGrowthPotential": 0,
+              "sampleSize": 0
+            },
+            "mongodb": {
+              "avgGithubScore": 0,
+              "avgResumeScore": 0,
+              "avgGrowthPotential": 0,
+              "sampleSize": 0
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [],
+            "mongodb": [],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "6a48a160109abac769b38a4c",
+      "name": "LaunchStack",
+      "slug": "launchstack-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 14,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 2,
+      "activeTeamCount": 1,
+      "inactiveTeamCount": 1,
+      "recruiterCount": 2,
+      "activeRecruiterCount": 2,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 3,
+      "jobStatusCounts": {
+        "open": 3,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 2,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 17,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "6a4c95e0a55cedf81567ee62",
+          "name": "Product Engineering",
+          "slug": "product-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "6a508a60a531b016036f857d",
+          "name": "Growth Experiments",
+          "slug": "growth-dormant-team",
+          "active": false,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 3,
+              "open": 3,
+              "draft": 0,
+              "closed": 0
+            },
+            "mongodb": {
+              "total": 3,
+              "open": 3,
+              "draft": 0,
+              "closed": 0
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "Backend": 2,
+              "Full Stack": 1
+            },
+            "mongodb": {
+              "Backend": 2,
+              "Full Stack": 1
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 3,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 3,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "API Versioning",
+                "count": 5
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 5
+              },
+              {
+                "skill": "Cloud Basics",
+                "count": 5
+              },
+              {
+                "skill": "Deployment",
+                "count": 5
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 5
+              },
+              {
+                "skill": "Documentation",
+                "count": 4
+              },
+              {
+                "skill": "Node.js",
+                "count": 3
+              },
+              {
+                "skill": "Performance Optimization",
+                "count": 2
+              },
+              {
+                "skill": "AWS",
+                "count": 2
+              },
+              {
+                "skill": "Accessibility",
+                "count": 2
+              },
+              {
+                "skill": "GraphQL Federation",
+                "count": 1
+              },
+              {
+                "skill": "MongoDB",
+                "count": 1
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 83,
+              "avgResumeScore": 82,
+              "avgGrowthPotential": 39,
+              "sampleSize": 6
+            },
+            "mongodb": {
+              "avgGithubScore": 83,
+              "avgResumeScore": 82,
+              "avgGrowthPotential": 39,
+              "sampleSize": 6
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e7005c52f4ac765da64e",
+              "6b07e7003e211e5bab976b34",
+              "6b0695800cb35ac737820747",
+              "6b03f28020b0998df40214e8",
+              "6b03f2800445ab3bbd032b6a",
+              "6b014f80cb7321f92c69f7c9",
+              "6b014f80a569c954df7ffb56",
+              "6b014f807901c9c1acd22258"
+            ],
+            "mongodb": [
+              "6b07e7005c52f4ac765da64e",
+              "6b07e7003e211e5bab976b34",
+              "6b0695800cb35ac737820747",
+              "6b03f28020b0998df40214e8",
+              "6b03f2800445ab3bbd032b6a",
+              "6b014f80cb7321f92c69f7c9",
+              "6b014f80a569c954df7ffb56",
+              "6b014f807901c9c1acd22258"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 2,
+            "mongodb": 2,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "69be90b3d0d5ccaac6844490",
+      "name": "Mail Org 563254",
+      "slug": "mail-org-563254",
+      "suspended": false,
+      "dashboardConfig": {
+        "defaultTeamId": null
+      },
+      "teamCount": 1,
+      "activeTeamCount": 1,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 0,
+      "activeRecruiterCount": 0,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 0,
+      "jobStatusCounts": {
+        "open": 0,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 0,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 0,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69be90b3d0d5ccaac6844497",
+          "name": "Mail Team 563254",
+          "slug": "mail-team-563254",
+          "active": true,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": null,
+        "performanceStatus": null,
+        "reason": "No active organization admin account was available for a read-only API token.",
+        "comparison": "unavailable"
+      }
+    },
+    {
+      "id": "69e9b5604e1b457caf12a0e6",
+      "name": "MediCore Solutions",
+      "slug": "medicore-solutions-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 3,
+      "activeTeamCount": 3,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 4,
+      "activeRecruiterCount": 4,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 12,
+      "jobStatusCounts": {
+        "open": 12,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 57,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69eda9e0d87cf5ab89a62162",
+          "name": "Full-Stack Development",
+          "slug": "fullstack-team",
+          "active": true,
+          "activeMemberCount": 7,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "69f19e60bb20531463cd6699",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69f592e02619635c4aafa947",
+          "name": "Quality Assurance",
+          "slug": "qa-team",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 12,
+              "open": 12,
+              "draft": 0,
+              "closed": 0
+            },
+            "mongodb": {
+              "total": 12,
+              "open": 12,
+              "draft": 0,
+              "closed": 0
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 2,
+              "Backend": 3,
+              "Frontend": 3,
+              "Full Stack": 4
+            },
+            "mongodb": {
+              "AI/ML": 2,
+              "Backend": 3,
+              "Frontend": 3,
+              "Full Stack": 4
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 19
+              },
+              {
+                "skill": "API Versioning",
+                "count": 18
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 18
+              },
+              {
+                "skill": "Deployment",
+                "count": 17
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 17
+              },
+              {
+                "skill": "Documentation",
+                "count": 11
+              },
+              {
+                "skill": "Accessibility",
+                "count": 10
+              },
+              {
+                "skill": "AWS",
+                "count": 7
+              },
+              {
+                "skill": "CI/CD",
+                "count": 7
+              },
+              {
+                "skill": "Node.js",
+                "count": 6
+              },
+              {
+                "skill": "Docker",
+                "count": 3
+              },
+              {
+                "skill": "Monitoring and Observability",
+                "count": 3
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 77,
+              "avgGrowthPotential": 42,
+              "sampleSize": 24
+            },
+            "mongodb": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 77,
+              "avgGrowthPotential": 42,
+              "sampleSize": 24
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e700efc673f4a6d0d57f",
+              "6b07e700c7485b1fe4bd9cc7",
+              "6b07e7005fee992353fa03b1",
+              "6b07e7005e51c4f28b212680",
+              "6b07e7002e3cee0d354ac5c5",
+              "6b07e70029e80a73e5109100",
+              "6b07e7000e6e224082b9d450",
+              "6b069580f0c2486e60fc8a5e"
+            ],
+            "mongodb": [
+              "6b07e700efc673f4a6d0d57f",
+              "6b07e700c7485b1fe4bd9cc7",
+              "6b07e7005fee992353fa03b1",
+              "6b07e7005e51c4f28b212680",
+              "6b07e7002e3cee0d354ac5c5",
+              "6b07e70029e80a73e5109100",
+              "6b07e7000e6e224082b9d450",
+              "6b069580f0c2486e60fc8a5e"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 12,
+            "mongodb": 12,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "698ac960a5580458523b61b1",
+      "name": "Nexora Technologies",
+      "slug": "nexora-technologies-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 8,
+      "activeTeamCount": 7,
+      "inactiveTeamCount": 1,
+      "recruiterCount": 6,
+      "activeRecruiterCount": 4,
+      "inactiveRecruiterCount": 2,
+      "jobCount": 20,
+      "jobStatusCounts": {
+        "open": 16,
+        "draft": 2,
+        "closed": 2
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 110,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "698ebde02c61a1bbe83a6c48",
+          "name": "Frontend Engineering",
+          "slug": "frontend-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 7,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "6992b26097d935e572250cbb",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "6996a6e0fdca1488fdeceab5",
+          "name": "Full-Stack Development",
+          "slug": "fullstack-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "699a9b608eccce9f1b177639",
+          "name": "DevOps and Cloud",
+          "slug": "devops-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 2,
+          "jobCount": 6,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "699e8fe0850dde2b18f590e1",
+          "name": "Quality Assurance",
+          "slug": "qa-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69a28460a25162a549af2c7c",
+          "name": "Data Engineering",
+          "slug": "data-team",
+          "active": true,
+          "activeMemberCount": 3,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69a678e0b4676dcb41cdd7a7",
+          "name": "Talent Acquisition",
+          "slug": "talent-team",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69aa6d60ff81813e25416d1f",
+          "name": "Legacy Migrations",
+          "slug": "legacy-ops-team",
+          "active": false,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 2
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 6,
+            "mongodb": 6,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 8,
+            "mongodb": 8,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 20,
+              "open": 16,
+              "draft": 2,
+              "closed": 2
+            },
+            "mongodb": {
+              "total": 20,
+              "open": 16,
+              "draft": 2,
+              "closed": 2
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 3,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 1
+            },
+            "mongodb": {
+              "total": 3,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 1
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 4,
+              "Backend": 5,
+              "Frontend": 5,
+              "Full Stack": 6
+            },
+            "mongodb": {
+              "AI/ML": 4,
+              "Backend": 5,
+              "Frontend": 5,
+              "Full Stack": 6
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 15,
+              "Oct 26": 1,
+              "Sep 26": 4
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 15,
+              "Oct 26": 1,
+              "Sep 26": 4
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 23
+              },
+              {
+                "skill": "Deployment",
+                "count": 22
+              },
+              {
+                "skill": "API Versioning",
+                "count": 21
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 21
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 21
+              },
+              {
+                "skill": "AWS",
+                "count": 14
+              },
+              {
+                "skill": "Documentation",
+                "count": 13
+              },
+              {
+                "skill": "Accessibility",
+                "count": 10
+              },
+              {
+                "skill": "CI/CD",
+                "count": 6
+              },
+              {
+                "skill": "Monitoring and Observability",
+                "count": 5
+              },
+              {
+                "skill": "Docker",
+                "count": 5
+              },
+              {
+                "skill": "Testing",
+                "count": 4
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 78,
+              "avgGrowthPotential": 40,
+              "sampleSize": 30
+            },
+            "mongodb": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 78,
+              "avgGrowthPotential": 40,
+              "sampleSize": 30
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e7007268bd6330e7a967",
+              "6afffe00c27bbe5e1996891c",
+              "6afc0980a381599f73c47348",
+              "6b07e700e289898aaddb8aa7",
+              "6b07e700dfb156f3f1580838",
+              "6b07e70061d52ee27223ac38",
+              "6b07e7005c6fa62566d686c6",
+              "6b07e7004cad49c2ffe1dade"
+            ],
+            "mongodb": [
+              "6b07e7007268bd6330e7a967",
+              "6afffe00c27bbe5e1996891c",
+              "6afc0980a381599f73c47348",
+              "6b07e700e289898aaddb8aa7",
+              "6b07e700dfb156f3f1580838",
+              "6b07e70061d52ee27223ac38",
+              "6b07e7005c6fa62566d686c6",
+              "6b07e7004cad49c2ffe1dade"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 6,
+            "mongodb": 6,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 20,
+            "mongodb": 20,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "6a01706022fdcc7c61654907",
+      "name": "PixelForge Studio",
+      "slug": "pixelforge-studio-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 3,
+      "activeTeamCount": 3,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 3,
+      "activeRecruiterCount": 3,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 9,
+      "jobStatusCounts": {
+        "open": 9,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 43,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "6a0564e05be693b3c3769c72",
+          "name": "Frontend Engineering",
+          "slug": "frontend-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "6a0959604619434851380c92",
+          "name": "Product Engineering",
+          "slug": "mobile-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "6a0d4de0cad7aadf50781789",
+          "name": "Talent Acquisition",
+          "slug": "talent-team",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 9,
+              "open": 9,
+              "draft": 0,
+              "closed": 0
+            },
+            "mongodb": {
+              "total": 9,
+              "open": 9,
+              "draft": 0,
+              "closed": 0
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 3,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 1
+            },
+            "mongodb": {
+              "total": 3,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 1,
+              "revoked": 1
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 2,
+              "Backend": 3,
+              "Frontend": 1,
+              "Full Stack": 3
+            },
+            "mongodb": {
+              "AI/ML": 2,
+              "Backend": 3,
+              "Frontend": 1,
+              "Full Stack": 3
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 9,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "mongodb": {
+              "Aug 26": 0,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 9,
+              "Oct 26": 0,
+              "Sep 26": 0
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 15
+              },
+              {
+                "skill": "Deployment",
+                "count": 15
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 14
+              },
+              {
+                "skill": "API Versioning",
+                "count": 13
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 13
+              },
+              {
+                "skill": "Accessibility",
+                "count": 8
+              },
+              {
+                "skill": "AWS",
+                "count": 7
+              },
+              {
+                "skill": "Documentation",
+                "count": 7
+              },
+              {
+                "skill": "Testing",
+                "count": 5
+              },
+              {
+                "skill": "Node.js",
+                "count": 4
+              },
+              {
+                "skill": "Docker",
+                "count": 4
+              },
+              {
+                "skill": "Redis",
+                "count": 3
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 78,
+              "avgGrowthPotential": 35,
+              "sampleSize": 18
+            },
+            "mongodb": {
+              "avgGithubScore": 82,
+              "avgResumeScore": 78,
+              "avgGrowthPotential": 35,
+              "sampleSize": 18
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b07e700f6539854b81ced61",
+              "6b07e700efa6942f2fcfc64d",
+              "6b07e700c62d42adf06ad2f3",
+              "6b07e70081834b5c07011d96",
+              "6b07e70029537d3cbd711a3e",
+              "6b07e700055e32f2fc2e691a",
+              "6b0695802e084d11eb8f28b8",
+              "6b0695802cc841e60aee42bc"
+            ],
+            "mongodb": [
+              "6b07e700f6539854b81ced61",
+              "6b07e700efa6942f2fcfc64d",
+              "6b07e700c62d42adf06ad2f3",
+              "6b07e70081834b5c07011d96",
+              "6b07e70029537d3cbd711a3e",
+              "6b07e700055e32f2fc2e691a",
+              "6b0695802e084d11eb8f28b8",
+              "6b0695802cc841e60aee42bc"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 3,
+            "mongodb": 3,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 9,
+            "mongodb": 9,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "69be859b8b994b3f25de2d55",
+      "name": "Team Org 723657",
+      "slug": "team-org-723657",
+      "suspended": false,
+      "dashboardConfig": {
+        "defaultTeamId": null
+      },
+      "teamCount": 1,
+      "activeTeamCount": 1,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 0,
+      "activeRecruiterCount": 0,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 0,
+      "jobStatusCounts": {
+        "open": 0,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 0,
+        "accepted": 0,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 0,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69be859b8b994b3f25de2d61",
+          "name": "Core Team 723657",
+          "slug": "core-team-723657",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": null,
+        "performanceStatus": null,
+        "reason": "No active organization admin account was available for a read-only API token.",
+        "comparison": "unavailable"
+      }
+    },
+    {
+      "id": "6a605c60653af1ff3269cf0e",
+      "name": "Vanguard Legacy Corp",
+      "slug": "vanguard-legacy-demo",
+      "suspended": true,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 60,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 2,
+      "activeTeamCount": 1,
+      "inactiveTeamCount": 1,
+      "recruiterCount": 3,
+      "activeRecruiterCount": 2,
+      "inactiveRecruiterCount": 1,
+      "jobCount": 2,
+      "jobStatusCounts": {
+        "open": 2,
+        "draft": 0,
+        "closed": 0
+      },
+      "invitationStatuses": {
+        "pending": 0,
+        "accepted": 2,
+        "expired": 0,
+        "revoked": 0
+      },
+      "recentActivity30d": 8,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "6a6450e06e8b88cfa096e4a1",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 2,
+          "jobCount": 2,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "6a6845603dd2ec0a4432f9b6",
+          "name": "Quality Assurance",
+          "slug": "qa-team",
+          "active": false,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 1
+      },
+      "api": {
+        "overviewStatus": 403,
+        "performanceStatus": 403,
+        "comparison": "expected-suspension-access-control"
+      }
+    },
+    {
+      "id": "69a28460e5661225f731f21e",
+      "name": "Vertex Digital",
+      "slug": "vertex-digital-demo",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 6,
+      "activeTeamCount": 6,
+      "inactiveTeamCount": 0,
+      "recruiterCount": 5,
+      "activeRecruiterCount": 5,
+      "inactiveRecruiterCount": 0,
+      "jobCount": 16,
+      "jobStatusCounts": {
+        "open": 12,
+        "draft": 2,
+        "closed": 2
+      },
+      "invitationStatuses": {
+        "pending": 1,
+        "accepted": 3,
+        "expired": 1,
+        "revoked": 1
+      },
+      "recentActivity30d": 90,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69a678e05509147de8caf700",
+          "name": "Frontend Engineering",
+          "slug": "frontend-team",
+          "active": true,
+          "activeMemberCount": 7,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "69aa6d60a2711725f16c2446",
+          "name": "Backend Engineering",
+          "slug": "backend-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69ae61e033f0f897cdf0dc31",
+          "name": "Full-Stack Development",
+          "slug": "fullstack-team",
+          "active": true,
+          "activeMemberCount": 2,
+          "recruiterCount": 2,
+          "jobCount": 6,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69b256601132e8a9a3cb1ccf",
+          "name": "DevOps and Cloud",
+          "slug": "devops-team",
+          "active": true,
+          "activeMemberCount": 6,
+          "recruiterCount": 1,
+          "jobCount": 4,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69b64ae09e936f183f7a49a9",
+          "name": "Product Engineering",
+          "slug": "product-team",
+          "active": true,
+          "activeMemberCount": 5,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "69ba3f60f556c30b5caa3bde",
+          "name": "Technical Recruitment",
+          "slug": "tech-rec-team",
+          "active": true,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 0
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 6,
+            "mongodb": 6,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 1,
+            "mongodb": 1,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 16,
+              "open": 12,
+              "draft": 2,
+              "closed": 2
+            },
+            "mongodb": {
+              "total": 16,
+              "open": 12,
+              "draft": 2,
+              "closed": 2
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "mongodb": {
+              "total": 1,
+              "pending": 1,
+              "accepted": 0,
+              "expired": 0,
+              "revoked": 0
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 3,
+              "Backend": 4,
+              "Frontend": 3,
+              "Full Stack": 6
+            },
+            "mongodb": {
+              "AI/ML": 3,
+              "Backend": 4,
+              "Frontend": 3,
+              "Full Stack": 6
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 1,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 2,
+              "Sep 26": 1
+            },
+            "mongodb": {
+              "Aug 26": 1,
+              "Jul 26": 0,
+              "Jun 26": 0,
+              "Nov 26": 12,
+              "Oct 26": 2,
+              "Sep 26": 1
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "Cloud Basics",
+                "count": 21
+              },
+              {
+                "skill": "API Versioning",
+                "count": 20
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 20
+              },
+              {
+                "skill": "Deployment",
+                "count": 20
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 18
+              },
+              {
+                "skill": "Accessibility",
+                "count": 13
+              },
+              {
+                "skill": "Documentation",
+                "count": 10
+              },
+              {
+                "skill": "AWS",
+                "count": 9
+              },
+              {
+                "skill": "CI/CD",
+                "count": 9
+              },
+              {
+                "skill": "Testing",
+                "count": 5
+              },
+              {
+                "skill": "Node.js",
+                "count": 3
+              },
+              {
+                "skill": "Docker",
+                "count": 3
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 81,
+              "avgResumeScore": 75,
+              "avgGrowthPotential": 37,
+              "sampleSize": 24
+            },
+            "mongodb": {
+              "avgGithubScore": 81,
+              "avgResumeScore": 75,
+              "avgGrowthPotential": 37,
+              "sampleSize": 24
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "6b05440042c579242db06339",
+              "6b014f80478e39d1121486fc",
+              "6af8150070b187751426e3fa",
+              "6b07e700ecbf447a9b8ddc8b",
+              "6b07e700dba011cfd7ef0bad",
+              "6b07e70036a7a91e74147b1f",
+              "6b07e700147a4b966343d61c",
+              "6b07e7000d3b88417bb72802"
+            ],
+            "mongodb": [
+              "6b05440042c579242db06339",
+              "6b014f80478e39d1121486fc",
+              "6af8150070b187751426e3fa",
+              "6b07e700ecbf447a9b8ddc8b",
+              "6b07e700dba011cfd7ef0bad",
+              "6b07e70036a7a91e74147b1f",
+              "6b07e700147a4b966343d61c",
+              "6b07e7000d3b88417bb72802"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 16,
+            "mongodb": 16,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    },
+    {
+      "id": "69be8916c7d458c7654858ec",
+      "name": "icommunix",
+      "slug": "icommunix",
+      "suspended": false,
+      "dashboardConfig": {
+        "preferredDateRangeDays": 30,
+        "defaultTeamId": null,
+        "showKpiCards": true,
+        "showTeamAnalytics": true,
+        "showRecruiterPerformance": true,
+        "showJobTrends": true,
+        "showActivityFeed": true
+      },
+      "teamCount": 6,
+      "activeTeamCount": 5,
+      "inactiveTeamCount": 1,
+      "recruiterCount": 6,
+      "activeRecruiterCount": 5,
+      "inactiveRecruiterCount": 1,
+      "jobCount": 20,
+      "jobStatusCounts": {
+        "open": 14,
+        "draft": 2,
+        "closed": 4
+      },
+      "invitationStatuses": {
+        "pending": 5,
+        "accepted": 1,
+        "expired": 2,
+        "revoked": 4
+      },
+      "recentActivity30d": 44,
+      "defaultTeamStatus": "not-set",
+      "teamDistribution": [
+        {
+          "id": "69be8927c7d458c765485904",
+          "name": "Fox",
+          "slug": "fox",
+          "active": true,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "5c9dcbf097802a12313da254",
+          "name": "Platform & API Engineering",
+          "slug": "platform-api",
+          "active": true,
+          "activeMemberCount": 4,
+          "recruiterCount": 3,
+          "jobCount": 8,
+          "pendingInvitations": 1
+        },
+        {
+          "id": "fd1f7af552ac09d6baca033b",
+          "name": "Frontend Experience",
+          "slug": "frontend-experience",
+          "active": true,
+          "activeMemberCount": 2,
+          "recruiterCount": 2,
+          "jobCount": 5,
+          "pendingInvitations": 2
+        },
+        {
+          "id": "fc3cd6c78c7b03b32697fe9a",
+          "name": "Cloud & DevOps",
+          "slug": "cloud-devops",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 3,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "666878ac14747a78044a54ad",
+          "name": "Talent Operations",
+          "slug": "talent-operations",
+          "active": true,
+          "activeMemberCount": 1,
+          "recruiterCount": 1,
+          "jobCount": 2,
+          "pendingInvitations": 0
+        },
+        {
+          "id": "d9a90b54ec2afeaf8794b652",
+          "name": "Archive Pilot Pod",
+          "slug": "archive-pilot",
+          "active": false,
+          "activeMemberCount": 0,
+          "recruiterCount": 0,
+          "jobCount": 0,
+          "pendingInvitations": 0
+        }
+      ],
+      "dataQuality": {
+        "duplicatePendingInvitationGroups": 0,
+        "potentialDuplicateJobGroups": 0,
+        "orphanMemberships": 0,
+        "missingOrInactiveRecruiters": 1
+      },
+      "api": {
+        "overviewStatus": 200,
+        "performanceStatus": 200,
+        "comparisons": {
+          "recruiterCount": {
+            "api": 6,
+            "mongodb": 6,
+            "matches": true
+          },
+          "activeRecruiterCount": {
+            "api": 5,
+            "mongodb": 5,
+            "matches": true
+          },
+          "teamCount": {
+            "api": 6,
+            "mongodb": 6,
+            "matches": true
+          },
+          "pendingInvitations": {
+            "api": 4,
+            "mongodb": 4,
+            "matches": true
+          },
+          "jobStatusCounts": {
+            "api": {
+              "total": 20,
+              "open": 14,
+              "draft": 2,
+              "closed": 4
+            },
+            "mongodb": {
+              "total": 20,
+              "open": 14,
+              "draft": 2,
+              "closed": 4
+            },
+            "matches": true
+          },
+          "invitationFunnel": {
+            "api": {
+              "total": 8,
+              "pending": 4,
+              "accepted": 1,
+              "expired": 2,
+              "revoked": 1
+            },
+            "mongodb": {
+              "total": 8,
+              "pending": 4,
+              "accepted": 1,
+              "expired": 2,
+              "revoked": 1
+            },
+            "matches": true
+          },
+          "stackDistribution": {
+            "api": {
+              "AI/ML": 2,
+              "Backend": 4,
+              "DevOps": 3,
+              "Frontend": 3,
+              "Full Stack": 5,
+              "MERN": 1,
+              "Node.js , Express": 1,
+              "sadsad": 1
+            },
+            "mongodb": {
+              "AI/ML": 2,
+              "Backend": 4,
+              "DevOps": 3,
+              "Frontend": 3,
+              "Full Stack": 5,
+              "MERN": 1,
+              "Node.js , Express": 1,
+              "sadsad": 1
+            },
+            "matches": true
+          },
+          "monthlyTrend": {
+            "api": {
+              "Aug 26": 2,
+              "Jul 26": 2,
+              "Jun 26": 1,
+              "Nov 26": 6,
+              "Oct 26": 3,
+              "Sep 26": 2
+            },
+            "mongodb": {
+              "Aug 26": 2,
+              "Jul 26": 2,
+              "Jun 26": 1,
+              "Nov 26": 6,
+              "Oct 26": 3,
+              "Sep 26": 2
+            },
+            "matches": true
+          },
+          "skillGapTrends": {
+            "api": [],
+            "mongodb": [
+              {
+                "skill": "CI/CD",
+                "count": 7
+              },
+              {
+                "skill": "Cloud Basics",
+                "count": 7
+              },
+              {
+                "skill": "Deployment",
+                "count": 6
+              },
+              {
+                "skill": "Design Patterns",
+                "count": 6
+              },
+              {
+                "skill": "API Versioning",
+                "count": 5
+              },
+              {
+                "skill": "Caching Strategies",
+                "count": 5
+              },
+              {
+                "skill": "Node.js",
+                "count": 4
+              },
+              {
+                "skill": "GraphQL Federation",
+                "count": 3
+              },
+              {
+                "skill": "Documentation",
+                "count": 3
+              },
+              {
+                "skill": "Docker",
+                "count": 3
+              },
+              {
+                "skill": "Accessibility",
+                "count": 3
+              },
+              {
+                "skill": "Kubernetes",
+                "count": 2
+              }
+            ],
+            "matches": false
+          },
+          "portfolioQuality": {
+            "api": {
+              "avgGithubScore": 62,
+              "avgResumeScore": 78,
+              "avgGrowthPotential": 40,
+              "sampleSize": 15
+            },
+            "mongodb": {
+              "avgGithubScore": 62,
+              "avgResumeScore": 78,
+              "avgGrowthPotential": 40,
+              "sampleSize": 15
+            },
+            "matches": true
+          },
+          "recentActivityIds": {
+            "api": [
+              "3c304f1aebfd16650524b36b",
+              "ea0682aac15988c5b40eaa60",
+              "80ebe14d95768065e7b6e7b3",
+              "e429edb80e19072ecb9272b7",
+              "611febd71421ff5230c0603a",
+              "425952d22e44fa9ecd5576b1",
+              "c5d9f6d2dd861a3b163927b4",
+              "ee92fc5ca35c0c7b913b2547"
+            ],
+            "mongodb": [
+              "3c304f1aebfd16650524b36b",
+              "ea0682aac15988c5b40eaa60",
+              "80ebe14d95768065e7b6e7b3",
+              "e429edb80e19072ecb9272b7",
+              "611febd71421ff5230c0603a",
+              "425952d22e44fa9ecd5576b1",
+              "c5d9f6d2dd861a3b163927b4",
+              "ee92fc5ca35c0c7b913b2547"
+            ],
+            "matches": true
+          },
+          "overviewRecruitersCount": {
+            "api": 6,
+            "mongodb": 6,
+            "matches": true
+          },
+          "overviewJobsCount": {
+            "api": 20,
+            "mongodb": 20,
+            "matches": true
+          }
+        },
+        "analyticsPresent": {
+          "skillGapTrends": true,
+          "portfolioQuality": true,
+          "monthlyTrend": true,
+          "stackDistribution": true,
+          "recentActivity": true
+        }
+      }
+    }
+  ]
+}

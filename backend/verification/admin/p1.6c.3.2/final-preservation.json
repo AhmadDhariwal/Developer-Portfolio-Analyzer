@@ -1,0 +1,264 @@
+{
+  "checkedAt": "2026-11-28T15:45:54.280Z",
+  "branch": "admin/settings",
+  "head": "f1ce6c5c6621fa2a52a834bbc399b045af9dd22d",
+  "baselineCount": 3240,
+  "modifiedBaselineFiles": [],
+  "missingBaselineFiles": [],
+  "untrackedCreatedOutsideP16c32": [],
+  "gitIndexShaBefore": "dbf827f58c0774799347f429ea5daaca79043e2574a9dc55eb32911d11934255",
+  "gitIndexShaAfter": "dbf827f58c0774799347f429ea5daaca79043e2574a9dc55eb32911d11934255",
+  "gitIndexUnchanged": true,
+  "gitDiffCheckPassed": true,
+  "gitDiffCachedCheckPassed": true,
+  "leftoverTempDirs": [],
+  "p16c32Artifacts": [
+    "angular-build.log",
+    "angular-tests.log",
+    "backend-suites-summary.json",
+    "backend-tests.log",
+    "independent-backend-evidence.json",
+    "independent-backend-run.log",
+    "independent-browser-evidence.json",
+    "independent-browser-run.log",
+    "preservation-baseline.json",
+    "qa-independent-backend.test.cjs",
+    "qa-independent-browser.test.cjs",
+    "screenshots",
+    "typescript.log"
+  ],
+  "p16c32Screenshots": [
+    "1024x768-system-organization.png",
+    "1440x900-dark-organization.png",
+    "1440x900-light-organization.png",
+    "320x640-light-organization.png",
+    "390x844-dark-organization.png",
+    "390x844-light-organization.png",
+    "768x1024-light-organization.png",
+    "policy1-recruiter-jobs-restriction.png"
+  ],
+  "browserSummary": {
+    "aliasesTested": 13,
+    "history": {
+      "backToOverview": true,
+      "forwardToPolicies": true
+    },
+    "authChecksAdmin": 21,
+    "affiliationLegacyKpiGridVisible": true,
+    "disabledDirectAdminDashboard": {
+      "kpiGridCount": 0,
+      "hasErrorOrDeniedNotice": true
+    },
+    "authChecksNonAdmin": 21,
+    "notificationsA": 10,
+    "notificationsB": 9,
+    "crossRoleFallbacks": [
+      {
+        "role": "developer",
+        "target": "/app/admin/organization",
+        "landed": "/app/notifications"
+      },
+      {
+        "role": "recruiter",
+        "target": "/app/admin/organization",
+        "landed": "/app/recruiter/notifications"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "1440x900-light",
+        "docWidth": 1440,
+        "docScrollWidth": 1440,
+        "cardClientWidth": 553,
+        "cardScrollWidth": 553,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      },
+      {
+        "id": "1440x900-dark",
+        "docWidth": 1440,
+        "docScrollWidth": 1440,
+        "cardClientWidth": 553,
+        "cardScrollWidth": 553,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      },
+      {
+        "id": "1024x768-system",
+        "docWidth": 1024,
+        "docScrollWidth": 1024,
+        "cardClientWidth": 345,
+        "cardScrollWidth": 345,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      },
+      {
+        "id": "768x1024-light",
+        "docWidth": 768,
+        "docScrollWidth": 768,
+        "cardClientWidth": 357,
+        "cardScrollWidth": 357,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      },
+      {
+        "id": "390x844-light",
+        "docWidth": 390,
+        "docScrollWidth": 390,
+        "cardClientWidth": 362,
+        "cardScrollWidth": 362,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      },
+      {
+        "id": "390x844-dark",
+        "docWidth": 390,
+        "docScrollWidth": 390,
+        "cardClientWidth": 362,
+        "cardScrollWidth": 362,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      },
+      {
+        "id": "320x640-light",
+        "docWidth": 320,
+        "docScrollWidth": 320,
+        "cardClientWidth": 292,
+        "cardScrollWidth": 292,
+        "clippedCount": 0,
+        "clippedControlCount": 0,
+        "allCardsContained": true,
+        "auditOverflowWrap": "anywhere"
+      }
+    ],
+    "workflows": {
+      "settings409ConflictVerified": true,
+      "policy1UiRestrictionNoticePresent": true,
+      "policy1CreateButtonDisabled": true,
+      "membersInvitationsUsageTeamsRecruitersClean": true
+    },
+    "telemetryPerStage": {
+      "stage1-aliases": {
+        "auditWriteErrors": [],
+        "cspViolations": [],
+        "unexpectedRateLimits": [],
+        "requestCount": 132,
+        "emailAttemptCount": 0
+      },
+      "stage2a-admin-guards": {
+        "auditWriteErrors": [],
+        "cspViolations": [],
+        "unexpectedRateLimits": [],
+        "requestCount": 154,
+        "emailAttemptCount": 0
+      },
+      "stage2b-nonadmin-guards": {
+        "auditWriteErrors": [],
+        "cspViolations": [],
+        "unexpectedRateLimits": [],
+        "requestCount": 84,
+        "emailAttemptCount": 0
+      },
+      "stage3a-notifications-a": {
+        "auditWriteErrors": [],
+        "cspViolations": [],
+        "unexpectedRateLimits": [],
+        "requestCount": 123,
+        "emailAttemptCount": 0
+      },
+      "stage3b-notifications-b": {
+        "auditWriteErrors": [],
+        "cspViolations": [],
+        "unexpectedRateLimits": [],
+        "requestCount": 112,
+        "emailAttemptCount": 0
+      },
+      "stage4-profiles-workflows": {
+        "auditWriteErrors": [],
+        "cspViolations": [],
+        "unexpectedRateLimits": [],
+        "requestCount": 127,
+        "emailAttemptCount": 0
+      }
+    }
+  },
+  "backendSummary": {
+    "revokedProbesPerActor": 43,
+    "revokedAll403": true,
+    "affiliationCompatibilityPreserved": true,
+    "authorityBoundaries": {
+      "forgedHeaderAndBodyIgnored": true,
+      "crossOrgMutationStatus": 404,
+      "revokedAuditLogBlocked": true,
+      "inactiveAdmin403": true,
+      "invitedMembership403": true,
+      "revokedOwnerNoFallback403": true,
+      "suspendedOrgNoFallback403": true,
+      "activeWithoutAffiliation200": true,
+      "superAdminIsolationVerified": true
+    },
+    "jobErrorContracts": {
+      "activeAdminCreate": 201,
+      "affiliationAdminCreate": 201,
+      "disabledDirectAdminCreate": 403,
+      "invalidBodyStatus": 400,
+      "foreignJobCloseDeleteStatus": 404,
+      "unexpectedErrorMasked500": true
+    },
+    "policiesAll8": {
+      "policy1_recruiterJobCreation": "PASS",
+      "policy2_recruiterJobPublication": "PASS",
+      "policy3_teamSharedJobs": "PASS",
+      "policy4_sharedPublicEvaluations": "PASS",
+      "policy5_teamManagerEvaluationManagement": "PASS",
+      "policy6_candidateMatching": "PASS",
+      "policy7_invitationCreation": "PASS",
+      "policy8_managerTeamAdministration": "PASS"
+    },
+    "p16c11RevokedInviter": {
+      "beforeToggle": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "duringDisable": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "afterReenable": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "positiveControlStatus": 200
+    },
+    "telemetry": {
+      "emailAttemptCount": 7,
+      "auditWriteErrors": []
+    }
+  },
+  "existingSuitesSummary": {
+    "files": 12,
+    "tests": 120,
+    "pass": 120,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

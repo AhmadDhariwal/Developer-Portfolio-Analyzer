@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-12-01T10:55:17.446Z",
+  "acceptanceDir": "backend/verification/admin/p1.7b.3-p1.7c.1",
+  "commit": "1fe7cfec0b9ac976ab301e10e8d5b2b9d6c301d5",
+  "selfDigestExcluded": "backend/verification/admin/p1.7b.3-p1.7c.1/file-inventory.json",
+  "totalArtifactsHashed": 68,
+  "screenshotCount": 59,
+  "files": [
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 7052,
+      "sha256": "671a2b2e75cfd7204cb1cb835c6a206dddd5e58c44a1ca5201bef35c4b93c6bd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/git-final.json",
+      "bytes": 1371,
+      "sha256": "3aae8be954104d55fc9bde8bef28935b83be4733c8f000534ccf482eb830ac34"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/git-preflight.json",
+      "bytes": 12275,
+      "sha256": "548d56e25588aa06c03b2b8b0140f018c67bd696d33b8caaf832defbc1b70427"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/git-preservation-report.md",
+      "bytes": 2151,
+      "sha256": "8a4c54fec03faf33c8702210b3698c03d31d2821a035d0cfa6d051eb9dbe9faf"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/independent-browser-evidence.json",
+      "bytes": 56669,
+      "sha256": "7f648fc5b01af088d7b90e4d3e7db759f86db03f9c4d65d66729b4396e8c8fc6"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/OVERSIGHT-CLOSURE-MATRIX.md",
+      "bytes": 10519,
+      "sha256": "fb2388f309f3c9992550b1b2481d200a7fee6ad55140b9d0340bb5e40f7f2322"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/REMAINING-LIMITATIONS.md",
+      "bytes": 3403,
+      "sha256": "2eb9080ce1e08bf8ff3318c8f160129c1a898a6e689cd1e7ae91273da9d449e9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/run-independent-oversight-acceptance.cjs",
+      "bytes": 45984,
+      "sha256": "229e7bc0e07d4ab413aa4982968b361949990f39371372bac56b9d1364cb449f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/activity-logs-1440-dark.png",
+      "bytes": 69849,
+      "sha256": "f6e2fa0a2889da51fc5505b894b65f7391306f765ae85102dc6e85084745cfd8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/activity-logs-1440-light.png",
+      "bytes": 67278,
+      "sha256": "6a3450703b9581e731861f9c5fed0ad8c39e451a8e461c4d840627a9b9d54be5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/activity-logs-390-dark.png",
+      "bytes": 25039,
+      "sha256": "9d513763ab75dc790eb172118a9c368d12d113c666d660a28a84948772c66db3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/activity-logs-390-light.png",
+      "bytes": 25011,
+      "sha256": "ff8c0a160ef1816ce89578e2f6a7a9960749e83b7acd379b123324ab6b788779"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/admins-1440-dark.png",
+      "bytes": 72614,
+      "sha256": "eae3d127410a75907ae90377c98038eb110b1f2095f6c23737f5527dccb9b305"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/admins-1440-light.png",
+      "bytes": 69515,
+      "sha256": "b32770f38a19fbd0d08365070d3b6d204cd8e2f3c4b8e9c3b285398ddea5fc1b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/admins-390-dark.png",
+      "bytes": 27389,
+      "sha256": "77773ca16b0e11f7eaad43ca0990b9545601ad48e58865c4860ff27ecbb22a8a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/admins-390-light.png",
+      "bytes": 27215,
+      "sha256": "37377de1b41743bcd7734efe19021a6f42195ef92742f618e9c8392d427f4823"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/analytics-1440-dark.png",
+      "bytes": 105820,
+      "sha256": "243f43bb4d4902fbcdea4c8ece454717b2d0ce6c70db5d127cc18855ddd769d0"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/analytics-1440-light.png",
+      "bytes": 102499,
+      "sha256": "216dcbbb1bfe51e8a55344eb5cffb148e9a39b1ebf156d90da7ac6c394943fec"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/analytics-390-dark.png",
+      "bytes": 32976,
+      "sha256": "4ca43654149de6717cc9ba292c66fd01487979985e5f4a15e6723428c3459735"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/analytics-390-light.png",
+      "bytes": 32661,
+      "sha256": "b4c37463f404120d4cf47fad0259143a254e404b3ae7ff273976249087ae68bb"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/confirm-dialog-1440-dark.png",
+      "bytes": 98793,
+      "sha256": "22f32d4a115c3f87f36c67289081c3bc8793892b481d503fe03eaaea1deb5422"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/dashboard-1024-system-dark.png",
+      "bytes": 41248,
+      "sha256": "f78a294a99ffd0f9ecb436d23ccb57d15e27cffe446335eb065fe691748a14f8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/dashboard-1024-system-light.png",
+      "bytes": 39446,
+      "sha256": "c41811df5a15062a8581a4fc0b50dcdfec9a5cf37d9080a306ada06992b2be6a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/dashboard-1440-dark.png",
+      "bytes": 94376,
+      "sha256": "49e665ed175e4cb786397f66d4028a8a79d4c93f902ded3f82e55bdb761155dd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/dashboard-1440-light.png",
+      "bytes": 90351,
+      "sha256": "9e9914aa9fa37c5a6e79f133b1fc36e25c33e6840ca9155a5e3e168d191a0430"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/dashboard-390-dark.png",
+      "bytes": 35293,
+      "sha256": "41c18c28a69ababaf48c5f307a75ea8b56e075afb37cdf6b739917e04d01e099"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/dashboard-390-light.png",
+      "bytes": 35021,
+      "sha256": "24138a25aced80c764db78ca8b096ca3b7e924dfa8423e3ca23afad72db0a6bd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/developers-1440-dark.png",
+      "bytes": 68033,
+      "sha256": "185dec3131ca434a1971c25db9652930fe7384a04c46f1e0faaabe1e8ed308c3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/developers-1440-light.png",
+      "bytes": 65020,
+      "sha256": "809e57019caa7fe8f9732fdafb3df22e209340711edacd5dabe0111da12dbd2d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/developers-390-dark.png",
+      "bytes": 28439,
+      "sha256": "f6bcec0781aa8e55f432376f7723da1389baa28f55f1205591c83780b00fbfda"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/developers-390-light.png",
+      "bytes": 28158,
+      "sha256": "48efd48f09a6112239302e09ea9e26e5ca5c307c856d2df97e7fe90e35d6c6bd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/mobile-nav-expanded-390-light.png",
+      "bytes": 21114,
+      "sha256": "9013e03e77749f2b5bc43c1b6f0fbaebca365983040789161a436ef492006795"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/modal-add-recruiter-390-light.png",
+      "bytes": 42439,
+      "sha256": "59ff52dd1a94c71fd1268674a463475e02a018c5bbfd785928a48e01d040e852"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/modal-edit-recruiter-1440-dark.png",
+      "bytes": 167780,
+      "sha256": "7ddbdcdcfffe39776b038142361d53c49537530d496f8627524f6f5a4b6e133f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/modal-edit-recruiter-1440-light.png",
+      "bytes": 153438,
+      "sha256": "1a51e9240204b2311407bf33934ce443210009f8cb8e3fd86b9ae7381be5f42e"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/org-detail-1440-dark.png",
+      "bytes": 69997,
+      "sha256": "535b5cba5457bcac5f1a492c0a8d4c33f1358f60370019ce4129e5b332835f22"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/org-detail-1440-light.png",
+      "bytes": 66736,
+      "sha256": "fcdfc1e3eb49b55a71122bb9829605b37e61b19f3738063e96a8baf4c3234487"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/org-detail-390-dark.png",
+      "bytes": 27344,
+      "sha256": "d5b10858ef441c7c6bee094701a6a1164303b9bf1197b0f7b8c2a5609b5cd7f8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/org-detail-390-light.png",
+      "bytes": 27399,
+      "sha256": "f9625f0b56143a73056ecc8c9f95f21afb2c11f2a7051e05da54d049f872cdd3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/organizations-1440-dark.png",
+      "bytes": 65086,
+      "sha256": "092a1bfe10460b314e2281c54962c8481ed670c4f670f29295b4eaf8c1eeb716"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/organizations-1440-light.png",
+      "bytes": 62293,
+      "sha256": "f906ce3aed1b6e8b3e0b9413d7bbb60fa6a7bb3403e838ea675c02f80c57077d"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/organizations-390-dark.png",
+      "bytes": 31824,
+      "sha256": "ff895241646eb929e9d1ef678003acf6f2933a789bad651e0eb34b503836be44"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/organizations-390-light.png",
+      "bytes": 31287,
+      "sha256": "1a40d77122f55ccdd3a77fa67988f957f60322dd59ecbfa14318244c237505d1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/recruiters-1024-system-dark.png",
+      "bytes": 38077,
+      "sha256": "c381ab0f2d26ff19b90d06414a7a787c1a17378dd2a0a0cd3f04229337feb101"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/recruiters-1024-system-light.png",
+      "bytes": 36231,
+      "sha256": "917f79977f280d4a67425ffebc1d588f6cf50e980ec15bb240bea102fa179338"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/recruiters-1440-dark.png",
+      "bytes": 106053,
+      "sha256": "5ae6a6327ed434fa8e2dc32e6a4d6d691741697d979d63c70183d9ca8e1635f3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/recruiters-1440-light.png",
+      "bytes": 102888,
+      "sha256": "31bcf440af1dbcc562def737ec95f2e9015ce245fef9947917e498a53bb4b5ed"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/recruiters-390-dark.png",
+      "bytes": 26918,
+      "sha256": "c20e97120556b66989b2173fb50399cd6cfe411e0d9f9d487c4eb85a1e06f4cd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/recruiters-390-light.png",
+      "bytes": 26414,
+      "sha256": "be101c7b05213cd2f183286bcd0546f605e495d873d02863cdabd9dab3ee4ce3"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/settings-1024-system-dark.png",
+      "bytes": 121527,
+      "sha256": "bb7789a158492bb9b658385949749d189ecc0af9ce1dafb082becbb96b7c029b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/settings-1024-system-light.png",
+      "bytes": 132919,
+      "sha256": "3d82cadb17f759448e77e28d7c37038483fd81d7becdad303a2af5b7d16883c9"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/settings-1440-dark.png",
+      "bytes": 201167,
+      "sha256": "7db2b115738e9704019024d872ad51ed2ae119f13c30addb7b9ea255778ac8b2"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/settings-1440-light.png",
+      "bytes": 210477,
+      "sha256": "9b2b6169daa54a5620ae041f2e858f1f2d30768ad75832b67a502934da90cc46"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/settings-390-dark.png",
+      "bytes": 96146,
+      "sha256": "78bd7db17f1142791a2eee9c9accb14cf4faa9fdad23d101859ba449583b7ebb"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/settings-390-light.png",
+      "bytes": 101212,
+      "sha256": "390272f80fcc1be75e784c6602ac925645eb78c7814d74f4920d9596dd24e7b8"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/support-1440-dark.png",
+      "bytes": 58868,
+      "sha256": "323b79843c3ce76c101f66c46ed87400577fcd8667a3a97f4f32bcc6e869c9b5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/support-1440-light.png",
+      "bytes": 55779,
+      "sha256": "0a78564fbfb12da8e1569df7d80fb4a94bec0377eb55ac8baa1c2269d2734981"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/support-390-dark.png",
+      "bytes": 28669,
+      "sha256": "4fb27fddcf2cec84ab1f778e327fe04fc3bfd6a29d07dd419d3269d2a1bc304a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/support-390-light.png",
+      "bytes": 28396,
+      "sha256": "92c0d40ff35257bfd93d3121d63f59d21a74cc940d7d5582297df3bcb8e822cd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/teams-1440-dark.png",
+      "bytes": 57335,
+      "sha256": "14e571ade9a6613c8db995037dcc9ec09cdf8c1fe2f6d02cf8e43bb3c2d88c8e"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/teams-1440-light.png",
+      "bytes": 54004,
+      "sha256": "8272fc62efb31f985ae756ee33d3f8911e0cb2eec922201e365688217ef42827"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/teams-390-dark.png",
+      "bytes": 31966,
+      "sha256": "bdb52700509464facde2a56c642642912fce24edb978c31c36a74ef0ec158bb5"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/teams-390-light.png",
+      "bytes": 31602,
+      "sha256": "bb8436e2ffda935d8567ed5e71439f47370184d53a44cf37764a172968932d80"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/user-detail-1440-dark.png",
+      "bytes": 61712,
+      "sha256": "e462ea8fe809a1f49f5885df4dc1395ac3351c6cc97135c1dae201a8eae68d9a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/user-detail-1440-light.png",
+      "bytes": 58057,
+      "sha256": "ae35e8e583fc52aca5ab4e78c5ca0b7ce41b43871ef5fa5c600e138d0e82eb5b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/user-detail-390-dark.png",
+      "bytes": 28573,
+      "sha256": "08d82b2bab45cfc8b852cfc898e26bfb5c11e4c870ad6e8d1182eb98bdb76f9b"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/screenshots/user-detail-390-light.png",
+      "bytes": 28419,
+      "sha256": "6fcced73dcf0f7b899cfdcf2c86a2cd650f233cf25059019d6eed6b5b436821f"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/TEST-EVIDENCE.json",
+      "bytes": 6096,
+      "sha256": "e41fa2652e88fb6726799223dff7dd6eeb107c3a7a65e219024d74ed4e15f2af"
+    }
+  ]
+}

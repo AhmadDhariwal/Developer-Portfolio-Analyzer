@@ -1,0 +1,102 @@
+{
+  "phase": "P1.7D.1",
+  "verdict": "CONDITIONAL PASS",
+  "branch": "fix/superadmin",
+  "verifiedHead": "34849cc388d6c174dff82087e28f4b2cd4d790ca",
+  "recordedAt": "2026-12-01T13:53:00.000Z",
+  "sourceModificationAudit": {
+    "applicationSourceModified": false,
+    "existingTestsModified": false,
+    "permanentDbMutations": false
+  },
+  "affectedBackendSuites": {
+    "mongoMode": "disposable replica set (mongodb-memory-server)",
+    "suites": [
+      {
+        "file": "backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js",
+        "command": "node --test --test-concurrency=1 backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js backend/src/tests/admin/platformOversight.integration.test.js backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "status": "passed"
+      },
+      {
+        "file": "backend/src/tests/admin/platformOversight.integration.test.js",
+        "command": "node --test --test-concurrency=1 ...",
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "status": "passed"
+      },
+      {
+        "file": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "command": "node --test backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+        "note": "Initial run inside combined sequential batch hit disposable mongod cold startup readiness timeout (42s FTDC/WiredTiger); standalone clean re-run passed 14/14.",
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "status": "passed"
+      }
+    ]
+  },
+  "independentAcceptanceSuites": {
+    "backendParityAndFailureRecovery": {
+      "result": "P17D1_INDEPENDENT_BACKEND_PASS",
+      "evidenceFiles": [
+        "backend/verification/admin/p1.7d.1/independent-metric-parity-evidence.json",
+        "backend/verification/admin/p1.7d.1/health-failure-recovery-evidence.json"
+      ]
+    },
+    "compiledBrowserAcceptance": {
+      "result": "P17D1_INDEPENDENT_BROWSER_PASS",
+      "evidenceFile": "backend/verification/admin/p1.7d.1/browser-evidence.json",
+      "bundle": "frontend/dist/frontend/browser",
+      "viewports": ["1440x900", "390x844"],
+      "themes": ["light", "dark", "system-light", "system-dark"],
+      "runtimeErrors": 0,
+      "consoleErrors": 0,
+      "unexpectedApiErrors": 0,
+      "horizontalOverflowFailures": 0
+    }
+  },
+  "frontendAndStaticChecks": {
+    "backendSyntax": {
+      "command": "node --check <22 changed/added backend .js files>",
+      "passed": true
+    },
+    "prettierCheck": {
+      "command": "node frontend/node_modules/prettier/bin/prettier.cjs --config frontend/.prettierrc --check <17 changed/added frontend files>",
+      "passed": true
+    },
+    "gitDiffCheck": {
+      "command": "git diff --check",
+      "passed": true
+    },
+    "typecheck": {
+      "command": "npx --prefix frontend tsc --noEmit -p frontend/tsconfig.app.json",
+      "passed": true
+    },
+    "angularUnitTests": {
+      "command": "npm --prefix frontend test -- --watch=false --include=\"src/app/features/super-admin/**/*.spec.ts\"",
+      "testFiles": 6,
+      "passed": 44,
+      "failed": 0
+    },
+    "productionBuild": {
+      "command": "npm --prefix frontend run build",
+      "passed": true,
+      "preExistingBudgetWarnings": 3
+    }
+  },
+  "identifiedDefects": [
+    {
+      "id": "P17D1-DEF-01",
+      "severity": "Minor (Visual / Text Encoding)",
+      "description": "UTF-8 double-encoded mojibake ('Â·' instead of '·', 'â€¦' instead of '…') present in two P1.7D-modified HTML templates, visible in org-detail-capacity-dark.png and activity-security-light.png.",
+      "files": [
+        "frontend/src/app/features/super-admin/organizations/sa-organization-detail.component.html (lines 5, 49, 62)",
+        "frontend/src/app/features/super-admin/activity/sa-platform-activity.component.html (lines 11, 53, 71, 111, 121)"
+      ]
+    }
+  ]
+}

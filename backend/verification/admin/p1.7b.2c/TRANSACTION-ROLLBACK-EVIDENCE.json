@@ -1,0 +1,159 @@
+{
+  "slice": "P1.7B.2C",
+  "source": "TEST-EVIDENCE.json",
+  "exitCode": 0,
+  "summary": {
+    "tests": 105,
+    "suites": 0,
+    "pass": 105,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 82738.6462
+  },
+  "results": [
+    {
+      "case": "platform deletion",
+      "status": 200,
+      "repeatedDeletion": 404,
+      "staleSession": 401,
+      "membershipRows": 0,
+      "pendingRecruiterInvite": "revoked",
+      "historicalInvitesPreserved": true,
+      "jobsApplicationsAuditAndPersonalDataByteIdentical": true,
+      "otherAccountPreserved": true
+    },
+    {
+      "case": "canonical ownership protection",
+      "platformDelete": 409,
+      "profileDeletionTransaction": 409,
+      "patchDeactivation": 409,
+      "toggleDeactivation": 409,
+      "suspendedAndUnaffiliatedOwnersProtected": true,
+      "rollbackByteIdentical": true
+    },
+    {
+      "case": "missing organization cleanup",
+      "status": 200,
+      "staleAdminMemberships": 0
+    },
+    {
+      "case": "Super Admin protection",
+      "selfAndPeerDelete": 403,
+      "selfAndPeerDeactivation": 403
+    },
+    {
+      "case": "administrative continuity",
+      "soleEligibleAdminDeleteAndDeactivate": 409,
+      "inactiveAndTeamOnlyInsufficient": true,
+      "survivingDirectAdminAllowsDeactivationAndDeletion": 200,
+      "deactivationRevision": 1
+    },
+    {
+      "case": "cleanup rollback",
+      "failingModel": "membership",
+      "status": 500,
+      "userMembershipInvitationsIntegrationsAndFencesRestored": true,
+      "originalSession": 200
+    },
+    {
+      "case": "cleanup rollback",
+      "failingModel": "invitation",
+      "status": 500,
+      "userMembershipInvitationsIntegrationsAndFencesRestored": true,
+      "originalSession": 200
+    },
+    {
+      "case": "self-service retention",
+      "accountMembershipAndOwnedAnalysisRemoved": true,
+      "historicalJobRetainedAndClosed": true,
+      "privateApplicationAndAuditByteIdentical": true,
+      "durableCleanupReceiptRetained": true,
+      "externalFileCleanupNotInvoked": true
+    },
+    {
+      "case": "concurrent Admin deactivations",
+      "statuses": [200, 409],
+      "survivingAdmins": 1
+    },
+    {
+      "case": "concurrent Admin deletions",
+      "statuses": [200, 409],
+      "survivingAdmins": 1
+    },
+    {
+      "case": "deletion versus assignment",
+      "deletion": 200,
+      "assignment": 404,
+      "orphanMemberships": 0
+    },
+    {
+      "case": "deletion versus assignment",
+      "deletion": 200,
+      "assignment": 404,
+      "orphanMemberships": 0
+    },
+    {
+      "case": "deletion versus assignment",
+      "deletion": 200,
+      "assignment": 404,
+      "orphanMemberships": 0
+    },
+    {
+      "case": "assignment after stale deletion read",
+      "transactionRetried": true,
+      "orphanMemberships": 0
+    },
+    {
+      "case": "deletion versus recipient acceptance",
+      "deletion": 409,
+      "acceptance": 200,
+      "finalOldAccountExists": false,
+      "orphanMemberships": 0,
+      "staleSession": 401
+    },
+    {
+      "case": "deletion versus recipient acceptance",
+      "deletion": 409,
+      "acceptance": 200,
+      "finalOldAccountExists": false,
+      "orphanMemberships": 0,
+      "staleSession": 401
+    },
+    {
+      "case": "deletion versus recipient acceptance",
+      "deletion": 409,
+      "acceptance": 200,
+      "finalOldAccountExists": false,
+      "orphanMemberships": 0,
+      "staleSession": 401
+    },
+    {
+      "case": "deletion versus inviter authority",
+      "deletion": 200,
+      "acceptance": 403,
+      "oldInviterAuthorityRemoved": true,
+      "acceptedBeforeDeletionGrantsPreserved": true
+    },
+    {
+      "case": "concurrent ownership",
+      "deleteAndDeactivate": 409,
+      "ownerChangePreserved": true,
+      "accountActive": true,
+      "revision": 0
+    },
+    {
+      "case": "stale and repeated deletion",
+      "staleDecision": 409,
+      "concurrentRepeatedStatuses": [200, 404]
+    }
+  ],
+  "disposableCleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 363,
+    "productionDataUsed": false
+  },
+  "transactionContract": "Existing integration owner write fence and snapshot/majority transaction; account CAS, organization/membership fences and surviving Admin witnesses share the session.",
+  "externalSideEffects": "No external provider or physical storage operations inside the transaction; self-service post-commit cleanup workflow unchanged."
+}

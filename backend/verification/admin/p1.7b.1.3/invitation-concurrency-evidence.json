@@ -1,0 +1,24 @@
+[
+  {
+    "winner": "accepted",
+    "accepted": 200,
+    "revoked": 409,
+    "memberships": 1,
+    "audits": [
+      409,
+      200
+    ],
+    "notifications": 0
+  },
+  {
+    "winner": "revoked",
+    "accepted": 400,
+    "revoked": 200,
+    "memberships": 0,
+    "audits": [
+      400,
+      200
+    ],
+    "notifications": 0
+  }
+]

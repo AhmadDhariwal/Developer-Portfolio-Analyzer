@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-12-01T11:13:14.082Z",
+  "sourceBranch": "fix/superadmin",
+  "targetBranch": "not applicable (no PR/branch integration)",
+  "head": "e699c3b1b48a71f1d8beab4414c7d069c65482ce",
+  "headTree": "9f3e41abc3914cdc3c5b4922a2a468ca8f9da4e2",
+  "status": [],
+  "targetFiles": [
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.html",
+      "bytes": 3453,
+      "sha256": "f6bfaca10f3801526a06df892d69c3a60712e9d85782c3250cae6a9ce00a5116"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/user-details/sa-user-details.component.scss",
+      "bytes": 961,
+      "sha256": "86638a14db6e7958a90179478bdc91e1f36a0724440b0efc159f6cb381f975ab"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/components/sa-user-form-modal/sa-user-form-modal.component.scss",
+      "bytes": 1067,
+      "sha256": "cf38951b5110e51b3f0841f3543fc42cdcf69c997d20ebb75f8cba6879fa5b98"
+    },
+    {
+      "path": "frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.scss",
+      "bytes": 2355,
+      "sha256": "92440d7c899dd2763555ecf7138c4022a773da46e1a30ad4ef6ef5d8c8c49d32"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.scss",
+      "bytes": 5517,
+      "sha256": "e2aa1295d4461f6c39ee0436966d4e34d3cb14de06db4c07fe47ef5e838b9a7d"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+      "bytes": 15653,
+      "sha256": "e3338dd1aa26f176d0168c47c4236f513ab475b5a6bfbdfe75c1da32eb9cba9b"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/support/sa-support.component.scss",
+      "bytes": 878,
+      "sha256": "c0342e4c886bbba10b67a14ba50cc4079478d766c3793b1e85b9707bc2b659fd"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/support/components/sa-support-detail/sa-support-detail.component.scss",
+      "bytes": 2414,
+      "sha256": "bb24654759cf480c5d0aaf6afdf9dd63e1e69556d05ac0111b16f3111f4cd485"
+    }
+  ],
+  "historicalEvidence": [
+    {
+      "path": "backend/verification/admin/p1.7b.2e.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 6364,
+      "sha256": "3121c6d55756d43112c7be40ae35d2b6805ee4f510214cdb10ed4a786782098c"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 7052,
+      "sha256": "671a2b2e75cfd7204cb1cb835c6a206dddd5e58c44a1ca5201bef35c4b93c6bd"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/OVERSIGHT-CLOSURE-MATRIX.md",
+      "bytes": 10519,
+      "sha256": "fb2388f309f3c9992550b1b2481d200a7fee6ad55140b9d0340bb5e40f7f2322"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/TEST-EVIDENCE.json",
+      "bytes": 6096,
+      "sha256": "e41fa2652e88fb6726799223dff7dd6eeb107c3a7a65e219024d74ed4e15f2af"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.3-p1.7c.1/git-final.json",
+      "bytes": 1371,
+      "sha256": "3aae8be954104d55fc9bde8bef28935b83be4733c8f000534ccf482eb830ac34"
+    }
+  ]
+}

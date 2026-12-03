@@ -1,0 +1,722 @@
+{
+  "branch": "fix/superadmin",
+  "head": "5cc79ce9f6f35f3d117ff8fb3524546f41420f59",
+  "targetBranch": "not applicable (no PR or branch integration)",
+  "comparedWith": "backend/verification/admin/p1.7b.2e/git-preflight.json",
+  "unchangedHeadAndBranch": true,
+  "indexEntriesSha256": "ff9f23cf2a08ea57196dac332255feb69df2f6c4b4970df1c910e29e961b8b60",
+  "stagedDiffSha256": "5bbdd74931c45dfa5b1efe1d595bed40738cb08d592c74508e7d8bbabec635e0",
+  "workingDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fullTrackedDiffSha256": "5bbdd74931c45dfa5b1efe1d595bed40738cb08d592c74508e7d8bbabec635e0",
+  "indexEntriesUnchanged": true,
+  "stagedDiffUnchanged": true,
+  "workingTrackedDiffUnchanged": true,
+  "combinedTrackedDiffUnchanged": true,
+  "preExistingStagedPaths": [
+    "M  backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "A  backend/verification/admin/p1.7b.2d.1/AUDIT-COVERAGE-AND-ROLLBACK-EVIDENCE.md",
+    "A  backend/verification/admin/p1.7b.2d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "A  backend/verification/admin/p1.7b.2d.1/TEST-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2d.1/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.2d.1/git-final.json",
+    "A  backend/verification/admin/p1.7b.2d.1/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.2d.1/git-preservation-report.md",
+    "A  backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json",
+    "A  backend/verification/admin/p1.7b.2d.1/run-independent-audit-acceptance.cjs",
+    "A  backend/verification/admin/p1.7b.2d.2/assertion-preservation.json",
+    "A  backend/verification/admin/p1.7b.2d.2/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.2d.2/git-final.json",
+    "A  backend/verification/admin/p1.7b.2d.2/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.2d.2/git-preservation-report.md",
+    "A  backend/verification/admin/p1.7b.2d.2/implementation-report.md",
+    "A  backend/verification/admin/p1.7b.2d.2/test-evidence.json",
+    "A  backend/verification/admin/p1.7b.2d.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+    "A  backend/verification/admin/p1.7b.2d.3/TEST-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2d.3/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.2d.3/git-final.json",
+    "A  backend/verification/admin/p1.7b.2d.3/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.2d.3/git-preservation-report.md"
+  ],
+  "newTaskFiles": [
+    "backend/verification/admin/p1.7b.2e/IMPLEMENTATION-FINALIZATION.md",
+    "backend/verification/admin/p1.7b.2e/LIFECYCLE-CLOSURE-MATRIX.md",
+    "backend/verification/admin/p1.7b.2e/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2e/REMAINING-LIMITATIONS.md",
+    "backend/verification/admin/p1.7b.2e/file-inventory.json",
+    "backend/verification/admin/p1.7b.2e/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2e/git-preflight.json",
+    "backend/verification/admin/p1.7b.2e/git-final.json",
+    "backend/verification/admin/p1.7b.2e/source-review.json",
+    "backend/verification/admin/p1.7b.2e/cross-lifecycle.tap.log",
+    "backend/verification/admin/p1.7b.2e/static-checks.log"
+  ],
+  "applicationSourceChanges": [],
+  "testSourceChanges": [],
+  "movedByTask": [],
+  "deletedByTask": [],
+  "baselineFilesCaptured": 109,
+  "byteIdentical": 109,
+  "missingBaselineFiles": [],
+  "baselineFiles": [
+    {
+      "path": "backend/src/tests/admin/superAdminApiSecurity.integration.test.js",
+      "bytes": 27668,
+      "sha256": "3d6f1ab645a33740265c6d8dfdf025bfc2f215f1894bf45b36f3ef9d1303a5f4",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 12744,
+      "sha256": "712de2566190fec5e5b44e92c855499d6e09ad0428222f7f7ff0e711285c8a88",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/TEST-EVIDENCE.json",
+      "bytes": 7741,
+      "sha256": "e928d91bc315ae2432e4df61c61abe9991aa3f6488210dc848c98070cb25a3f6",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/external-worktree-snapshot.json",
+      "bytes": 968,
+      "sha256": "de79fd78a5b81d18141d6383931e9a75fc3836da0bc1639fc250c27a8689d44d",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/file-inventory.json",
+      "bytes": 4627,
+      "sha256": "563b31c54bfa0517d6d209bec2aeee69a3a4b6bbac40883b3dd7e7d271490ad7",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/git-final.json",
+      "bytes": 873,
+      "sha256": "e9b33ff60e847e57cb854fc4d291dd89d25277acbfa89c2b3733f8f95f748e54",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/git-preflight.json",
+      "bytes": 7196,
+      "sha256": "d2c58072a5b57da4592d4694446e3cdb9293ac0c3921eff80220efdc82c128d0",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/git-preservation-report.md",
+      "bytes": 4376,
+      "sha256": "9eda858b465cf72c93b1d03d429798a8dabc32af26bf4be487c6b9af1799962a",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/independent-api-evidence.json",
+      "bytes": 11329,
+      "sha256": "636f9def4928896c7cfd5c95583d54a1fb591af6bce46b6fff8aca074b1d568c",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/raw-audit-inspection.json",
+      "bytes": 2508,
+      "sha256": "3b3598e13ffc7939ed7bb30f73b9457e91e8438516a23fee911be7baaffba162",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/remediation-evidence/backend-evidence.json",
+      "bytes": 83083,
+      "sha256": "00f25b68dab0d1e1c0f27e214e050130b2e51005b4f8fddadebbe054ddcf1e5d",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a.1/run-independent-lifecycle-acceptance.cjs",
+      "bytes": 42820,
+      "sha256": "164608b503eea059932aa5e18332608ede98c2fdd667dff6e05e7ba20bfc4cb2",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/IMPLEMENTATION-REPORT.md",
+      "bytes": 4866,
+      "sha256": "1a32e3fe314a5f9648e48d7d5da5ffbdacad83ff2c6b448283d30032c6c7d8c1",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/TEST-EVIDENCE.json",
+      "bytes": 5459,
+      "sha256": "693558d093f46ce3e35c3b311b67204bf5ae8b8a8c0f99048ed37f8a8ac3bfc2",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/cleanup.json",
+      "bytes": 331,
+      "sha256": "22f17274a8ef7a589ede9a09ae8fcc8f47261513c65131ccd9d2ce84ea0d4b78",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/file-inventory.json",
+      "bytes": 5283,
+      "sha256": "5ab10b698c3a2ee307934bc587174ba78d92be10ecc32ccdd27711ae51e27e89",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/git-preflight.json",
+      "bytes": 2513310,
+      "sha256": "643e90eba1d5e9e1ed480d1c2e64d20d958fb260cb139b270289a1c7be3a2756",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/git-preservation-report.md",
+      "bytes": 1432,
+      "sha256": "1edc811e88edabca610d2251aaee1b7fd0d9ba035ce84d93267cfbccf0ec16c1",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/node-syntax.json",
+      "bytes": 48,
+      "sha256": "b65ec456bbf4bac5cf9e4395c66530041c8cd9e4453004cdcf83c131ed73f3aa",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2a/tenant-final/backend-evidence.json",
+      "bytes": 85285,
+      "sha256": "3591491fc355ec8a2555b0dae985885e53bc7b7136020d4457596b92fad75805",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 14665,
+      "sha256": "1185bd7329b6994b088f5e7e6bc072c252c831e8f29674affab7bf494c3a6e3c",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/MEMBERSHIP-AND-AUTHORIZATION-MATRIX.md",
+      "bytes": 12933,
+      "sha256": "6060f3cd62c069669ee772f83610c4bd17f5a4110fd1ab934d3856d1d7ba6d14",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/TEST-EVIDENCE.json",
+      "bytes": 10125,
+      "sha256": "a057997eef790bbbf85b78f835cc674f262d8e31d55169b57a466bbba15555b3",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json",
+      "bytes": 1018,
+      "sha256": "cdfe620e669aab8a089a9ecc25d89e33bb4ef3747535c2ccc958e8682115c015",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/file-inventory.json",
+      "bytes": 5278,
+      "sha256": "6c63c3f716e29771f6593aa2b2103cf4b3a58a40fe59e82a2f63badb1c15951d",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-final.json",
+      "bytes": 2173,
+      "sha256": "3b2c8a69e682de03f7da3a9275ceff50f3c97100950e004c3a4e243f5d4cbee9",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-preflight.json",
+      "bytes": 11057,
+      "sha256": "595339e6d29c6fca75f3473788e34cff37f475c26a145f7bb83d274ec518222f",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/git-preservation-report.md",
+      "bytes": 3344,
+      "sha256": "167581ff3cba71b3a7c89d45e5fc197a97eb4f733c1fa2d22c0375e0f18657c6",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+      "bytes": 10738,
+      "sha256": "bc6c2275bc5e2b42a4c4cfa0317764bda67668e9433d634d9ce4852a48e992ad",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json",
+      "bytes": 2508,
+      "sha256": "79828bdbd070e905ea55ad0f8c183f2c5fcf37104b7403aeac274724b19d7d4f",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json",
+      "bytes": 83083,
+      "sha256": "e7ee147f7ce1bcaf24619d7248d17b9a05cf95303c3dc01bb4864d2bd5ceaf03",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs",
+      "bytes": 41894,
+      "sha256": "27fe59f7c054afb5b85077f0c61ad6f4534b30bad35dde913adf02c745482d53",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/CHECKS.json",
+      "bytes": 4432,
+      "sha256": "0b103d9fe74018d56ebd713d78be64f32a60bfe530e9703249913be069bc7744",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/IMPLEMENTATION-REPORT.md",
+      "bytes": 8512,
+      "sha256": "60e0ed4f05061e292f6de761bb6336ee096981ab618a722a96ecdf469e7a904a",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/TEST-EVIDENCE.json",
+      "bytes": 26257,
+      "sha256": "e7e104357c0878d5d35e7153e6b5f5324277bcba0b8ef90ff26879c0ade0845f",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/file-inventory.json",
+      "bytes": 3930,
+      "sha256": "d7bada5cfa96892f938fac480e578fbaadabf3a8cda55023d876fb993e2b09a3",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/git-final.json",
+      "bytes": 4512,
+      "sha256": "0fadd7103b4d5df2af48749cd5a285ff4d231fd8e5e20a4bfc642bf9a453ec45",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/git-preflight.json",
+      "bytes": 4868,
+      "sha256": "b98b55620d15d45fe5e1b3093daf0a3594bdf7641ebde85d126353378629e144",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.2/git-preservation-report.md",
+      "bytes": 1494,
+      "sha256": "c502f81da76d218449abcda69da2c617c5adb5464f4ec904adde673db18fb1be",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 9252,
+      "sha256": "9531202f66e1e43231730b3a1e43edf8828a8fb172af7655fe9e7797c511ff1f",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/TEST-EVIDENCE.json",
+      "bytes": 6494,
+      "sha256": "e833af171db1a9bd9a664d7cbe7833be688579b2df3fe7cdb8776f79b9f1020a",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/file-inventory.json",
+      "bytes": 3105,
+      "sha256": "fe3f4b0266769e581ce8e125e87ee198f9366769e0561129dcb1778140277c3c",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/git-final.json",
+      "bytes": 2537,
+      "sha256": "90e06e7b6c152c78fc0f190307e76db49ba528c7df69949175d4360e8682733e",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/git-preflight.json",
+      "bytes": 4287,
+      "sha256": "3e7350ac0faf38f3d78470627e9574272a9c55353e813f3b30aeb1104387e30e",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/git-preservation-report.md",
+      "bytes": 2458,
+      "sha256": "2b76bcd0a57b12a3cda767be9253df683e15621a18b17cac97f790fa922da67f",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/independent-auth-evidence.json",
+      "bytes": 4177,
+      "sha256": "2884046ed834177f0f23169a172edb41d96b60607c461ed6beaf3aba7b77a0c3",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b.3/run-focused-independent-auth-acceptance.cjs",
+      "bytes": 22999,
+      "sha256": "45c7ae93121030579400182c3dc4ccb259311408eb29d5996f02955f2c80b780",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/CHECKS.json",
+      "bytes": 4169,
+      "sha256": "95ff3e48f236415164ad777a7a4c4317007d03f7d21f39744d98bbe7ee78832d",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/IMPLEMENTATION-REPORT.md",
+      "bytes": 8217,
+      "sha256": "c69c7cf0481f12ae7064126e87d4be195500a324de1f07b926f7f29c583e7d74",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/MEMBERSHIP-RECONCILIATION-MATRIX.md",
+      "bytes": 9954,
+      "sha256": "60725e650f1323126a4ab3afd0cbcafa06badda0bd585b9ab5c69aca279c1f93",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/TEST-EVIDENCE.json",
+      "bytes": 12326,
+      "sha256": "f156552cf97b89f0970b374ce6494a5650dfac2938eecd935ddb63d75bb1a549",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/TRANSACTION-ROLLBACK-EVIDENCE.json",
+      "bytes": 2855,
+      "sha256": "9430afd4fc0ad5eb7e53615c8a430ba58c59c3617fd14ee4800cd552801a3b81",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/cleanup-evidence.json",
+      "bytes": 1781,
+      "sha256": "3ee1cae0298920cb3e94df1bb52f7655d3dd63bf6442594d7718e4bb591ad15c",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/file-inventory.json",
+      "bytes": 7438,
+      "sha256": "8ce05737c7e54194d54ea90110327c70e9f9546d11e5ae5749fb0f296e8360de",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/git-final.json",
+      "bytes": 7327,
+      "sha256": "2913b643b9832cbe1632f426ca4d405267334fba59824c4201a8a823df675e75",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/git-preflight.json",
+      "bytes": 6630,
+      "sha256": "88e545ceadadd09e797a9fefb2bc74e572137781a698a371264ac6569116a6f1",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2b/git-preservation-report.md",
+      "bytes": 2028,
+      "sha256": "99804a510f870e06f580eec8e357990c084f2d4f63374b57428c927e85f6c69c",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 11897,
+      "sha256": "dfdc1f6242306e38b9bfc2336f15efc7656051b26a0dcd7521cc05a9cbc39b42",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/TEST-EVIDENCE.json",
+      "bytes": 3825,
+      "sha256": "2715e3c9f4a9b840a65510251f238ae98f26caf010f5b2b0a065ce81d1f7df1f",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/TRANSACTION-AND-CONCURRENCY-EVIDENCE.md",
+      "bytes": 7463,
+      "sha256": "f80f010c0aede17f9b9dc3fc2d0cfb7478ce28f7f4e1e9b9335cc5f918ba19ae",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/file-inventory.json",
+      "bytes": 4639,
+      "sha256": "48fe267aa87c7cd257fc3c9ff8bef4abb84613bb45f83f01af038b0eb27daee5",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/git-final.json",
+      "bytes": 3407,
+      "sha256": "72019616bb119efb55e8b316c61caf23af9f6bc1b5db2b6e957498f39d4e1d37",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/git-preflight.json",
+      "bytes": 6660,
+      "sha256": "15ee180d0d704b6e0f755f4eaa8d00f3a1b1c5c3373471e58715141d4bc93b33",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/git-preservation-report.md",
+      "bytes": 2407,
+      "sha256": "90f2c306a6e251da6e7c898a17fc2a33cbde29a5f95be96a00f5d418a933c119",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/independent-deletion-evidence.json",
+      "bytes": 4286,
+      "sha256": "5ac02b5b96efb2b9463fed1d1613fd140f1160bd44a34673c494414320fa5c09",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c.1/run-independent-deletion-acceptance.cjs",
+      "bytes": 30591,
+      "sha256": "7278baf2fc5d1d3b9d28362fbb7ee82fc78e04561ca61175fc7a353b3d5028ac",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/CHECKS.json",
+      "bytes": 6736,
+      "sha256": "7d40b4e28637fa1a193aff8f035f5e375622f417fedf6afbd5a11f7b9de328e4",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/IMPLEMENTATION-REPORT.md",
+      "bytes": 10949,
+      "sha256": "67da4fc6a57355d8070b596a6aa5fd457e8698984192cae5ee38cf8308318248",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/TEST-EVIDENCE.json",
+      "bytes": 16710,
+      "sha256": "6b233d6bc63a93eb2c2dc11be7218188e11f08e5cd257770557cc839f93d7781",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/TRANSACTION-ROLLBACK-EVIDENCE.json",
+      "bytes": 4457,
+      "sha256": "df0f6ec85d37d272389060a3cd834f6aefa2e1eba0466ddb647142edc1d3190a",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/cleanup-evidence.json",
+      "bytes": 706,
+      "sha256": "b187b7603e183af2562228b30fcc1f6d9b8ecd5c4003dcdb2fbb5311a0cedf47",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/file-inventory.json",
+      "bytes": 6548,
+      "sha256": "a08cd8541c49fdb6b2c3e5a6e2dcef2062b510188a491c200632051b33d919eb",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/git-final.json",
+      "bytes": 7254,
+      "sha256": "66220363095cb1c2f4c879cb634a00081349c869c5b4438171a7d9cd3558af26",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/git-preflight.json",
+      "bytes": 6952,
+      "sha256": "f2422d33d36a676e996a16824a2f53c2adcad6aa97e23bc8b9211f64bebcae18",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/git-preservation-report.md",
+      "bytes": 1529,
+      "sha256": "b9421d4fdca8e7d34ee9c7d3c8d89dc628a019f5df20bc99b612860b7e4a5a26",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/AUDIT-COVERAGE-AND-ROLLBACK-EVIDENCE.md",
+      "bytes": 8689,
+      "sha256": "1ecb3edb2f129b6c96e1f231039faecc651a14a3dbf8b45a07d0a68e018ac819",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 13380,
+      "sha256": "8109736748b4d2880d0bb7a8b7bd7bfb1a28e64b9f63ddbb0a2cbffe0d69b75d",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/TEST-EVIDENCE.json",
+      "bytes": 6277,
+      "sha256": "a78bf039d6ab08be827e67cb28b8be2895d4e4464908c08f51e4a85437d11bf7",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/file-inventory.json",
+      "bytes": 3375,
+      "sha256": "fc96e7a30db41fe41a4d5012a0e8c626db2820e3a93725a0ca547bbf3cbe185b",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/git-final.json",
+      "bytes": 491,
+      "sha256": "660b29ac5fd6bb938fb418a8e10d13b93516b7ab0e3f9a800a1d55ae644ee435",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/git-preflight.json",
+      "bytes": 5427,
+      "sha256": "5333ede5e9d003ca0fbbcde1f1e4d0b6e23fe4a1c04e29acc7d1b65b0e3c5d00",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/git-preservation-report.md",
+      "bytes": 2607,
+      "sha256": "765b18f1c9240609be5f8efc545345382c40ce86d6c04c796025459f4ff369ea",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/independent-audit-evidence.json",
+      "bytes": 5591,
+      "sha256": "0c9c71c1d2412846cee7bafbb1c8d0d879565124db2b0e7ca41d7539f2fd28b2",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.1/run-independent-audit-acceptance.cjs",
+      "bytes": 51717,
+      "sha256": "b82f414a03cfbc33cb926334e0eae4e5cb2157036c360836b59829c2977d8154",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/assertion-preservation.json",
+      "bytes": 124,
+      "sha256": "0ba9d9257c0f4127b17b1f48c7dd557c9b47478ba514fc13d292da68710213c9",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/file-inventory.json",
+      "bytes": 2798,
+      "sha256": "4e7dcdde3896ce149d155e422d93f3a7eb7ef13f28db6ffcfe3e9c853197cf16",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/git-final.json",
+      "bytes": 5843,
+      "sha256": "9bb50fedab86afca465de9adf776bd76fd99b8b5693c27e12d4981a391f23f83",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/git-preflight.json",
+      "bytes": 4202,
+      "sha256": "8f15bb126c7111b5109cce5874c51efd950d989e18ded42fee9688fbe0abed89",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/git-preservation-report.md",
+      "bytes": 1687,
+      "sha256": "fa9f8c94e03ada0708b5e5868741e1a10a3e0e6dcaaf20e40ce9b9d612de5e97",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/implementation-report.md",
+      "bytes": 7148,
+      "sha256": "f9cb727edc2c879e9e5704335d3a6de224ee307f9f3a7a2fb8beb8c66f32509d",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.2/test-evidence.json",
+      "bytes": 10400,
+      "sha256": "75280e246651cea713947422151b9b12a6c755646746b0c144cafe25a9b6d1cd",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "bytes": 9483,
+      "sha256": "2fa626275ee6b09b0f16059f350c9eaf4b00859f50724b4bcd7acd97318bee31",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/TEST-EVIDENCE.json",
+      "bytes": 3581,
+      "sha256": "accf7409dca6d77aef4f0d98a484125b05f037ecf4f034218d9c42fb397d5c33",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/file-inventory.json",
+      "bytes": 1929,
+      "sha256": "718bf9d6fbd2aa72e90334e778ec56d5511ecd090168eecc6207d40b026cdcc1",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/git-final.json",
+      "bytes": 829,
+      "sha256": "5690cb79f1a9de918cbd5240d5b0a425113bdb3b2583e0babacb98fb5bea4180",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/git-preflight.json",
+      "bytes": 6320,
+      "sha256": "83aa729748deeacd0423781604b0d6389df21587188c81d06442993557fc6863",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d.3/git-preservation-report.md",
+      "bytes": 2527,
+      "sha256": "df9231617ea4c617d7c654cf65ea5747d316bb2bc2b9fd1631e17cc874e2a9cd",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/ATOMICITY-ROLLBACK-EVIDENCE.json",
+      "bytes": 6342,
+      "sha256": "61baee3d5d559a2e9946f493f41664f04f861818063c4fb4f435c7fb54504310",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/AUDIT-OPERATION-COVERAGE-MATRIX.md",
+      "bytes": 4890,
+      "sha256": "2c44aa3a99960ebb6b3fddd27ca9f745cc9007a7579d636def807c36fd58a2ed",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/CHECKS.json",
+      "bytes": 15103,
+      "sha256": "d5cabb7dbcffb93c3d5c7a8302944c0d74edace9bd1cf86b14a4d2dbec149839",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/IMPLEMENTATION-REPORT.md",
+      "bytes": 8237,
+      "sha256": "6ff3f15132300e766f742ff6c3960c1b22e83e16f019e7955818db2d47444485",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/TEST-EVIDENCE.json",
+      "bytes": 25509,
+      "sha256": "2ea073efe96e4925f0975565fbad827fd8e51ac65241627d594929f3167e7e77",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/UNSUPPORTED-ATOMICITY.md",
+      "bytes": 1069,
+      "sha256": "2f87bed1772bd02bb81770c645c776502ce5f24b0dbc0b1ed54ade6b9b0050ad",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/cleanup-evidence.json",
+      "bytes": 1343,
+      "sha256": "aacefb95d555965fe3eca251796a38baae5cb36d86af3aed1d9dce339cbe9d61",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/external-index-observation.json",
+      "bytes": 6104,
+      "sha256": "9c69a7e59bab5a8c2a1e29feb1b3025eee7c61cd352e902a998f8bb5e06a6e0c",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/file-inventory.json",
+      "bytes": 12601,
+      "sha256": "45bdb44144b9dc83aa14646d73e07457bcb492fd46e79ff4f842c4735e7d7db7",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/git-final.json",
+      "bytes": 10560,
+      "sha256": "9a9dbe4f837fb060897b27b2fd87adf81b4f0981be7b210148a0f13706996b6e",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/git-preflight.json",
+      "bytes": 290,
+      "sha256": "e0b8ed8023bd6f0ca97a8e5a83f9d37444defbe63fc7cea0933ab981a4c30428",
+      "status": "byte-identical"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2d/git-preservation-report.md",
+      "bytes": 2050,
+      "sha256": "ab6bcd5f31eb80b447a921fbf259f28dfd847f631a7991e1963c2ba96cd226e4",
+      "status": "byte-identical"
+    }
+  ],
+  "historicalRawLogsUnavailableBeforeHashCapture": [
+    "backend/verification/admin/p1.7b.2d.3/paired-run-1.tap.log",
+    "backend/verification/admin/p1.7b.2d.3/paired-run-2.tap.log"
+  ],
+  "noTaskStagingCommitsPushesDeployments": true,
+  "externalIndexObservation": "First status showed 17 staged paths and untracked D3; six D3 documents became staged before retained preflight captured 23 staged paths. No task staging command was issued."
+}

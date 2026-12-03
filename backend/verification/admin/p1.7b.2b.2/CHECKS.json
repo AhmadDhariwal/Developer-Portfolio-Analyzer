@@ -1,0 +1,124 @@
+{
+  "source": [
+    "backend/src/core/middleware/orgMiddleware.js",
+    "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js"
+  ],
+  "prettierWrite": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/core/middleware/orgMiddleware.js",
+      "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "backend/src/core/middleware/orgMiddleware.js 96ms (unchanged)\nbackend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js 50ms (unchanged)",
+    "stderr": ""
+  },
+  "syntax": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/core/middleware/orgMiddleware.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "prettierCheck": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "frontend/node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "--print-width",
+      "100",
+      "--single-quote",
+      "--trailing-comma",
+      "none",
+      "backend/src/core/middleware/orgMiddleware.js",
+      "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!",
+    "stderr": ""
+  },
+  "whitespace": [
+    {
+      "command": ["git", "diff", "--check"],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/src/core/middleware/orgMiddleware.js', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "command": ["git", "diff", "--cached", "--check"],
+      "exitCode": 2,
+      "stdout": "backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md:3: trailing whitespace.\n+**Verdict:** **CONDITIONAL PASS**  \nbackend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md:4: trailing whitespace.\n+**Target Slice:** `P1.7B.2B` (Atomic Super Admin Account & Membership Reconciliation)  \nbackend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md:5: trailing whitespace.\n+**Branch:** `fix/superadmin` (Preflight `HEAD` `3bd0c947c099024d8e2a9dce23af62bca464baa3` -> Final `HEAD` `41217ca42c7a1c76a16328c0f0f796823843dd75`)",
+      "stderr": ""
+    }
+  ],
+  "newSourceWhitespace": {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--check",
+      "--",
+      "NUL",
+      "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "warning: in the working copy of 'backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js', LF will be replaced by CRLF the next time Git touches it",
+    "passed": true,
+    "note": "Exit 1 denotes the expected new-file diff; no whitespace diagnostics."
+  },
+  "cleanupReview": {
+    "temporaryTaskArtifactsRemaining": [],
+    "deleted": [],
+    "moved": [],
+    "note": "No obsolete task-owned repository artifacts created. Final test log and reports retained; disposable Mongo fixture cleanup completed in test hooks."
+  },
+  "passed": true,
+  "taskOwnedStagedWhitespace": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "backend/src/core/middleware/orgMiddleware.js",
+      "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "taskOwnedChecksPassed": true,
+  "wholeIndexWhitespacePassed": false,
+  "knownPreExistingIssues": [
+    {
+      "path": "backend/verification/admin/p1.7b.2b.1/FINAL-INDEPENDENT-ACCEPTANCE.md",
+      "lines": [3, 4, 5],
+      "issue": "Staged Markdown hard-break/trailing spaces reported by whole-index git diff --cached --check.",
+      "preserved": true,
+      "proof": "Complete staged diff SHA-256 matches the preflight baseline."
+    }
+  ]
+}

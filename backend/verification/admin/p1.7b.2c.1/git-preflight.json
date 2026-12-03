@@ -1,0 +1,137 @@
+{
+  "capturedAt": "2026-11-30T13:58:43.602Z",
+  "branch": "fix/superadmin",
+  "head": "caa089af98a1389cee3d2875ab298380a2d104ed",
+  "headTree": "92e43508615a4d64a7f955f8081f38c27cb023b1",
+  "target": "not applicable",
+  "statusShort": [
+    "A  backend/src/modules/admin/services/accountContinuityService.js",
+    "M  backend/src/modules/auth/services/accountDeletionService.js",
+    "M  backend/src/modules/super-admin/controllers/superAdminController.js",
+    "A  backend/src/modules/super-admin/services/accountDeletionService.js",
+    "M  backend/src/modules/super-admin/services/accountReconciliationService.js",
+    "A  backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+    "A  backend/verification/admin/p1.7b.2c/CHECKS.json",
+    "A  backend/verification/admin/p1.7b.2c/IMPLEMENTATION-REPORT.md",
+    "A  backend/verification/admin/p1.7b.2c/TEST-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2c/TRANSACTION-ROLLBACK-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2c/cleanup-evidence.json",
+    "A  backend/verification/admin/p1.7b.2c/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.2c/git-final.json",
+    "A  backend/verification/admin/p1.7b.2c/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.2c/git-preservation-report.md"
+  ],
+  "stagedFiles": [
+    "backend/src/modules/admin/services/accountContinuityService.js",
+    "backend/src/modules/auth/services/accountDeletionService.js",
+    "backend/src/modules/super-admin/controllers/superAdminController.js",
+    "backend/src/modules/super-admin/services/accountDeletionService.js",
+    "backend/src/modules/super-admin/services/accountReconciliationService.js",
+    "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+    "backend/verification/admin/p1.7b.2c/CHECKS.json",
+    "backend/verification/admin/p1.7b.2c/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.7b.2c/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2c/TRANSACTION-ROLLBACK-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2c/cleanup-evidence.json",
+    "backend/verification/admin/p1.7b.2c/file-inventory.json",
+    "backend/verification/admin/p1.7b.2c/git-final.json",
+    "backend/verification/admin/p1.7b.2c/git-preflight.json",
+    "backend/verification/admin/p1.7b.2c/git-preservation-report.md"
+  ],
+  "unstagedFiles": [],
+  "untrackedFiles": [],
+  "baselineFileHashes": {
+    "backend/src/modules/admin/services/accountContinuityService.js": {
+      "bytes": 3811,
+      "sha256": "048e6ab74bb4555e236ca9d0d64dcc1305d0e227c049d775d841773f4f0e64a6"
+    },
+    "backend/src/modules/auth/services/accountDeletionService.js": {
+      "bytes": 8996,
+      "sha256": "9a015a29c2a00ee239e82a4168c7760437a40ea241bb7096a5de134b4fed4e57"
+    },
+    "backend/src/modules/super-admin/controllers/superAdminController.js": {
+      "bytes": 32286,
+      "sha256": "8f46d39427967598fce9fcc9390d2db172443a5f1971774ab6ced7b56faf28b4"
+    },
+    "backend/src/modules/super-admin/services/accountDeletionService.js": {
+      "bytes": 1611,
+      "sha256": "0e2a836b41e5af686082c997fad2c2f617237797c3d42cc90634debb1d6e3cde"
+    },
+    "backend/src/modules/super-admin/services/accountReconciliationService.js": {
+      "bytes": 10003,
+      "sha256": "275734b1f8eecc55282f694bb62516c628ae09a50dc53fd19d6b6565d2730f3d"
+    },
+    "backend/src/tests/admin/accountDeletionContinuity.integration.test.js": {
+      "bytes": 29005,
+      "sha256": "3e77ad2d081ed7445e01fa3115bec23b759a6ee0298040af4d9264b11b4b2caa"
+    },
+    "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js": {
+      "bytes": 39541,
+      "sha256": "ab02c0113ec1408b41d4f0f067966e9eefdccfe4cc308b856fd1e269bdc327ab"
+    },
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js": {
+      "bytes": 11705,
+      "sha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151"
+    },
+    "backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js": {
+      "bytes": 49802,
+      "sha256": "72647741d08f26718b1b166bb4b9a7d26a88b372eed35ea5fe1402669e67f4db"
+    },
+    "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js": {
+      "bytes": 34590,
+      "sha256": "2ea55929ec8511ea1febdf0add042f682db54ecab099d66ce34aea1624161ba6"
+    },
+    "backend/src/tests/admin/organizationGovernance.integration.test.js": {
+      "bytes": 41211,
+      "sha256": "a8b353696d90323fb203f849cf20e7e1bc90512bc76d4ade0d05ac0a45456dd5"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "bytes": 21876,
+      "sha256": "b870ed092abe3db8a4e333d8407908539d87db9019fff9976273975c73f511d9"
+    },
+    "backend/src/tests/profile/profileAccountSecurity.test.js": {
+      "bytes": 7812,
+      "sha256": "474547156d90205d293889eb6b4abacee208106e715eac8fb4b235be89080505"
+    },
+    "backend/verification/admin/p1.6a.2/raw-audit-inspection.json": {
+      "bytes": 2604,
+      "sha256": "8d709421dfc3ff11a391d347b379916e503fa34127097cdb2567c32e8a933a99"
+    },
+    "backend/verification/admin/p1.7b.2c/CHECKS.json": {
+      "bytes": 6736,
+      "sha256": "7d40b4e28637fa1a193aff8f035f5e375622f417fedf6afbd5a11f7b9de328e4"
+    },
+    "backend/verification/admin/p1.7b.2c/IMPLEMENTATION-REPORT.md": {
+      "bytes": 10949,
+      "sha256": "67da4fc6a57355d8070b596a6aa5fd457e8698984192cae5ee38cf8308318248"
+    },
+    "backend/verification/admin/p1.7b.2c/TEST-EVIDENCE.json": {
+      "bytes": 16710,
+      "sha256": "6b233d6bc63a93eb2c2dc11be7218188e11f08e5cd257770557cc839f93d7781"
+    },
+    "backend/verification/admin/p1.7b.2c/TRANSACTION-ROLLBACK-EVIDENCE.json": {
+      "bytes": 4457,
+      "sha256": "df0f6ec85d37d272389060a3cd834f6aefa2e1eba0466ddb647142edc1d3190a"
+    },
+    "backend/verification/admin/p1.7b.2c/cleanup-evidence.json": {
+      "bytes": 706,
+      "sha256": "b187b7603e183af2562228b30fcc1f6d9b8ecd5c4003dcdb2fbb5311a0cedf47"
+    },
+    "backend/verification/admin/p1.7b.2c/file-inventory.json": {
+      "bytes": 6548,
+      "sha256": "a08cd8541c49fdb6b2c3e5a6e2dcef2062b510188a491c200632051b33d919eb"
+    },
+    "backend/verification/admin/p1.7b.2c/git-final.json": {
+      "bytes": 7254,
+      "sha256": "66220363095cb1c2f4c879cb634a00081349c869c5b4438171a7d9cd3558af26"
+    },
+    "backend/verification/admin/p1.7b.2c/git-preflight.json": {
+      "bytes": 6952,
+      "sha256": "f2422d33d36a676e996a16824a2f53c2adcad6aa97e23bc8b9211f64bebcae18"
+    },
+    "backend/verification/admin/p1.7b.2c/git-preservation-report.md": {
+      "bytes": 1529,
+      "sha256": "b9421d4fdca8e7d34ee9c7d3c8d89dc628a019f5df20bc99b612860b7e4a5a26"
+    }
+  }
+}

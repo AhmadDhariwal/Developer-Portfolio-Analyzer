@@ -1,0 +1,269 @@
+<div class="sa-page">
+  <app-sa-page-header
+    eyebrow="Recruiter Operations"
+    title="Recruiters"
+    subtitle="Recruiter accounts, organization affiliations, team assignments, and hiring pipeline telemetry."
+    [loading]="loading"
+    [metaPill]="total === 1 ? '1 recruiter' : total + ' recruiters'"
+  >
+    <ng-container header-actions>
+      <button type="button" class="primary" (click)="openCreate()">Add Recruiter</button>
+    </ng-container>
+  </app-sa-page-header>
+
+  @if (hasLoadedOnce && !feedback.error) {
+    <div class="sa-recruiters__kpi-grid" aria-label="Recruiters analytics">
+      <app-sa-kpi-card
+        label="Matching recruiter accounts"
+        [value]="total"
+        subtitle="Total matching current filters"
+        tone="indigo"
+      />
+      <app-sa-kpi-card
+        label="Active accounts on this page"
+        [value]="activeOnPage"
+        subtitle="Account login enabled"
+        tone="green"
+      />
+      <app-sa-kpi-card
+        label="Active direct memberships on this page"
+        [value]="directActiveOnPage"
+        subtitle="Verified direct organization authority"
+        tone="blue"
+      />
+    </div>
+  }
+
+  <div class="sa-filters sa-recruiters__filters">
+    <div class="field field--search">
+      <label for="sa-rec-search">Search</label>
+      <input
+        id="sa-rec-search"
+        [(ngModel)]="search"
+        aria-label="Search accounts"
+        maxlength="120"
+        placeholder="Search by name or email..."
+        (keydown.enter)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-org">Affiliation</label>
+      <select
+        id="sa-rec-org"
+        aria-label="Account affiliation"
+        [(ngModel)]="organizationId"
+        (change)="load(1)"
+      >
+        <option value="">All account affiliations</option>
+        @for (o of organizations; track o._id) {
+          <option [value]="o._id">{{ o.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-team">Assigned team</label>
+      <select
+        id="sa-rec-team"
+        aria-label="Team membership filter"
+        [(ngModel)]="teamId"
+        (change)="load(1)"
+      >
+        <option value="">All teams</option>
+        @for (t of filterTeams; track t._id) {
+          <option [value]="t._id">{{ t.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-status">Account status</label>
+      <select
+        id="sa-rec-status"
+        aria-label="Account status"
+        [(ngModel)]="active"
+        (change)="load(1)"
+      >
+        <option value="">All account statuses</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-from">Joined from</label>
+      <input
+        id="sa-rec-from"
+        type="date"
+        aria-label="Joined from"
+        [(ngModel)]="joinedFrom"
+        (change)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-to">Joined to</label>
+      <input
+        id="sa-rec-to"
+        type="date"
+        aria-label="Joined to"
+        [(ngModel)]="joinedTo"
+        (change)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-sort">Sort by</label>
+      <select id="sa-rec-sort" aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+        <option value="createdAt">Joined Date</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-rec-order">Direction</label>
+      <select
+        id="sa-rec-order"
+        aria-label="Sort direction"
+        [(ngModel)]="sortOrder"
+        (change)="load(1)"
+      >
+        <option value="desc">Desc</option>
+        <option value="asc">Asc</option>
+      </select>
+    </div>
+
+    <div class="sa-recruiters__filter-actions">
+      <button type="button" class="primary" (click)="load(1)">Search</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
+  </div>
+
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
+
+  <div class="sa-full-table" tabindex="0" role="region" aria-label="Recruiters directory">
+    <div class="sa-table-head">
+      <strong>{{ total }} {{ total === 1 ? 'recruiter' : 'recruiters' }}</strong>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+    </div>
+
+    @if (loading && !hasLoadedOnce) {
+      <div class="sa-recruiters__skeleton" role="status" aria-label="Loading recruiters">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="sa-skeleton sa-recruiters__skeleton-row"></div>
+        }
+      </div>
+    } @else if (!feedback.error && recruiters.length > 0) {
+      <div class="sa-table-scroll">
+        <table class="sa-table-responsive">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Organization</th>
+              <th>Assigned Teams</th>
+              <th>Account</th>
+              <th>Direct organization membership</th>
+              <th>Joined</th>
+              <th class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of recruiters; track r._id) {
+              <tr>
+                <td>
+                  <div class="sa-recruiters__identity">
+                    <strong>{{ r.name }}</strong>
+                    <small class="account-email">{{ r.email }}</small>
+                  </div>
+                </td>
+                <td>{{ r.organizationName || r.organizationId?.name || 'No affiliation' }}</td>
+                <td>{{ r.assignedTeams?.length ? teamNames(r.assignedTeams) : '—' }}</td>
+                <td>
+                  <app-sa-status-badge
+                    [label]="r.isActive !== false ? 'Active' : 'Inactive'"
+                    [tone]="r.isActive !== false ? 'success' : 'danger'"
+                  />
+                </td>
+                <td><sa-membership-status [account]="r" /></td>
+                <td>{{ r.createdAt | date: 'mediumDate' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <a class="action-btn primary" [routerLink]="['/super-admin/users', r._id]">
+                      Details
+                    </a>
+                    <button type="button" class="action-btn" (click)="viewAnalytics(r)">
+                      Analytics
+                    </button>
+                    <button type="button" class="action-btn" (click)="openEdit(r)">Edit</button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      [class.danger]="r.isActive !== false"
+                      [class.success]="r.isActive === false"
+                      [disabled]="feedback.busy"
+                      (click)="toggle(r)"
+                    >
+                      {{ r.isActive !== false ? 'Deactivate' : 'Reactivate' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      [disabled]="feedback.busy"
+                      (click)="removeRecruiter(r)"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!loading && !feedback.error && recruiters.length === 0) {
+      <div class="sa-recruiters__empty-wrap">
+        <div class="sa-empty">
+          <strong>No recruiters found</strong>
+          <p>Try clearing search keywords, date filters, or status filters.</p>
+        </div>
+      </div>
+    }
+
+    @if ((!loading || hasLoadedOnce) && !feedback.error) {
+      <sa-pager
+        [page]="page"
+        [totalPages]="totalPages"
+        [total]="total"
+        [pageSize]="pageSize"
+        (change)="load($event)"
+      />
+    }
+  </div>
+</div>
+
+<app-sa-recruiter-analytics-drawer
+  [open]="analyticsPanelOpen"
+  [loading]="analyticsLoading"
+  [error]="analyticsError"
+  [busy]="feedback.busy"
+  [recruiter]="selectedRecruiter"
+  [data]="analyticsData"
+  [assignmentTeams]="assignmentTeams"
+  [(selectedTeamId)]="selectedTeamId"
+  (close)="closeAnalytics()"
+  (assignTeam)="assignSelectedTeam()"
+  (removeTeam)="removeSelectedTeam($event)"
+/>
+
+<sa-user-form-modal
+  [open]="formOpen"
+  [mode]="formMode"
+  role="recruiter"
+  [organizations]="organizations"
+  [user]="selected"
+  [busy]="formBusy"
+  [error]="formError"
+  (close)="formOpen = false"
+  (save)="save($event)"
+/>

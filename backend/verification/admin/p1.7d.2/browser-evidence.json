@@ -1,0 +1,104 @@
+{
+  "verifiedAt": "2026-12-01T19:22:26.999Z",
+  "branch": "fix/superadmin",
+  "head": "f09c23897b46b43f3fcb852d7a6a298b16620494",
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "servedBundle": "frontend/dist/frontend/browser",
+  "productionDatabaseUsed": false,
+  "checks": {
+    "analyticsLabels": {
+      "hasJobClosureRate": true,
+      "hasClosurePct667": true,
+      "hasLegacyHiringSuccessText": false,
+      "hasEstDailyAiRecords": true,
+      "hasAiRatio3Of10": true,
+      "hasEstimateSubtitle": true,
+      "hasMojibake": false
+    },
+    "orgDetailUtf8": {
+      "hasValidMiddot": true,
+      "hasMojibake": false
+    },
+    "activitySecurityUtf8AndScope": {
+      "hasValidMiddot": true,
+      "hasMojibake": false,
+      "hasSuspendOp": true,
+      "hasAssignTeamOp": true,
+      "hasDenialRoutePattern": true,
+      "hasTotalEvents3": true,
+      "excludesTenantEvent": true,
+      "excludesSentinel": true
+    }
+  },
+  "overflowChecks": [
+    {
+      "label": "analytics-desktop-light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "label": "analytics-desktop-dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "label": "analytics-mobile-dark",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "label": "org-detail-desktop-light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "label": "org-detail-desktop-dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "label": "org-detail-mobile-light",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "label": "activity-desktop-light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "label": "activity-desktop-dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "label": "activity-mobile-dark",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "unexpectedHttpFailures": [],
+  "screenshots": [
+    "screenshots/01-analytics-desktop-light.png",
+    "screenshots/02-analytics-desktop-dark.png",
+    "screenshots/03-analytics-mobile-dark.png",
+    "screenshots/04-org-detail-desktop-light.png",
+    "screenshots/05-org-detail-desktop-dark.png",
+    "screenshots/06-org-detail-mobile-light.png",
+    "screenshots/07-activity-security-desktop-light.png",
+    "screenshots/08-activity-security-desktop-dark.png",
+    "screenshots/09-activity-security-mobile-dark.png"
+  ],
+  "finishedAt": "2026-12-01T19:23:05.696Z"
+}

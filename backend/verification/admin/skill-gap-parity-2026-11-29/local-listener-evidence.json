@@ -1,0 +1,14 @@
+{
+  "port": 5000,
+  "processes": [
+    {
+      "mentionsBackendIndex": true,
+      "parentPid": 32908,
+      "pid": 26584,
+      "startUtc": "2026-11-28T17:07:07.7665098Z",
+      "name": "node"
+    }
+  ],
+  "observedUtc": "2026-11-29T09:50:24.9323339Z",
+  "sourceReadOnlyUriConfigured": false
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "name": "redis-clean-2",
+    "args": [
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "backend/src/tests/core/platformSettingsWorkers.test.js"
+    ],
+    "code": 0,
+    "elapsedMs": 99708
+  },
+  {
+    "name": "redis-clean-3",
+    "args": [
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "backend/src/tests/core/platformSettingsWorkers.test.js"
+    ],
+    "code": 0,
+    "elapsedMs": 92125
+  }
+]

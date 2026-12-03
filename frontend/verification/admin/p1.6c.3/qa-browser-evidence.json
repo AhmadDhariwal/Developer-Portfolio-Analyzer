@@ -1,0 +1,1818 @@
+{
+  "startedAt": "2026-11-28T13:40:10.663Z",
+  "apiMocks": false,
+  "productionDataUsed": false,
+  "externalDelivery": false,
+  "sections": {
+    "governanceUiAndPolicies": {
+      "usage": {
+        "readOnlyNoInputs": true,
+        "normalHasCapacityAvailable": true,
+        "atCapHasBadge": true,
+        "overCapHasBadge": true,
+        "zeroCapHasSafeFallback": true
+      },
+      "generalSettings": {
+        "unsavedGuardPrompted": "Discard unsaved organization changes?",
+        "stayedOnSettingsAfterCancel": true,
+        "brokenLogoFallback": {
+          "mainImgCount": 0,
+          "visibleBrokenImgCount": 0,
+          "hasBrandingConfiguredNotice": true
+        },
+        "retryVisibleAfterAbort": true,
+        "recoveredAfterRetry": true
+      },
+      "concurrency": {
+        "conflictShot": "frontend/verification/admin/p1.6c.3/screenshots/conflict-409-settings.png",
+        "draftPreserved": true,
+        "explicitAckRequired": true
+      },
+      "dashboardOffAll5Gated": {
+        "kpiGridCount": 0,
+        "hasTeamAnalyticsHeading": false,
+        "hasRecruiterPerfHeading": false,
+        "hasJobTrendsHeading": false,
+        "hasActivityHeading": false
+      },
+      "secondAdminDashOff": {
+        "kpiGridCount": 0,
+        "hasTeamAnalyticsHeading": false,
+        "hasRecruiterPerfHeading": false,
+        "hasJobTrendsHeading": false,
+        "hasActivityHeading": false
+      },
+      "dashboardOnRestored": {
+        "kpiGridCount": 1,
+        "hasTeamAnalyticsHeading": true,
+        "hasRecruiterPerfHeading": true,
+        "hasJobTrendsHeading": true,
+        "hasActivityHeading": true
+      },
+      "policy1RestrictionNotice": {
+        "noticePresent": true,
+        "asideRole": "status",
+        "asideVisible": true,
+        "strongText": "New job creation",
+        "paragraphText": "Restricted by organization policy. Existing authorized job management remains available.",
+        "refreshButtonText": "Refresh permissions",
+        "refreshButtonDisabled": false,
+        "newJobButtonText": "+ New Job",
+        "newJobButtonDisabled": true,
+        "mainTextSnippet": "New job creation\n\nRestricted by organization policy. Existing authorized job management remains available.\n\nRefresh permissions\nRECRUITER HUB · REQUISITIONS\nJobs\n\nManage your jobs and explicitly shared team requisitions.\n\n2 jobs in view\n+ New Job\nALL JOBS\n2\nOwned and shared team roles\nOPEN\n2\nActively hiring\nDRAFT\n0\nPending publish\nCLOSED\n0\nArchived or filled\nAll (2)\nOpen (2)\nDraft (0)\nClosed (0)\nRequisition Status Breakdown\nOpen: 2 · Draft: 0 · Closed: 0\nPublished Application Backend Role\n\nBacke",
+        "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/recruiter-job-creation-restricted.png",
+        "afterReenable": {
+          "asideVisible": false,
+          "newJobButtonDisabled": false
+        }
+      },
+      "policy6MatchingNotice": {
+        "noticeText": "New matching and ranking\n\nRestricted by organization policy. Historical evaluations remain subject to their resource grants.\n\nRefresh permissions",
+        "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/recruiter-matching-restricted.png"
+      },
+      "policy7InvitationsNotice": {
+        "noticeVisible": true,
+        "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/invitations-restricted.png"
+      },
+      "membersDirectory": {
+        "filteredMembersRows": 1,
+        "membersDialogKeyboardWorks": true
+      },
+      "invitationsLifecycle": {
+        "invitationCreatedInUi": true,
+        "invitationResentInUi": true,
+        "invitationRevokedInUi": true
+      }
+    },
+    "stabilityAndTelemetry": {
+      "orgBNoLeakDuringDelayedCapSwitch": true,
+      "spaSoakTransitions": 16,
+      "capCallsDuringAdminSoak": 1,
+      "sseCallsDuringAdminSoak": 1,
+      "ng0100Errors": 0,
+      "browserMaxConcurrentStreams": 1,
+      "unexpected429Count": 0,
+      "matrixProfilesChecked": 42,
+      "screenshotsOnDiskCount": 40,
+      "representativeScreenshots": {
+        "1440x900-light-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization.png",
+        "1440x900-light-organization-settings.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization-settings.png",
+        "1440x900-light-organization-policies.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization-policies.png",
+        "1440x900-light-organization-members.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization-members.png",
+        "1440x900-light-organization-invitations.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization-invitations.png",
+        "1440x900-light-organization-usage.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization-usage.png",
+        "1440x900-dark-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization.png",
+        "1440x900-dark-organization-settings.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization-settings.png",
+        "1440x900-dark-organization-policies.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization-policies.png",
+        "1440x900-dark-organization-members.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization-members.png",
+        "1440x900-dark-organization-invitations.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization-invitations.png",
+        "1440x900-dark-organization-usage.png": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization-usage.png",
+        "1024x768-system-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/1024x768-system-organization.png",
+        "768x1024-light-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/768x1024-light-organization.png",
+        "390x844-light-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/390x844-light-organization.png",
+        "mobileDrawer": "frontend/verification/admin/p1.6c.3/screenshots/mobile-390-drawer-dark.png",
+        "390x844-dark-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/390x844-dark-organization.png",
+        "390x844-dark-organization-settings.png": "frontend/verification/admin/p1.6c.3/screenshots/390x844-dark-organization-settings.png",
+        "390x844-dark-organization-members.png": "frontend/verification/admin/p1.6c.3/screenshots/390x844-dark-organization-members.png",
+        "390x844-dark-organization-invitations.png": "frontend/verification/admin/p1.6c.3/screenshots/390x844-dark-organization-invitations.png",
+        "320x640-light-organization.png": "frontend/verification/admin/p1.6c.3/screenshots/320x640-light-organization.png",
+        "320x640-light-organization-policies.png": "frontend/verification/admin/p1.6c.3/screenshots/320x640-light-organization-policies.png",
+        "320x640-light-organization-usage.png": "frontend/verification/admin/p1.6c.3/screenshots/320x640-light-organization-usage.png"
+      }
+    },
+    "routesAndNotifications": {
+      "postLoginPath": "/app/admin/dashboard",
+      "aliasResults": [
+        {
+          "aliasUrl": "/app/admin/console",
+          "expectedPath": "/app/admin/organization",
+          "resolved": "/app/admin/organization",
+          "afterReload": "/app/admin/organization",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Organization overview",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console?tab=overview",
+          "expectedPath": "/app/admin/organization",
+          "resolved": "/app/admin/organization",
+          "afterReload": "/app/admin/organization",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Organization overview",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console?tab=teams",
+          "expectedPath": "/app/admin/teams",
+          "resolved": "/app/admin/teams",
+          "afterReload": "/app/admin/teams",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Teams",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console?tab=recruiters",
+          "expectedPath": "/app/admin/recruiters",
+          "resolved": "/app/admin/recruiters",
+          "afterReload": "/app/admin/recruiters",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Recruiter Console",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console?tab=invitations",
+          "expectedPath": "/app/admin/organization/invitations",
+          "resolved": "/app/admin/organization/invitations",
+          "afterReload": "/app/admin/organization/invitations",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Invitations",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console?tab=preferences",
+          "expectedPath": "/app/admin/organization/settings",
+          "resolved": "/app/admin/organization/settings",
+          "afterReload": "/app/admin/organization/settings",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "General settings",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console?tab=activity",
+          "expectedPath": "/app/admin/activity-logs",
+          "resolved": "/app/admin/activity-logs",
+          "afterReload": "/app/admin/activity-logs",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Activity Logs",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console/preferences",
+          "expectedPath": "/app/admin/organization/settings",
+          "resolved": "/app/admin/organization/settings",
+          "afterReload": "/app/admin/organization/settings",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "General settings",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin/console/performance-statistics",
+          "expectedPath": "/app/admin/performance",
+          "resolved": "/app/admin/performance",
+          "afterReload": "/app/admin/performance",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Analytics Dashboard",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin-console",
+          "expectedPath": "/app/admin/organization",
+          "resolved": "/app/admin/dashboard",
+          "afterReload": "/app/admin/dashboard",
+          "matchedPath": false,
+          "reloadConsistent": true,
+          "h1Text": "Organization",
+          "matchedH1": false
+        },
+        {
+          "aliasUrl": "/app/admin-console/overview",
+          "expectedPath": "/app/admin/organization",
+          "resolved": "/app/admin/organization",
+          "afterReload": "/app/admin/organization",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Organization overview",
+          "matchedH1": true
+        },
+        {
+          "aliasUrl": "/app/admin-console/performance-statistics",
+          "expectedPath": "/app/admin/performance",
+          "resolved": "/app/admin/performance",
+          "afterReload": "/app/admin/performance",
+          "matchedPath": true,
+          "reloadConsistent": true,
+          "h1Text": "Analytics Dashboard",
+          "matchedH1": true
+        }
+      ],
+      "allAliasesMatched": false,
+      "historyChecks": {
+        "reloadPath": "/app/admin/organization/policies",
+        "backPath": "/app/admin/organization/settings",
+        "forwardPath": "/app/admin/organization/policies"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "unauthorizedRouteChecks": [
+        {
+          "label": "affiliationOnlyAdmin",
+          "landedFromAdminConsole": "/app/admin/dashboard",
+          "landedFromSettings": "/app/admin/organization/settings",
+          "renderedSettingsForm": false
+        },
+        {
+          "label": "recruiterTeamAdmin",
+          "landedFromAdminConsole": "/app/recruiter/dashboard",
+          "landedFromSettings": "/app/recruiter/dashboard",
+          "renderedSettingsForm": false
+        },
+        {
+          "label": "publicDeveloper",
+          "landedFromAdminConsole": "/app/dashboard",
+          "landedFromSettings": "/app/dashboard",
+          "renderedSettingsForm": false
+        },
+        {
+          "label": "superAdmin",
+          "landedFromAdminConsole": "/super-admin/dashboard",
+          "landedFromSettings": "/super-admin/dashboard",
+          "renderedSettingsForm": false
+        }
+      ],
+      "notificationServiceCreateProbe": {
+        "inputTarget": "/app/admin/organization",
+        "storedMetaTarget": "/app/notifications",
+        "safePathsHasOrg": false,
+        "safePathsList": [
+          "/app/profile",
+          "/app/resume-analyzer",
+          "/app/github-analyzer",
+          "/app/dashboard",
+          "/app/career-sprint",
+          "/app/notifications",
+          "/app/support",
+          "/app/skill-gap",
+          "/app/recommendations",
+          "/app/weekly-reports",
+          "/app/integrations",
+          "/app/portfolio",
+          "/app/jobs?view=internal",
+          "/app/recruiter/jobs"
+        ]
+      },
+      "notifBellChecks": [
+        {
+          "title": "Org Settings Direct Notice",
+          "apiReturnedTarget": "/app/admin/organization/settings",
+          "landedUrl": "/app/admin/activity-logs"
+        },
+        {
+          "title": "Service-Created Org Target Probe",
+          "apiReturnedTarget": "/app/notifications",
+          "landedUrl": "/app/admin/activity-logs"
+        },
+        {
+          "title": "Admin Teams Direct Notice",
+          "apiReturnedTarget": "/app/admin/teams",
+          "landedUrl": "/app/admin/teams"
+        },
+        {
+          "title": "Unsafe External Target Notice",
+          "apiReturnedTarget": "https://attacker.test/phish",
+          "landedUrl": "/app/admin/activity-logs"
+        },
+        {
+          "title": "Foreign Recruiter Target Notice",
+          "apiReturnedTarget": "/app/recruiter/jobs",
+          "landedUrl": "/app/admin/activity-logs"
+        },
+        {
+          "title": "Console Preferences Notice",
+          "apiReturnedTarget": "/app/admin/console?tab=preferences",
+          "landedUrl": "/app/admin/organization/settings"
+        },
+        {
+          "title": "Organization Canonical Notice",
+          "apiReturnedTarget": "/app/admin/organization",
+          "landedUrl": "/app/admin/activity-logs"
+        }
+      ]
+    }
+  },
+  "observations": [],
+  "failures": [
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "1440x900-light",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 2060,
+          "width": 1184,
+          "vw": 1440
+        }
+      ]
+    },
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "1440x900-dark",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 2060,
+          "width": 1184,
+          "vw": 1440
+        }
+      ]
+    },
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "1024x768-system",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 668,
+          "right": 1852,
+          "width": 1184,
+          "vw": 1024
+        }
+      ]
+    },
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "768x1024-light",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 410,
+          "right": 1594,
+          "width": 1184,
+          "vw": 768
+        }
+      ]
+    },
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "390x844-light",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 390
+        }
+      ]
+    },
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "390x844-dark",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 390
+        }
+      ]
+    },
+    {
+      "block": "Responsive Matrix: Clipped Controls",
+      "profile": "320x640-light",
+      "route": "/app/admin/organization",
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 320
+        }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "label": "1440x900-light:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 2060,
+          "width": 1184,
+          "vw": 1440
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 855,
+        "cardRight": 1410,
+        "cardWidth": 555,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 553,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 2060,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 876,
+        "linkRight": 2060,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "1440x900-light:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-light:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-light:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-light:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-light:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-dark:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 2060,
+          "width": 1184,
+          "vw": 1440
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 855,
+        "cardRight": 1410,
+        "cardWidth": 555,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 553,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 2060,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 876,
+        "linkRight": 2060,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "1440x900-dark:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-dark:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-dark:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-dark:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1440x900-dark:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1024x768-system:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 668,
+          "right": 1852,
+          "width": 1184,
+          "vw": 1024
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 647,
+        "cardRight": 994,
+        "cardWidth": 347,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 345,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1852,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 668,
+        "linkRight": 1852,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "1024x768-system:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1024x768-system:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1024x768-system:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1024x768-system:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "1024x768-system:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "768x1024-light:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 410,
+          "right": 1594,
+          "width": 1184,
+          "vw": 768
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 389,
+        "cardRight": 748,
+        "cardWidth": 359,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 357,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1594,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 410,
+        "linkRight": 1594,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "768x1024-light:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "768x1024-light:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "768x1024-light:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "768x1024-light:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "768x1024-light:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-light:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 390
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 10,
+        "cardRight": 374,
+        "cardWidth": 364,
+        "cardScrollWidth": 1200,
+        "cardClientWidth": 362,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1211,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 27,
+        "linkRight": 1211,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "390x844-light:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-light:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-light:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-light:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-light:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-dark:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 390
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 10,
+        "cardRight": 374,
+        "cardWidth": 364,
+        "cardScrollWidth": 1200,
+        "cardClientWidth": 362,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1211,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 27,
+        "linkRight": 1211,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "390x844-dark:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-dark:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-dark:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-dark:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "390x844-dark:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(248, 250, 252)",
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyColor": "rgb(248, 250, 252)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "320x640-light:/app/admin/organization",
+      "pathname": "/app/admin/organization",
+      "themeAttr": "light",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": false,
+      "h1Text": "Organization overview",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 320
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 10,
+        "cardRight": 304,
+        "cardWidth": 294,
+        "cardScrollWidth": 1200,
+        "cardClientWidth": 292,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1211,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 27,
+        "linkRight": 1211,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      }
+    },
+    {
+      "label": "320x640-light:/app/admin/organization/settings",
+      "pathname": "/app/admin/organization/settings",
+      "themeAttr": "light",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": false,
+      "h1Text": "General settings",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "320x640-light:/app/admin/organization/policies",
+      "pathname": "/app/admin/organization/policies",
+      "themeAttr": "light",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": false,
+      "h1Text": "Policies & permissions",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "320x640-light:/app/admin/organization/members",
+      "pathname": "/app/admin/organization/members",
+      "themeAttr": "light",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": false,
+      "h1Text": "Members & access",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "320x640-light:/app/admin/organization/invitations",
+      "pathname": "/app/admin/organization/invitations",
+      "themeAttr": "light",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": false,
+      "h1Text": "Invitations",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    },
+    {
+      "label": "320x640-light:/app/admin/organization/usage",
+      "pathname": "/app/admin/organization/usage",
+      "themeAttr": "light",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": false,
+      "h1Text": "Resource usage",
+      "h1Color": "rgb(15, 23, 42)",
+      "bodyBg": "rgb(246, 248, 251)",
+      "bodyColor": "rgb(15, 23, 42)",
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "activityCardMetrics": null
+    }
+  ],
+  "overviewClippingVerification": [
+    {
+      "profile": "1440x900-light",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 2060,
+          "width": 1184,
+          "vw": 1440
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 855,
+        "cardRight": 1410,
+        "cardWidth": 555,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 553,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 2060,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 876,
+        "linkRight": 2060,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-light-organization.png"
+    },
+    {
+      "profile": "1440x900-dark",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 876,
+          "right": 2060,
+          "width": 1184,
+          "vw": 1440
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 855,
+        "cardRight": 1410,
+        "cardWidth": 555,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 553,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 2060,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 876,
+        "linkRight": 2060,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/1440x900-dark-organization.png"
+    },
+    {
+      "profile": "1024x768-system",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 668,
+          "right": 1852,
+          "width": 1184,
+          "vw": 1024
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 647,
+        "cardRight": 994,
+        "cardWidth": 347,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 345,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1852,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 668,
+        "linkRight": 1852,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/1024x768-system-organization.png"
+    },
+    {
+      "profile": "768x1024-light",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 410,
+          "right": 1594,
+          "width": 1184,
+          "vw": 768
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 389,
+        "cardRight": 748,
+        "cardWidth": 359,
+        "cardScrollWidth": 1204,
+        "cardClientWidth": 357,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1594,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 410,
+        "linkRight": 1594,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/768x1024-light-organization.png"
+    },
+    {
+      "profile": "390x844-light",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 390
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 10,
+        "cardRight": 374,
+        "cardWidth": 364,
+        "cardScrollWidth": 1200,
+        "cardClientWidth": 362,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1211,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 27,
+        "linkRight": 1211,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/390x844-light-organization.png"
+    },
+    {
+      "profile": "390x844-dark",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 390
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 10,
+        "cardRight": 374,
+        "cardWidth": 364,
+        "cardScrollWidth": 1200,
+        "cardClientWidth": 362,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1211,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 27,
+        "linkRight": 1211,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/390x844-dark-organization.png"
+    },
+    {
+      "profile": "320x640-light",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "clippedControlsCount": 1,
+      "clippedControls": [
+        {
+          "text": "View governance audit activity",
+          "left": 27,
+          "right": 1211,
+          "width": 1184,
+          "vw": 320
+        }
+      ],
+      "activityCardMetrics": {
+        "cardLeft": 10,
+        "cardRight": 304,
+        "cardWidth": 294,
+        "cardScrollWidth": 1200,
+        "cardClientWidth": 292,
+        "cardDisplay": "grid",
+        "cardOverflowX": "visible",
+        "strongTextSample": "POST /api/admin/invitations/6b09ab7a2b0e66d3d4d8338f/resend_WITH_REPRESENTATIVE_LONG_UNBROKEN_AUDIT_STRING_TO_TEST_CARD_WRAPPING_0123456789A",
+        "strongWidth": 1184,
+        "strongRight": 1211,
+        "strongOverflowWrap": "break-word",
+        "strongOverflowingCard": true,
+        "linkText": "View governance audit activity",
+        "linkLeft": 27,
+        "linkRight": 1211,
+        "linkWidth": 1184,
+        "linkClippedByCard": true,
+        "linkClippedByViewport": true
+      },
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/320x640-light-organization.png"
+    }
+  ],
+  "workspaceRegressions": [
+    {
+      "tag": "admin-dashboard",
+      "route": "/app/admin/dashboard",
+      "landed": "/app/admin/dashboard",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-admin-dashboard.png"
+    },
+    {
+      "tag": "admin-recruiters",
+      "route": "/app/admin/recruiters",
+      "landed": "/app/admin/recruiters",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-admin-recruiters.png"
+    },
+    {
+      "tag": "admin-teams",
+      "route": "/app/admin/teams",
+      "landed": "/app/admin/teams",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-admin-teams.png"
+    },
+    {
+      "tag": "admin-performance",
+      "route": "/app/admin/performance",
+      "landed": "/app/admin/performance",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-admin-performance.png"
+    },
+    {
+      "tag": "admin-activity-logs",
+      "route": "/app/admin/activity-logs",
+      "landed": "/app/admin/activity-logs",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-admin-activity-logs.png"
+    },
+    {
+      "tag": "recruiter-dashboard",
+      "route": "/app/recruiter/dashboard",
+      "landed": "/app/recruiter/dashboard",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-recruiter-dashboard.png"
+    },
+    {
+      "tag": "recruiter-jobs",
+      "route": "/app/recruiter/jobs",
+      "landed": "/app/recruiter/jobs",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-recruiter-jobs.png"
+    },
+    {
+      "tag": "recruiter-shortlists",
+      "route": "/app/recruiter/shortlists",
+      "landed": "/app/recruiter/shortlists",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-recruiter-shortlists.png"
+    },
+    {
+      "tag": "developer-dashboard",
+      "route": "/app/dashboard",
+      "landed": "/app/dashboard",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-developer-dashboard.png"
+    },
+    {
+      "tag": "developer-jobs",
+      "route": "/app/jobs",
+      "landed": "/app/jobs",
+      "overflow": false,
+      "clippedControlsCount": 28,
+      "clippedControls": [
+        {
+          "text": "C#",
+          "left": 1409,
+          "right": 1450,
+          "width": 41,
+          "vw": 1440
+        },
+        {
+          "text": ".NET",
+          "left": 1456,
+          "right": 1503,
+          "width": 47,
+          "vw": 1440
+        },
+        {
+          "text": "Go",
+          "left": 1509,
+          "right": 1546,
+          "width": 37,
+          "vw": 1440
+        },
+        {
+          "text": "Rust",
+          "left": 1552,
+          "right": 1600,
+          "width": 47,
+          "vw": 1440
+        },
+        {
+          "text": "PHP",
+          "left": 1606,
+          "right": 1650,
+          "width": 44,
+          "vw": 1440
+        },
+        {
+          "text": "Laravel",
+          "left": 1656,
+          "right": 1717,
+          "width": 61,
+          "vw": 1440
+        },
+        {
+          "text": "Docker",
+          "left": 1723,
+          "right": 1783,
+          "width": 60,
+          "vw": 1440
+        },
+        {
+          "text": "Kubernetes",
+          "left": 1789,
+          "right": 1874,
+          "width": 85,
+          "vw": 1440
+        },
+        {
+          "text": "AWS",
+          "left": 1880,
+          "right": 1927,
+          "width": 47,
+          "vw": 1440
+        },
+        {
+          "text": "Azure",
+          "left": 1933,
+          "right": 1987,
+          "width": 54,
+          "vw": 1440
+        }
+      ],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-developer-jobs.png"
+    },
+    {
+      "tag": "superadmin-dashboard",
+      "route": "/super-admin/dashboard",
+      "landed": "/super-admin/dashboard",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-superadmin-dashboard.png"
+    },
+    {
+      "tag": "superadmin-organizations",
+      "route": "/super-admin/organizations",
+      "landed": "/super-admin/organizations",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-superadmin-organizations.png"
+    },
+    {
+      "tag": "superadmin-settings",
+      "route": "/super-admin/settings",
+      "landed": "/super-admin/settings",
+      "overflow": false,
+      "clippedControlsCount": 0,
+      "clippedControls": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "frontend/verification/admin/p1.6c.3/screenshots/reg-superadmin-settings.png"
+    }
+  ],
+  "stageTelemetry": [
+    {
+      "stage": "stage1a-routes-and-history",
+      "emailAttemptCount": 0,
+      "emailAttemptLog": [],
+      "auditWriteErrors": [],
+      "cspViolations": [],
+      "maxConcurrentStreams": 1,
+      "requestCount": 157,
+      "unexpected429s": [],
+      "non409ClientOrServerErrors": []
+    },
+    {
+      "stage": "stage1b-unauthorized-and-notifications",
+      "emailAttemptCount": 0,
+      "emailAttemptLog": [],
+      "auditWriteErrors": [],
+      "cspViolations": [],
+      "maxConcurrentStreams": 1,
+      "requestCount": 72,
+      "unexpected429s": [],
+      "non409ClientOrServerErrors": [
+        {
+          "method": "GET",
+          "path": "/api/admin-console/governance",
+          "status": 403,
+          "ts": 1795873294918
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin-console/governance",
+          "status": 403,
+          "ts": 1795873294975
+        }
+      ]
+    },
+    {
+      "stage": "stage2-policies-settings-usage",
+      "emailAttemptCount": 2,
+      "emailAttemptLog": [
+        {
+          "transport": "sendRecruiterInvitationEmail",
+          "to": "browser-qa-invite@fictional.qa.test"
+        },
+        {
+          "transport": "sendRecruiterInvitationEmail",
+          "to": "browser-qa-invite@fictional.qa.test"
+        }
+      ],
+      "auditWriteErrors": [],
+      "cspViolations": [],
+      "maxConcurrentStreams": 3,
+      "requestCount": 137,
+      "unexpected429s": [],
+      "non409ClientOrServerErrors": []
+    },
+    {
+      "stage": "stage3-clipping-soak-matrix-regressions",
+      "emailAttemptCount": 0,
+      "emailAttemptLog": [],
+      "auditWriteErrors": [],
+      "cspViolations": [],
+      "maxConcurrentStreams": 1,
+      "requestCount": 307,
+      "unexpected429s": [],
+      "non409ClientOrServerErrors": []
+    }
+  ],
+  "telemetry": {
+    "requestCount": 673,
+    "unexpected429Count": 0,
+    "cspViolationsCount": 0,
+    "auditWriteErrorsCount": 0,
+    "emailAttemptCount": 2,
+    "maxConcurrentStreams": 3
+  },
+  "completedAt": "2026-11-28T13:45:22.436Z"
+}

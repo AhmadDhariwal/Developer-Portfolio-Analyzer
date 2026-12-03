@@ -1,0 +1,392 @@
+{
+  "generatedAt": "2026-11-30T10:47:30.708Z",
+  "productionDatabaseUsed": false,
+  "mongoUriScheme": "127.0.0.1-disposable-replica-set",
+  "lifecycleCases": [
+    {
+      "role": "admin",
+      "route": "toggle",
+      "initialRevision": 0,
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "freshTokenRevisionClaim": 1,
+      "organizationsExactMatch": true,
+      "membershipsAuthorityMatch": true,
+      "membershipsExactIncludingUpdatedAt": true,
+      "prePermissions": {
+        "adminOverview": 200,
+        "adminConsoleOverview": 200,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      },
+      "oldWhileInactiveStatuses": {
+        "/api/admin/overview": 401,
+        "/api/admin-console/overview": 401,
+        "/api/profile/me": 401
+      },
+      "currentRevWhileInactiveStatuses": {
+        "/api/admin/overview": 403,
+        "/api/admin-console/overview": 403,
+        "/api/profile/me": 403
+      },
+      "inactiveLoginValidStatus": 403,
+      "inactiveLoginWrongStatus": 401,
+      "oldAfterReactivateStatuses": {
+        "/api/admin/overview": 401,
+        "/api/admin-console/overview": 401,
+        "/api/profile/me": 401
+      },
+      "freshLoginStatus": 200,
+      "postPermissions": {
+        "adminOverview": 200,
+        "adminConsoleOverview": 200,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      }
+    },
+    {
+      "role": "admin",
+      "route": "update",
+      "initialRevision": 0,
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "freshTokenRevisionClaim": 1,
+      "organizationsExactMatch": true,
+      "membershipsAuthorityMatch": true,
+      "membershipsExactIncludingUpdatedAt": false,
+      "prePermissions": {
+        "adminOverview": 200,
+        "adminConsoleOverview": 200,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      },
+      "oldWhileInactiveStatuses": {
+        "/api/admin/overview": 401,
+        "/api/admin-console/overview": 401,
+        "/api/profile/me": 401
+      },
+      "currentRevWhileInactiveStatuses": {
+        "/api/admin/overview": 403,
+        "/api/admin-console/overview": 403,
+        "/api/profile/me": 403
+      },
+      "inactiveLoginValidStatus": 403,
+      "inactiveLoginWrongStatus": 401,
+      "oldAfterReactivateStatuses": {
+        "/api/admin/overview": 401,
+        "/api/admin-console/overview": 401,
+        "/api/profile/me": 401
+      },
+      "freshLoginStatus": 200,
+      "postPermissions": {
+        "adminOverview": 200,
+        "adminConsoleOverview": 200,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      }
+    },
+    {
+      "role": "recruiter",
+      "route": "toggle",
+      "initialRevision": 0,
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "freshTokenRevisionClaim": 1,
+      "organizationsExactMatch": true,
+      "membershipsAuthorityMatch": true,
+      "membershipsExactIncludingUpdatedAt": true,
+      "prePermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 200,
+        "recruiterHubJobs": 200,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      },
+      "oldWhileInactiveStatuses": {
+        "/api/recruiter/dashboard": 401,
+        "/api/recruiter-hub/jobs": 401,
+        "/api/profile/me": 401
+      },
+      "currentRevWhileInactiveStatuses": {
+        "/api/recruiter/dashboard": 403,
+        "/api/recruiter-hub/jobs": 403,
+        "/api/profile/me": 403
+      },
+      "inactiveLoginValidStatus": 403,
+      "inactiveLoginWrongStatus": 401,
+      "oldAfterReactivateStatuses": {
+        "/api/recruiter/dashboard": 401,
+        "/api/recruiter-hub/jobs": 401,
+        "/api/profile/me": 401
+      },
+      "freshLoginStatus": 200,
+      "postPermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 200,
+        "recruiterHubJobs": 200,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      }
+    },
+    {
+      "role": "recruiter",
+      "route": "update",
+      "initialRevision": 0,
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "freshTokenRevisionClaim": 1,
+      "organizationsExactMatch": true,
+      "membershipsAuthorityMatch": true,
+      "membershipsExactIncludingUpdatedAt": false,
+      "prePermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 200,
+        "recruiterHubJobs": 200,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      },
+      "oldWhileInactiveStatuses": {
+        "/api/recruiter/dashboard": 401,
+        "/api/recruiter-hub/jobs": 401,
+        "/api/profile/me": 401
+      },
+      "currentRevWhileInactiveStatuses": {
+        "/api/recruiter/dashboard": 403,
+        "/api/recruiter-hub/jobs": 403,
+        "/api/profile/me": 403
+      },
+      "inactiveLoginValidStatus": 403,
+      "inactiveLoginWrongStatus": 401,
+      "oldAfterReactivateStatuses": {
+        "/api/recruiter/dashboard": 401,
+        "/api/recruiter-hub/jobs": 401,
+        "/api/profile/me": 401
+      },
+      "freshLoginStatus": 200,
+      "postPermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 200,
+        "recruiterHubJobs": 200,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      }
+    },
+    {
+      "role": "developer",
+      "route": "toggle",
+      "initialRevision": 0,
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "freshTokenRevisionClaim": 1,
+      "organizationsExactMatch": true,
+      "membershipsAuthorityMatch": true,
+      "membershipsExactIncludingUpdatedAt": true,
+      "prePermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      },
+      "oldWhileInactiveStatuses": {
+        "/api/dashboard/summary": 401,
+        "/api/profile/me": 401
+      },
+      "currentRevWhileInactiveStatuses": {
+        "/api/dashboard/summary": 403,
+        "/api/profile/me": 403
+      },
+      "inactiveLoginValidStatus": 403,
+      "inactiveLoginWrongStatus": 401,
+      "oldAfterReactivateStatuses": {
+        "/api/dashboard/summary": 401,
+        "/api/profile/me": 401
+      },
+      "freshLoginStatus": 200,
+      "postPermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      }
+    },
+    {
+      "role": "developer",
+      "route": "update",
+      "initialRevision": 0,
+      "inactiveRevision": 1,
+      "reactivatedRevision": 1,
+      "freshTokenRevisionClaim": 1,
+      "organizationsExactMatch": true,
+      "membershipsAuthorityMatch": true,
+      "membershipsExactIncludingUpdatedAt": false,
+      "prePermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      },
+      "oldWhileInactiveStatuses": {
+        "/api/dashboard/summary": 401,
+        "/api/profile/me": 401
+      },
+      "currentRevWhileInactiveStatuses": {
+        "/api/dashboard/summary": 403,
+        "/api/profile/me": 403
+      },
+      "inactiveLoginValidStatus": 403,
+      "inactiveLoginWrongStatus": 401,
+      "oldAfterReactivateStatuses": {
+        "/api/dashboard/summary": 401,
+        "/api/profile/me": 401
+      },
+      "freshLoginStatus": 200,
+      "postPermissions": {
+        "adminOverview": 403,
+        "adminConsoleOverview": 403,
+        "recruiterDashboard": 403,
+        "recruiterHubJobs": 403,
+        "developerDashboard": 200,
+        "profileMe": 200,
+        "superAdminMetrics": 403
+      }
+    }
+  ],
+  "multiCycleCase": {
+    "finalRevision": 2,
+    "token0Status": 401,
+    "token1Status": 401,
+    "token2Status": 200
+  },
+  "idempotentCase": {
+    "inactiveIdempotentRevision": 2,
+    "activeIdempotentRevision": 2
+  },
+  "sensitiveSingleFieldCases": [
+    {
+      "field": "role",
+      "priorRevision": 0,
+      "newRevision": 1,
+      "staleJwtStatus": 401,
+      "freshLoginStatus": 200
+    },
+    {
+      "field": "organizationId_assign",
+      "priorRevision": 1,
+      "newRevision": 2,
+      "staleJwtStatus": 401,
+      "freshLoginStatus": 200
+    },
+    {
+      "field": "organizationId_clear",
+      "priorRevision": 2,
+      "newRevision": 3,
+      "staleJwtStatus": 401,
+      "freshLoginStatus": 200
+    },
+    {
+      "field": "email",
+      "priorRevision": 3,
+      "newRevision": 4,
+      "staleJwtStatus": 401,
+      "freshLoginStatus": 200
+    },
+    {
+      "field": "password",
+      "priorRevision": 4,
+      "newRevision": 5,
+      "staleJwtStatus": 401,
+      "freshLoginStatus": 200
+    }
+  ],
+  "combinedSensitiveCase": {
+    "priorRevision": 5,
+    "afterCombinedRevision": 6,
+    "incrementDelta": 1,
+    "reactivatedAdminOverviewStatus": 200
+  },
+  "profileOnlyAndIdenticalCases": [
+    {
+      "priorRevision": 6,
+      "afterRevision": 6,
+      "existingJwtStatusAfterPatch": 200
+    }
+  ],
+  "membershipAndOrganizationPreservation": {
+    "organizationsUnchangedAfterSpecialToggles": true,
+    "membershipsUnchangedAfterSpecialToggles": true,
+    "disabledDirectMembershipPreservedAndDeniedAdminOverview": 403,
+    "controlUserMembershipCount": 2
+  },
+  "legacyRevisionZeroCase": {
+    "preDeactivationStatus": 200,
+    "inactiveRevision": 1,
+    "whileInactiveStatus": 401,
+    "afterReactivationOldJwtStatus": 401,
+    "freshLoginStatus": 200
+  },
+  "superAdminBoundaries": {
+    "platformMetricsActiveSuperAdmin": 200,
+    "platformMetricsAliasSuperAdmin": 200,
+    "tenantAdminRouteDeniedForSuperAdmin": 403,
+    "tenantRecruiterRouteDeniedForSuperAdmin": 403,
+    "authorizeRolesBypassStatus": 200,
+    "selfAndPeerModificationDenied": 403,
+    "inactiveSuperAdminLoginStatus": 403,
+    "inactiveSuperAdminMetricsStatus": 403,
+    "superAdminStaleRevisionStatus": 401,
+    "superAdminFreshRevisionStatus": 200
+  },
+  "concurrencyCases": [
+    {
+      "route": "toggle",
+      "status": 409,
+      "persistedRole": "admin",
+      "persistedActive": true,
+      "persistedRevision": 1
+    },
+    {
+      "route": "update",
+      "status": 409,
+      "persistedRole": "admin",
+      "persistedActive": true,
+      "persistedRevision": 1
+    }
+  ],
+  "dtoPrivacy": {
+    "adminsDirectoryLeaks": false,
+    "recruitersDirectoryLeaks": false,
+    "developersDirectoryLeaks": false,
+    "userDetailLeaks": false,
+    "profileMeLeaks": false
+  },
+  "auditErrorsCount": 0
+}

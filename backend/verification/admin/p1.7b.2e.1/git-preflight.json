@@ -1,0 +1,164 @@
+{
+  "capturedAt": "2026-12-01T08:06:58.233Z",
+  "branch": "fix/superadmin",
+  "head": "f10e3555881fe1faba82bca010ec9bbc958cbc8b",
+  "headTree": "89a4be38cccc1c884d67803b52145be0241a109c",
+  "statusShort": "?? backend/verification/admin/p1.7b.2e/",
+  "unstagedFiles": [],
+  "stagedFiles": [],
+  "untrackedFiles": [
+    "backend/verification/admin/p1.7b.2e/IMPLEMENTATION-FINALIZATION.md",
+    "backend/verification/admin/p1.7b.2e/LIFECYCLE-CLOSURE-MATRIX.md",
+    "backend/verification/admin/p1.7b.2e/REMAINING-LIMITATIONS.md",
+    "backend/verification/admin/p1.7b.2e/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2e/cross-lifecycle.tap.log",
+    "backend/verification/admin/p1.7b.2e/file-inventory.json",
+    "backend/verification/admin/p1.7b.2e/git-final.json",
+    "backend/verification/admin/p1.7b.2e/git-preflight.json",
+    "backend/verification/admin/p1.7b.2e/git-preservation-report.md",
+    "backend/verification/admin/p1.7b.2e/source-review.json",
+    "backend/verification/admin/p1.7b.2e/static-checks.log"
+  ],
+  "trackedFiles": {
+    "backend/src/core/middleware/auditLogMiddleware.js": {
+      "exists": true,
+      "bytes": 6386,
+      "sha256": "a580f91d82011e42dda2b6a27179df663556e79d8f5f3445812ed15c3481ad8d"
+    },
+    "backend/src/core/middleware/authmiddleware.js": {
+      "exists": true,
+      "bytes": 6291,
+      "sha256": "a6012155e6d7bfa7a074fd492d69fda238e5ca139776bda3db367050f7af40a3"
+    },
+    "backend/src/core/observability/platformAuditEvents.js": {
+      "exists": true,
+      "bytes": 1779,
+      "sha256": "ea7086541b9b50160a74fd3f37d75d18e32baeb4da203325a55e86fcc1a6cc2e"
+    },
+    "backend/src/modules/admin/services/accountContinuityService.js": {
+      "exists": true,
+      "bytes": 3811,
+      "sha256": "048e6ab74bb4555e236ca9d0d64dcc1305d0e227c049d775d841773f4f0e64a6"
+    },
+    "backend/src/modules/super-admin/controllers/platformReadController.js": {
+      "exists": true,
+      "bytes": 5021,
+      "sha256": "69886eeefd6c0af89b9bbe354f6435e0c4e858b65570b45f5161a3cd9f2d6d92"
+    },
+    "backend/src/modules/super-admin/controllers/superAdminController.js": {
+      "exists": true,
+      "bytes": 32490,
+      "sha256": "f23da5e5fd78e642f7cfe4b9a3b90db739dfeaa21aba0273b64871b488803746"
+    },
+    "backend/src/modules/super-admin/controllers/superAdminSettingsController.js": {
+      "exists": true,
+      "bytes": 1014,
+      "sha256": "82f464d85e0d36f5a19dfd2110f97ca8ad1cd8fe2d529024859609d6a70da1e4"
+    },
+    "backend/src/modules/super-admin/services/accountDeletionService.js": {
+      "exists": true,
+      "bytes": 1919,
+      "sha256": "ec62975e5f0c343cac42aafcc3ae06b54be8c4495c1f973eba185b2656f6f2d5"
+    },
+    "backend/src/modules/super-admin/services/accountReconciliationService.js": {
+      "exists": true,
+      "bytes": 11763,
+      "sha256": "f2503cfdcc56dbb086c2009642bed794f23ff0960deb55c80ff2e016bb90370c"
+    },
+    "backend/src/modules/super-admin/services/platformAuditService.js": {
+      "exists": true,
+      "bytes": 4118,
+      "sha256": "4fb63f9e5358260e9851f02011ea1e16ee8f2cf2c2012085aa186ec08f7962e1"
+    },
+    "backend/src/modules/super-admin/services/platformLifecycleService.js": {
+      "exists": true,
+      "bytes": 2820,
+      "sha256": "4a3b6ff58c0524a069c97ad41f25fff3e4b2eed77952be0c4ae5e4c9f863f1c7"
+    },
+    "backend/src/tests/admin/accountDeletionContinuity.integration.test.js": {
+      "exists": true,
+      "bytes": 29200,
+      "sha256": "5405182cf69abe1712ffa93c94a376ad00599bd986dd077d2a492f80cad1177c"
+    },
+    "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js": {
+      "exists": true,
+      "bytes": 39766,
+      "sha256": "068a5bb831349ae51e6ca88a43cae6b75509d1bb9495c275fcf434c891adf0df"
+    },
+    "backend/src/tests/admin/accountSessionLifecycle.integration.test.js": {
+      "exists": true,
+      "bytes": 11705,
+      "sha256": "b774cddcc372670e7a52f34a52984e3d1e159220a7314f5c76d9b22dadd35151"
+    },
+    "backend/src/tests/admin/platformStructuredAudit.integration.test.js": {
+      "exists": true,
+      "bytes": 25608,
+      "sha256": "9e4e6e996e7efe4262289fd67a65409c7ebbe2fb548105d70fca9876ee75c867"
+    },
+    "backend/src/tests/admin/superAdminApiSecurity.integration.test.js": {
+      "exists": true,
+      "bytes": 27668,
+      "sha256": "3d6f1ab645a33740265c6d8dfdf025bfc2f215f1894bf45b36f3ef9d1303a5f4"
+    },
+    "backend/src/tests/core/tenantAudit.integration.test.js": {
+      "exists": true,
+      "bytes": 4808,
+      "sha256": "ef436e35b376190d5dcd2a63abe7036224f9956c924600d72a1704cf4399230b"
+    },
+    "backend/verification/admin/p1.7b.2e/IMPLEMENTATION-FINALIZATION.md": {
+      "exists": true,
+      "bytes": 10821,
+      "sha256": "20c02cf73d8f520f344624f4ac8eae59f6387a03355fcfe6c199268df0cb79c3"
+    },
+    "backend/verification/admin/p1.7b.2e/LIFECYCLE-CLOSURE-MATRIX.md": {
+      "exists": true,
+      "bytes": 9718,
+      "sha256": "f678ac8cf8636dd4ba9488b59b52239c31f40fc83a6e6932257d8733cbe6547a"
+    },
+    "backend/verification/admin/p1.7b.2e/REMAINING-LIMITATIONS.md": {
+      "exists": true,
+      "bytes": 4559,
+      "sha256": "65b98bc0dda2e7377c4e705ace98c3170e202badca3bb78238735ce41f697e47"
+    },
+    "backend/verification/admin/p1.7b.2e/TEST-EVIDENCE.json": {
+      "exists": true,
+      "bytes": 27400,
+      "sha256": "5fdeb926b34a631166cc06859814d2c333be4bfaddee1e8d3ac71351ce8b0f62"
+    },
+    "backend/verification/admin/p1.7b.2e/cross-lifecycle.tap.log": {
+      "exists": true,
+      "bytes": 26374,
+      "sha256": "3c49296e259d26f21de45d7a2f968148f947b6ddcb2690ec577872b7e12a70bb"
+    },
+    "backend/verification/admin/p1.7b.2e/file-inventory.json": {
+      "exists": true,
+      "bytes": 2798,
+      "sha256": "1d5ae59b629791c7ff7e35a037f1f75ba7b07410d2771b8282c54b1371f34eef"
+    },
+    "backend/verification/admin/p1.7b.2e/git-final.json": {
+      "exists": true,
+      "bytes": 28958,
+      "sha256": "fe6b50f1ff205f5f96af4b97522e3b7ed8a246ed241e57fd944d296d42c847aa"
+    },
+    "backend/verification/admin/p1.7b.2e/git-preflight.json": {
+      "exists": true,
+      "bytes": 23733,
+      "sha256": "e44f656846fb3d3b1e3e1badbfac60fa48dd245ba86e90a975264f9c24bc5769"
+    },
+    "backend/verification/admin/p1.7b.2e/git-preservation-report.md": {
+      "exists": true,
+      "bytes": 3279,
+      "sha256": "80ffffb979395afa9b2ce1e170f4aecc13590baa135057d1ff6248d8840827f4"
+    },
+    "backend/verification/admin/p1.7b.2e/source-review.json": {
+      "exists": true,
+      "bytes": 11823,
+      "sha256": "a1e13aa64e59cea6b2d1d4f7ee324c95f9874564d720011332a80054417a5e98"
+    },
+    "backend/verification/admin/p1.7b.2e/static-checks.log": {
+      "exists": true,
+      "bytes": 7894,
+      "sha256": "644eed9244ca6263e3774195550e35ba62439f814a443a2318c324be1b16c277"
+    }
+  }
+}

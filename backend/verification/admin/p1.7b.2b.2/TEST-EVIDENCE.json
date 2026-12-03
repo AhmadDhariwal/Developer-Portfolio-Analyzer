@@ -1,0 +1,978 @@
+{
+  "slice": "P1.7B.2B.2",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=2",
+    "src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+    "src/tests/recruiter/recruiterHttp.integration.test.js",
+    "src/tests/admin/accountMembershipReconciliation.integration.test.js",
+    "src/tests/admin/superAdminApiSecurity.integration.test.js",
+    "src/tests/admin/adminScopeAndAnalytics.integration.test.js"
+  ],
+  "cwd": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend",
+  "environment": {
+    "REDIS_URL": "",
+    "NODE_ENV": "test",
+    "RECRUITER_SUMMARY_CACHE_TTL_SECONDS": "0"
+  },
+  "summary": {
+    "tests": 92,
+    "suites": 0,
+    "pass": 92,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 78593.1538
+  },
+  "passed": true,
+  "authorization": {
+    "cases": [
+      {
+        "case": "direct membership",
+        "directStatus": "missing",
+        "allowed": true,
+        "middlewareContext": true,
+        "membershipAuthorityPreserved": true,
+        "results": [
+          {
+            "method": "GET",
+            "path": "/api/recruiter/dashboard",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidates",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidate/6b0d6fa72f8fc420ff95b304",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/jobs",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/capabilities",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/jobs",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/candidates",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics/dashboard",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/activity",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/profile",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/capabilities",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/matches",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/shortlists",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "case": "direct membership",
+        "directStatus": "active",
+        "allowed": true,
+        "middlewareContext": true,
+        "membershipAuthorityPreserved": true,
+        "results": [
+          {
+            "method": "GET",
+            "path": "/api/recruiter/dashboard",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidates",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidate/6b0d6fa72f8fc420ff95b304",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/jobs",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/capabilities",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/jobs",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/candidates",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics/dashboard",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/activity",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/profile",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/capabilities",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/matches",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/shortlists",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "case": "direct membership",
+        "directStatus": "disabled",
+        "allowed": false,
+        "middlewareContext": false,
+        "membershipAuthorityPreserved": true,
+        "results": [
+          {
+            "method": "GET",
+            "path": "/api/recruiter/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidate/6b0d6fa72f8fc420ff95b304",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/capabilities",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/job",
+            "status": 403
+          },
+          {
+            "method": "PUT",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b309",
+            "status": 403
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b30a",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/match",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/ai-rank",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/activity",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/profile",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/capabilities",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/matches",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/shortlists",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "case": "direct membership",
+        "directStatus": "invited",
+        "allowed": false,
+        "middlewareContext": false,
+        "membershipAuthorityPreserved": true,
+        "results": [
+          {
+            "method": "GET",
+            "path": "/api/recruiter/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidate/6b0d6fa72f8fc420ff95b304",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/capabilities",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/job",
+            "status": 403
+          },
+          {
+            "method": "PUT",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b309",
+            "status": 403
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b30a",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/match",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/ai-rank",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/activity",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/profile",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/capabilities",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/matches",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/shortlists",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "case": "direct membership",
+        "directStatus": "disabled-with-team",
+        "allowed": false,
+        "middlewareContext": false,
+        "membershipAuthorityPreserved": true,
+        "results": [
+          {
+            "method": "GET",
+            "path": "/api/recruiter/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidate/6b0d6fa72f8fc420ff95b304",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/capabilities",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/job",
+            "status": 403
+          },
+          {
+            "method": "PUT",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b309",
+            "status": 403
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b30a",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/match",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/ai-rank",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/activity",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/profile",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/capabilities",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/matches",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/shortlists",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "case": "direct membership",
+        "directStatus": "invited-with-team",
+        "allowed": false,
+        "middlewareContext": false,
+        "membershipAuthorityPreserved": true,
+        "results": [
+          {
+            "method": "GET",
+            "path": "/api/recruiter/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/candidate/6b0d6fa72f8fc420ff95b304",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter/capabilities",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/job",
+            "status": 403
+          },
+          {
+            "method": "PUT",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b309",
+            "status": 403
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/recruiter/job/6b0d6fa72f8fc420ff95b30a",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/match",
+            "status": 403
+          },
+          {
+            "method": "POST",
+            "path": "/api/recruiter/ai-rank",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/jobs",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/candidates",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/analytics/dashboard",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/activity",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/profile",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/capabilities",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/matches",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/recruiter-hub/shortlists",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "case": "team fallback",
+        "nonActiveDirectStatuses": ["disabled", "invited"],
+        "denied": 403,
+        "affiliationNotPersistedOnDenial": true,
+        "missingDirectTeamCompatibility": 200,
+        "fallbackMembershipRole": "manager"
+      },
+      {
+        "case": "suspended organization",
+        "legacyAndHub": 403,
+        "activeGrantCannotBypass": true
+      },
+      {
+        "case": "organization move",
+        "destinationDirectStatus": "missing",
+        "freshLegacyAndHub": 200,
+        "staleSession": 401,
+        "obsoleteSourceGrants": 0
+      },
+      {
+        "case": "organization move",
+        "destinationDirectStatus": "active",
+        "freshLegacyAndHub": 200,
+        "staleSession": 401,
+        "obsoleteSourceGrants": 0
+      },
+      {
+        "case": "organization move",
+        "destinationDirectStatus": "disabled",
+        "freshLegacyAndHub": 403,
+        "staleSession": 401,
+        "obsoleteSourceGrants": 0
+      },
+      {
+        "case": "organization move",
+        "destinationDirectStatus": "invited",
+        "freshLegacyAndHub": 403,
+        "staleSession": 401,
+        "obsoleteSourceGrants": 0
+      },
+      {
+        "case": "other roles",
+        "adminStatuses": ["missing", "active", "disabled", "invited"],
+        "affiliationOnlyAdminLegacy": 200,
+        "affiliationOnlyAdminGovernance": 403,
+        "activeDirectAdminGovernance": 200,
+        "nonActiveAdminLegacy": 403,
+        "developerGenericContextUnchanged": 200,
+        "superAdminGenericBypass": 200,
+        "recruiterAccountGateRetained": 403
+      }
+    ],
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 240,
+      "productionDataUsed": false
+    }
+  },
+  "reconciliation": {
+    "cases": [
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "missing",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "active",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "disabled",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "admin",
+        "destinationStatus": "invited",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "affiliation removal",
+        "role": "admin",
+        "membershipFallback": 403
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "missing",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "active",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "disabled",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "recruiter",
+        "destinationStatus": "invited",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "affiliation removal",
+        "role": "recruiter",
+        "membershipFallback": 403
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "missing",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "active",
+        "obsoleteGrants": "disabled",
+        "validTeam": "active",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "disabled",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "organization move",
+        "role": "developer",
+        "destinationStatus": "invited",
+        "obsoleteGrants": "disabled",
+        "validTeam": "disabled",
+        "duplicateRows": 0,
+        "staleJwt": 401
+      },
+      {
+        "case": "affiliation removal",
+        "role": "developer",
+        "membershipFallback": 403
+      },
+      {
+        "case": "role transition",
+        "from": "admin",
+        "to": "recruiter",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "admin",
+        "to": "developer",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "recruiter",
+        "to": "admin",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "recruiter",
+        "to": "developer",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "developer",
+        "to": "admin",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "role transition",
+        "from": "developer",
+        "to": "recruiter",
+        "elevatedGrants": "member",
+        "validTeamRetained": true
+      },
+      {
+        "case": "profile preservation",
+        "combinations": 12,
+        "byteIdenticalMemberships": true,
+        "revisionUnchanged": true
+      },
+      {
+        "case": "creation and validation",
+        "implicitMemberships": 0,
+        "affiliationAdminLegacy": 200,
+        "affiliationAdminGovernance": 403,
+        "missingOrganization": 404,
+        "suspendedOrganization": 403,
+        "invalidRole": 400
+      },
+      {
+        "case": "ownership protection",
+        "rejectedChanges": 4,
+        "status": 409,
+        "atomicRollback": true
+      },
+      {
+        "case": "injected reconciliation failure",
+        "failureAfterMembershipWrite": 1,
+        "status": 500,
+        "allWritesRolledBack": true,
+        "originalSession": 200
+      },
+      {
+        "case": "create persistence failure",
+        "status": 500,
+        "destinationFenceRolledBack": true,
+        "partialAccounts": 0
+      },
+      {
+        "case": "capacity",
+        "rejectedEntryPaths": 5,
+        "concurrentEntrants": [400, 200],
+        "finalUsage": 1,
+        "limit": 1
+      },
+      {
+        "case": "toggle compatibility",
+        "organizationIdShape": "string",
+        "activationRevision": 3,
+        "deactivationRevision": 4,
+        "reactivationRevision": 4,
+        "staleJwt": 401,
+        "membershipsByteIdentical": true
+      },
+      {
+        "case": "platform recruiter policy",
+        "status": 403,
+        "admissionRolledBack": true
+      },
+      {
+        "case": "assignment",
+        "concurrentStatuses": [201, 200],
+        "duplicateRows": 0,
+        "createdRole": "member",
+        "disabledTeam": 409,
+        "disabledDirect": 403,
+        "crossTenant": 404
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 404,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 201,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 201,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "assignment versus move",
+        "assignment": 201,
+        "movement": 200,
+        "oldActiveGrants": 0
+      },
+      {
+        "case": "concurrent membership revocation",
+        "transactionRetried": true,
+        "explicitDisableRetained": true,
+        "activeTeamsDisabled": true,
+        "revision": 1
+      },
+      {
+        "case": "explicit promotion versus account transition",
+        "status": 200,
+        "finalRole": "member",
+        "serialization": "explicit later promotion allowed; earlier promotion attenuated"
+      },
+      {
+        "case": "disabled and missing role transitions",
+        "combinations": 12,
+        "implicitlyActivatedRows": 0,
+        "implicitlyCreatedDirectRows": 0
+      },
+      {
+        "case": "assignment after stale membership read",
+        "assignment": 201,
+        "transactionRetried": true,
+        "newObsoleteGrant": "disabled",
+        "revision": 1
+      },
+      {
+        "case": "concurrent ownership change",
+        "status": 409,
+        "externallyCommittedOwnerPreserved": true,
+        "revision": 0
+      },
+      {
+        "case": "tenant authority after move",
+        "staleActorFence": 403
+      },
+      {
+        "case": "historical preservation",
+        "collections": ["jobs", "jobapplications", "invitations", "auditlogs"],
+        "byteIdentical": true,
+        "suspendedSourceMove": 200,
+        "deletedSourceRemoval": 200
+      }
+    ],
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 195,
+      "productionDataUsed": false
+    }
+  },
+  "database": "Disposable loopback MongoDB replica sets only; no permanent database writes.",
+  "rawEvidence": "focused-tests.tap",
+  "skippedVerification": [
+    "Redis (unaffected)",
+    "Angular/browser/production build (frontend unchanged)",
+    "Application-wide regressions (outside focused scope)"
+  ]
+}

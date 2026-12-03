@@ -1,0 +1,97 @@
+{
+  "organization": {
+    "_id": "6b0c66e263596103aea6b96e",
+    "name": "Northwind Final QA",
+    "slug": "northwind-final-qa",
+    "isSuspended": false,
+    "createdAt": "2026-11-29T17:54:43.061Z",
+    "description": "Multi-team disposable QA organization.",
+    "industry": "Technology"
+  },
+  "teams": {
+    "total": 2,
+    "page": 1,
+    "totalPages": 1,
+    "records": [
+      {
+        "_id": "6b0c66e263596103aea6b97b",
+        "name": "Platform Team",
+        "isActive": true
+      },
+      {
+        "_id": "6b0c66e263596103aea6b97c",
+        "name": "Product Team",
+        "isActive": true
+      }
+    ]
+  },
+  "admins": {
+    "total": 6,
+    "page": 1,
+    "totalPages": 1,
+    "records": [
+      {
+        "_id": "6b0c66fe63596103aea6b9e2",
+        "name": "Acceptance Active Direct",
+        "isActive": true,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "active"
+      },
+      {
+        "_id": "6b0c66fe63596103aea6ba1c",
+        "name": "Acceptance Affiliation Only",
+        "isActive": true,
+        "hasDirectOrganizationMembership": false,
+        "directOrganizationMembershipStatus": null
+      },
+      {
+        "_id": "6b0c66fe63596103aea6ba07",
+        "name": "Acceptance Disabled Direct",
+        "isActive": true,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "disabled"
+      },
+      {
+        "_id": "6b0c66fe63596103aea6ba15",
+        "name": "Acceptance Inactive Direct",
+        "isActive": false,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "active"
+      },
+      {
+        "_id": "6b0c66ff63596103aea6ba21",
+        "name": "Acceptance Invited Direct",
+        "isActive": true,
+        "hasDirectOrganizationMembership": true,
+        "directOrganizationMembershipStatus": "invited"
+      },
+      {
+        "_id": "6b0c66fe63596103aea6ba1f",
+        "name": "Acceptance Team Only",
+        "isActive": true,
+        "hasDirectOrganizationMembership": false,
+        "directOrganizationMembershipStatus": null
+      }
+    ]
+  },
+  "recruiters": {
+    "total": 2,
+    "page": 1,
+    "totalPages": 1,
+    "records": [
+      {
+        "_id": "6b0c66e263596103aea6b975",
+        "name": "Avery Recruiter",
+        "isActive": true
+      },
+      {
+        "_id": "6b0c66e263596103aea6b976",
+        "name": "Morgan Recruiter",
+        "isActive": true
+      }
+    ]
+  },
+  "statistics": {
+    "openJobs": 1
+  }
+}

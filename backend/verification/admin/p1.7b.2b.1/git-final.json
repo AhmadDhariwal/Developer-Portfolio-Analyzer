@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-11-30T12:35:14.838Z",
+  "branch": "fix/superadmin",
+  "head": "41217ca42c7a1c76a16328c0f0f796823843dd75",
+  "headTree": "65fdaaf82a7f20f4d2f1c92f969fb9ef602414a2",
+  "target": "not applicable",
+  "preflightCapturedAt": "2026-11-30T12:18:03.738Z",
+  "baselineChecked": 47,
+  "baselineMatched": 47,
+  "baselineMismatched": 0,
+  "baselineMissing": 0,
+  "mismatches": [],
+  "missing": [],
+  "headMatchesPreflight": false,
+  "headTreeMatchesPreflight": false,
+  "statusShort": [
+    "A  backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json",
+    "A  backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+    "A  backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json",
+    "A  backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json",
+    "A  backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs",
+    "?? backend/verification/admin/p1.7b.2b.1/MEMBERSHIP-AND-AUTHORIZATION-MATRIX.md",
+    "?? backend/verification/admin/p1.7b.2b.1/TEST-EVIDENCE.json",
+    "?? backend/verification/admin/p1.7b.2b.1/batch1-reconciliation-auth.log",
+    "?? backend/verification/admin/p1.7b.2b.1/batch2-regressions.log",
+    "?? backend/verification/admin/p1.7b.2b.1/independent-reconciliation.log"
+  ],
+  "stagedFiles": [
+    "backend/verification/admin/p1.7b.2b.1/application-concurrency-tests.json",
+    "backend/verification/admin/p1.7b.2b.1/independent-reconciliation-evidence.json",
+    "backend/verification/admin/p1.7b.2b.1/raw-audit-inspection.json",
+    "backend/verification/admin/p1.7b.2b.1/remediation-evidence/backend-evidence.json",
+    "backend/verification/admin/p1.7b.2b.1/run-independent-reconciliation-acceptance.cjs"
+  ],
+  "unstagedFiles": [],
+  "untrackedFiles": [
+    "backend/verification/admin/p1.7b.2b.1/MEMBERSHIP-AND-AUTHORIZATION-MATRIX.md",
+    "backend/verification/admin/p1.7b.2b.1/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2b.1/batch1-reconciliation-auth.log",
+    "backend/verification/admin/p1.7b.2b.1/batch2-regressions.log",
+    "backend/verification/admin/p1.7b.2b.1/independent-reconciliation.log"
+  ]
+}

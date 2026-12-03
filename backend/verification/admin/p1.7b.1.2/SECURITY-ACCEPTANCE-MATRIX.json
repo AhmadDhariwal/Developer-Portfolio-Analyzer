@@ -1,0 +1,980 @@
+{
+  "head": "9fde4fa51cb17d8cce1ad90e0e14ae7928411da7",
+  "positiveEvidence": "browser/API-ACCEPTANCE-EVIDENCE.json",
+  "domainSnapshotUnchangedForDeniedRequests": true,
+  "registeredOperations": 22,
+  "deniedResponseKeys": ["message"],
+  "negativeDispatches": 198,
+  "issuedCookieOrJwtOnDenial": false,
+  "negativeEvidence": "platform.log",
+  "operations": [
+    {
+      "operation": "metrics.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/metrics",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "dashboard.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/dashboard",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "analytics.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/analytics",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "organizations.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/organizations",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "organizations.detail",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/organizations/:id",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "activityLogs.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/activity-logs",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "organizations.suspend",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/organizations/:id/suspend",
+      "activeSuperAdmin": 200,
+      "method": "PATCH"
+    },
+    {
+      "operation": "organizations.activate",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/organizations/:id/activate",
+      "activeSuperAdmin": 200,
+      "method": "PATCH"
+    },
+    {
+      "operation": "admins.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/admins",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "recruiters.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/recruiters",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "developers.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/developers",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "teams.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/teams",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "recruiters.analytics",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/recruiters/:id/analytics",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "recruiters.assignTeam",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/recruiters/:id/teams",
+      "activeSuperAdmin": 201,
+      "method": "POST"
+    },
+    {
+      "operation": "recruiters.removeTeam",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/recruiters/:id/teams/:teamId",
+      "activeSuperAdmin": 200,
+      "method": "DELETE"
+    },
+    {
+      "operation": "users.toggleActive",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/users/:id/toggle-active",
+      "activeSuperAdmin": [200, 200],
+      "method": "PATCH"
+    },
+    {
+      "operation": "users.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/users/:id",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "users.create",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/users",
+      "activeSuperAdmin": 201,
+      "method": "POST"
+    },
+    {
+      "operation": "users.update",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/users/:id",
+      "activeSuperAdmin": 200,
+      "method": "PATCH"
+    },
+    {
+      "operation": "users.delete",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/users/:id",
+      "activeSuperAdmin": 200,
+      "method": "DELETE"
+    },
+    {
+      "operation": "settings.read",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/settings",
+      "activeSuperAdmin": 200,
+      "method": "GET"
+    },
+    {
+      "operation": "settings.update",
+      "denials": [
+        {
+          "status": 403,
+          "actor": "direct organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "affiliation-only Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin"
+        },
+        {
+          "status": 403,
+          "actor": "disabled direct Admin with active Team Admin"
+        },
+        {
+          "status": 403,
+          "actor": "suspended-organization Admin"
+        },
+        {
+          "status": 403,
+          "actor": "recruiter"
+        },
+        {
+          "status": 403,
+          "actor": "developer"
+        },
+        {
+          "status": 403,
+          "actor": "inactive platform account"
+        },
+        {
+          "status": 401,
+          "actor": "unauthenticated"
+        }
+      ],
+      "route": "/api/super-admin/settings",
+      "activeSuperAdmin": 200,
+      "method": "PUT"
+    }
+  ]
+}

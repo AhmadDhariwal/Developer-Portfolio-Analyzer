@@ -1,0 +1,64 @@
+@use '../../_super-admin-ui' as sa;
+
+.sa-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sa-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+
+  span {
+    @include sa.field-label;
+  }
+
+  input,
+  select,
+  textarea {
+    @include sa.field-control;
+  }
+
+  textarea {
+    @include sa.textarea-control;
+  }
+}
+
+.sa-form__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-color);
+
+  button {
+    @include sa.btn-base;
+
+    &.primary {
+      @include sa.btn-primary;
+    }
+
+    &.ghost {
+      @include sa.btn-secondary;
+    }
+  }
+}
+
+.sa-form__spacer {
+  flex: 1;
+}
+
+.sa-form__error {
+  color: var(--color-danger-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}

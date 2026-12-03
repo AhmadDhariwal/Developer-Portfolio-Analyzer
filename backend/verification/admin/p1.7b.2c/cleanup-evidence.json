@@ -1,0 +1,19 @@
+{
+  "deleted": [
+    {
+      "path": "backend/verification/admin/p1.7b.2c/development-tests.tap",
+      "sha256": "648c4a9d3efd0a821c4449f448ad4f3b0765eb5a8eb54fe14b69ae84893b55d8",
+      "ownership": "Created by this P1.7B.2C task; exact regular-file path verified in the task evidence directory.",
+      "retainedResult": "Development run: 60 passed, 2 failed (one failed reconciliation subtest plus its parent) because target membership fence counters changed on deactivation; corrected before subsequent passing run."
+    }
+  ],
+  "precedingFocusedRun": {
+    "tests": 104,
+    "pass": 104,
+    "fail": 0,
+    "skipped": 0
+  },
+  "moved": [],
+  "recursiveDeletion": false,
+  "sourceFilesDeleted": []
+}

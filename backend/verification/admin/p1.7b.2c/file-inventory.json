@@ -1,0 +1,112 @@
+{
+  "slice": "P1.7B.2C",
+  "files": [
+    {
+      "path": "backend/src/modules/auth/services/accountDeletionService.js",
+      "change": "modified source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\auth\\services\\accountDeletionService.js",
+      "sha256": "9a015a29c2a00ee239e82a4168c7760437a40ea241bb7096a5de134b4fed4e57"
+    },
+    {
+      "path": "backend/src/modules/super-admin/controllers/superAdminController.js",
+      "change": "modified source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\super-admin\\controllers\\superAdminController.js",
+      "sha256": "8f46d39427967598fce9fcc9390d2db172443a5f1971774ab6ced7b56faf28b4"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountReconciliationService.js",
+      "change": "modified source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\super-admin\\services\\accountReconciliationService.js",
+      "sha256": "275734b1f8eecc55282f694bb62516c628ae09a50dc53fd19d6b6565d2730f3d"
+    },
+    {
+      "path": "backend/src/modules/admin/services/accountContinuityService.js",
+      "change": "added source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\admin\\services\\accountContinuityService.js",
+      "sha256": "048e6ab74bb4555e236ca9d0d64dcc1305d0e227c049d775d841773f4f0e64a6"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/accountDeletionService.js",
+      "change": "added source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\modules\\super-admin\\services\\accountDeletionService.js",
+      "sha256": "0e2a836b41e5af686082c997fad2c2f617237797c3d42cc90634debb1d6e3cde"
+    },
+    {
+      "path": "backend/src/tests/admin/accountDeletionContinuity.integration.test.js",
+      "change": "added source",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\src\\tests\\admin\\accountDeletionContinuity.integration.test.js",
+      "sha256": "3e77ad2d081ed7445e01fa3115bec23b759a6ee0298040af4d9264b11b4b2caa"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/CHECKS.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\CHECKS.json",
+      "sha256": "7d40b4e28637fa1a193aff8f035f5e375622f417fedf6afbd5a11f7b9de328e4"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/IMPLEMENTATION-REPORT.md",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\IMPLEMENTATION-REPORT.md",
+      "sha256": "67da4fc6a57355d8070b596a6aa5fd457e8698984192cae5ee38cf8308318248"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/TEST-EVIDENCE.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\TEST-EVIDENCE.json",
+      "sha256": "6b233d6bc63a93eb2c2dc11be7218188e11f08e5cd257770557cc839f93d7781"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/TRANSACTION-ROLLBACK-EVIDENCE.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\TRANSACTION-ROLLBACK-EVIDENCE.json",
+      "sha256": "df0f6ec85d37d272389060a3cd834f6aefa2e1eba0466ddb647142edc1d3190a"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/cleanup-evidence.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\cleanup-evidence.json",
+      "sha256": "b187b7603e183af2562228b30fcc1f6d9b8ecd5c4003dcdb2fbb5311a0cedf47"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/file-inventory.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\file-inventory.json",
+      "sha256": null
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/focused-tests.tap",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\focused-tests.tap",
+      "sha256": "a4f1a9f4e3161070021713a220957b89c3325f57df54ffc7baff83ff7e529bb1"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/git-final.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\git-final.json",
+      "sha256": "66220363095cb1c2f4c879cb634a00081349c869c5b4438171a7d9cd3558af26"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/git-preflight.json",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\git-preflight.json",
+      "sha256": "f2422d33d36a676e996a16824a2f53c2adcad6aa97e23bc8b9211f64bebcae18"
+    },
+    {
+      "path": "backend/verification/admin/p1.7b.2c/git-preservation-report.md",
+      "change": "retained verification evidence",
+      "absolutePath": "C:\\Users\\ahmad.hassan\\Desktop\\Developer-Portfolio-Analyzer\\backend\\verification\\admin\\p1.7b.2c\\git-preservation-report.md",
+      "sha256": "b9421d4fdca8e7d34ee9c7d3c8d89dc628a019f5df20bc99b612860b7e4a5a26"
+    }
+  ],
+  "moved": [],
+  "deleted": [
+    {
+      "path": "backend/verification/admin/p1.7b.2c/development-tests.tap",
+      "sha256": "648c4a9d3efd0a821c4449f448ad4f3b0765eb5a8eb54fe14b69ae84893b55d8",
+      "ownership": "Created by this P1.7B.2C task; exact regular-file path verified in the task evidence directory.",
+      "retainedResult": "Development run: 60 passed, 2 failed (one failed reconciliation subtest plus its parent) because target membership fence counters changed on deactivation; corrected before subsequent passing run."
+    }
+  ],
+  "sourceDeleted": [],
+  "selfHash": "Omitted to avoid self-reference."
+}

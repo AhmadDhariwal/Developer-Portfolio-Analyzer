@@ -517,6 +517,11 @@ export class AuthService implements OnDestroy {
     return this.currentUserSubject.value ?? this.readStoredUser();
   }
 
+  adoptSession(user: SessionUser): void {
+    if (!user?.token) return;
+    this.storeSession(user);
+  }
+
   updateCurrentUser(partial: Partial<SessionUser>): void {
     const current = this.currentUserSubject.value ?? this.readStoredUser();
     if (!current) return;
@@ -569,6 +574,7 @@ export class AuthService implements OnDestroy {
   canAccessUrl(url: string, user: SessionUser | null = this.getCurrentUser()): boolean {
     const target = String(url || '').trim();
     if (!target) return false;
+    if (/^\/invitations\/accept\/[a-zA-Z0-9_-]{24,128}$/.test(target)) return true;
 
     const role = normalizeRole(user?.role);
     if (role === 'super_admin') {
@@ -580,7 +586,8 @@ export class AuthService implements OnDestroy {
     }
 
     if (role === 'recruiter') {
-      return target.startsWith('/app/recruiter');
+      const path = target.split(/[?#]/, 1)[0];
+      return path === '/app/recruiter' || path.startsWith('/app/recruiter/');
     }
 
     return !(

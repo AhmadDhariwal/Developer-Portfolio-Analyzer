@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-11-30T12:58:56.563Z",
+  "branch": "fix/superadmin",
+  "head": "db145fa470bd17cb78893a6bf4b2d07e814ec027",
+  "headTree": "f37e15ceb5bbcf890a8066b17d08e77157523580",
+  "target": "not applicable",
+  "preflightCapturedAt": "2026-11-30T12:52:29.680Z",
+  "baselineChecked": 15,
+  "baselineMatched": 15,
+  "baselineMismatched": 0,
+  "baselineMissing": 0,
+  "mismatches": [],
+  "missing": [],
+  "headMatchesPreflight": true,
+  "headTreeMatchesPreflight": true,
+  "statusShort": [
+    "M  backend/src/core/middleware/orgMiddleware.js",
+    "A  backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+    "A  backend/verification/admin/p1.7b.2b.2/CHECKS.json",
+    "A  backend/verification/admin/p1.7b.2b.2/IMPLEMENTATION-REPORT.md",
+    "A  backend/verification/admin/p1.7b.2b.2/TEST-EVIDENCE.json",
+    "A  backend/verification/admin/p1.7b.2b.2/file-inventory.json",
+    "A  backend/verification/admin/p1.7b.2b.2/git-final.json",
+    "A  backend/verification/admin/p1.7b.2b.2/git-preflight.json",
+    "A  backend/verification/admin/p1.7b.2b.2/git-preservation-report.md",
+    "?? backend/verification/admin/p1.7b.2b.3/focused-existing-tests.log",
+    "?? backend/verification/admin/p1.7b.2b.3/git-preflight.json",
+    "?? backend/verification/admin/p1.7b.2b.3/independent-auth-evidence.json",
+    "?? backend/verification/admin/p1.7b.2b.3/independent-auth.log",
+    "?? backend/verification/admin/p1.7b.2b.3/run-focused-independent-auth-acceptance.cjs"
+  ],
+  "stagedFiles": [
+    "backend/src/core/middleware/orgMiddleware.js",
+    "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+    "backend/verification/admin/p1.7b.2b.2/CHECKS.json",
+    "backend/verification/admin/p1.7b.2b.2/IMPLEMENTATION-REPORT.md",
+    "backend/verification/admin/p1.7b.2b.2/TEST-EVIDENCE.json",
+    "backend/verification/admin/p1.7b.2b.2/file-inventory.json",
+    "backend/verification/admin/p1.7b.2b.2/git-final.json",
+    "backend/verification/admin/p1.7b.2b.2/git-preflight.json",
+    "backend/verification/admin/p1.7b.2b.2/git-preservation-report.md"
+  ],
+  "unstagedFiles": [],
+  "untrackedFiles": [
+    "backend/verification/admin/p1.7b.2b.3/focused-existing-tests.log",
+    "backend/verification/admin/p1.7b.2b.3/git-preflight.json",
+    "backend/verification/admin/p1.7b.2b.3/independent-auth-evidence.json",
+    "backend/verification/admin/p1.7b.2b.3/independent-auth.log",
+    "backend/verification/admin/p1.7b.2b.3/run-focused-independent-auth-acceptance.cjs"
+  ]
+}

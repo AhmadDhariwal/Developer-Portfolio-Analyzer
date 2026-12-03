@@ -1,0 +1,403 @@
+<div class="sa-page sa-analytics">
+  <app-sa-page-header
+    eyebrow="Platform Telemetry"
+    title="Super Admin Analytics & Capacity"
+    subtitle="Authoritative platform usage, historical trends (UTC), and operational capacity monitoring across tenant organizations."
+    [loading]="loading"
+    [metaPill]="
+      data?.generatedAt
+        ? 'Updated ' + (data.generatedAt | date: 'MMM d, HH:mm' : 'UTC') + ' UTC'
+        : 'Live MongoDB aggregation'
+    "
+  >
+    <ng-container header-actions>
+      <a class="sa-btn-secondary" routerLink="../health">System Health</a>
+      <button type="button" class="sa-btn-primary" [disabled]="loading" (click)="applyFilters()">
+        {{ loading && hasLoadedOnce ? 'Refreshing…' : 'Refresh' }}
+      </button>
+    </ng-container>
+  </app-sa-page-header>
+
+  <form class="sa-analytics__filters" (ngSubmit)="applyFilters()" aria-label="Analytics filters">
+    <label class="sa-filter-field">
+      <span>Organization</span>
+      <select
+        aria-label="Filter by organization"
+        name="organizationId"
+        [(ngModel)]="filters.organizationId"
+        (change)="applyFilters()"
+      >
+        <option value="">All organizations</option>
+        @for (org of organizations; track org._id) {
+          <option [value]="org._id">{{ org.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="sa-filter-field">
+      <span>Role</span>
+      <select
+        aria-label="Filter by role"
+        name="role"
+        [(ngModel)]="filters.role"
+        (change)="applyFilters()"
+      >
+        @for (role of roles; track role.value) {
+          <option [value]="role.value">{{ role.label }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="sa-filter-field">
+      <span>Tech stack</span>
+      <select
+        aria-label="Filter by stack"
+        name="stack"
+        [(ngModel)]="filters.stack"
+        (change)="applyFilters()"
+      >
+        <option value="">All stacks</option>
+        @for (stack of stacks; track stack) {
+          <option [value]="stack">{{ stack }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="sa-filter-field">
+      <span>From (UTC)</span>
+      <input type="date" name="dateFrom" [(ngModel)]="filters.dateFrom" (change)="applyFilters()" />
+    </label>
+
+    <label class="sa-filter-field">
+      <span>To (UTC)</span>
+      <input type="date" name="dateTo" [(ngModel)]="filters.dateTo" (change)="applyFilters()" />
+    </label>
+
+    <div class="sa-filter-actions">
+      <button class="primary" type="submit">Apply</button>
+      <button class="ghost" type="button" (click)="resetFilters()">Reset</button>
+    </div>
+  </form>
+
+  @if (loading && !hasLoadedOnce) {
+    <div class="sa-analytics__loading" role="status" aria-label="Loading analytics telemetry">
+      <div class="sa-analytics__skeleton-grid">
+        @for (item of [1, 2, 3, 4]; track item) {
+          <div class="sa-analytics__skeleton-card"></div>
+        }
+      </div>
+      <div class="sa-analytics__skeleton-charts">
+        @for (item of [1, 2]; track item) {
+          <div class="sa-analytics__skeleton-chart"></div>
+        }
+      </div>
+    </div>
+  }
+
+  @if ((!loading || hasLoadedOnce) && error) {
+    <div class="sa-error-banner" role="alert">
+      <span>{{ error }}</span>
+      <button type="button" class="sa-btn-secondary" (click)="loadAnalytics()">Retry</button>
+    </div>
+  }
+
+  @if (hasLoadedOnce && !error) {
+    <section class="sa-section">
+      <div class="sa-section__head">
+        <div>
+          <h2 class="sa-section__title">Platform Overview</h2>
+          <p class="sa-section__hint">
+            Organizations, active users, jobs, and AI throughput in window
+          </p>
+        </div>
+      </div>
+      <app-sa-analytics-kpi-row [cards]="platformCards" />
+    </section>
+
+    <section class="sa-section">
+      <div class="sa-section__head">
+        <div>
+          <h2 class="sa-section__title">AI Usage & Analysis Telemetry</h2>
+          <p class="sa-section__hint">
+            Daily and monthly GitHub evaluations, resumes, and recommendations
+          </p>
+        </div>
+      </div>
+
+      <app-sa-analytics-kpi-row [cards]="aiCards" [compact]="true" />
+
+      <div class="sa-analytics__charts">
+        <app-chart-container
+          title="Daily AI usage breakdown (UTC)"
+          subtitle="GitHub, resume, and recommendation jobs per UTC day"
+          height="300px"
+        >
+          <canvas #aiUsageChart></canvas>
+        </app-chart-container>
+
+        <app-chart-container
+          title="Monthly AI activity trend"
+          subtitle="Stacked analysis jobs across recent months"
+          height="300px"
+        >
+          <canvas #platformChart></canvas>
+        </app-chart-container>
+      </div>
+    </section>
+
+    <section class="sa-section">
+      <div class="sa-section__head">
+        <div>
+          <h2 class="sa-section__title">Recruiter & Hiring Pipeline</h2>
+          <p class="sa-section__hint">
+            Active recruiters, analyzed candidates, and job closure rate
+          </p>
+        </div>
+      </div>
+
+      <app-sa-analytics-kpi-row [cards]="recruiterCards" [compact]="true" />
+
+      <div class="sa-analytics__charts">
+        <app-chart-container
+          title="Recruiter pipeline (selected window)"
+          subtitle="Active recruiters, candidates analyzed, and matches generated"
+          height="300px"
+        >
+          <canvas #recruiterChart></canvas>
+        </app-chart-container>
+
+        <article class="sa-table-card">
+          <header class="sa-table-head">
+            <strong>Recruiter summary</strong>
+            <span>Selected window</span>
+          </header>
+          <div class="sa-mini-table">
+            <div class="sa-mini-row">
+              <span>Active recruiters</span>
+              <strong>{{ data?.summary?.recruiterPerformance?.activeRecruiters || 0 }}</strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Candidates analyzed</span>
+              <strong>{{ data?.summary?.recruiterPerformance?.candidatesAnalyzed || 0 }}</strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Matches generated</span>
+              <strong>{{ data?.summary?.recruiterPerformance?.matchesGenerated || 0 }}</strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Job closure rate</span>
+              <strong>
+                {{
+                  data?.summary?.recruiterPerformance?.hiringSuccessPct !== null &&
+                  data?.summary?.recruiterPerformance?.hiringSuccessPct !== undefined
+                    ? data.summary.recruiterPerformance.hiringSuccessPct + '%'
+                    : 'No jobs in scope'
+                }}
+              </strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sa-section">
+      <div class="sa-section__head">
+        <div>
+          <h2 class="sa-section__title">Organization Performance</h2>
+          <p class="sa-section__hint">Top organizations, teams, open jobs, and matches</p>
+        </div>
+      </div>
+
+      <app-sa-analytics-kpi-row [cards]="organizationCards" [compact]="true" />
+
+      <div class="sa-analytics__charts">
+        <app-chart-container
+          title="Organization member share"
+          subtitle="Top active organizations by member allocation"
+          height="300px"
+        >
+          <canvas #orgChart></canvas>
+        </app-chart-container>
+
+        <article class="sa-table-card">
+          <header class="sa-table-head">
+            <strong>Top organizations</strong>
+            <span>{{ topOrganizations.length }} ranked</span>
+          </header>
+          @if (topOrganizations.length > 0) {
+            <div class="sa-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Organization</th>
+                    <th>Members</th>
+                    <th>Teams</th>
+                    <th>Open Jobs</th>
+                    <th>Matches</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (org of topOrganizations; track org.name) {
+                    <tr>
+                      <td>
+                        <strong>{{ org.name }}</strong>
+                      </td>
+                      <td>{{ org.memberCount || 0 }}</td>
+                      <td>{{ org.teamCount || 0 }}</td>
+                      <td>{{ org.openJobs ?? org.jobs ?? 0 }}</td>
+                      <td>{{ org.matchesGenerated || 0 }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="sa-empty-wrap">
+              <div class="sa-empty">No organization activity in the selected range.</div>
+            </div>
+          }
+        </article>
+      </div>
+    </section>
+
+    <app-sa-capacity-panel
+      [capacity]="capacity"
+      [loading]="capacityLoading"
+      [error]="capacityError"
+      (retry)="loadCapacity()"
+    />
+
+    <section class="sa-section">
+      <div class="sa-section__head">
+        <div>
+          <h2 class="sa-section__title">Developer Engagement</h2>
+          <p class="sa-section__hint">
+            Active talent volume, verified stacks, and completion quality
+          </p>
+        </div>
+      </div>
+
+      <app-sa-analytics-kpi-row [cards]="developerCards" [compact]="true" />
+
+      <div class="sa-analytics__charts">
+        <app-chart-container
+          title="Stack distribution curve"
+          subtitle="Verified developer distribution across top engineering stacks"
+          height="300px"
+        >
+          <canvas #developerChart></canvas>
+        </app-chart-container>
+
+        <article class="sa-table-card">
+          <header class="sa-table-head">
+            <strong>Most active developers</strong>
+            <span>
+              {{ mostActiveDevelopers.length }}
+              {{ mostActiveDevelopers.length === 1 ? 'developer' : 'developers' }}
+            </span>
+          </header>
+          @if (mostActiveDevelopers.length > 0) {
+            <div class="sa-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Stack</th>
+                    <th>GitHub score</th>
+                    <th>Completion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dev of mostActiveDevelopers; track dev.name) {
+                    <tr>
+                      <td>
+                        <strong>{{ dev.name }}</strong>
+                      </td>
+                      <td>{{ dev.careerStack || '—' }}</td>
+                      <td>{{ dev.githubScore || 0 }}</td>
+                      <td>{{ dev.profileCompletion || 0 }}%</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="sa-empty-wrap">
+              <div class="sa-empty">No developer activity in the selected range.</div>
+            </div>
+          }
+        </article>
+      </div>
+    </section>
+
+    <section class="sa-section">
+      <div class="sa-section__head">
+        <div>
+          <h2 class="sa-section__title">System Health</h2>
+          <p class="sa-section__hint">
+            API latency, uptime, error rate, and infrastructure indicators
+          </p>
+        </div>
+      </div>
+
+      <app-sa-analytics-kpi-row [cards]="systemCards" [compact]="true" />
+
+      <div class="sa-analytics__charts">
+        <app-chart-container
+          title="System health snapshot"
+          subtitle="Sampled API response times and error rate"
+          height="300px"
+        >
+          @if (hasSystemSamples) {
+            <canvas #systemChart></canvas>
+          } @else {
+            <div class="sa-empty">
+              No HTTP traffic samples have been recorded in this process yet.
+            </div>
+          }
+        </app-chart-container>
+
+        <article class="sa-table-card">
+          <header class="sa-table-head">
+            <strong>Health indicators</strong>
+            <span>{{ hasSystemSamples ? 'Live process' : 'Awaiting traffic' }}</span>
+          </header>
+          <div class="sa-mini-table">
+            <div class="sa-mini-row">
+              <span>Sample status</span>
+              <strong>{{ hasSystemSamples ? 'Sampled' : 'No samples yet' }}</strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Failed requests</span>
+              <strong>{{ data?.summary?.systemHealth?.failedRequests || 0 }}</strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Error rate</span>
+              <strong>
+                {{
+                  hasSystemSamples && data?.summary?.systemHealth?.errorRatePct !== null
+                    ? data.summary.systemHealth.errorRatePct + '%'
+                    : 'No samples'
+                }}
+              </strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Avg response time</span>
+              <strong>
+                {{
+                  hasSystemSamples && data?.summary?.systemHealth?.avgResponseTimeMs !== null
+                    ? data.summary.systemHealth.avgResponseTimeMs + ' ms'
+                    : 'No samples'
+                }}
+              </strong>
+            </div>
+            <div class="sa-mini-row">
+              <span>Server uptime</span>
+              <strong>{{ data?.summary?.systemHealth?.serverUptimeHours || 0 }} hrs</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  }
+</div>

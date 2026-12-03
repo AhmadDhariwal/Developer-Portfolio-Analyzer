@@ -1,0 +1,259 @@
+{
+  "operations": [
+    {
+      "operation": "metrics.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["activeAdmins", "latestOrgs", "metrics", "recentActivity", "topDevelopers"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "dashboard.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["activeAdmins", "charts", "latestOrgs", "metrics", "topDevelopers"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "analytics.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["charts", "comparisons", "filters", "summary", "trends"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "organizations.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["organizations", "page", "total", "totalPages"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "admins.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["admins", "page", "total", "totalPages"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "recruiters.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["page", "recruiters", "total", "totalPages"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "developers.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["developers", "page", "total", "totalPages"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "teams.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["page", "teams", "total", "totalPages"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "settings.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["settings"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "organizations.detail",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["admins", "organization", "recruiters", "statistics", "teams"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "activityLogs.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["logs", "page", "total", "totalPages"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "unknown route",
+      "method": "GET",
+      "status": 404,
+      "expected": 404,
+      "keys": ["message"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "missing organization",
+      "method": "GET",
+      "status": 404,
+      "expected": 404,
+      "keys": ["message"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "invalid organization ID",
+      "method": "GET",
+      "status": 400,
+      "expected": 400,
+      "keys": ["message"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "organizations.suspend",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "keys": ["organization"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "organizations.activate",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "keys": ["organization"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "users.create",
+      "method": "POST",
+      "status": 201,
+      "expected": 201,
+      "keys": ["user"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "users.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["memberships", "user"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "users.update",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "keys": ["user"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "users.toggleActive",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "keys": ["user"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "users.toggleActive",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "keys": ["user"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "recruiters.analytics",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "keys": ["analytics", "recruiter"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "out-of-scope recruiter team",
+      "method": "POST",
+      "status": 404,
+      "expected": 404,
+      "keys": ["message"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "recruiters.assignTeam",
+      "method": "POST",
+      "status": 201,
+      "expected": 201,
+      "keys": ["membership"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "recruiters.removeTeam",
+      "method": "DELETE",
+      "status": 200,
+      "expected": 200,
+      "keys": ["success"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "users.delete",
+      "method": "DELETE",
+      "status": 200,
+      "expected": 200,
+      "keys": ["message"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "settings.update",
+      "method": "PUT",
+      "status": 200,
+      "expected": 200,
+      "keys": ["message", "settings"],
+      "issuedCookie": false
+    },
+    {
+      "operation": "settings.blankPreservesCredential",
+      "method": "PUT",
+      "status": 200,
+      "expected": 200,
+      "keys": ["message", "settings"],
+      "issuedCookie": false
+    }
+  ],
+  "productionDataUsed": false,
+  "mutationPersistenceVerified": true,
+  "secretEncryptedMaskedAndPreserved": true,
+  "organizationParity": {
+    "expectedOpenJobs": 1,
+    "apiOpenJobs": 1,
+    "directoryTotals": {
+      "teams": 14,
+      "admins": 13,
+      "recruiters": 14
+    },
+    "pageRequests": [
+      {
+        "teamsPage": "2"
+      },
+      {
+        "teamsPage": "2",
+        "adminsPage": "2"
+      },
+      {
+        "teamsPage": "2",
+        "adminsPage": "2",
+        "recruitersPage": "2"
+      }
+    ]
+  },
+  "platformAuditEventEvidence": "Static labels, direct MongoDB timestamp equality, privacy projection, and platform-only event filtering verified",
+  "existingTenantRevocation": {
+    "revocationStatus": 200,
+    "persistedStatus": "revoked"
+  }
+}

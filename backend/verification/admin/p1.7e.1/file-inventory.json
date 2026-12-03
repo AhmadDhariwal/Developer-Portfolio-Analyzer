@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-01T21:18:49.061Z",
+  "phase": "P1.7E.1",
+  "branch": "fix/superadmin",
+  "head": "4a05a7f873d7a2e9a9c8ad480e08a47dde689389",
+  "count": 21,
+  "files": [
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\browser-evidence.json",
+      "bytes": 22270,
+      "sha256": "da906c9c3fb3d407927e661041d91fd5d28ccf9348e78d34025c97470cffb588"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\COMPLETE-REQUIREMENTS-CLOSURE-MATRIX.md",
+      "bytes": 6622,
+      "sha256": "ea6b82be632e6cea71d2179687624b78c578176a057ac47d535b15d5339b422b"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\FINAL-SUPER-ADMIN-ACCEPTANCE.md",
+      "bytes": 9207,
+      "sha256": "6ddddc2be08552f83476f8ddf326392e481e6244dff39db574d631f4b45f9a5e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\git-final.json",
+      "bytes": 5077,
+      "sha256": "0d74e45069262b3e82b86d36d1c6a77bc266ce8dd282090e5d13d610ee97227f"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\git-preflight.json",
+      "bytes": 3382,
+      "sha256": "cb16c5957dc301e172b0a9446a73f4d9a89fd879d5533a3a3bfb364c3b677294"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\git-preservation-report.md",
+      "bytes": 1986,
+      "sha256": "b78202348f48b799b7b52f43e571b7c0291ef01fd03fe6f85e99495c422fd23e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\PRODUCTION-READINESS-CHECKLIST.md",
+      "bytes": 2595,
+      "sha256": "6947d8aaa2a7ca8171d140648ad53f35a8359791ddd2154402089303dc8af14e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\REMAINING-LIMITATIONS.md",
+      "bytes": 6492,
+      "sha256": "4709f788f892ef282dbb567c57a5a46aecb56c7385047d6743394171e2821b47"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\run-p17e1-acceptance.cjs",
+      "bytes": 42844,
+      "sha256": "5edea597a9ad82d01f887d75fd98369a458352b94bd682f93e5586fa4caad755"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\01-dashboard-desktop-light.png",
+      "bytes": 311679,
+      "sha256": "8e96a214a9ee8da333cfcf2dc53ef45040daf3f81ec4e8e3243dfa4d624ff690"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\02-analytics-desktop-system-dark.png",
+      "bytes": 476471,
+      "sha256": "320a521c8d74be34e65c1a0d777f9ea21844d05c60fec7467f501a57bf78fdec"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\03-analytics-desktop-light.png",
+      "bytes": 470005,
+      "sha256": "b67984b80a08e3fa635101926e534f176c044a097df321150b51112f57424d3a"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\04-org-detail-mobile-light.png",
+      "bytes": 105104,
+      "sha256": "25300ed1d9e5183e95435e35555cc8589b135f464a9c2160a65840cad780425e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\05-org-detail-mobile-dark.png",
+      "bytes": 106215,
+      "sha256": "f9c392368bde4647db134ad3f6f137cdbba0f585024e39e2dc668a25fc5e608e"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\06-recruiters-tablet-light.png",
+      "bytes": 96266,
+      "sha256": "ed24f130a3dd415e48d5cb514d679e73fff2dcbb93af9fd949edab5adc8cfbfe"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\07-recruiters-desktop-light.png",
+      "bytes": 124346,
+      "sha256": "5cfb04ad6714e33fa58bf27d7680b84e095ca8e7df0db870ffcf481a6512df78"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\08-user-detail-mobile-light.png",
+      "bytes": 74993,
+      "sha256": "4b7d5ceccfc513871a4dc3aae3e3c964ba2a89cddaa9f0dbed120271d65f51e3"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\09-settings-mobile-dark.png",
+      "bytes": 84298,
+      "sha256": "2ab28e139852800a0d1e3493565552f648d2c8e448aa3250d79b3a3bc6876fe6"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\10-activity-desktop-light.png",
+      "bytes": 190979,
+      "sha256": "284d7f962bb03862ac27f825ffa7629a49bad746a2ae107ba7c613291d371c59"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\screenshots\\11-health-desktop-light.png",
+      "bytes": 317695,
+      "sha256": "057e276e35383a9bd76665bb6509bd4f3f75620e02bd196eab16c81990e4bcfa"
+    },
+    {
+      "path": "backend\\verification\\admin\\p1.7e.1\\TEST-EVIDENCE.json",
+      "bytes": 6200,
+      "sha256": "1aac36cf32e9de5cc8405db5a1da04f94169032c8823ab5650718683b8e741ee"
+    }
+  ]
+}

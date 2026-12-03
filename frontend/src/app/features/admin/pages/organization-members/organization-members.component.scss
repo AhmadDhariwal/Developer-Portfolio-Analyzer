@@ -1,0 +1,98 @@
+@use '../../styles/organization-page' as org;
+
+@include org.page-styles;
+
+.dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-content: start;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dialog-header__copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+
+  h2 {
+    margin-bottom: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.dialog-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.dialog-team-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+
+  .kv-item strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .kv-item p {
+    margin-top: 2px;
+    font-size: 0.82rem;
+  }
+}
+
+.dialog-empty,
+.dialog-note {
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+dialog .actions.dialog-actions {
+  margin-top: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .dialog-body {
+    gap: 14px;
+  }
+
+  .dialog-header {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  dialog .actions.dialog-actions {
+    padding-top: 14px;
+    justify-content: stretch;
+
+    .button {
+      flex: 1 1 100%;
+    }
+  }
+}

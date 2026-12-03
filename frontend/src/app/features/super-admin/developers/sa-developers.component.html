@@ -1,0 +1,218 @@
+<div class="sa-page">
+  <app-sa-page-header
+    eyebrow="Talent Accounts"
+    title="Developers"
+    subtitle="Platform account oversight. Public profile visibility and private application access remain separate."
+    [loading]="loading"
+    [metaPill]="total === 1 ? '1 developer' : total + ' developers'"
+  >
+    <ng-container header-actions>
+      <button type="button" class="primary" (click)="openCreate()">Add Developer</button>
+    </ng-container>
+  </app-sa-page-header>
+
+  <div class="sa-filters sa-devs__filters">
+    <div class="field field--search">
+      <label for="sa-devs-search">Search</label>
+      <input
+        id="sa-devs-search"
+        [(ngModel)]="search"
+        aria-label="Search accounts"
+        maxlength="120"
+        placeholder="Search by name, email, or GitHub..."
+        (keydown.enter)="load(1)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="sa-devs-org">Affiliation</label>
+      <select
+        id="sa-devs-org"
+        aria-label="Account affiliation"
+        [(ngModel)]="organizationId"
+        (change)="load(1)"
+      >
+        <option value="">All account affiliations</option>
+        @for (o of organizations; track o._id) {
+          <option [value]="o._id">{{ o.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-devs-stack">Career stack</label>
+      <select
+        id="sa-devs-stack"
+        aria-label="Career stack"
+        [(ngModel)]="careerStack"
+        (change)="load(1)"
+      >
+        <option value="">All stacks</option>
+        @for (s of stacks; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-devs-level">Experience</label>
+      <select
+        id="sa-devs-level"
+        aria-label="Experience level"
+        [(ngModel)]="experienceLevel"
+        (change)="load(1)"
+      >
+        <option value="">All levels</option>
+        @for (l of levels; track l) {
+          <option [value]="l">{{ l }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-devs-status">Account status</label>
+      <select
+        id="sa-devs-status"
+        aria-label="Account status"
+        [(ngModel)]="active"
+        (change)="load(1)"
+      >
+        <option value="">All account statuses</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-devs-sort">Sort by</label>
+      <select id="sa-devs-sort" aria-label="Sort by" [(ngModel)]="sort" (change)="load(1)">
+        <option value="createdAt">Created date</option>
+        <option value="name">Name</option>
+        <option value="score">Score</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sa-devs-order">Direction</label>
+      <select
+        id="sa-devs-order"
+        aria-label="Sort direction"
+        [(ngModel)]="sortOrder"
+        (change)="load(1)"
+      >
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select>
+    </div>
+
+    <div class="sa-devs__filter-actions">
+      <button type="button" class="primary" (click)="load(1)">Search</button>
+      <button type="button" class="ghost" (click)="reset()">Reset</button>
+    </div>
+  </div>
+
+  <sa-directory-feedback [state]="feedback" (retry)="load(page)" />
+
+  <div class="sa-full-table">
+    <div class="sa-table-head">
+      <strong>{{ total }} {{ total === 1 ? 'developer' : 'developers' }}</strong>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+    </div>
+
+    @if (loading && !hasLoadedOnce) {
+      <div class="sa-devs__skeleton" role="status" aria-label="Loading developers">
+        @for (row of [1, 2, 3, 4, 5]; track row) {
+          <div class="sa-skeleton sa-devs__skeleton-row"></div>
+        }
+      </div>
+    } @else if (!feedback.error && developers.length > 0) {
+      <div class="sa-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Affiliation</th>
+              <th>Stack</th>
+              <th>Level</th>
+              <th>Score</th>
+              <th>Account</th>
+              <th>Direct organization membership</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (dev of developers; track dev._id) {
+              <tr>
+                <td>
+                  <strong>{{ dev.name }}</strong>
+                </td>
+                <td>{{ dev.email }}</td>
+                <td>{{ dev.organizationId?.name || 'No affiliation' }}</td>
+                <td>{{ dev.careerStack || '—' }}</td>
+                <td>{{ dev.experienceLevel || '—' }}</td>
+                <td>
+                  <strong>{{ dev.score ?? 0 }}</strong>
+                </td>
+                <td>
+                  <app-sa-status-badge
+                    [label]="dev.isActive !== false ? 'Active' : 'Inactive'"
+                    [tone]="dev.isActive !== false ? 'success' : 'danger'"
+                  />
+                </td>
+                <td><sa-membership-status [account]="dev" /></td>
+                <td>
+                  <div class="row-actions">
+                    <a class="action-btn primary" [routerLink]="['/super-admin/users', dev._id]">
+                      Details
+                    </a>
+                    <button type="button" class="action-btn" (click)="openEdit(dev)">Edit</button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      [class.danger]="dev.isActive !== false"
+                      [class.success]="dev.isActive === false"
+                      [disabled]="feedback.busy"
+                      (click)="toggle(dev)"
+                    >
+                      {{ dev.isActive !== false ? 'Deactivate' : 'Reactivate' }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!loading && !feedback.error && developers.length === 0) {
+      <div class="sa-devs__empty-wrap">
+        <div class="sa-empty">
+          <strong>No developers found</strong>
+          <p>Try adjusting search keywords, career stack, or status filters.</p>
+        </div>
+      </div>
+    }
+
+    @if ((!loading || hasLoadedOnce) && !feedback.error) {
+      <sa-pager
+        [page]="page"
+        [totalPages]="totalPages"
+        [total]="total"
+        [pageSize]="pageSize"
+        (change)="load($event)"
+      />
+    }
+  </div>
+</div>
+
+<sa-user-form-modal
+  [open]="formOpen"
+  [mode]="formMode"
+  role="developer"
+  [organizations]="organizations"
+  [user]="selected"
+  [busy]="formBusy"
+  [error]="formError"
+  (close)="formOpen = false"
+  (save)="save($event)"
+/>

@@ -1,0 +1,395 @@
+{
+  "fixtureDatabase": "dpa_final_admin_acceptance_2026_11_29_browser",
+  "expressPid": 40156,
+  "operations": [
+    {
+      "label": "metrics.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "activeAdmins",
+        "latestOrgs",
+        "metrics",
+        "recentActivity",
+        "topDevelopers"
+      ]
+    },
+    {
+      "label": "dashboard.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "activeAdmins",
+        "charts",
+        "latestOrgs",
+        "metrics",
+        "topDevelopers"
+      ]
+    },
+    {
+      "label": "analytics.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "charts",
+        "comparisons",
+        "filters",
+        "summary",
+        "trends"
+      ]
+    },
+    {
+      "label": "organizations.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "organizations",
+        "page",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "admins.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "admins",
+        "page",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "recruiters.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "page",
+        "recruiters",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "developers.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "developers",
+        "page",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "teams.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "page",
+        "teams",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "settings.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "settings"
+      ]
+    },
+    {
+      "label": "users.create",
+      "method": "POST",
+      "status": 201,
+      "expected": 201,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "user"
+      ]
+    },
+    {
+      "label": "users.read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "memberships",
+        "user"
+      ]
+    },
+    {
+      "label": "users.update",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "user"
+      ]
+    },
+    {
+      "label": "users.toggleActive",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "user"
+      ]
+    },
+    {
+      "label": "users.toggleActive",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "user"
+      ]
+    },
+    {
+      "label": "recruiters.analytics",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "analytics",
+        "recruiter"
+      ]
+    },
+    {
+      "label": "recruiters.assignTeam",
+      "method": "POST",
+      "status": 201,
+      "expected": 201,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "membership"
+      ]
+    },
+    {
+      "label": "recruiters.removeTeam",
+      "method": "DELETE",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "success"
+      ]
+    },
+    {
+      "label": "users.delete",
+      "method": "DELETE",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message"
+      ]
+    },
+    {
+      "label": "settings.update",
+      "method": "PUT",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message",
+        "settings"
+      ]
+    },
+    {
+      "label": "settings.credentialWrite",
+      "method": "PUT",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message",
+        "settings"
+      ]
+    },
+    {
+      "label": "settings.credentialPreserved",
+      "method": "PUT",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message",
+        "settings"
+      ]
+    },
+    {
+      "label": "unknown operation",
+      "method": "GET",
+      "status": 404,
+      "expected": 404,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message"
+      ]
+    },
+    {
+      "label": "dashboard recovery read",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "activeAdmins",
+        "charts",
+        "latestOrgs",
+        "metrics",
+        "topDevelopers"
+      ]
+    },
+    {
+      "label": "organizations.suspend",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false
+    },
+    {
+      "label": "organizations.activate",
+      "method": "PATCH",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false
+    },
+    {
+      "label": "activity filter cap teams",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "page",
+        "teams",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "legacy activity filter teams",
+      "method": "GET",
+      "status": 400,
+      "expected": 400,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message"
+      ]
+    },
+    {
+      "label": "activity filter cap admins",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "admins",
+        "page",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "legacy activity filter admins",
+      "method": "GET",
+      "status": 400,
+      "expected": 400,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message"
+      ]
+    },
+    {
+      "label": "activity filter cap recruiters",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "page",
+        "recruiters",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "legacy activity filter recruiters",
+      "method": "GET",
+      "status": 400,
+      "expected": 400,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message"
+      ]
+    },
+    {
+      "label": "activity filter cap developers",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "developers",
+        "page",
+        "total",
+        "totalPages"
+      ]
+    },
+    {
+      "label": "legacy activity filter developers",
+      "method": "GET",
+      "status": 400,
+      "expected": 400,
+      "cookieIssued": false,
+      "payloadKeys": [
+        "message"
+      ]
+    }
+  ],
+  "productionDataUsed": false,
+  "audit": {
+    "authenticated": 200,
+    "unauthenticated": 401,
+    "payloadKeys": [
+      "actionCategoryOptions",
+      "actionOptions",
+      "actorOptions",
+      "filters",
+      "hasMore",
+      "limit",
+      "logs",
+      "page",
+      "total",
+      "totalPages"
+    ]
+  }
+}

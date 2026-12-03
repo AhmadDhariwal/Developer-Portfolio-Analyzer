@@ -1,0 +1,14 @@
+{
+  "databaseName": "dpa_final_admin_acceptance_2026_11_29",
+  "productionDatabaseUsed": false,
+  "productionMutations": false,
+  "successCount": 0,
+  "failureCount": 0,
+  "apiSuccesses": [],
+  "apiFailures": [],
+  "mongoCleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 133,
+    "productionDataUsed": false
+  }
+}
