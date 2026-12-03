@@ -1,0 +1,141 @@
+{
+  "task": "P1.8B1.1",
+  "environment": "Fresh disposable loopback MongoDB and Express listeners; Redis and providers not exercised",
+  "affectedSuites": {
+    "command": "node --test --test-concurrency=2 --test-reporter=tap backend/src/tests/admin/accountMembershipReconciliation.integration.test.js backend/src/tests/admin/organizationGovernance.integration.test.js backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js backend/src/tests/recruiter/applicationShortlists.integration.test.js",
+    "files": [
+      "backend/src/tests/admin/accountMembershipReconciliation.integration.test.js",
+      "backend/src/tests/admin/organizationGovernance.integration.test.js",
+      "backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+      "backend/src/tests/recruiter/applicationShortlists.integration.test.js"
+    ],
+    "exitCode": 0,
+    "pass": 82,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 93671.7289,
+    "readOnlyCase": {
+      "case": "read-only context resolution",
+      "outcomes": ["valid", "absent", "invalid", "ambiguous", "suspended"],
+      "resolverAndOverviewWriteSpyCalls": 0,
+      "rawGovernanceSnapshotsEqual": true,
+      "conflictingFallbackKeepsLatestSelection": true,
+      "staleSession": 401,
+      "sanitizedWarnings": true
+    },
+    "teamFallbackCase": {
+      "case": "team fallback",
+      "nonActiveDirectStatuses": ["disabled", "invited"],
+      "denied": 403,
+      "affiliationNotPersistedOnDenial": true,
+      "missingDirectTeamCompatibility": 200,
+      "fallbackMembershipRole": "manager",
+      "membershipFallbackJobCreated": 201,
+      "foreignTenantJobDenied": 404,
+      "affiliationNotPersistedOnSuccess": true
+    },
+    "recruiterFixtureCleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 373,
+      "productionDataUsed": false
+    }
+  },
+  "independentProbe": {
+    "execution": "One-off Node stdin harness using existing disposableRequestMongo fixture and actual route mounts. HEAD middleware loaded from git show into a separate control route with the same profile handlers, guards and fixture shape. Request sequence excludes baseline writeback and governance transaction from the resolver spy window.",
+    "exitCode": 0,
+    "reads": [
+      {
+        "label": "owner wins over active grant to another tenant",
+        "status": 200,
+        "intendedTenant": true
+      },
+      {
+        "label": "owner legacy overview",
+        "status": 200
+      },
+      {
+        "label": "affiliation-only Admin overview",
+        "status": 200
+      },
+      {
+        "label": "wrong account role",
+        "status": 403
+      },
+      {
+        "label": "suspended organization",
+        "status": 403
+      },
+      {
+        "label": "disabled direct grant blocks other tenant fallback",
+        "status": 403
+      },
+      {
+        "label": "invited direct grant blocks other tenant fallback",
+        "status": 403
+      },
+      {
+        "label": "stale session",
+        "status": 401
+      },
+      {
+        "label": "dangling organization",
+        "status": 403
+      },
+      {
+        "label": "malformed latest grant is denied",
+        "status": 403
+      },
+      {
+        "label": "repeat malformed latest grant stays denied",
+        "status": 403
+      },
+      {
+        "label": "competing grants select existing latest tenant",
+        "status": 200,
+        "intendedTenant": true
+      }
+    ],
+    "resolverModelWriteCalls": 0,
+    "rawSnapshotsEqual": true,
+    "diagnosticCount": 4,
+    "diagnosticMessages": [
+      "Organization context: competing_fallback_references",
+      "Organization context: dangling_affiliation",
+      "Organization context: malformed_membership",
+      "Organization context: malformed_membership"
+    ],
+    "maxDiagnosticPerProbe": 1,
+    "affiliationOnlyWrite": {
+      "status": 403,
+      "rawSnapshotsEqual": true
+    },
+    "recruiterProfileParity": {
+      "baseline": {
+        "get": 200,
+        "patch": 200,
+        "intendedTenant": true
+      },
+      "candidate": {
+        "get": 404,
+        "patch": 404,
+        "accountUnchanged": true
+      },
+      "identicalFixtureShape": true
+    },
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 235,
+      "productionDataUsed": false
+    }
+  },
+  "checkNotes": [
+    "The probe verified the profile discrepancy as a product parity failure even though the runner completed successfully.",
+    "An initial independent harness run stopped at a malformed-grant assertion because Mongoose replaced a fixture timestamp. The completed run set raw grant timestamps explicitly.",
+    "HEAD control emitted a Mongoose deprecated update-option warning, separate from the scoped resolver diagnostics."
+  ],
+  "static": {
+    "javascriptSyntaxFiles": 8,
+    "prettierSourceCheck": true,
+    "gitWhitespace": true
+  }
+}

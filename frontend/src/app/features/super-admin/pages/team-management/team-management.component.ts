@@ -54,7 +54,7 @@ interface TeamMemberItem {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './team-management.component.html',
-  styleUrl: './team-management.component.scss'
+  styleUrl: './team-management.component.scss',
 })
 export class TeamManagementComponent implements OnInit {
   readonly roleOptions: TeamRole[] = ['admin', 'manager', 'member'];
@@ -63,7 +63,15 @@ export class TeamManagementComponent implements OnInit {
   teams: TeamItem[] = [];
   members: OrganizationMemberItem[] = [];
   teamMembers: TeamMemberItem[] = [];
-  invitations: Array<{ _id: string; email: string; role: TeamRole; status: string; expiresAt: string; token?: string; invitationLink?: string }> = [];
+  invitations: Array<{
+    _id: string;
+    email: string;
+    role: TeamRole;
+    status: string;
+    expiresAt: string;
+    token?: string;
+    invitationLink?: string;
+  }> = [];
 
   invitationLink = ''; // shown when no email provider is configured
 
@@ -72,17 +80,17 @@ export class TeamManagementComponent implements OnInit {
 
   orgForm = {
     name: '',
-    description: ''
+    description: '',
   };
 
   teamForm = {
     name: '',
-    description: ''
+    description: '',
   };
 
   inviteForm: { email: string; role: TeamRole } = {
     email: '',
-    role: 'member'
+    role: 'member',
   };
 
   teamDashboardMembers: Array<{
@@ -107,7 +115,7 @@ export class TeamManagementComponent implements OnInit {
 
   constructor(
     private readonly apiService: ApiService,
-    private readonly tenantContext: TenantContextService
+    private readonly tenantContext: TenantContextService,
   ) {}
 
   ngOnInit(): void {
@@ -157,7 +165,7 @@ export class TeamManagementComponent implements OnInit {
           this.onOrganizationChange();
         } else {
           // Preserve existing selection after a reload (e.g. after creating org/team)
-          const stillExists = this.organizations.some(o => o._id === this.selectedOrganizationId);
+          const stillExists = this.organizations.some((o) => o._id === this.selectedOrganizationId);
           if (!stillExists) {
             this.selectedOrganizationId = this.organizations[0]._id;
             this.onOrganizationChange();
@@ -168,7 +176,7 @@ export class TeamManagementComponent implements OnInit {
       error: (error) => {
         this.loading = false;
         this.status = error?.error?.message || 'Failed to load organizations.';
-      }
+      },
     });
   }
 
@@ -184,16 +192,18 @@ export class TeamManagementComponent implements OnInit {
       return;
     }
 
-    this.apiService.createOrganization({ name, description: this.orgForm.description.trim() }).subscribe({
-      next: () => {
-        this.status = 'Organization created successfully.';
-        this.orgForm = { name: '', description: '' };
-        this.loadOrganizations();
-      },
-      error: (error) => {
-        this.status = error?.error?.message || 'Failed to create organization.';
-      }
-    });
+    this.apiService
+      .createOrganization({ name, description: this.orgForm.description.trim() })
+      .subscribe({
+        next: () => {
+          this.status = 'Organization created successfully.';
+          this.orgForm = { name: '', description: '' };
+          this.loadOrganizations();
+        },
+        error: (error) => {
+          this.status = error?.error?.message || 'Failed to create organization.';
+        },
+      });
   }
 
   onOrganizationChange(): void {
@@ -213,7 +223,7 @@ export class TeamManagementComponent implements OnInit {
       this.tenantContext.setOrganization({
         id: selectedOrg._id,
         name: selectedOrg.name,
-        myRole: selectedOrg.myRole
+        myRole: selectedOrg.myRole,
       });
     }
 
@@ -238,7 +248,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to load teams.';
-      }
+      },
     });
   }
 
@@ -258,19 +268,21 @@ export class TeamManagementComponent implements OnInit {
       return;
     }
 
-    this.apiService.createTeam(this.selectedOrganizationId, {
-      name,
-      description: this.teamForm.description.trim()
-    }).subscribe({
-      next: () => {
-        this.status = 'Team created successfully.';
-        this.teamForm = { name: '', description: '' };
-        this.loadTeams();
-      },
-      error: (error) => {
-        this.status = error?.error?.message || 'Failed to create team.';
-      }
-    });
+    this.apiService
+      .createTeam(this.selectedOrganizationId, {
+        name,
+        description: this.teamForm.description.trim(),
+      })
+      .subscribe({
+        next: () => {
+          this.status = 'Team created successfully.';
+          this.teamForm = { name: '', description: '' };
+          this.loadTeams();
+        },
+        error: (error) => {
+          this.status = error?.error?.message || 'Failed to create team.';
+        },
+      });
   }
 
   loadOrganizationMembers(): void {
@@ -282,7 +294,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to load members.';
-      }
+      },
     });
   }
 
@@ -302,33 +314,39 @@ export class TeamManagementComponent implements OnInit {
       return;
     }
 
-    this.apiService.inviteUser(this.selectedOrganizationId, {
-      email,
-      role: this.inviteForm.role,
-      teamId: this.selectedTeamId || undefined
-    }).subscribe({
-      next: (res) => {
-        const emailDelivery = res?.emailDelivery;
-        if (emailDelivery?.sent) {
-          this.status = String(res?.message || 'Invitation email sent successfully.');
+    this.apiService
+      .inviteUser(this.selectedOrganizationId, {
+        email,
+        role: this.inviteForm.role,
+        teamId: this.selectedTeamId || undefined,
+      })
+      .subscribe({
+        next: (res) => {
+          const emailDelivery = res?.emailDelivery;
+          if (emailDelivery?.sent) {
+            this.status = String(res?.message || 'Invitation email sent successfully.');
+            this.invitationLink = '';
+          } else if (emailDelivery?.retryQueued) {
+            this.status = String(res?.message || 'Invitation created. Email delivery is queued.');
+            this.invitationLink = res?.invitationLink || '';
+          } else if (res?.invitationLink) {
+            // No email provider — show the link for manual sharing
+            this.invitationLink = res.invitationLink;
+            this.status =
+              'Invitation created. No email provider configured — share the link below with the invitee.';
+          } else {
+            const reason = emailDelivery?.reason ? ` Reason: ${emailDelivery.reason}` : '';
+            this.status = `Invitation was created but email was not delivered.${reason}`;
+            this.invitationLink = '';
+          }
+          this.inviteForm.email = '';
+          this.loadInvitations();
+        },
+        error: (error) => {
+          this.status = String(error?.error?.message || 'Failed to invite member.');
           this.invitationLink = '';
-        } else if (res?.invitationLink) {
-          // No email provider — show the link for manual sharing
-          this.invitationLink = res.invitationLink;
-          this.status = 'Invitation created. No email provider configured — share the link below with the invitee.';
-        } else {
-          const reason = emailDelivery?.reason ? ` Reason: ${emailDelivery.reason}` : '';
-          this.status = `Invitation was created but email was not delivered.${reason}`;
-          this.invitationLink = '';
-        }
-        this.inviteForm.email = '';
-        this.loadInvitations();
-      },
-      error: (error) => {
-        this.status = String(error?.error?.message || 'Failed to invite member.');
-        this.invitationLink = '';
-      }
-    });
+        },
+      });
   }
 
   loadInvitations(): void {
@@ -340,7 +358,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to load invitations.';
-      }
+      },
     });
   }
 
@@ -359,7 +377,7 @@ export class TeamManagementComponent implements OnInit {
       error: (error) => {
         this.status = error?.error?.message || 'Failed to revoke invitation.';
         this.loadInvitations();
-      }
+      },
     });
   }
 
@@ -383,7 +401,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to load team members.';
-      }
+      },
     });
 
     this.apiService.getTeamSharedDashboard(this.selectedTeamId).subscribe({
@@ -392,7 +410,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to load team dashboard.';
-      }
+      },
     });
 
     this.apiService.getTeamAnalytics(this.selectedTeamId).subscribe({
@@ -401,7 +419,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to load team analytics.';
-      }
+      },
     });
   }
 
@@ -424,7 +442,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to update role.';
-      }
+      },
     });
   }
 
@@ -441,7 +459,7 @@ export class TeamManagementComponent implements OnInit {
       },
       error: (error) => {
         this.status = error?.error?.message || 'Failed to update role.';
-      }
+      },
     });
   }
 

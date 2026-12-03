@@ -66,14 +66,16 @@ const membership = (row) => ({
   organizationId: relation(row.organizationId),
   teamId: relation(row.teamId)
 });
-const reporting = (row) =>
-  pick(row, [
+const reporting = (row) => ({
+  ...pick(row, [
     'totalCandidatesAnalyzed',
     'matchesGenerated',
     'hiringRate',
     'activityScore',
     'lastActive'
-  ]);
+  ]),
+  ...(row.reporting !== undefined ? { reporting: row.reporting } : {})
+});
 const summaryAccount = (user) =>
   pick(user, [
     '_id',

@@ -385,7 +385,8 @@ export class AdminRecruitersPageComponent implements OnInit {
           this.messageType = 'success';
           this.message = result.emailSent
             ? 'Recruiter invitation sent successfully.'
-            : `Invitation created. Share this link manually: ${result.invitationLink}`;
+            : result.deliveryNotice ||
+              `Invitation created. Share this link manually: ${result.invitationLink}`;
           this.loadAll();
         },
         error: (err) => {
@@ -575,8 +576,9 @@ export class AdminRecruitersPageComponent implements OnInit {
       next: (result) => {
         this.messageType = 'success';
         this.message = result.emailSent
-          ? `Invitation resent to ${inv.email}.`
-          : `Invitation link is ready to share manually: ${result.invitationLink}`;
+          ? `Invitation email has been sent to ${inv.email}.`
+          : result.deliveryNotice ||
+            `Invitation link is ready to share manually: ${result.invitationLink}`;
         this.loading = false;
         this.cdr.markForCheck();
       },

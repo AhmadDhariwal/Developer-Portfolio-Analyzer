@@ -53,6 +53,7 @@ const { auditLogMiddleware } = require('./src/core/middleware/auditLogMiddleware
 const { requestContextMiddleware } = require('./src/core/middleware/requestContextMiddleware');
 const { globalRateLimiter } = require('./src/core/middleware/securityMiddleware');
 const { metricsMiddleware, metricsHandler } = require('./src/core/observability/metricsService');
+const { mountMetricsRouter } = require('./src/core/observability/metricRoute');
 const { initTracing, shutdownTracing } = require('./src/core/observability/tracingService');
 const superAdminRoutes = require('./src/modules/super-admin/routes/super-admin.routes');
 const {
@@ -141,6 +142,8 @@ app.use(
     crossOriginEmbedderPolicy: false,
   }),
 );
+app.get('/metrics', metricsHandler);
+app.use(metricsMiddleware);
 app.use(cors());
 app.use(async (_req, res, next) => {
   try {
@@ -170,7 +173,7 @@ app.use((req, res, next) => {
     const path = String(req.path || req.originalUrl || '');
     if (path.startsWith('/api/super-admin')) return next();
     if (path.startsWith('/api/auth')) return next();
-    if (path === '/' || path.startsWith('/metrics') || path.startsWith('/uploads')) return next();
+    if (path === '/' || path.startsWith('/uploads')) return next();
 
     return res.status(503).json({
       message: 'Platform is under maintenance. Please try again later.',
@@ -187,7 +190,7 @@ app.use(
   require('./src/core/middleware/publicUploadAccess'),
   express.static(require('./src/core/storage/publicImageStorageService').root()),
 );
-app.use(metricsMiddleware);
+
 if (shouldLogRequests) {
   app.use((req, _res, next) => {
     logger.info('request', {
@@ -205,37 +208,36 @@ app.get('/', (req, res) => {
   res.send('DevInsight AI API is running...');
 });
 
-app.use('/api/auth', authroute);
-app.use('/api/github', githubroute);
-app.use('/api/resume', resumroute);
-app.use('/api/analysis', analysisroute);
-app.use('/api/dashboard', dashboardroute);
-app.use('/api/super-admin', superAdminRoutes);
-app.use('/api/skillgap', skillgaproute);
-app.use('/api/recommendations', recommendationsroute);
-app.use('/api/profile', profileroute);
-app.use('/api/courses', courseroute);
-app.use('/api/jobs', jobroute);
-app.use('/api/notifications', notificationroute);
-app.use('/api/audit-logs', auditroute);
-app.use('/api/workflows', workflowroute);
-app.use('/api/ai-versions', aiversionsroute);
-app.use('/api/tenant', tenantroute);
-app.use('/api/skill-graph', skillgraphroute);
-app.use('/api/integrations', integrationsroute);
-app.use('/api/simulator', scenarioroute);
-app.use('/api/public-profiles', publicProfileroute);
-app.use('/api/recruiter', recruiterroute);
-app.use('/api/recruiter-hub', recruiterHubRoute);
-app.use('/api/admin', adminroute);
-app.use('/api/admin-console', adminConsoleroute);
-app.use('/api/weekly-reports', weeklyReportroute);
-app.use('/api/interview-prep', interviewPreproute);
-app.use('/api/career-sprints', careerSprintroute);
-app.use('/api/news', newsroute);
-app.use('/api/support', supportroute);
-app.use('/api/preview', previewroute);
-app.get('/metrics', metricsHandler);
+mountMetricsRouter(app, '/api/auth', authroute);
+mountMetricsRouter(app, '/api/github', githubroute);
+mountMetricsRouter(app, '/api/resume', resumroute);
+mountMetricsRouter(app, '/api/analysis', analysisroute);
+mountMetricsRouter(app, '/api/dashboard', dashboardroute);
+mountMetricsRouter(app, '/api/super-admin', superAdminRoutes);
+mountMetricsRouter(app, '/api/skillgap', skillgaproute);
+mountMetricsRouter(app, '/api/recommendations', recommendationsroute);
+mountMetricsRouter(app, '/api/profile', profileroute);
+mountMetricsRouter(app, '/api/courses', courseroute);
+mountMetricsRouter(app, '/api/jobs', jobroute);
+mountMetricsRouter(app, '/api/notifications', notificationroute);
+mountMetricsRouter(app, '/api/audit-logs', auditroute);
+mountMetricsRouter(app, '/api/workflows', workflowroute);
+mountMetricsRouter(app, '/api/ai-versions', aiversionsroute);
+mountMetricsRouter(app, '/api/tenant', tenantroute);
+mountMetricsRouter(app, '/api/skill-graph', skillgraphroute);
+mountMetricsRouter(app, '/api/integrations', integrationsroute);
+mountMetricsRouter(app, '/api/simulator', scenarioroute);
+mountMetricsRouter(app, '/api/public-profiles', publicProfileroute);
+mountMetricsRouter(app, '/api/recruiter', recruiterroute);
+mountMetricsRouter(app, '/api/recruiter-hub', recruiterHubRoute);
+mountMetricsRouter(app, '/api/admin', adminroute);
+mountMetricsRouter(app, '/api/admin-console', adminConsoleroute);
+mountMetricsRouter(app, '/api/weekly-reports', weeklyReportroute);
+mountMetricsRouter(app, '/api/interview-prep', interviewPreproute);
+mountMetricsRouter(app, '/api/career-sprints', careerSprintroute);
+mountMetricsRouter(app, '/api/news', newsroute);
+mountMetricsRouter(app, '/api/support', supportroute);
+mountMetricsRouter(app, '/api/preview', previewroute);
 
 app.use((error, req, res, next) => {
   if (

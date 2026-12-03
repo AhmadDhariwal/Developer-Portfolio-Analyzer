@@ -4,6 +4,24 @@ import { map } from 'rxjs/operators';
 
 import { ApiService } from '../../../shared/services/api.service';
 
+export interface InvitationReceipt {
+  invitationLink: string;
+  emailSent: boolean;
+  deliveryNotice?: string;
+}
+
+function invitationReceipt(response: {
+  invitationLink?: string;
+  email?: { sent?: boolean; reason?: string | null };
+}): InvitationReceipt {
+  const reason = response?.email?.reason;
+  return {
+    invitationLink: String(response?.invitationLink || ''),
+    emailSent: Boolean(response?.email?.sent),
+    ...(reason && reason !== 'No email provider configured.' ? { deliveryNotice: reason } : {}),
+  };
+}
+
 export interface AdminOverview {
   organizationId: string;
   recruitersCount: number;
@@ -201,7 +219,7 @@ export interface AdminRankedCandidate {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AdminHiringService {
   constructor(private readonly api: ApiService) {}
@@ -209,24 +227,26 @@ export class AdminHiringService {
   getOverview(): Observable<AdminOverview> {
     return this.api.getAdminOverview().pipe(
       map((res: { overview?: AdminOverview }) => {
-        return res?.overview || {
-          organizationId: '',
-          recruitersCount: 0,
-          jobsCount: 0,
-          globalDevelopersCount: 0,
-          pendingInvitationsCount: 0,
-          activeTeamsCount: 0,
-          recentActivityCount: 0,
-          recentActivity: []
-        };
-      })
+        return (
+          res?.overview || {
+            organizationId: '',
+            recruitersCount: 0,
+            jobsCount: 0,
+            globalDevelopersCount: 0,
+            pendingInvitationsCount: 0,
+            activeTeamsCount: 0,
+            recentActivityCount: 0,
+            recentActivity: [],
+          }
+        );
+      }),
     );
   }
 
   getRecruiters(): Observable<AdminRecruiter[]> {
-    return this.api.getAdminRecruiters().pipe(
-      map((res: { recruiters?: AdminRecruiter[] }) => res?.recruiters || [])
-    );
+    return this.api
+      .getAdminRecruiters()
+      .pipe(map((res: { recruiters?: AdminRecruiter[] }) => res?.recruiters || []));
   }
 
   inviteRecruiter(payload: {
@@ -234,13 +254,8 @@ export class AdminHiringService {
     email: string;
     role?: 'recruiter';
     teamId?: string;
-  }): Observable<{ invitationLink: string; emailSent: boolean }> {
-    return this.api.inviteAdminRecruiter(payload).pipe(
-      map((res: { invitationLink?: string; email?: { sent?: boolean } }) => ({
-        invitationLink: String(res?.invitationLink || ''),
-        emailSent: Boolean(res?.email?.sent)
-      }))
-    );
+  }): Observable<InvitationReceipt> {
+    return this.api.inviteAdminRecruiter(payload).pipe(map(invitationReceipt));
   }
 
   createRecruiterDirect(payload: {
@@ -249,58 +264,56 @@ export class AdminHiringService {
     password: string;
     teamId?: string;
   }): Observable<AdminRecruiter> {
-    return this.api.createAdminRecruiterDirect(payload).pipe(
-      map((res: { recruiter: AdminRecruiter }) => res.recruiter)
-    );
+    return this.api
+      .createAdminRecruiterDirect(payload)
+      .pipe(map((res: { recruiter: AdminRecruiter }) => res.recruiter));
   }
 
   getTeams(organizationId: string): Observable<AdminTeamOption[]> {
-    return this.api.getTeams(organizationId).pipe(
-      map((res: { teams?: AdminTeamOption[] }) => res?.teams || [])
-    );
+    return this.api
+      .getTeams(organizationId)
+      .pipe(map((res: { teams?: AdminTeamOption[] }) => res?.teams || []));
   }
 
-  updateRecruiter(id: string, payload: Partial<Pick<AdminRecruiter, 'name' | 'email' | 'githubUsername' | 'linkedin' | 'phoneNumber'>>): Observable<AdminRecruiter> {
-    return this.api.updateAdminRecruiter(id, payload).pipe(
-      map((res: { recruiter: AdminRecruiter }) => res.recruiter)
-    );
+  updateRecruiter(
+    id: string,
+    payload: Partial<
+      Pick<AdminRecruiter, 'name' | 'email' | 'githubUsername' | 'linkedin' | 'phoneNumber'>
+    >,
+  ): Observable<AdminRecruiter> {
+    return this.api
+      .updateAdminRecruiter(id, payload)
+      .pipe(map((res: { recruiter: AdminRecruiter }) => res.recruiter));
   }
 
   setRecruiterActive(id: string, isActive: boolean): Observable<AdminRecruiter> {
-    return this.api.setAdminRecruiterActive(id, isActive).pipe(
-      map((res: { recruiter: AdminRecruiter }) => res.recruiter)
-    );
+    return this.api
+      .setAdminRecruiterActive(id, isActive)
+      .pipe(map((res: { recruiter: AdminRecruiter }) => res.recruiter));
   }
 
   revokeRecruiterAccess(id: string): Observable<AdminRecruiter> {
-    return this.api.revokeAdminRecruiterAccess(id).pipe(
-      map((res: { recruiter: AdminRecruiter }) => res.recruiter)
-    );
+    return this.api
+      .revokeAdminRecruiterAccess(id)
+      .pipe(map((res: { recruiter: AdminRecruiter }) => res.recruiter));
   }
 
   deleteRecruiter(id: string): Observable<void> {
-    return this.api.deleteAdminRecruiter(id).pipe(
-      map(() => void 0)
-    );
+    return this.api.deleteAdminRecruiter(id).pipe(map(() => void 0));
   }
 
   getPendingInvitations(): Observable<PendingInvitation[]> {
-    return this.api.getAdminPendingInvitations().pipe(
-      map((res: { invitations?: PendingInvitation[] }) => res?.invitations || [])
-    );
+    return this.api
+      .getAdminPendingInvitations()
+      .pipe(map((res: { invitations?: PendingInvitation[] }) => res?.invitations || []));
   }
 
   revokeInvitation(id: string): Observable<void> {
     return this.api.revokeAdminInvitation(id).pipe(map(() => void 0));
   }
 
-  resendInvitation(id: string): Observable<{ invitationLink: string; emailSent: boolean }> {
-    return this.api.resendAdminInvitation(id).pipe(
-      map((res: { invitationLink?: string; email?: { sent?: boolean } }) => ({
-        invitationLink: String(res?.invitationLink || ''),
-        emailSent: Boolean(res?.email?.sent)
-      }))
-    );
+  resendInvitation(id: string): Observable<InvitationReceipt> {
+    return this.api.resendAdminInvitation(id).pipe(map(invitationReceipt));
   }
 
   expireInvitation(id: string): Observable<void> {
@@ -318,7 +331,8 @@ export class AdminHiringService {
     if (query.search) params['search'] = query.search;
     if (query.stack) params['stack'] = query.stack;
     if (query.experienceLevel) params['experienceLevel'] = query.experienceLevel;
-    if (query.minScore !== undefined && query.minScore !== null) params['minScore'] = query.minScore;
+    if (query.minScore !== undefined && query.minScore !== null)
+      params['minScore'] = query.minScore;
     if (query.sortBy) params['sortBy'] = query.sortBy;
     if (query.sortOrder) params['sortOrder'] = query.sortOrder;
 
@@ -329,8 +343,8 @@ export class AdminHiringService {
         limit: Number(res?.limit || query.limit || 10),
         total: Number(res?.total || 0),
         totalPages: Number(res?.totalPages || 1),
-        hasMore: Boolean(res?.hasMore)
-      }))
+        hasMore: Boolean(res?.hasMore),
+      })),
     );
   }
 
@@ -353,38 +367,32 @@ export class AdminHiringService {
         limit: Number(res?.limit || query.limit || 10),
         total: Number(res?.total || 0),
         totalPages: Number(res?.totalPages || 1),
-        hasMore: Boolean(res?.hasMore)
-      }))
+        hasMore: Boolean(res?.hasMore),
+      })),
     );
   }
 
   createJob(payload: Partial<AdminJob>): Observable<AdminJob> {
-    return this.api.createAdminJob(payload).pipe(
-      map((res: { job: AdminJob }) => res.job)
-    );
+    return this.api.createAdminJob(payload).pipe(map((res: { job: AdminJob }) => res.job));
   }
 
   updateJob(id: string, payload: Partial<AdminJob>): Observable<AdminJob> {
-    return this.api.updateAdminJob(id, payload).pipe(
-      map((res: { job: AdminJob }) => res.job)
-    );
+    return this.api.updateAdminJob(id, payload).pipe(map((res: { job: AdminJob }) => res.job));
   }
 
   closeJob(id: string): Observable<AdminJob> {
-    return this.api.closeAdminJob(id).pipe(
-      map((res: { job: AdminJob }) => res.job)
-    );
+    return this.api.closeAdminJob(id).pipe(map((res: { job: AdminJob }) => res.job));
   }
 
   deleteJob(id: string): Observable<void> {
-    return this.api.deleteAdminJob(id).pipe(
-      map(() => void 0)
-    );
+    return this.api.deleteAdminJob(id).pipe(map(() => void 0));
   }
 
   rankCandidates(jobId: string, candidateIds: string[] = []): Observable<AdminRankedCandidate[]> {
-    return this.api.runAdminAiRanking({ jobId, candidateIds }).pipe(
-      map((res: { rankedCandidates?: AdminRankedCandidate[] }) => res?.rankedCandidates || [])
-    );
+    return this.api
+      .runAdminAiRanking({ jobId, candidateIds })
+      .pipe(
+        map((res: { rankedCandidates?: AdminRankedCandidate[] }) => res?.rankedCandidates || []),
+      );
   }
 }

@@ -1,4 +1,5 @@
 const express = require('express');
+const { mountMetricsChild } = require('../../../../core/observability/metricRoute');
 const { protect } = require('../../../../core/middleware/authmiddleware');
 const { requireRecruiterTenant } = require('../../middleware/requireRecruiterTenant');
 const { requireOrganizationContext } = require('../../../../core/middleware/orgMiddleware');
@@ -32,12 +33,12 @@ router.use(
   requireOrganizationContext(['recruiter'])
 );
 
-router.use('/candidates', candidateRoutes);
-router.use('/jobs', recruiterJobRoutes);
-router.use('/matches', matchRoutes);
-router.use('/shortlists', shortlistRoutes);
-router.use('/analytics', analyticsRoutes);
-router.use('/activity', activityRoutes);
+mountMetricsChild(router, '/api/recruiter-hub', '/candidates', candidateRoutes);
+mountMetricsChild(router, '/api/recruiter-hub', '/jobs', recruiterJobRoutes);
+mountMetricsChild(router, '/api/recruiter-hub', '/matches', matchRoutes);
+mountMetricsChild(router, '/api/recruiter-hub', '/shortlists', shortlistRoutes);
+mountMetricsChild(router, '/api/recruiter-hub', '/analytics', analyticsRoutes);
+mountMetricsChild(router, '/api/recruiter-hub', '/activity', activityRoutes);
 router.post('/comparison', compare);
 router.get('/profile', getProfile);
 router.patch('/profile', patchProfile);

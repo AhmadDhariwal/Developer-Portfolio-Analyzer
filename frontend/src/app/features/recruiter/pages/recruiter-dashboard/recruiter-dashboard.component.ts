@@ -83,7 +83,10 @@ export class RecruiterDashboardComponent implements OnInit {
   }
 
   get successRateLabel(): string {
-    return `${Number(this.dashboard?.metrics?.successRate || 0)}% success`;
+    const value = this.dashboard?.reporting
+      ? this.dashboard.reporting.matches.shortlistConversion
+      : this.dashboard?.metrics?.successRate;
+    return typeof value === 'number' ? `${value}% of matches shortlisted` : 'No matches';
   }
 
   get activityTrendLabel(): string {
@@ -217,6 +220,7 @@ export class RecruiterDashboardComponent implements OnInit {
     const payload = response?.dashboard || response || {};
     const defaults = this.defaultDashboard();
     return {
+      reporting: payload?.reporting || null,
       profile: {
         ...defaults.profile,
         ...(payload?.profile || {}),

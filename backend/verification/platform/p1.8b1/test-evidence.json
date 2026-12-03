@@ -1,0 +1,158 @@
+{
+  "environment": {
+    "mongodb": "Fresh loopback disposable replica sets",
+    "fixture": "backend/src/tests/fixtures/disposableRequestMongo.js",
+    "productionDataUsed": false,
+    "redisUsed": false
+  },
+  "command": "node --test --test-concurrency=2 --test-reporter=tap backend/src/tests/admin/accountMembershipReconciliation.integration.test.js backend/src/tests/admin/organizationGovernance.integration.test.js backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js backend/src/tests/recruiter/applicationShortlists.integration.test.js",
+  "result": {
+    "exitCode": 0,
+    "suites": 4,
+    "testsIncludingNestedCases": 82,
+    "passed": 82,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 62884.3841
+  },
+  "focusedEvidence": [
+    {
+      "case": "direct membership",
+      "directStatus": "missing",
+      "allowed": true,
+      "middlewareContext": true,
+      "membershipAuthorityPreserved": true,
+      "httpChecks": 14,
+      "observedStatuses": [200]
+    },
+    {
+      "case": "direct membership",
+      "directStatus": "active",
+      "allowed": true,
+      "middlewareContext": true,
+      "membershipAuthorityPreserved": true,
+      "httpChecks": 14,
+      "observedStatuses": [200]
+    },
+    {
+      "case": "direct membership",
+      "directStatus": "disabled",
+      "allowed": false,
+      "middlewareContext": false,
+      "membershipAuthorityPreserved": true,
+      "httpChecks": 19,
+      "observedStatuses": [403]
+    },
+    {
+      "case": "direct membership",
+      "directStatus": "invited",
+      "allowed": false,
+      "middlewareContext": false,
+      "membershipAuthorityPreserved": true,
+      "httpChecks": 19,
+      "observedStatuses": [403]
+    },
+    {
+      "case": "direct membership",
+      "directStatus": "disabled-with-team",
+      "allowed": false,
+      "middlewareContext": false,
+      "membershipAuthorityPreserved": true,
+      "httpChecks": 19,
+      "observedStatuses": [403]
+    },
+    {
+      "case": "direct membership",
+      "directStatus": "invited-with-team",
+      "allowed": false,
+      "middlewareContext": false,
+      "membershipAuthorityPreserved": true,
+      "httpChecks": 19,
+      "observedStatuses": [403]
+    },
+    {
+      "case": "team fallback",
+      "nonActiveDirectStatuses": ["disabled", "invited"],
+      "denied": 403,
+      "affiliationNotPersistedOnDenial": true,
+      "missingDirectTeamCompatibility": 200,
+      "fallbackMembershipRole": "manager",
+      "membershipFallbackJobCreated": 201,
+      "foreignTenantJobDenied": 404,
+      "affiliationNotPersistedOnSuccess": true
+    },
+    {
+      "case": "read-only context resolution",
+      "outcomes": ["valid", "absent", "invalid", "ambiguous", "suspended"],
+      "resolverAndOverviewWriteSpyCalls": 0,
+      "rawGovernanceSnapshotsEqual": true,
+      "conflictingFallbackKeepsLatestSelection": true,
+      "staleSession": 401,
+      "sanitizedWarnings": true
+    },
+    {
+      "case": "suspended organization",
+      "legacyAndHub": 403,
+      "activeGrantCannotBypass": true
+    },
+    {
+      "case": "organization move",
+      "destinationDirectStatus": "missing",
+      "freshLegacyAndHub": 200,
+      "staleSession": 401,
+      "obsoleteSourceGrants": 0
+    },
+    {
+      "case": "organization move",
+      "destinationDirectStatus": "active",
+      "freshLegacyAndHub": 200,
+      "staleSession": 401,
+      "obsoleteSourceGrants": 0
+    },
+    {
+      "case": "organization move",
+      "destinationDirectStatus": "disabled",
+      "freshLegacyAndHub": 403,
+      "staleSession": 401,
+      "obsoleteSourceGrants": 0
+    },
+    {
+      "case": "organization move",
+      "destinationDirectStatus": "invited",
+      "freshLegacyAndHub": 403,
+      "staleSession": 401,
+      "obsoleteSourceGrants": 0
+    },
+    {
+      "case": "other roles",
+      "adminStatuses": ["missing", "active", "disabled", "invited"],
+      "affiliationOnlyAdminLegacy": 200,
+      "affiliationOnlyAdminGovernance": 403,
+      "activeDirectAdminGovernance": 200,
+      "nonActiveAdminLegacy": 403,
+      "developerGenericContextUnchanged": 200,
+      "superAdminGenericBypass": 200,
+      "recruiterAccountGateRetained": 403
+    }
+  ],
+  "fixtureCleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 373,
+    "productionDataUsed": false
+  },
+  "preflightDiagnostic": "The initial baseline invocation could not establish a local Mongo connection under the sandbox (EACCES). The final run used approved disposable loopback access.",
+  "staticChecks": {
+    "prettierWriteAndCheck": true,
+    "javascriptSyntaxFiles": 8,
+    "gitWhitespace": true
+  },
+  "excluded": [
+    "Angular",
+    "browser",
+    "Redis",
+    "full regression",
+    "deployment",
+    "permanent database operations"
+  ]
+}

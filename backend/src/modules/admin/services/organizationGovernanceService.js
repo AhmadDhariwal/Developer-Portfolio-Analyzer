@@ -9,6 +9,9 @@ const Settings = require('../../super-admin/models/platformSettings');
 const { DEFAULT_SETTINGS } = require('../../super-admin/services/platformSettingsService');
 const { withOrganizationCapacityFence } = require('./teamCapacityService');
 const {
+  hasRecruiterMembershipFallback
+} = require('../../../core/middleware/organizationContextResolver');
+const {
   POLICY_CATALOG,
   policyValues,
   assertPolicy,
@@ -88,7 +91,11 @@ async function actorInSession(scope, organization, session, adminOnly = false) {
     !adminOnly &&
     !owner &&
     !membership &&
-    String(actor.organizationId) !== String(organization._id)
+    String(actor.organizationId) !== String(organization._id) &&
+    !(
+      scope.allowRecruiterMembershipFallback &&
+      (await hasRecruiterMembershipFallback(actor, organization._id, session))
+    )
   )
     throw fail(403, 'Organization access is unavailable.');
   if (membership) {
@@ -398,7 +405,7 @@ async function getInvitations(scope, status) {
 
 async function getCapabilities(scope) {
   return withGovernance(
-    scope,
+    { ...scope, allowRecruiterMembershipFallback: true },
     async ({ organization, actor, organizationRole, session }) => {
       const settings = await platformInSession(session);
       const policies = policyValues(organization);

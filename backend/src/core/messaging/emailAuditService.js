@@ -2,6 +2,8 @@ const AuditLog = require('../../modules/admin/models/auditLog');
 
 const toDeliveryStatus = (result) => {
   if (result?.sent) return 'delivered';
+  if (result?.deliveryUncertain) return 'uncertain';
+  if (result?.skipped) return 'skipped';
   if (result?.reason === 'No email provider configured.') return 'provider_not_configured';
   return 'failed';
 };
@@ -11,7 +13,6 @@ const logEmailDeliveryAudit = async ({
   organizationId,
   teamId,
   invitationId,
-  email,
   role,
   provider,
   result,
@@ -25,12 +26,11 @@ const logEmailDeliveryAudit = async ({
       teamId: teamId || null,
       action: 'EMAIL_INVITATION_DELIVERY',
       method: 'POST',
-      route: `/api/tenant/organizations/${organizationId}/invitations/email`,
+      route: '/api/tenant/organizations/:organizationId/invitations/email',
       before: {
         organizationId,
         teamId: teamId || null,
         invitationId,
-        email,
         role,
         attemptType,
         attemptNumber
@@ -42,8 +42,8 @@ const logEmailDeliveryAudit = async ({
       },
       statusCode: result?.sent ? 200 : 502
     });
-  } catch (error) {
-    console.error('Email delivery audit log failed:', error.message);
+  } catch {
+    console.error('Email delivery audit log failed.');
   }
 };
 

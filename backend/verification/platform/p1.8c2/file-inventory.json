@@ -1,0 +1,66 @@
+{
+  "branch": "fix/architecture",
+  "preflightHead": "e6172c09c22afeacef91bc4df626562e39d136af",
+  "testedHead": "506afa9b7783fb2ddf73b274326d9f0e0deb1ef9",
+  "integrationTarget": null,
+  "source": [
+    {
+      "path": "backend/src/modules/recruiter/services/hub/recruiterAnalyticsService.js",
+      "change": "modified",
+      "sha256": "280F0F8CA4E2F13BEDD31B77B967142CD0A240320935FE321AB69D6B7F17FD02"
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/recruiterDashboardService.js",
+      "change": "modified",
+      "sha256": "8DEA3501FBCE0B7B396918D5A56480D5EBD1B2F641A9ADED4B8FB9B2EBF2EC9C"
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/recruiterReportingService.js",
+      "change": "modified",
+      "sha256": "3F613EFB0A841CFFD2F297AA9261EFDB01FA24BF2F914DCCE43692CFA710468E"
+    },
+    {
+      "path": "backend/src/scripts/platformReadPerformance.cjs",
+      "change": "added",
+      "sha256": "FEAAE264FFB941B6B461F3EB3A13990E0C90D9B20F2505C52FE8E95F93FA41D3"
+    }
+  ],
+  "verification": [
+    {
+      "path": "backend/verification/platform/p1.8c2/IMPLEMENTATION-REPORT.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/QUERY-OPTIMIZATION-MATRIX.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/BEFORE-AFTER-PERFORMANCE.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/TEST-EVIDENCE.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/FINAL-ACCEPTANCE.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/REPRODUCE.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/file-inventory.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c2/git-preservation-report.md",
+      "change": "added"
+    }
+  ],
+  "repositoryMoves": [],
+  "repositoryDeletions": [],
+  "preflightOwnedPathsPreserved": 94,
+  "finalStagedPathsOwnedByPriorWork": 29
+}

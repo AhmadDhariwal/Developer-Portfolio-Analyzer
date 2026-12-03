@@ -260,7 +260,8 @@ export class AdminConsolePageComponent implements OnInit {
           this.inviteForm = { name: '', email: '', teamId: '' };
           this.successMsg = result.emailSent
             ? 'Invitation sent successfully.'
-            : `Invitation created. Share this link: ${result.invitationLink}`;
+            : result.deliveryNotice ||
+              `Invitation created. Share this link: ${result.invitationLink}`;
           this.invalidateTabs(['overview', 'recruiters', 'invitations', 'teams']);
           this.loadRecruiters(true);
         },

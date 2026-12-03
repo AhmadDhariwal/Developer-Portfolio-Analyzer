@@ -14,11 +14,28 @@ const Analysis = require('../../skill-gap/models/analysis');
 const ResumeAnalysis = require('../../resume/models/resumeAnalysis');
 const Recommendation = require('../../recommendations/models/recommendation');
 const AuditLog = require('../../admin/models/auditLog');
-const { CANDIDATE_ANALYZED } = require('../../recruiter/services/hub/recruiterReportingService');
+const {
+  successfulAnalysisFilter,
+  reportingPercentage,
+  loadRecruiterMetricFacts
+} = require('../../recruiter/services/hub/recruiterReportingService');
 const { registry } = require('../../../core/observability/metricsService');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec'
+];
 
 const round1 = (value) => Math.round(Number(value) * 10) / 10;
 
@@ -535,7 +552,7 @@ const getPlatformAnalyticsData = async (query = {}) => {
 
   const jobOrgFilter = selectedOrgId ? { organizationId: selectedOrgId } : {};
   const auditCandidateBase = {
-    action: CANDIDATE_ANALYZED,
+    ...successfulAnalysisFilter,
     ...(selectedOrgId ? { organizationId: selectedOrgId } : {}),
     ...(hasUserFilters ? { actor: recruiterScope.recruiterId } : {})
   };
@@ -835,8 +852,15 @@ const getPlatformAnalyticsData = async (query = {}) => {
   const scopedTotalJobs = Number(jobWindowSummary[0]?.totalJobs || 0);
   const scopedOpenJobs = Number(jobWindowSummary[0]?.openJobs || 0);
   const scopedClosedJobs = Number(jobWindowSummary[0]?.closedJobs || 0);
-  const hiringSuccessPct =
-    scopedTotalJobs > 0 ? round1((scopedClosedJobs / scopedTotalJobs) * 100) : null;
+  const hiringSuccessPct = reportingPercentage(scopedClosedJobs, scopedTotalJobs, 1);
+  const reporting = await loadRecruiterMetricFacts({
+    organizationId: selectedOrgId,
+    platform: true,
+    actorIds: filters.role || filters.stack ? recruiterScope.recruiterId?.$in : undefined,
+    window: analyticsWindow.hasExplicitRange
+      ? { since: analyticsWindow.start, until: new Date(+analyticsWindow.end + 1) }
+      : undefined
+  });
 
   const platformGrowthPct = buildMetricTrend(
     currentPeriodOrganizationCount,
@@ -937,6 +961,7 @@ const getPlatformAnalyticsData = async (query = {}) => {
         openJobs: scopedOpenJobs,
         closedJobs: scopedClosedJobs,
         hiringSuccessPct,
+        reporting,
         trendPct: recruiterTrendPct
       },
       organizationPerformance: {
@@ -987,7 +1012,10 @@ const getPlatformAnalyticsData = async (query = {}) => {
         current: currentPeriodOrganizationCount,
         previous: previousPeriodOrganizationCount,
         deltaPct: platformGrowthPct,
-        deltaStatus: buildTrendStatus(currentPeriodOrganizationCount, previousPeriodOrganizationCount)
+        deltaStatus: buildTrendStatus(
+          currentPeriodOrganizationCount,
+          previousPeriodOrganizationCount
+        )
       },
       aiUsage: {
         current: analysisCurrentCount,

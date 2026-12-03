@@ -86,7 +86,7 @@ async function candidates(ctx, ids, raw = false) {
         role: { $in: ['developer', 'user'] },
         isPublic: true,
         isActive: { $ne: false },
-        ...(mode === 'organization' ? { organizationId: ctx.actor.organizationId } : {})
+        ...(mode === 'organization' ? { organizationId: ctx.organization._id } : {})
       };
       const users = await User.find({
         ...filter,
