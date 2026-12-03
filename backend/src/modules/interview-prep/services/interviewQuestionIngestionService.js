@@ -1,5 +1,6 @@
 const cron = require('node-cron');
 const logger = require('../../../core/observability/logger');
+const { localCycle, cronSlot } = require('../../../core/workers/workerRuntime');
 const { runInterviewJob } = require('./interviewJobService');
 const { invalidateInterviewPrepCache } = require('../../../core/cache/redisCacheService');
 const { normalizeTopicInput, listImportantTopics } = require('./interviewTopicNormalizer');
@@ -28,7 +29,10 @@ const normalizeTopicRecord = (item = {}, topic = {}) => {
     topicKey: topic.topicKey,
     sourceType: 'scraped'
   });
-  if (!isQualityQuestionAnswer({ question, answer, topicKey: topic.topicKey }) || !quality.isValid) {
+  if (
+    !isQualityQuestionAnswer({ question, answer, topicKey: topic.topicKey }) ||
+    !quality.isValid
+  ) {
     return null;
   }
 
@@ -81,13 +85,20 @@ const resolveIngestionTopics = () => {
     .map((topic) => topic.key);
 };
 
-const runInterviewQuestionIngestion = async () =>
+const runInterviewQuestionIngestion = async ({
+  reportProgress = false,
+  canContinue = () => true
+} = {}) =>
   runInterviewJob(async ({ shouldContinue }) => {
     let totalInserted = 0;
+    let degraded = false;
     const topics = resolveIngestionTopics();
 
     for (const topicInput of topics) {
-      if (!shouldContinue()) break;
+      if (!shouldContinue() || !canContinue()) {
+        degraded = true;
+        break;
+      }
       try {
         const topic = normalizeTopicInput({ topic: topicInput });
         const scraped = await scrapeQuestionsForTopic({
@@ -101,6 +112,7 @@ const runInterviewQuestionIngestion = async () =>
         const result = await upsertQuestions(records);
         totalInserted += Number(result.insertedCount || 0);
       } catch (error) {
+        degraded = true;
         logger.warn('interview-ingestion topic failed', {
           topic: topicInput,
           message: error.message
@@ -112,20 +124,29 @@ const runInterviewQuestionIngestion = async () =>
       await invalidateInterviewPrepCache();
     }
 
-    return totalInserted;
+    return reportProgress ? { inserted: totalInserted, degraded } : totalInserted;
   });
 
 let schedulerTask;
 let activeTick;
 
-const startInterviewQuestionIngestionScheduler = () => {
+const startInterviewQuestionIngestionScheduler = ({
+  run = localCycle,
+  recovery,
+  recoveredSlot
+} = {}) => {
   if (schedulerTask) return schedulerTask;
-  schedulerTask = cron.schedule(INGEST_CRON_EXPR, () => {
+  const tick = (slot) => {
     if (activeTick) return activeTick;
     activeTick = (async () => {
       try {
-        const inserted = await runInterviewQuestionIngestion();
-        logger.info('interview-ingestion completed', { inserted });
+        const result = await run(
+          ({ shouldContinue }) =>
+            runInterviewQuestionIngestion({ reportProgress: true, canContinue: shouldContinue }),
+          slot
+        );
+        if (result)
+          logger.info('interview-ingestion completed', { inserted: result.inserted || 0 });
       } catch (error) {
         logger.error('interview-ingestion cron error', { message: error.message });
       }
@@ -133,7 +154,9 @@ const startInterviewQuestionIngestionScheduler = () => {
       activeTick = null;
     });
     return activeTick;
-  });
+  };
+  schedulerTask = cron.schedule(INGEST_CRON_EXPR, () => tick(cronSlot(INGEST_CRON_EXPR)));
+  if (recovery) tick(recoveredSlot);
 
   logger.info('interview-ingestion scheduler started', { cron: INGEST_CRON_EXPR });
 };

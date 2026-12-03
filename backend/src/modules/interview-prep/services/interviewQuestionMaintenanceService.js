@@ -1,5 +1,6 @@
 const cron = require('node-cron');
 const logger = require('../../../core/observability/logger');
+const { localCycle, cronSlot } = require('../../../core/workers/workerRuntime');
 const { runInterviewJob } = require('./interviewJobService');
 const {
   maintainInterviewQuestionPools,
@@ -11,20 +12,32 @@ const MAINTENANCE_CRON_EXPR = process.env.INTERVIEW_QUESTION_MAINTENANCE_CRON ||
 let schedulerTask;
 let activeTick;
 
-const startInterviewQuestionMaintenanceScheduler = () => {
+const startInterviewQuestionMaintenanceScheduler = ({
+  run = localCycle,
+  recovery,
+  recoveredSlot
+} = {}) => {
   if (schedulerTask) return schedulerTask;
-  schedulerTask = cron.schedule(MAINTENANCE_CRON_EXPR, () => {
+  const tick = (slot) => {
     if (activeTick) return activeTick;
     activeTick = (async () => {
       try {
         const minimumPerTopic = Number(
           process.env.INTERVIEW_QUESTION_MIN_PER_TOPIC || MIN_TOPIC_QUESTION_POOL
         );
-        const result = await runInterviewJob(async ({ shouldContinue }) => {
-          if (!shouldContinue()) return { skipped: true };
-          return maintainInterviewQuestionPools({ minimumPerTopic });
-        });
-        logger.info('interview-maintenance completed', result);
+        const result = await run(
+          ({ shouldContinue: ownsScheduler }) =>
+            runInterviewJob(async ({ shouldContinue }) => {
+              if (!shouldContinue()) return { skipped: true };
+              const result = await maintainInterviewQuestionPools({
+                minimumPerTopic,
+                shouldContinue: () => shouldContinue() && ownsScheduler()
+              });
+              return { ...result, degraded: !shouldContinue() || !ownsScheduler() };
+            }),
+          slot
+        );
+        if (result) logger.info('interview-maintenance completed', result);
       } catch (error) {
         logger.error('interview-maintenance cron error', { message: error.message });
       }
@@ -32,7 +45,9 @@ const startInterviewQuestionMaintenanceScheduler = () => {
       activeTick = null;
     });
     return activeTick;
-  });
+  };
+  schedulerTask = cron.schedule(MAINTENANCE_CRON_EXPR, () => tick(cronSlot(MAINTENANCE_CRON_EXPR)));
+  if (recovery) tick(recoveredSlot);
 
   logger.info('interview-maintenance scheduler started', { cron: MAINTENANCE_CRON_EXPR });
 };

@@ -6,6 +6,7 @@ const axios = require('axios');
 const catalog = require('./sharedCourseCatalogService');
 const { safeCourseUrl, digest } = require('../utils/courseIdentity');
 const { acquirePoolLease, releasePoolLease } = require('./courseGovernanceService');
+const { localCycle, utcSlot } = require('../../../core/workers/workerRuntime');
 let task;
 let discoveryTask;
 let maintenanceRun;
@@ -116,38 +117,62 @@ async function maintain({ probeCourse = probe } = {}) {
   }
 }
 
-function start() {
+function startMaintenance({ run = localCycle, recovery, recoveredSlot } = {}) {
   if (task || process.env.COURSES_MAINTENANCE_ENABLED === 'false') return null;
-  task = cron.schedule('17 * * * *', () => {
+  const tick = (slot) => {
     if (maintenanceRun) return maintenanceRun;
-    maintenanceRun = maintain()
+    maintenanceRun = Promise.resolve(run(maintain, slot))
       .catch(() => console.warn('[Courses] Catalog maintenance deferred.'))
       .finally(() => {
         maintenanceRun = null;
       });
     return maintenanceRun;
-  });
-  if (process.env.COURSES_GAP_DISCOVERY_ENABLED !== 'false')
-    discoveryTask = cron.schedule('* * * * *', () => {
-      if (discoveryRun) return discoveryRun;
-      discoveryRun = require('./courseCatalogAcquisitionService')
-        .refresh()
-        .then(() => require('./courseCatalogSearchService').processDiscoveryQueue())
-        .catch(() => console.warn('[Courses] Shared topic discovery deferred.'))
-        .finally(() => {
-          discoveryRun = null;
-        });
-      return discoveryRun;
-    });
+  };
+  task = cron.schedule('17 * * * *', () => tick(utcSlot(3600000)));
+  if (recovery) tick(recoveredSlot);
 }
-function stop() {
+function startDiscovery({ run = localCycle } = {}) {
+  if (
+    discoveryTask ||
+    process.env.COURSES_MAINTENANCE_ENABLED === 'false' ||
+    process.env.COURSES_GAP_DISCOVERY_ENABLED === 'false'
+  )
+    return null;
+  const tick = () => {
+    if (discoveryRun) return discoveryRun;
+    discoveryRun = Promise.resolve(
+      run(async () => {
+        await require('./courseCatalogAcquisitionService').refresh();
+        await require('./courseCatalogSearchService').processDiscoveryQueue();
+      }),
+    )
+      .catch(() => console.warn('[Courses] Shared topic discovery deferred.'))
+      .finally(() => {
+        discoveryRun = null;
+      });
+    return discoveryRun;
+  };
+  discoveryTask = cron.schedule('* * * * *', tick);
+  tick();
+}
+function start() {
+  startMaintenance();
+  startDiscovery();
+}
+function stopMaintenance() {
   task?.stop();
   cron.getTasks?.()?.delete?.(task?.options?.name);
   task = null;
+  return maintenanceRun;
+}
+function stopDiscovery() {
   discoveryTask?.stop();
   cron.getTasks?.()?.delete?.(discoveryTask?.options?.name);
   discoveryTask = null;
-  return Promise.allSettled([maintenanceRun, discoveryRun]);
+  return discoveryRun;
+}
+function stop() {
+  return Promise.allSettled([stopMaintenance(), stopDiscovery()]);
 }
 async function coverageReport() {
   await catalog.initialize();
@@ -194,7 +219,18 @@ function getStatus() {
     running: Boolean(task),
     discoveryRunning: Boolean(discoveryTask),
     activeRun: Boolean(running),
-    enabled: process.env.COURSES_MAINTENANCE_ENABLED !== 'false'
+    enabled: process.env.COURSES_MAINTENANCE_ENABLED !== 'false',
   };
 }
-module.exports = { start, stop, maintain, probe, coverageReport, getStatus };
+module.exports = {
+  start,
+  stop,
+  startMaintenance,
+  stopMaintenance,
+  startDiscovery,
+  stopDiscovery,
+  maintain,
+  probe,
+  coverageReport,
+  getStatus,
+};

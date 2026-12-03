@@ -1,0 +1,10 @@
+# Deployment and rollback plan
+
+No placement or production change was made in E2. The default remains the combined process. Use a controlled staging rollout with the same MongoDB coordination collection available to API and worker processes. Before changing placement, confirm the existing unique IDs, TTL index, E1 invitation job index, runtime permissions and feature flags. Verify the worker host has the same approved provider settings and required Redis connectivity for Redis-governed jobs.
+
+1. Drain legacy scheduler processes before enabling the shared ownership runtime. Coordinate writer and worker versions for E1, including its token-free invitation intents and quarantine behavior.
+2. Start the new combined mode first. Check current owner heartbeats and completion of eligible work. Verify protected API health, oldest-due reporting, E1 terminal states and scheduled jobs whose feature gates are enabled.
+3. Start the intended dedicated worker assignment and verify its heartbeats, recovery and provider permissions. Switch HTTP instances to `APP_PROCESS_ROLE=api` only when every required scheduler has an assigned worker. Multiple new worker processes can contend for a single key. They must share the same coordination database.
+4. On rollback within E2, drain dedicated processes and return the existing API runtime to `combined`. Verify the stopped claims expire or are released, and replacement heartbeats and successful cycles appear. For rollback to a pre-E2 image, stop new schedulers first and restore a single legacy placement. Preserve the E1-compatible dispatcher and unresolved queue records.
+
+Separate production validation is required for provider-enabled schedules, host termination grace periods, network partitions, clock synchronization, Redis fallback behavior, and actual contention with API load. Reconciliation of uncertain external sends remains an operator action. Keep the Weekly Reports generation flag, dry-run settings and time zone unchanged during a placement validation.

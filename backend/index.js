@@ -9,6 +9,12 @@ const localApiOnly = process.argv.includes('--api-only');
 if (localApiOnly && env.NODE_ENV !== 'development') {
   throw Error('--api-only is available only in development.');
 }
+const runtimeMode = localApiOnly
+  ? 'api'
+  : String(process.env.APP_PROCESS_ROLE || 'combined').trim();
+if (!['api', 'worker', 'combined'].includes(runtimeMode))
+  throw Error('APP_PROCESS_ROLE must be api, worker or combined.');
+const { startPlatformWorkers } = require('./src/core/workers/workerCatalog');
 
 const express = require('express');
 const cors = require('cors');
@@ -43,10 +49,6 @@ const weeklyReportroute = require('./src/modules/weekly-reports/weeklyReport.rou
 const interviewPreproute = require('./src/modules/interview-prep/interviewPrep.routes');
 const careerSprintroute = require('./src/modules/career-sprint/careerSprint.routes');
 const newsroute = require('./src/modules/news/newsRoutes');
-const {
-  startNewsIngestionScheduler,
-  stopNewsIngestionScheduler,
-} = require('./src/modules/news/services/newsService');
 const supportroute = require('./src/modules/support/support.routes');
 const previewroute = require('./src/modules/workflows/preview.routes');
 const { auditLogMiddleware } = require('./src/core/middleware/auditLogMiddleware');
@@ -56,31 +58,7 @@ const { metricsMiddleware, metricsHandler } = require('./src/core/observability/
 const { mountMetricsRouter } = require('./src/core/observability/metricRoute');
 const { initTracing, shutdownTracing } = require('./src/core/observability/tracingService');
 const superAdminRoutes = require('./src/modules/super-admin/routes/super-admin.routes');
-const {
-  startEmailRetryWorker,
-  stopEmailRetryWorker,
-} = require('./src/core/messaging/emailRetryQueueService');
-const {
-  startIntegrationSyncWorker,
-  stopIntegrationSyncWorker,
-} = require('./src/modules/integrations/services/integrationSyncService');
-const {
-  startJobSourceSyncWorker,
-  stopJobSourceSyncWorker,
-} = require('./src/modules/jobs/services/jobSourceSyncService');
-const {
-  startWeeklyReportScheduler,
-  stopWeeklyReportScheduler,
-} = require('./src/modules/weekly-reports/services/weeklyReportService');
 const { initRedisCache, closeRedisCache } = require('./src/core/cache/redisCacheService');
-const {
-  startInterviewQuestionIngestionScheduler,
-  stopInterviewQuestionIngestionScheduler,
-} = require('./src/modules/interview-prep/services/interviewQuestionIngestionService');
-const {
-  startInterviewQuestionMaintenanceScheduler,
-  stopInterviewQuestionMaintenanceScheduler,
-} = require('./src/modules/interview-prep/services/interviewQuestionMaintenanceService');
 const {
   getSettingsSnapshotSync,
   getSettings,
@@ -281,10 +259,7 @@ const initializeRedisAtStartup = async () => {
 
 let server;
 let shutdownPromise;
-const workerStops = [];
-const startWorker = (start, stop) => {
-  if (start() !== null) workerStops.push(stop);
-};
+let workers;
 const closeResources = async () => {
   await Promise.allSettled([closeRedisCache(), shutdownTracing()]);
   await require('mongoose').disconnect();
@@ -301,38 +276,26 @@ const startServer = async () => {
   if (await startupCancelled()) return;
   await initializeRedisAtStartup();
   if (await startupCancelled()) return;
-  let retention;
-  let courses;
   if (!localApiOnly) {
-    retention = require('./src/modules/notifications/services/notificationRetentionService');
-    if (process.env.COURSES_MAINTENANCE_ENABLED !== 'false') {
-      courses = require('./src/modules/courses/services/courseCatalogMaintenanceService');
-    }
     await initTracing();
     if (await startupCancelled()) return;
   }
   await startSettingsSynchronization();
   if (await startupCancelled()) return;
 
+  if (runtimeMode !== 'api') workers = startPlatformWorkers({ mode: runtimeMode });
+  if (runtimeMode === 'worker') {
+    await workers.ready;
+    if (!shutdownPromise) logger.info('worker runtime started', { mode: runtimeMode });
+    return;
+  }
+
   server = app.listen(PORT, localApiOnly ? 'localhost' : undefined, () => {
     logger.info('server started', { port: PORT });
-    if (localApiOnly) {
-      logger.info('development API-only mode: loopback listener; background workers disabled.');
+    if (runtimeMode === 'api') {
+      logger.info('API-only runtime started', { loopback: localApiOnly });
       return;
     }
-    startWorker(retention.start, retention.stop);
-    startWorker(startEmailRetryWorker, stopEmailRetryWorker);
-    startWorker(startIntegrationSyncWorker, stopIntegrationSyncWorker);
-    startWorker(startJobSourceSyncWorker, stopJobSourceSyncWorker);
-    startWorker(startNewsIngestionScheduler, stopNewsIngestionScheduler);
-    if (courses) startWorker(courses.start, courses.stop);
-    if (process.env.WEEKLY_REPORT_PROCESS_ROLE !== 'api')
-      startWorker(startWeeklyReportScheduler, stopWeeklyReportScheduler);
-    startWorker(startInterviewQuestionIngestionScheduler, stopInterviewQuestionIngestionScheduler);
-    startWorker(
-      startInterviewQuestionMaintenanceScheduler,
-      stopInterviewQuestionMaintenanceScheduler,
-    );
     getSettings().catch((err) => logger.warn('settings warmup failed', { error: err?.message }));
 
     // Warn if GitHub token is missing (will hit rate limits very quickly)
@@ -385,7 +348,7 @@ const shutdown = () => {
       server.close(resolve);
       server.closeIdleConnections();
     });
-    const drains = workerStops.splice(0).map((stop) => Promise.resolve().then(stop));
+    const drains = [workers?.stop()];
     drains.push(require('./src/modules/notifications/services/notificationStreamService').stop());
     const results = await Promise.allSettled([listenerClosed, ...drains]);
     if (results.some((result) => result.status === 'rejected')) {

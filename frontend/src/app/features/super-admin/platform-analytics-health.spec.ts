@@ -119,8 +119,13 @@ const healthSample: PlatformSystemHealth = {
       running: false,
       enabled: true,
       intervalMs: 30000,
-      status: 'unavailable',
-      detail: 'Stopped or not started in this process.',
+      status: 'stale',
+      detail: 'Scheduler heartbeat expired.',
+      source: 'shared',
+      heartbeatAt: '2026-03-01T12:00:00.000Z',
+      lastSuccessAt: '2026-03-01T11:00:00.000Z',
+      oldestDueAgeMs: 120000,
+      backlogVerified: true,
     },
   ],
 };
@@ -369,5 +374,13 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(fixture.componentInstance.isStale).toBe(true);
     expect(fixture.nativeElement.textContent).toContain('MongoDB Primary Store');
     expect(fixture.nativeElement.textContent).toContain('Email Retry Queue Worker');
+    const worker = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('tr')).find(
+      (row) =>
+        row.innerText?.includes('Email Retry Queue Worker') ||
+        row.textContent?.includes('Email Retry Queue Worker'),
+    );
+    expect(worker?.textContent).toContain('Stale');
+    expect(worker?.textContent).toContain('2m');
+    expect(fixture.nativeElement.textContent).toContain('Last Success');
   });
 });

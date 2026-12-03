@@ -13,6 +13,7 @@ const {
 } = require('../../modules/admin/services/teamCapacityService');
 const invitationEmail = require('./invitationEmailService');
 const { logEmailDeliveryAudit } = require('./emailAuditService');
+const { localCycle } = require('../workers/workerRuntime');
 
 const RETRY_INTERVAL_MS = Math.max(
   5000,
@@ -288,11 +289,12 @@ async function dispatchInvitationDelivery(intent, recruiter = false) {
   }
 }
 
-const processDueJobs = async () => {
+const processDueJobs = async ({ includeWeeklyDelivery = true } = {}) => {
   if (isRunning) return;
   if (mongoose.connection.readyState !== 1) return;
 
   isRunning = true;
+  let degraded = false;
 
   try {
     const now = new Date();
@@ -311,34 +313,40 @@ const processDueJobs = async () => {
       try {
         await handleSingleJob(job);
       } catch {
+        degraded = true;
         console.error('Invitation delivery processing failed.');
       }
     }
     if (stopping) return;
     await require('../../modules/support/services/supportNotificationDeliveryService').processDue();
     if (stopping) return;
-    await require('../../modules/weekly-reports/services/weeklyReportDeliveryService').processDue();
+    if (includeWeeklyDelivery)
+      await require('../../modules/weekly-reports/services/weeklyReportDeliveryService').processDue();
+    return { degraded };
   } catch {
     console.error('Email retry worker failed.');
+    return { degraded: true };
   } finally {
     isRunning = false;
   }
 };
 
-const startEmailRetryWorker = () => {
+const startEmailRetryWorker = ({ run = localCycle, includeWeeklyDelivery = true } = {}) => {
   if (timer) return timer;
   stopping = false;
 
-  timer = setInterval(() => {
+  const tick = () => {
     if (activeTick) return;
-    activeTick = processDueJobs()
+    activeTick = Promise.resolve(run(() => processDueJobs({ includeWeeklyDelivery })))
       .catch(() => {
         console.error('Email retry worker tick failed.');
       })
       .finally(() => {
         activeTick = null;
       });
-  }, RETRY_INTERVAL_MS);
+  };
+  timer = setInterval(tick, RETRY_INTERVAL_MS);
+  tick();
 
   // Avoid keeping process alive only for this timer.
   if (typeof timer.unref === 'function') {

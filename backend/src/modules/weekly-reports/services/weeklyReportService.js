@@ -4,6 +4,7 @@ const developerContext = require('../../../core/developer-context/developerConte
 const nodemailer = require('nodemailer');
 const sendgrid = require('@sendgrid/mail');
 const cron = require('node-cron');
+const { localCycle, cronSlot } = require('../../../core/workers/workerRuntime');
 const crypto = require('node:crypto');
 const WeeklyReport = require('../models/weeklyReport');
 const User = require('../../auth/models/user');
@@ -1758,7 +1759,13 @@ const isEnabledFlag = (value) =>
       .toLowerCase(),
   );
 
-const startWeeklyReportScheduler = () => {
+let schedulerRetryTimer;
+const startWeeklyReportScheduler = ({
+  run = localCycle,
+  recovery,
+  recoveredSlot,
+  startupCatchup,
+} = {}) => {
   const scheduleExpr = process.env.WEEKLY_REPORT_CRON || '0 8 * * 1';
   const timezone = String(process.env.WEEKLY_REPORT_TIMEZONE || '').trim();
   const dryRun =
@@ -1784,21 +1791,37 @@ const startWeeklyReportScheduler = () => {
     return weeklyReportSchedulerTask;
   }
 
+  let retrySlot;
+  const tick = (slot) => {
+    if (schedulerRun) return schedulerRun;
+    schedulerRun = Promise.resolve(
+      run(async () => {
+        const result = await runWeeklyReportBatch({ dryRun });
+        return { degraded: result.failed > 0 };
+      }, slot),
+    )
+      .then((result) => {
+        retrySlot = result?.degraded ? slot : undefined;
+      })
+      .catch((error) => {
+        retrySlot = slot;
+        console.error('[WeeklyReportScheduler] batch failed', { error: error.message });
+      })
+      .finally(() => {
+        schedulerRun = null;
+      });
+    return schedulerRun;
+  };
   weeklyReportSchedulerTask = cron.schedule(
     scheduleExpr,
-    () => {
-      if (schedulerRun) return schedulerRun;
-      schedulerRun = runWeeklyReportBatch({ dryRun })
-        .catch((error) => {
-          console.error('[WeeklyReportScheduler] batch failed', { error: error.message });
-        })
-        .finally(() => {
-          schedulerRun = null;
-        });
-      return schedulerRun;
-    },
+    () => tick(cronSlot(scheduleExpr)),
     timezone ? { timezone } : undefined,
   );
+  schedulerRetryTimer = setInterval(() => {
+    if (retrySlot !== undefined) tick(retrySlot);
+  }, 60000);
+  schedulerRetryTimer.unref?.();
+  if (recovery || startupCatchup) tick(recoveredSlot ?? cronSlot(scheduleExpr));
 
   console.info(
     `[WeeklyReports] Scheduler enabled (${scheduleExpr})${timezone ? ` in ${timezone}` : ' using server timezone'}${dryRun ? ' in dry-run mode' : ''}.`,
@@ -1806,6 +1829,8 @@ const startWeeklyReportScheduler = () => {
   return weeklyReportSchedulerTask;
 };
 const stopWeeklyReportScheduler = () => {
+  clearInterval(schedulerRetryTimer);
+  schedulerRetryTimer = null;
   weeklyReportSchedulerTask?.stop();
   weeklyReportSchedulerTask?.destroy?.();
   cron.getTasks?.()?.delete?.(weeklyReportSchedulerTask?.options?.name);
@@ -1815,7 +1840,7 @@ const stopWeeklyReportScheduler = () => {
 const getWeeklyReportSchedulerStatus = () => ({
   running: Boolean(weeklyReportSchedulerTask),
   activeRun: Boolean(schedulerRun),
-  enabled: isEnabledFlag(process.env.WEEKLY_REPORT_SCHEDULER_ENABLED)
+  enabled: isEnabledFlag(process.env.WEEKLY_REPORT_SCHEDULER_ENABLED),
 });
 module.exports = {
   stopWeeklyReportScheduler,
