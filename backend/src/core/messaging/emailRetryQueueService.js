@@ -1,28 +1,41 @@
 const mongoose = require('mongoose');
 
 const EmailDeliveryJob = require('./models/emailDeliveryJob');
-const { sendInvitationEmail } = require('./invitationEmailService');
+const Invitation = require('../../modules/admin/models/invitation');
+const Team = require('../../modules/admin/models/team');
+const User = require('../../modules/auth/models/user');
+const governance = require('../../modules/admin/services/organizationGovernanceService');
+const {
+  assertInviterAuthority
+} = require('../../modules/admin/services/invitationAcceptanceService');
+const {
+  withOrganizationCapacityFence
+} = require('../../modules/admin/services/teamCapacityService');
+const invitationEmail = require('./invitationEmailService');
 const { logEmailDeliveryAudit } = require('./emailAuditService');
 
 const RETRY_INTERVAL_MS = Math.max(
   5000,
   Number.parseInt(process.env.EMAIL_RETRY_INTERVAL_MS || '30000', 10)
 );
-const MAX_BACKOFF_MS = 60 * 60 * 1000;
-const BASE_BACKOFF_MS = 60 * 1000;
+const PROCESSING_LEASE_MS = 120 * 1000;
+const PREPARING = 'Preparing invitation delivery.';
+const UNCERTAIN_DELIVERY = 'Delivery outcome unknown. Automatic resend skipped.';
+const INELIGIBLE = 'Invitation is no longer eligible for delivery.';
+const FAILED = 'Email provider did not accept the invitation.';
+const QUEUED = 'Email delivery is queued.';
+const scrubLegacyToken = { 'payload.token': '' };
 
 let timer = null;
 let activeTick = null;
 let stopping = false;
 let isRunning = false;
 
-const calcBackoff = (attempts) => {
-  const power = Math.max(0, attempts - 1);
-  return Math.min(MAX_BACKOFF_MS, BASE_BACKOFF_MS * 2 ** power);
-};
+const calcBackoff = (attempts) => Math.min(3600000, 60000 * 2 ** Math.max(0, attempts - 1));
 
-const enqueueInvitationRetry = async ({ invitationId, to, payload, maxAttempts = 5 }) => {
+const enqueueInvitationRetry = async ({ invitationId, to, payload, maxAttempts = 5, session }) => {
   if (!invitationId || !to || !payload) return null;
+  const now = new Date();
 
   return EmailDeliveryJob.findOneAndUpdate(
     { invitationId },
@@ -34,22 +47,36 @@ const enqueueInvitationRetry = async ({ invitationId, to, payload, maxAttempts =
         status: 'pending',
         attempts: 0,
         maxAttempts: Math.max(1, Math.min(20, maxAttempts)),
-        nextAttemptAt: new Date(Date.now() + 15000)
+        nextAttemptAt: now,
+        createdAt: now,
+        updatedAt: now
       }
     },
-    {
-      returnDocument: 'after',
-      upsert: true
-    }
+    { returnDocument: 'after', upsert: true, session, timestamps: false }
   ).lean();
 };
 
-const PROCESSING_LEASE_MS = 120 * 1000;
-const UNCERTAIN_DELIVERY = 'Delivery outcome unknown. Automatic resend skipped.';
+const persistInvitationDelivery = async ({ invitation, actorId, session }) => {
+  if (!session?.inTransaction()) throw new TypeError('Invitation delivery requires a transaction.');
+  if (!invitationEmail.getEmailProviderStatus(invitation.role === 'recruiter').configured) {
+    return EmailDeliveryJob.findOne({ invitationId: invitation._id }).session(session).lean();
+  }
+  return enqueueInvitationRetry({
+    invitationId: invitation._id,
+    to: invitation.email,
+    payload: {
+      actorId,
+      organizationId: invitation.organizationId,
+      teamId: invitation.teamId ?? null,
+      role: invitation.role
+    },
+    session
+  });
+};
+
 const staleProcessing = (now) => ({
   status: 'processing',
-  nextAttemptAt: { $lte: now },
-  updatedAt: { $lte: new Date(now.getTime() - PROCESSING_LEASE_MS) }
+  nextAttemptAt: { $lte: now }
 });
 
 const markJobInProgress = async (jobId) => {
@@ -59,6 +86,7 @@ const markJobInProgress = async (jobId) => {
     {
       $set: {
         status: 'processing',
+        lastError: PREPARING,
         updatedAt: now,
         nextAttemptAt: new Date(now.getTime() + PROCESSING_LEASE_MS)
       }
@@ -67,79 +95,198 @@ const markJobInProgress = async (jobId) => {
   ).lean();
 };
 
-const expireUncertainJob = (jobId, now) =>
-  EmailDeliveryJob.updateOne(
-    { _id: jobId, ...staleProcessing(now) },
-    { $set: { status: 'failed', lastError: UNCERTAIN_DELIVERY } }
-  );
+const currentOutcome = (job, recruiter) => {
+  if (!job) {
+    const provider = invitationEmail.getEmailProviderStatus(recruiter);
+    return {
+      sent: false,
+      provider: provider.provider,
+      reason: provider.reason,
+      retryQueued: false
+    };
+  }
+  const retryQueued = ['pending', 'retrying', 'processing'].includes(job.status);
+  return {
+    sent: job.status === 'sent',
+    provider: job.lastProvider || null,
+    reason: job.status === 'sent' ? null : retryQueued ? QUEUED : job.lastError || FAILED,
+    retryQueued,
+    deliveryFailed: ['retrying', 'failed'].includes(job.status)
+  };
+};
 
-const sendWithLease = async (locked, ownership) => {
-  let heartbeat;
-  const interval = setInterval(() => {
-    if (heartbeat) return;
-    const now = new Date();
-    heartbeat = EmailDeliveryJob.updateOne(
-      { ...ownership, nextAttemptAt: { $gt: now } },
-      { $set: { nextAttemptAt: new Date(now.getTime() + PROCESSING_LEASE_MS) } },
-      { timestamps: false }
-    )
-      .catch(() => {})
-      .finally(() => {
-        heartbeat = null;
-      });
-  }, PROCESSING_LEASE_MS / 4);
-  interval.unref();
+const recordDelivery = (job, result, attemptNumber = job.attempts) =>
+  logEmailDeliveryAudit({
+    actor: job.payload?.actorId || null,
+    organizationId: job.payload?.organizationId,
+    teamId: job.payload?.teamId,
+    invitationId: String(job.invitationId),
+    role: job.payload?.role,
+    provider: result.provider,
+    result,
+    attemptType: attemptNumber > 1 ? 'retry' : 'initial',
+    attemptNumber
+  });
 
-  try {
-    return await sendInvitationEmail(locked.payload);
-  } finally {
-    clearInterval(interval);
-    await heartbeat;
+const recoverExpiredClaim = async (job) => {
+  const preparing = job.lastError === PREPARING;
+  const recovered = await EmailDeliveryJob.findOneAndUpdate(
+    {
+      _id: job._id,
+      updatedAt: job.updatedAt,
+      lastError: job.lastError ?? null,
+      ...staleProcessing(new Date())
+    },
+    {
+      $set: {
+        status: preparing ? 'pending' : 'failed',
+        lastError: preparing ? null : UNCERTAIN_DELIVERY
+      },
+      ...(preparing ? {} : { $unset: scrubLegacyToken })
+    },
+    { returnDocument: 'after' }
+  ).lean();
+  if (recovered && !preparing) {
+    await recordDelivery(recovered, {
+      sent: false,
+      deliveryUncertain: true,
+      provider: recovered.lastProvider
+    });
   }
 };
 
-const handleSingleJob = async (job) => {
+async function prepareDispatch(job, ownership) {
+  const { organizationId, teamId, role } = job.payload || {};
+  if (!mongoose.isObjectIdOrHexString(organizationId) || !role) return null;
+  return withOrganizationCapacityFence({
+    organizationId,
+    mutate: async (session) => {
+      const invitation = await Invitation.findOne({
+        _id: job.invitationId,
+        organizationId,
+        teamId: teamId ?? null,
+        email: job.to,
+        role,
+        status: 'pending',
+        expiresAt: { $gt: new Date() }
+      })
+        .session(session)
+        .lean();
+      if (!invitation || (job.payload.token && job.payload.token !== invitation.token))
+        throw governance.fail(409, INELIGIBLE);
+      const organization = await governance.organizationPolicyInSession(
+        organizationId,
+        session,
+        'invitationCreation'
+      );
+      const platform = await governance.platformInSession(session);
+      const { inviter } = await assertInviterAuthority({
+        invitation,
+        organization,
+        platform,
+        session
+      });
+      const team = invitation.teamId
+        ? await Team.findOne({ _id: invitation.teamId, organizationId, isActive: { $ne: false } })
+            .select('name')
+            .session(session)
+            .lean()
+        : null;
+      if (invitation.teamId && !team) throw governance.fail(409, INELIGIBLE);
+      const senderId = job.payload.actorId || invitation.invitedBy;
+      const sender = await User.findById(senderId).select('name').session(session).lean();
+      const now = new Date();
+      // Advance the existing timestamp even when two operations occur in one
+      // millisecond. This shares the write fence with accept, revoke and delete.
+      const updatedAt = new Date(Math.max(+now, (+invitation.updatedAt || 0) + 1));
+      const fenced = await Invitation.updateOne(
+        { _id: invitation._id, status: 'pending', expiresAt: { $gt: now } },
+        { $set: { updatedAt } },
+        { session, timestamps: false }
+      );
+      if (!fenced.matchedCount) throw governance.fail(409, INELIGIBLE);
+      const began = await EmailDeliveryJob.updateOne(
+        { ...ownership, lastError: PREPARING, nextAttemptAt: { $gt: now } },
+        {
+          $set: { lastError: null, nextAttemptAt: new Date(now.getTime() + PROCESSING_LEASE_MS) },
+          $inc: { attempts: 1 },
+          $unset: scrubLegacyToken
+        },
+        { session, timestamps: false }
+      );
+      if (!began.matchedCount) throw governance.fail(409, INELIGIBLE);
+      return {
+        to: invitation.email,
+        token: invitation.token,
+        role: invitation.role,
+        organizationName: organization.name,
+        teamName: team?.name,
+        inviterName: sender?.name || inviter.name
+      };
+    }
+  });
+}
+
+async function handleSingleJob(job) {
   if (job.status === 'processing') {
-    // A disconnected worker may already have delivered the message.
-    await expireUncertainJob(job._id, new Date());
+    await recoverExpiredClaim(job);
+    return;
+  }
+  const locked = await markJobInProgress(job._id);
+  if (!locked) return;
+  const ownership = { _id: locked._id, status: 'processing', updatedAt: locked.updatedAt };
+  let payload;
+  try {
+    if (locked.attempts < locked.maxAttempts) payload = await prepareDispatch(locked, ownership);
+  } catch (error) {
+    if (![403, 404, 409].includes(error.statusCode || error.status)) throw error;
+  }
+
+  if (!payload) {
+    const saved = await EmailDeliveryJob.updateOne(
+      { ...ownership, lastError: PREPARING },
+      { $set: { status: 'failed', lastError: INELIGIBLE }, $unset: scrubLegacyToken }
+    );
+    if (saved.matchedCount) await recordDelivery(locked, { sent: false, skipped: true });
     return;
   }
 
-  const locked = await markJobInProgress(job._id);
-  if (!locked) return;
-
-  const ownership = { _id: locked._id, status: 'processing', updatedAt: locked.updatedAt };
-  const result = await sendWithLease(locked, ownership);
-  const nextAttempts = locked.attempts + 1;
-  const exhausted = nextAttempts >= locked.maxAttempts;
+  // Only the transaction that marks provider start may call the provider.
+  // The transport deadline is shorter than the renewed lease.
+  const result = await invitationEmail.sendInvitationEmail(payload);
+  const attemptNumber = locked.attempts + 1;
+  const retry =
+    !result.sent &&
+    !result.deliveryUncertain &&
+    result.retryable &&
+    attemptNumber < locked.maxAttempts;
   const state = result.sent
     ? { status: 'sent', sentAt: new Date(), lastError: null }
     : {
-        status: result.deliveryUncertain || exhausted ? 'failed' : 'retrying',
-        nextAttemptAt: new Date(Date.now() + calcBackoff(nextAttempts)),
-        lastError: result.deliveryUncertain
-          ? UNCERTAIN_DELIVERY
-          : result.reason || 'Email delivery failed.'
+        status: retry ? 'retrying' : 'failed',
+        ...(retry && { nextAttemptAt: new Date(Date.now() + calcBackoff(attemptNumber)) }),
+        lastError: result.deliveryUncertain ? UNCERTAIN_DELIVERY : result.reason || FAILED
       };
-
   const saved = await EmailDeliveryJob.updateOne(ownership, {
-    $set: { ...state, attempts: nextAttempts, lastProvider: result.provider || null }
+    $set: { ...state, lastProvider: result.provider || null }
   });
-  if (!saved.matchedCount) return;
+  if (saved.matchedCount) await recordDelivery(locked, result, attemptNumber);
+}
 
-  await logEmailDeliveryAudit({
-    actor: locked.payload.actorId || null,
-    organizationId: locked.payload.organizationId,
-    teamId: locked.payload.teamId,
-    invitationId: String(locked.invitationId),
-    email: locked.to,
-    role: locked.payload.role,
-    provider: result.provider,
-    result,
-    attemptType: 'retry',
-    attemptNumber: nextAttempts
-  });
-};
+async function dispatchInvitationDelivery(intent, recruiter = false) {
+  if (!intent) return currentOutcome(null, recruiter);
+  try {
+    await handleSingleJob(intent);
+    const current = await EmailDeliveryJob.findById(intent._id)
+      .select('status lastProvider lastError')
+      .lean();
+    return currentOutcome(current, recruiter);
+  } catch {
+    // The invitation and durable intent already committed. The worker will recover
+    // an unstarted claim or quarantine an attempt whose acknowledgement is unknown.
+    return { sent: false, provider: null, reason: QUEUED, retryQueued: true };
+  }
+}
 
 const processDueJobs = async () => {
   if (isRunning) return;
@@ -161,14 +308,18 @@ const processDueJobs = async () => {
 
     for (const job of jobs) {
       if (stopping) break;
-      await handleSingleJob(job);
+      try {
+        await handleSingleJob(job);
+      } catch {
+        console.error('Invitation delivery processing failed.');
+      }
     }
     if (stopping) return;
     await require('../../modules/support/services/supportNotificationDeliveryService').processDue();
     if (stopping) return;
     await require('../../modules/weekly-reports/services/weeklyReportDeliveryService').processDue();
-  } catch (error) {
-    console.error('Email retry worker error:', error.message);
+  } catch {
+    console.error('Email retry worker failed.');
   } finally {
     isRunning = false;
   }
@@ -181,8 +332,8 @@ const startEmailRetryWorker = () => {
   timer = setInterval(() => {
     if (activeTick) return;
     activeTick = processDueJobs()
-      .catch((error) => {
-        console.error('Email retry worker tick failed:', error.message);
+      .catch(() => {
+        console.error('Email retry worker tick failed.');
       })
       .finally(() => {
         activeTick = null;
@@ -213,6 +364,8 @@ const getEmailRetryWorkerStatus = () => ({
 module.exports = {
   stopEmailRetryWorker,
   enqueueInvitationRetry,
+  persistInvitationDelivery,
+  dispatchInvitationDelivery,
   markJobInProgress,
   processDueJobs,
   startEmailRetryWorker,
