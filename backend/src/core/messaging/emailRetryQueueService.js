@@ -289,7 +289,10 @@ async function dispatchInvitationDelivery(intent, recruiter = false) {
   }
 }
 
-const processDueJobs = async ({ includeWeeklyDelivery = true } = {}) => {
+const processDueJobs = async ({
+  includeWeeklyDelivery = true,
+  shouldContinue = () => true
+} = {}) => {
   if (isRunning) return;
   if (mongoose.connection.readyState !== 1) return;
 
@@ -309,7 +312,7 @@ const processDueJobs = async ({ includeWeeklyDelivery = true } = {}) => {
       .lean();
 
     for (const job of jobs) {
-      if (stopping) break;
+      if (stopping || !shouldContinue()) return { degraded: true };
       try {
         await handleSingleJob(job);
       } catch {
@@ -317,9 +320,9 @@ const processDueJobs = async ({ includeWeeklyDelivery = true } = {}) => {
         console.error('Invitation delivery processing failed.');
       }
     }
-    if (stopping) return;
+    if (stopping || !shouldContinue()) return { degraded: true };
     await require('../../modules/support/services/supportNotificationDeliveryService').processDue();
-    if (stopping) return;
+    if (stopping || !shouldContinue()) return { degraded: true };
     if (includeWeeklyDelivery)
       await require('../../modules/weekly-reports/services/weeklyReportDeliveryService').processDue();
     return { degraded };
@@ -337,7 +340,9 @@ const startEmailRetryWorker = ({ run = localCycle, includeWeeklyDelivery = true 
 
   const tick = () => {
     if (activeTick) return;
-    activeTick = Promise.resolve(run(() => processDueJobs({ includeWeeklyDelivery })))
+    activeTick = Promise.resolve(
+      run(({ shouldContinue }) => processDueJobs({ includeWeeklyDelivery, shouldContinue }))
+    )
       .catch(() => {
         console.error('Email retry worker tick failed.');
       })

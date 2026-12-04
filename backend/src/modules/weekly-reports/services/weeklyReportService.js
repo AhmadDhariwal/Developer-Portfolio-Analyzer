@@ -1524,7 +1524,14 @@ const generateWeeklyReport = (userId, options = {}) => {
   if (generationInflight.has(weekKey)) return generationInflight.get(weekKey);
   const pending = require('./weeklyReportCoordinationService')
     .withLease(`generation:${weekKey}`, (fence) =>
-      generateWeeklyReportCore(userId, { ...options, fence, weekStartDate }),
+      generateWeeklyReportCore(userId, {
+        ...options,
+        weekStartDate,
+        fence: async (session) => {
+          await options.fence?.(session);
+          await fence(session);
+        },
+      }),
     )
     .finally(() => generationInflight.delete(weekKey));
   generationInflight.set(weekKey, pending);
@@ -1666,12 +1673,13 @@ const runWeeklyReportBatchCore = async ({
           return;
         }
         try {
-          const report = await generate(user._id);
+          const report = await generate(user._id, { fence });
           if (!report || wasWeeklyReportSmartSkipped(report)) {
             stats.skipped += 1;
             return;
           }
           stats.generated += 1;
+          await fence();
           const emailResult = user?.email
             ? await sendEmail(report, user)
             : await updateEmailStatus(report._id, {
@@ -1697,9 +1705,14 @@ const runWeeklyReportBatchCore = async ({
 
 const runWeeklyReportBatch = (options = {}) => {
   if (options.usersOverride) return runWeeklyReportBatchCore(options);
-  return require('./weeklyReportCoordinationService').withLease('scheduler', async (fence) => {
+  return require('./weeklyReportCoordinationService').withLease('scheduler', async (renew) => {
     const State = require('../models/weeklyReportCoordination');
     const week = startOfWeek();
+    const fence = async (session) => {
+      if (options.shouldContinue && (!options.shouldContinue() || +startOfWeek() !== +week))
+        throw Error('Weekly report scheduler stopped or changed reporting period.');
+      await renew(session);
+    };
     const checkpointId = `scheduler-week:${week.toISOString()}`;
     const dryRun =
       options.dryRun ??
@@ -1764,6 +1777,7 @@ const startWeeklyReportScheduler = ({
   run = localCycle,
   recovery,
   recoveredSlot,
+  catchup,
   startupCatchup,
 } = {}) => {
   const scheduleExpr = process.env.WEEKLY_REPORT_CRON || '0 8 * * 1';
@@ -1795,9 +1809,15 @@ const startWeeklyReportScheduler = ({
   const tick = (slot) => {
     if (schedulerRun) return schedulerRun;
     schedulerRun = Promise.resolve(
-      run(async () => {
-        const result = await runWeeklyReportBatch({ dryRun });
-        return { degraded: result.failed > 0 };
+      run(async ({ shouldContinue }) => {
+        if (+startOfWeek(new Date(slot)) !== +startOfWeek()) return { skipped: true };
+        try {
+          const result = await runWeeklyReportBatch({ dryRun, shouldContinue });
+          return { degraded: result.failed > 0 };
+        } catch (error) {
+          if (shouldContinue()) throw error;
+          return { degraded: true };
+        }
       }, slot),
     )
       .then((result) => {
@@ -1821,7 +1841,15 @@ const startWeeklyReportScheduler = ({
     if (retrySlot !== undefined) tick(retrySlot);
   }, 60000);
   schedulerRetryTimer.unref?.();
-  if (recovery || startupCatchup) tick(recoveredSlot ?? cronSlot(scheduleExpr));
+  if (catchup || recovery || startupCatchup) {
+    const now = new Date();
+    const week = startOfWeek(now);
+    const interrupted = recovery && recoveredSlot >= +week && recoveredSlot <= +now;
+    const dueSlot = interrupted
+      ? recoveredSlot
+      : require('./weeklyReportDueSlot').latestDueSlot(scheduleExpr, timezone, week, now);
+    if (dueSlot !== null || startupCatchup) tick(dueSlot ?? cronSlot(scheduleExpr));
+  }
 
   console.info(
     `[WeeklyReports] Scheduler enabled (${scheduleExpr})${timezone ? ` in ${timezone}` : ' using server timezone'}${dryRun ? ' in dry-run mode' : ''}.`,

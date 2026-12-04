@@ -5,7 +5,8 @@ const mongoose = require('mongoose');
 const axios = require('axios');
 const catalog = require('./sharedCourseCatalogService');
 const { safeCourseUrl, digest } = require('../utils/courseIdentity');
-const { acquirePoolLease, releasePoolLease } = require('./courseGovernanceService');
+const { acquirePoolLease, fencePoolLease, releasePoolLease } = require('./courseGovernanceService');
+const { transaction } = require('../../integrations/services/integrationMongoGovernanceService');
 const { localCycle, utcSlot } = require('../../../core/workers/workerRuntime');
 let task;
 let discoveryTask;
@@ -35,14 +36,14 @@ async function probe(url, platform) {
   return { status: 'redirect-review', url: current };
 }
 
-async function maintain({ probeCourse = probe } = {}) {
-  if (running || mongoose.connection.readyState !== 1) return;
+async function maintain({ probeCourse = probe, shouldContinue = () => true } = {}) {
+  if (running || mongoose.connection.readyState !== 1) return { skipped: true };
   running = true;
   let lease;
   try {
     await catalog.initialize();
     lease = await acquirePoolLease('catalog-maintenance', 180_000);
-    if (!lease.acquired) return;
+    if (!lease.acquired || !lease.token) return { skipped: true };
     const courses = require('./courseService');
     const source = [...require('../data/courseCatalog'), ...require('../data/openLearningCatalog')];
     await catalog.getCurated(courses.buildFallbackPool('All', 200), digest(source));
@@ -56,6 +57,7 @@ async function maintain({ probeCourse = probe } = {}) {
       )
       .slice(0, 4);
     for (const course of due) {
+      if (!shouldContinue()) return { degraded: true };
       let audit;
       try {
         audit = await probeCourse(course.url, course.platform);
@@ -71,22 +73,32 @@ async function maintain({ probeCourse = probe } = {}) {
         : audit.status === 200
           ? false
           : previous?.archived === true;
-      await db.updateOne(
-        { _id: 'curated', version: row.version },
-        {
-          $set: {
-            auditRevision: new Date().toISOString(),
-            [`audits.${course.id}`]: {
-              ...audit,
-              missingCount: failures,
-              archived,
-              checkedAt: new Date(),
+      const applied = await transaction(async (session) => {
+        if (
+          !shouldContinue() ||
+          !(await fencePoolLease('catalog-maintenance', lease.token, session))
+        )
+          return false;
+        const result = await db.updateOne(
+          { _id: 'curated', version: row.version },
+          {
+            $set: {
+              auditRevision: new Date().toISOString(),
+              [`audits.${course.id}`]: {
+                ...audit,
+                missingCount: failures,
+                archived,
+                checkedAt: new Date(),
+              },
             },
           },
-        },
-        { timeoutMS: 5000 },
-      );
+          { session },
+        );
+        return result.matchedCount === 1;
+      });
+      if (!applied) return { degraded: true };
     }
+    if (!shouldContinue()) return { degraded: true };
     catalog.clearMemory();
     await require('./courseCatalogCoverageService').auditInventory({
       requestDiscovery: require('./courseCatalogSearchService').recordGap,
@@ -100,6 +112,7 @@ async function maintain({ probeCourse = probe } = {}) {
         .maxTimeMS(5000)
         .toArray();
       for (const item of stale) {
+        if (!shouldContinue()) return { degraded: true };
         await catalog
           .getYouTube({
             topic: item.topic,

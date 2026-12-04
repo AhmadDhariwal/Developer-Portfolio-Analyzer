@@ -106,6 +106,10 @@ const runInterviewQuestionIngestion = async ({
           topicType: topic.topicType,
           count: 10
         });
+        if (!shouldContinue() || !canContinue()) {
+          degraded = true;
+          break;
+        }
 
         const records = scraped.map((item) => normalizeTopicRecord(item, topic)).filter(Boolean);
 

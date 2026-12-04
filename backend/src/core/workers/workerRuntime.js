@@ -104,7 +104,8 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
       if (!began.matchedCount) return;
 
       let successful = false;
-      const shouldContinue = () => !stopping && handles.get(key) === handle;
+      const shouldContinue = () =>
+        !stopping && handles.get(key) === handle && performance.now() < handle.deadline;
       try {
         if (!shouldContinue()) return;
         const outcome = await operation({ shouldContinue });
@@ -166,6 +167,9 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
       return;
     }
     const token = handle?.token || randomUUID();
+    // Start the local clock before contacting MongoDB, so network latency
+    // cannot extend a paused owner's permission past the server-side lease.
+    const deadline = performance.now() + leaseMs;
     let row;
     try {
       row = await claim(spec.key, token, leaseMs, Boolean(handle));
@@ -177,12 +181,15 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
       if (handle) queueDrain(spec, handle, false);
       return;
     }
-    if (handle) return;
+    if (handle) {
+      handle.deadline = deadline;
+      return;
+    }
     if (stopping) {
       await release(spec.key, token);
       return;
     }
-    const next = { token, active: null };
+    const next = { token, deadline, active: null };
     handles.set(spec.key, next);
     try {
       await spec.start({

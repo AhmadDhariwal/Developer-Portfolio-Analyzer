@@ -196,7 +196,11 @@ function workerCatalog({ mode = 'combined', legacyWeekly = false } = {}) {
           flag('WEEKLY_REPORT_SCHEDULER_ENABLED') &&
           (mode !== 'combined' || process.env.WEEKLY_REPORT_PROCESS_ROLE !== 'api'),
         start: (control) =>
-          weekly().startWeeklyReportScheduler({ ...control, startupCatchup: legacyWeekly })
+          weekly().startWeeklyReportScheduler({
+            ...control,
+            catchup: true,
+            startupCatchup: legacyWeekly
+          })
       }
     ),
     {
