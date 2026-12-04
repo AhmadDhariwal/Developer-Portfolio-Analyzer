@@ -17,7 +17,7 @@ import { RouterLink, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../../shared/services/auth.service';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -31,6 +31,7 @@ import {
 } from '../../../../shared/services/tenant-context.service';
 import { ApiService } from '../../../../shared/services/api.service';
 import { ProfileService } from '../../../../shared/services/profile.service';
+import { RecruiterProfileCacheService } from '../../../../shared/services/recruiter-profile-cache.service';
 import { ThemeService } from '../../../../shared/services/theme.service';
 
 interface SearchSuggestion {
@@ -90,12 +91,15 @@ export class Navbar implements OnInit {
   selectedTeamId = '';
   selectedRole: 'admin' | 'manager' | 'member' | 'recruiter' | '' = '';
   private loadedTenantUserId = '';
+  private loadedTeamsOrgId = '';
+  private teamsRequest?: Subscription;
 
   private cachedRepos: any[] = [];
   private cachedSkills: SearchSuggestion[] = [];
   private lastLoadedGithubHandle = '';
   private readonly searchSubject = new Subject<string>();
   private readonly destroyRef = inject(DestroyRef);
+  private readonly recruiterProfileCache = inject(RecruiterProfileCacheService, { optional: true });
 
   private readonly navPages: SearchSuggestion[] = [
     { type: 'page', label: 'Dashboard', sublabel: 'Portfolio overview', route: '/app/dashboard' },
@@ -501,6 +505,8 @@ export class Navbar implements OnInit {
   private syncWorkspaceContext(user: any): void {
     if (!user || !this.authService.isLoggedIn()) {
       this.loadedTenantUserId = '';
+      this.loadedTeamsOrgId = '';
+      this.teamsRequest?.unsubscribe();
       this.organizations = [];
       this.teams = [];
       this.recruiterTeams = [];
@@ -516,6 +522,8 @@ export class Navbar implements OnInit {
       return;
     }
     this.loadedTenantUserId = uid;
+    this.loadedTeamsOrgId = '';
+    this.teamsRequest?.unsubscribe();
     this.organizations = [];
     this.teams = [];
     this.recruiterTeams = [];
@@ -542,30 +550,31 @@ export class Navbar implements OnInit {
   }
 
   loadRecruiterTeams(): void {
-    this.apiService
-      .getRecruiterHubProfile()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (res) => {
-          this.scheduleUi(() => {
-            const profile = res?.profile;
-            this.recruiterOrganizationName = String(profile?.organization?.name || '').trim();
-            this.recruiterTeams = Array.isArray(profile?.teams)
-              ? profile.teams
-                  .map((team: any) => ({
-                    _id: String(team?._id || ''),
-                    name: String(team?.name || '').trim(),
-                  }))
-                  .filter((team: { _id: string; name: string }) => Boolean(team.name))
-              : [];
-          });
-        },
-        error: () => {
-          this.scheduleUi(() => {
-            this.recruiterTeams = [];
-          });
-        },
-      });
+    const profile$ = this.recruiterProfileCache
+      ? this.recruiterProfileCache.getProfile()
+      : this.apiService.getRecruiterHubProfile();
+
+    profile$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (res) => {
+        this.scheduleUi(() => {
+          const profile = res?.profile;
+          this.recruiterOrganizationName = String(profile?.organization?.name || '').trim();
+          this.recruiterTeams = Array.isArray(profile?.teams)
+            ? profile.teams
+                .map((team: any) => ({
+                  _id: String(team?._id || ''),
+                  name: String(team?.name || '').trim(),
+                }))
+                .filter((team: { _id: string; name: string }) => Boolean(team.name))
+            : [];
+        });
+      },
+      error: () => {
+        this.scheduleUi(() => {
+          this.recruiterTeams = [];
+        });
+      },
+    });
   }
 
   loadOrganizations(): void {
@@ -580,6 +589,7 @@ export class Navbar implements OnInit {
         next: (res) => {
           this.scheduleUi(() => {
             this.organizations = Array.isArray(res?.organizations) ? res.organizations : [];
+            let autoSelected = false;
             if (!this.selectedOrganizationId && this.organizations.length > 0) {
               const first = this.organizations[0];
               const effectiveRole = this.resolveEffectiveRole(first.myRole);
@@ -590,6 +600,7 @@ export class Navbar implements OnInit {
                 name: first.name,
                 myRole: effectiveRole,
               });
+              autoSelected = true;
             }
 
             if (
@@ -599,6 +610,8 @@ export class Navbar implements OnInit {
               this.selectedOrganizationId = '';
               this.selectedRole = this.resolveEffectiveRole('');
               this.selectedTeamId = '';
+              this.loadedTeamsOrgId = '';
+              this.teamsRequest?.unsubscribe();
               this.teams = [];
               this.tenantContext.clearAll();
             }
@@ -606,7 +619,7 @@ export class Navbar implements OnInit {
             const selectedOrg = this.organizations.find(
               (org) => org._id === this.selectedOrganizationId,
             );
-            if (selectedOrg) {
+            if (selectedOrg && !autoSelected) {
               const effectiveRole = this.resolveEffectiveRole(selectedOrg.myRole);
               this.selectedRole = effectiveRole;
               this.tenantContext.syncOrganization({
@@ -629,13 +642,21 @@ export class Navbar implements OnInit {
       });
   }
 
-  loadTeams(organizationId: string): void {
+  loadTeams(organizationId: string, force = false): void {
     if (!organizationId) {
+      this.teamsRequest?.unsubscribe();
+      this.loadedTeamsOrgId = '';
       this.teams = [];
       return;
     }
 
-    this.apiService
+    if (!force && organizationId === this.loadedTeamsOrgId) {
+      return;
+    }
+
+    this.teamsRequest?.unsubscribe();
+    this.loadedTeamsOrgId = organizationId;
+    this.teamsRequest = this.apiService
       .getTeams(organizationId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -647,6 +668,9 @@ export class Navbar implements OnInit {
           }
         },
         error: () => {
+          if (this.loadedTeamsOrgId === organizationId) {
+            this.loadedTeamsOrgId = '';
+          }
           this.teams = [];
         },
       });

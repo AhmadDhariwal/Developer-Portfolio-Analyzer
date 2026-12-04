@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { ApiService } from '../../../../shared/services/api.service';
+import { RecruiterProfileCacheService } from '../../../../shared/services/recruiter-profile-cache.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -228,5 +229,52 @@ describe('Navbar', () => {
     const host: HTMLElement = fixture.nativeElement;
     expect(component.showWorkspaceScopeBar).toBe(false);
     expect(host.querySelector('.team-switcher')).toBeNull();
+  });
+
+  it('deduplicates developer getTeams calls during workspace sync and shares Recruiter profile cache across Navbar and RecruiterProfileCacheService', async () => {
+    const auth = TestBed.inject(AuthService);
+    const api = TestBed.inject(ApiService);
+    const tenant = TestBed.inject(TenantContextService);
+    const recruiterCache = TestBed.inject(RecruiterProfileCacheService);
+
+    const devUser = { _id: 'dev-org-1', role: 'developer', name: 'Dev', email: 'dev@org.test' };
+    vi.spyOn(auth, 'isLoggedIn').mockReturnValue(true);
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue(devUser as any);
+    vi.spyOn(api, 'getOrganizations').mockReturnValue(
+      of({ organizations: [{ _id: 'org-dev-1', name: 'Org One', myRole: 'member' }] }),
+    );
+    const getTeamsSpy = vi
+      .spyOn(api, 'getTeams')
+      .mockReturnValue(of({ teams: [{ _id: 'team-1', name: 'Core' }] }));
+
+    tenant.clearAll();
+    component.loadOrganizations();
+    await Promise.resolve();
+    await Promise.resolve();
+    component.loadOrganizations();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(getTeamsSpy).toHaveBeenCalledTimes(1);
+    expect(getTeamsSpy).toHaveBeenCalledWith('org-dev-1');
+
+    const getProfileSpy = vi
+      .spyOn(api, 'getRecruiterHubProfile')
+      .mockReturnValue(of({ profile: { organization: { name: 'Org One' }, teams: [] } }));
+
+    recruiterCache.invalidate();
+    component.loadRecruiterTeams();
+    recruiterCache.getProfile().subscribe();
+    await Promise.resolve();
+
+    expect(getProfileSpy).toHaveBeenCalledTimes(1);
+
+    // Identity change invalidates recruiter profile cache.
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue({
+      _id: 'rec-other',
+      role: 'recruiter',
+    } as any);
+    recruiterCache.getProfile().subscribe();
+    expect(getProfileSpy).toHaveBeenCalledTimes(2);
   });
 });

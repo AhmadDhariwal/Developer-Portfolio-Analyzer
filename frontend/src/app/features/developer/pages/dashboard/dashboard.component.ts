@@ -19,7 +19,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { Chart, registerables } from 'chart.js';
+import { Chart } from 'chart.js';
+import { registerAppCharts } from '../../../../shared/utils/chart-registration';
 import { Observable, Subject, Subscription, of } from 'rxjs';
 import { distinctUntilChanged, finalize, shareReplay, skip, tap, takeUntil } from 'rxjs/operators';
 import { ApiService } from '../../../../shared/services/api.service';
@@ -39,7 +40,7 @@ import { ScoreMeterComponent } from '../../../../shared/components/score-meter/s
 import { UiBadgeComponent } from '../../../../shared/components/ui-badge/ui-badge.component';
 import { DashboardLearningSummaryComponent } from './components/dashboard-learning-summary/dashboard-learning-summary.component';
 
-Chart.register(...registerables);
+registerAppCharts();
 
 export interface StatCard {
   label: string;
@@ -477,6 +478,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, AfterViewCheck
     this.fromFrontendCache = false;
     this.cdr.detectChanges();
 
+    // Start independent integration analytics in parallel with dashboard summary.
+    this.loadIntegrationAnalytics(cycle, true);
+
     // Always validate the summary against durable evidence on entry/refresh.
     // A local signal hash cannot detect writes from another tab or API replica.
     this.cachedDashboardRequest(
@@ -616,7 +620,6 @@ export class DashboardComponent implements OnInit, AfterViewInit, AfterViewCheck
   private loadSecondaryDashboardData(forceRefresh: boolean, cycle: number): void {
     if (!this.isActiveCycle(cycle)) return;
     if (!this.hasSummaryCharts) this.loadActivityAndLanguage(forceRefresh, cycle);
-    this.loadIntegrationAnalytics(cycle, forceRefresh);
   }
 
   loadActivityAndLanguage(forceRefresh = false, cycle = this.requestCycle): void {
@@ -674,12 +677,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, AfterViewCheck
 
   loadIntegrationAnalytics(cycle = this.requestCycle, forceRefresh = false): void {
     this.integrationHealthState = 'loading';
-    this.cachedDashboardRequest(
-      'dashboardIntegrationAnalytics',
-      () => this.apiService.getDashboardIntegrationAnalytics(7),
-      forceRefresh,
-      { limit: 7 },
-    ).subscribe({
+    const request$ = forceRefresh
+      ? this.apiService.getDashboardIntegrationAnalytics(7).pipe(takeUntil(this.requestCancelled))
+      : this.cachedDashboardRequest(
+          'dashboardIntegrationAnalytics',
+          () => this.apiService.getDashboardIntegrationAnalytics(7),
+          false,
+          { limit: 7 },
+        );
+    request$.subscribe({
       next: (payload: any) => {
         if (!this.isActiveCycle(cycle)) return;
 

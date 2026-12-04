@@ -1,21 +1,42 @@
+import { CommonModule } from '@angular/common';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { finalize } from 'rxjs/operators';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { ActivityTimelineComponent } from '../../components/activity-timeline/activity-timeline.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterPerformanceChartComponent } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 
 @Component({
   selector: 'app-recruiter-dashboard',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterLink,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+    ActivityTimelineComponent,
+  ],
   templateUrl: './recruiter-dashboard.component.html',
   styleUrl: './recruiter-dashboard.component.scss',
 })
 export class RecruiterDashboardComponent implements OnInit {
   readonly policies = inject(OrganizationPolicyState);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly authService = inject(AuthService, { optional: true });
+  private dashboardRequest?: Subscription;
   loading = true;
   error = '';
   metricsReady = false;
@@ -34,15 +55,19 @@ export class RecruiterDashboardComponent implements OnInit {
   }
 
   loadDashboard(): void {
+    this.dashboardRequest?.unsubscribe();
     this.loading = true;
     this.error = '';
     this.metricsReady = false;
     this.insightsReady = false;
     this.chartsReady = false;
 
-    this.hubService
+    this.dashboardRequest = this.hubService
       .getDashboard()
-      .pipe(finalize(() => this.cdr.markForCheck()))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.cdr.markForCheck()),
+      )
       .subscribe({
         next: (dashboard) => {
           this.dashboard = this.normalizeDashboard(dashboard);

@@ -13,7 +13,9 @@ import {
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Chart, registerables } from 'chart.js';
+import { Subscription } from 'rxjs';
+import { Chart } from 'chart.js';
+import { registerAppCharts } from '../../../shared/utils/chart-registration';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
 import { SuperAdminService } from '../shared/super-admin.service';
@@ -28,7 +30,7 @@ import { SaDashboardActivityGridComponent } from './components/sa-dashboard-acti
 import { SaDashboardComparisonsComponent } from './components/sa-dashboard-comparisons.component';
 import { SaDashboardKpiGridComponent } from './components/sa-dashboard-kpi-grid.component';
 
-Chart.register(...registerables);
+registerAppCharts();
 
 type Tone = DashboardTone;
 type MetricCard = DashboardMetricCard;
@@ -78,15 +80,26 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   comparisons: any = {};
   charts: any = {};
 
+  private loadRequest?: Subscription;
   private chartInstances: Chart[] = [];
   private dataReady = false;
   private viewReady = false;
+  private cachedMetricCards: MetricCard[] = [];
+  private cachedPerformanceCards: PerformanceCard[] = [];
+  private cachedComparisonCards: ComparisonCard[] = [];
+  private cachedActivityGroups: Array<{
+    title: string;
+    items: ActivityItem[];
+    empty: string;
+    tone: Tone;
+  }> = [];
 
   constructor(
     private readonly sa: SuperAdminService,
     private readonly cdr: ChangeDetectorRef,
     private readonly destroyRef: DestroyRef,
   ) {
+    this.rebuildDerivedCards();
     effect(() => {
       this.theme.activeTheme();
       if (this.viewReady && this.dataReady) this.buildCharts();
@@ -98,9 +111,10 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   load(): void {
+    this.loadRequest?.unsubscribe();
     this.loading = true;
     this.error = '';
-    this.sa
+    this.loadRequest = this.sa
       .getDashboardBundle()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -120,6 +134,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
           this.summary = analytics?.summary ?? {};
           this.comparisons = analytics?.comparisons ?? {};
           this.charts = dashboard?.charts ?? {};
+          this.rebuildDerivedCards();
 
           this.error = '';
           this.loading = false;
@@ -162,6 +177,29 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   get metricCards(): MetricCard[] {
+    return this.cachedMetricCards;
+  }
+
+  get performanceCards(): PerformanceCard[] {
+    return this.cachedPerformanceCards;
+  }
+
+  get comparisonCards(): ComparisonCard[] {
+    return this.cachedComparisonCards;
+  }
+
+  get activityGroups(): Array<{ title: string; items: ActivityItem[]; empty: string; tone: Tone }> {
+    return this.cachedActivityGroups;
+  }
+
+  private rebuildDerivedCards(): void {
+    this.cachedMetricCards = this.buildMetricCards();
+    this.cachedPerformanceCards = this.buildPerformanceCards();
+    this.cachedComparisonCards = this.buildComparisonCards();
+    this.cachedActivityGroups = this.buildActivityGroups();
+  }
+
+  private buildMetricCards(): MetricCard[] {
     const platformDelta =
       this.comparisons?.platformOverview?.deltaPct ?? this.metrics.platformGrowth ?? null;
     const orgSeries = this.charts?.userGrowth?.organizations ?? [];
@@ -255,7 +293,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     ];
   }
 
-  get performanceCards(): PerformanceCard[] {
+  private buildPerformanceCards(): PerformanceCard[] {
     const platform = this.summary?.platformOverview ?? {};
     const recruiter = this.summary?.recruiterPerformance ?? {};
     const ai = this.summary?.aiUsage ?? {};
@@ -321,7 +359,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     ];
   }
 
-  get comparisonCards(): ComparisonCard[] {
+  private buildComparisonCards(): ComparisonCard[] {
     const platform = this.comparisons?.platformOverview ?? {};
     const ai = this.comparisons?.aiUsage ?? {};
     const recruiter = this.comparisons?.recruiterPerformance ?? {};
@@ -368,7 +406,12 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
     ];
   }
 
-  get activityGroups(): Array<{ title: string; items: ActivityItem[]; empty: string; tone: Tone }> {
+  private buildActivityGroups(): Array<{
+    title: string;
+    items: ActivityItem[];
+    empty: string;
+    tone: Tone;
+  }> {
     return [
       {
         title: 'New organizations',

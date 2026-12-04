@@ -1,7 +1,16 @@
-import { ChangeDetectorRef, Component, DestroyRef, Input, OnChanges, inject } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  Input,
+  OnChanges,
+  SimpleChanges,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { DirectApplication, JobApplicationsService } from '../../services/job-applications.service';
 import { formatInitials, truncateSha256 } from './direct-application-ui.utils';
@@ -34,6 +43,7 @@ export class JobApplicantsComponent implements OnChanges {
   actionError = '';
   notice = '';
   private loadVersion = 0;
+  private activeLoad?: Subscription;
   rejection: DirectApplication | null = null;
   filterStatus: 'all' | 'submitted' | 'reviewing' | 'rejected' | 'withdrawn' = 'all';
 
@@ -53,7 +63,8 @@ export class JobApplicantsComponent implements OnChanges {
   shortHash(digest?: string): string {
     return truncateSha256(digest);
   }
-  ngOnChanges() {
+  ngOnChanges(changes?: SimpleChanges) {
+    if (changes && !changes['jobId'] && !changes['applicationId']) return;
     this.busy = false;
     this.actionError = '';
     this.notice = '';
@@ -62,6 +73,7 @@ export class JobApplicantsComponent implements OnChanges {
   }
   load() {
     if (!this.jobId) return;
+    this.activeLoad?.unsubscribe();
     const version = ++this.loadVersion;
     this.rejection = null;
     const jobId = this.jobId;
@@ -74,7 +86,7 @@ export class JobApplicantsComponent implements OnChanges {
           .application(this.jobId, applicationId)
           .pipe(map((response) => ({ applications: [response.application] })))
       : this.api.applicants(this.jobId);
-    request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+    this.activeLoad = request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (r) => {
         if (
           jobId !== this.jobId ||

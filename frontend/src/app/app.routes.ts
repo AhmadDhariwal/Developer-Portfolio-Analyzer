@@ -1,57 +1,64 @@
 import { Routes } from '@angular/router';
-import { MainLayout } from './core/layouts/main-layout/main-layout.component';
-import { DashboardComponent } from './features/developer/pages/dashboard/dashboard.component';
-import { GithubAnalyzerComponent } from './features/developer/pages/github-analyzer/github-analyzer.component';
-import { ResumeAnalyzerComponent } from './features/developer/pages/resume-analyzer/resume-analyzer.component';
-import { SkillGapComponent } from './features/developer/pages/skill-gap/skill-gap.component';
-import { RecommendationsComponent } from './features/developer/pages/recommendations/recommendations.component';
-import { ProfileComponent } from './features/developer/pages/profile/profile.component';
-import { SupportComponent } from './features/developer/pages/support/support.component';
-import { CoursesComponent } from './features/developer/pages/courses/courses.component';
-import { JobsComponent } from './features/developer/pages/jobs/jobs.component';
-import { JobDetailsComponent } from './features/developer/pages/job-details/job-details.component';
-import { AiVersionsComponent } from './features/super-admin/pages/ai-versions/ai-versions.component';
-import { TeamManagementComponent } from './features/super-admin/pages/team-management/team-management.component';
-import { AcceptInvitationComponent } from './features/public/pages/accept-invitation/accept-invitation.component';
-import { LandingPageComponent } from './features/public/pages/landing-page/landing-page.component';
-import { IntegrationsMarketplaceComponent } from './features/developer/pages/integrations-marketplace/integrations-marketplace.component';
-import { ScenarioSimulatorComponent } from './features/developer/pages/scenario-simulator/scenario-simulator.component';
-import { PrivacyPolicyComponent } from './features/public/pages/privacy-policy/privacy-policy.component';
-import { TermsOfServiceComponent } from './features/public/pages/terms-of-service/terms-of-service.component';
-import { ApiDocsPageComponent } from './features/public/pages/api-docs-page/api-docs-page.component';
-import { PublicBlogPageComponent } from './features/public/pages/public-blog-page/public-blog-page.component';
-import { ContactPageComponent } from './features/public/pages/contact-page/contact-page.component';
-import { SettingsPageComponent } from './features/super-admin/pages/platform-settings/settings-page.component';
-import { NotificationsComponent } from './features/notifications/notifications.component';
-import { PublicPortfolioComponent } from './features/public/pages/public-portfolio/public-portfolio.component';
-import { PortfolioSettingsComponent } from './features/developer/pages/portfolio-settings/portfolio-settings.component';
-import { WeeklyReportsComponent } from './features/developer/pages/weekly-reports/weekly-reports.component';
-import { InterviewPrepComponent } from './features/developer/pages/interview-prep/interview-prep.component';
-import { CareerSprintComponent } from './features/developer/pages/career-sprint/career-sprint.component';
-import { InterviewsReportsComponent } from './features/developer/pages/interviews-reports/interviews-reports.component';
-import { NewsComponent } from './features/developer/pages/news/news.component';
-import { Login } from './features/auth/pages/login/login.component';
-import { Signup } from './features/auth/pages/signup/signup.component';
-import { OtpVerificationComponent } from './features/auth/pages/otp-verification/otp-verification.component';
-import { ForgotPasswordComponent } from './features/auth/pages/forgot-password/forgot-password.component';
-import { ResetPasswordComponent } from './features/auth/pages/reset-password/reset-password.component';
-import { OAuthCallbackComponent } from './features/auth/pages/oauth-callback/oauth-callback.component';
 import { authGuard } from './core/guards/auth.guard';
 import { publicGuard } from './core/guards/public.guard';
 import { adminSettingsGuard } from './core/guards/admin-settings.guard';
 import { recruiterRoleGuard } from './core/guards/recruiter-role.guard';
 import { noAdminTabsGuard } from './core/guards/no-admin-tabs.guard';
 import { superAdminGuard } from './core/guards/super-admin.guard';
+import { SUPER_ADMIN_ROUTES } from './features/super-admin/super-admin.routes';
 
 export const routes: Routes = [
   // Public routes
-  { path: '', component: LandingPageComponent, canActivate: [publicGuard] },
-  { path: 'privacy', component: PrivacyPolicyComponent },
-  { path: 'terms', component: TermsOfServiceComponent },
-  { path: 'api-docs', component: ApiDocsPageComponent },
-  { path: 'blog', component: PublicBlogPageComponent },
-  { path: 'contact', component: ContactPageComponent },
-  { path: 'p/:slug', component: PublicPortfolioComponent },
+  {
+    path: '',
+    loadComponent: () =>
+      import('./features/public/pages/landing-page/landing-page.component').then(
+        (m) => m.LandingPageComponent,
+      ),
+    canActivate: [publicGuard],
+  },
+  {
+    path: 'privacy',
+    loadComponent: () =>
+      import('./features/public/pages/privacy-policy/privacy-policy.component').then(
+        (m) => m.PrivacyPolicyComponent,
+      ),
+  },
+  {
+    path: 'terms',
+    loadComponent: () =>
+      import('./features/public/pages/terms-of-service/terms-of-service.component').then(
+        (m) => m.TermsOfServiceComponent,
+      ),
+  },
+  {
+    path: 'api-docs',
+    loadComponent: () =>
+      import('./features/public/pages/api-docs-page/api-docs-page.component').then(
+        (m) => m.ApiDocsPageComponent,
+      ),
+  },
+  {
+    path: 'blog',
+    loadComponent: () =>
+      import('./features/public/pages/public-blog-page/public-blog-page.component').then(
+        (m) => m.PublicBlogPageComponent,
+      ),
+  },
+  {
+    path: 'contact',
+    loadComponent: () =>
+      import('./features/public/pages/contact-page/contact-page.component').then(
+        (m) => m.ContactPageComponent,
+      ),
+  },
+  {
+    path: 'p/:slug',
+    loadComponent: () =>
+      import('./features/public/pages/public-portfolio/public-portfolio.component').then(
+        (m) => m.PublicPortfolioComponent,
+      ),
+  },
   { path: 'notifications', redirectTo: 'app/notifications', pathMatch: 'full' },
   { path: 'news', redirectTo: 'app/news', pathMatch: 'full' },
   { path: 'landing', redirectTo: '', pathMatch: 'full' },
@@ -67,56 +74,213 @@ export const routes: Routes = [
   },
 
   // Auth pages (only when NOT logged in)
-  { path: 'auth/login', component: Login, canActivate: [publicGuard] },
-  { path: 'auth/signup', component: Signup, canActivate: [publicGuard] },
-  { path: 'auth/forgot-password', component: ForgotPasswordComponent, canActivate: [publicGuard] },
   {
-    path: 'auth/otp-verification',
-    component: OtpVerificationComponent,
+    path: 'auth/login',
+    loadComponent: () => import('./features/auth/pages/login/login.component').then((m) => m.Login),
     canActivate: [publicGuard],
   },
-  { path: 'auth/reset-password', component: ResetPasswordComponent, canActivate: [publicGuard] },
+  {
+    path: 'auth/signup',
+    loadComponent: () =>
+      import('./features/auth/pages/signup/signup.component').then((m) => m.Signup),
+    canActivate: [publicGuard],
+  },
+  {
+    path: 'auth/forgot-password',
+    loadComponent: () =>
+      import('./features/auth/pages/forgot-password/forgot-password.component').then(
+        (m) => m.ForgotPasswordComponent,
+      ),
+    canActivate: [publicGuard],
+  },
+  {
+    path: 'auth/otp-verification',
+    loadComponent: () =>
+      import('./features/auth/pages/otp-verification/otp-verification.component').then(
+        (m) => m.OtpVerificationComponent,
+      ),
+    canActivate: [publicGuard],
+  },
+  {
+    path: 'auth/reset-password',
+    loadComponent: () =>
+      import('./features/auth/pages/reset-password/reset-password.component').then(
+        (m) => m.ResetPasswordComponent,
+      ),
+    canActivate: [publicGuard],
+  },
   // OAuth callback — NO publicGuard: guard would redirect before token can be extracted
-  { path: 'auth/oauth/callback', component: OAuthCallbackComponent },
+  {
+    path: 'auth/oauth/callback',
+    loadComponent: () =>
+      import('./features/auth/pages/oauth-callback/oauth-callback.component').then(
+        (m) => m.OAuthCallbackComponent,
+      ),
+  },
 
   // Recruiter invitation — public
-  { path: 'invitations/accept/:token', component: AcceptInvitationComponent },
+  {
+    path: 'invitations/accept/:token',
+    loadComponent: () =>
+      import('./features/public/pages/accept-invitation/accept-invitation.component').then(
+        (m) => m.AcceptInvitationComponent,
+      ),
+  },
 
   // Protected app routes (inside MainLayout)
   {
     path: 'app',
-    component: MainLayout,
+    loadComponent: () =>
+      import('./core/layouts/main-layout/main-layout.component').then((m) => m.MainLayout),
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: DashboardComponent },
-      { path: 'github-analyzer', component: GithubAnalyzerComponent },
-      { path: 'resume-analyzer', component: ResumeAnalyzerComponent },
-      { path: 'skill-gap', component: SkillGapComponent },
-      { path: 'recommendations', component: RecommendationsComponent },
-      { path: 'courses', component: CoursesComponent },
-      { path: 'jobs', component: JobsComponent },
-      { path: 'jobs/:id', component: JobDetailsComponent },
-      { path: 'integrations', component: IntegrationsMarketplaceComponent },
-      { path: 'scenario-simulator', component: ScenarioSimulatorComponent },
-      { path: 'profile', component: ProfileComponent },
-      { path: 'support', component: SupportComponent },
-      { path: 'portfolio', component: PortfolioSettingsComponent },
-      { path: 'weekly-reports', component: WeeklyReportsComponent },
-      { path: 'interview-prep', component: InterviewPrepComponent },
-      { path: 'career-sprint', component: CareerSprintComponent },
-      { path: 'interviews-reports', component: InterviewsReportsComponent },
-      { path: 'news', component: NewsComponent },
-      { path: 'notifications', component: NotificationsComponent },
-      { path: 'invitations/accept/:token', component: AcceptInvitationComponent },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./features/developer/pages/dashboard/dashboard.component').then(
+            (m) => m.DashboardComponent,
+          ),
+      },
+      {
+        path: 'github-analyzer',
+        loadComponent: () =>
+          import('./features/developer/pages/github-analyzer/github-analyzer.component').then(
+            (m) => m.GithubAnalyzerComponent,
+          ),
+      },
+      {
+        path: 'resume-analyzer',
+        loadComponent: () =>
+          import('./features/developer/pages/resume-analyzer/resume-analyzer.component').then(
+            (m) => m.ResumeAnalyzerComponent,
+          ),
+      },
+      {
+        path: 'skill-gap',
+        loadComponent: () =>
+          import('./features/developer/pages/skill-gap/skill-gap.component').then(
+            (m) => m.SkillGapComponent,
+          ),
+      },
+      {
+        path: 'recommendations',
+        loadComponent: () =>
+          import('./features/developer/pages/recommendations/recommendations.component').then(
+            (m) => m.RecommendationsComponent,
+          ),
+      },
+      {
+        path: 'courses',
+        loadComponent: () =>
+          import('./features/developer/pages/courses/courses.component').then(
+            (m) => m.CoursesComponent,
+          ),
+      },
+      {
+        path: 'jobs',
+        loadComponent: () =>
+          import('./features/developer/pages/jobs/jobs.component').then((m) => m.JobsComponent),
+      },
+      {
+        path: 'jobs/:id',
+        loadComponent: () =>
+          import('./features/developer/pages/job-details/job-details.component').then(
+            (m) => m.JobDetailsComponent,
+          ),
+      },
+      {
+        path: 'integrations',
+        loadComponent: () =>
+          import('./features/developer/pages/integrations-marketplace/integrations-marketplace.component').then(
+            (m) => m.IntegrationsMarketplaceComponent,
+          ),
+      },
+      {
+        path: 'scenario-simulator',
+        loadComponent: () =>
+          import('./features/developer/pages/scenario-simulator/scenario-simulator.component').then(
+            (m) => m.ScenarioSimulatorComponent,
+          ),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/developer/pages/profile/profile.component').then(
+            (m) => m.ProfileComponent,
+          ),
+      },
+      {
+        path: 'support',
+        loadComponent: () =>
+          import('./features/developer/pages/support/support.component').then(
+            (m) => m.SupportComponent,
+          ),
+      },
+      {
+        path: 'portfolio',
+        loadComponent: () =>
+          import('./features/developer/pages/portfolio-settings/portfolio-settings.component').then(
+            (m) => m.PortfolioSettingsComponent,
+          ),
+      },
+      {
+        path: 'weekly-reports',
+        loadComponent: () =>
+          import('./features/developer/pages/weekly-reports/weekly-reports.component').then(
+            (m) => m.WeeklyReportsComponent,
+          ),
+      },
+      {
+        path: 'interview-prep',
+        loadComponent: () =>
+          import('./features/developer/pages/interview-prep/interview-prep.component').then(
+            (m) => m.InterviewPrepComponent,
+          ),
+      },
+      {
+        path: 'career-sprint',
+        loadComponent: () =>
+          import('./features/developer/pages/career-sprint/career-sprint.component').then(
+            (m) => m.CareerSprintComponent,
+          ),
+      },
+      {
+        path: 'interviews-reports',
+        loadComponent: () =>
+          import('./features/developer/pages/interviews-reports/interviews-reports.component').then(
+            (m) => m.InterviewsReportsComponent,
+          ),
+      },
+      {
+        path: 'news',
+        loadComponent: () =>
+          import('./features/developer/pages/news/news.component').then((m) => m.NewsComponent),
+      },
+      {
+        path: 'notifications',
+        loadComponent: () =>
+          import('./features/notifications/notifications.component').then(
+            (m) => m.NotificationsComponent,
+          ),
+      },
+      {
+        path: 'invitations/accept/:token',
+        loadComponent: () =>
+          import('./features/public/pages/accept-invitation/accept-invitation.component').then(
+            (m) => m.AcceptInvitationComponent,
+          ),
+      },
 
       // Recruiter hub
       {
         path: 'recruiter',
         canActivate: [noAdminTabsGuard, recruiterRoleGuard],
         loadChildren: () =>
-          import('./features/recruiter/recruiter.module').then((m) => m.RecruiterModule),
+          import('./features/recruiter/recruiter-hub-routing.module').then(
+            (m) => m.RECRUITER_ROUTES,
+          ),
       },
 
       // Org Admin Console — now lives inside /app/admin/console
@@ -136,7 +300,8 @@ export const routes: Routes = [
       {
         path: 'admin',
         canActivate: [noAdminTabsGuard, adminSettingsGuard],
-        loadChildren: () => import('./features/admin/admin.module').then((m) => m.AdminModule),
+        loadChildren: () =>
+          import('./features/admin/admin-routing.module').then((m) => m.ADMIN_ROUTES),
       },
 
       // Legacy redirects
@@ -148,9 +313,27 @@ export const routes: Routes = [
         path: 'settings',
         canActivate: [superAdminGuard],
         children: [
-          { path: '', component: SettingsPageComponent },
-          { path: 'ai-versions', component: AiVersionsComponent },
-          { path: 'user-management', component: TeamManagementComponent },
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/super-admin/pages/platform-settings/settings-page.component').then(
+                (m) => m.SettingsPageComponent,
+              ),
+          },
+          {
+            path: 'ai-versions',
+            loadComponent: () =>
+              import('./features/super-admin/pages/ai-versions/ai-versions.component').then(
+                (m) => m.AiVersionsComponent,
+              ),
+          },
+          {
+            path: 'user-management',
+            loadComponent: () =>
+              import('./features/super-admin/pages/team-management/team-management.component').then(
+                (m) => m.TeamManagementComponent,
+              ),
+          },
         ],
       },
     ],
@@ -160,8 +343,7 @@ export const routes: Routes = [
   {
     path: 'super-admin',
     canActivate: [authGuard, superAdminGuard],
-    loadChildren: () =>
-      import('./features/super-admin/super-admin.module').then((m) => m.SuperAdminModule),
+    children: SUPER_ADMIN_ROUTES,
   },
 
   // Wildcard

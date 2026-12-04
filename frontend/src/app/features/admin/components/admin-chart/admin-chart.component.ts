@@ -11,10 +11,11 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { Chart, ChartConfiguration, ChartDataset, registerables } from 'chart.js';
+import { Chart, ChartConfiguration, ChartDataset } from 'chart.js';
+import { registerAppCharts } from '../../../../shared/utils/chart-registration';
 import { ThemeService } from '../../../../shared/services/theme.service';
 
-Chart.register(...registerables);
+registerAppCharts();
 
 export type AdminChartMode = 'area' | 'bar' | 'horizontal-bar' | 'grouped-bar' | 'donut' | 'combo';
 export type AdminChartTone = 'indigo' | 'emerald' | 'sky' | 'amber' | 'slate';

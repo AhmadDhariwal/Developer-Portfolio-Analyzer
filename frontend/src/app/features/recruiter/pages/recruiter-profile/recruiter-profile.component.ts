@@ -1,8 +1,14 @@
+import { CommonModule } from '@angular/common';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { finalize } from 'rxjs/operators';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
@@ -10,7 +16,14 @@ import { RecruiterProfile } from '../../models/recruiter.model';
 
 @Component({
   selector: 'app-recruiter-profile',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+  ],
   templateUrl: './recruiter-profile.component.html',
   styleUrl: './recruiter-profile.component.scss',
 })
@@ -19,6 +32,8 @@ export class RecruiterProfileComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private profileRequest?: Subscription;
 
   loading = true;
   saving = false;
@@ -160,7 +175,13 @@ export class RecruiterProfileComponent implements OnInit {
 
     this.hubService
       .updateProfile(payload)
-      .pipe(finalize(() => this.cdr.markForCheck()))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.saving = false;
+          this.cdr.markForCheck();
+        }),
+      )
       .subscribe({
         next: (response) => {
           this.profile = (response?.profile as RecruiterProfile) || this.profile;
@@ -172,10 +193,8 @@ export class RecruiterProfileComponent implements OnInit {
             githubUsername: this.profile?.githubUsername,
           });
           this.notice = 'Recruiter profile updated successfully.';
-          this.saving = false;
         },
         error: (err) => {
-          this.saving = false;
           this.error = this.extractApiError(err, 'Unable to update recruiter profile.');
           const errors = err?.error?.errors;
           if (errors && typeof errors === 'object') {
@@ -209,21 +228,26 @@ export class RecruiterProfileComponent implements OnInit {
   }
 
   loadProfile(): void {
+    this.profileRequest?.unsubscribe();
     this.loading = true;
     this.error = '';
-    this.hubService
+    this.profileRequest = this.hubService
       .getProfile()
-      .pipe(finalize(() => this.cdr.markForCheck()))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.loading = false;
+          this.cdr.markForCheck();
+        }),
+      )
       .subscribe({
         next: (response) => {
           this.profile = (response?.profile as RecruiterProfile) || null;
           this.avatarLoadError = false;
           this.patchForm(this.profile);
-          this.loading = false;
         },
         error: (err) => {
           this.error = this.extractApiError(err, 'Unable to load recruiter profile.');
-          this.loading = false;
         },
       });
   }
