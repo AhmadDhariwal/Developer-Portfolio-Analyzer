@@ -98,8 +98,24 @@ async function verifyHealthBrowser(build, apiOrigin, operator, sign) {
   const express = require('express');
   const assets = resolve(build, 'browser');
   const app = express();
+  app.use('/api', async (req, res) => {
+    const upstream = await fetch(apiOrigin + req.originalUrl, {
+      headers: req.headers.authorization ? { Authorization: req.headers.authorization } : {},
+      signal: AbortSignal.timeout(12000)
+    });
+    res
+      .status(upstream.status)
+      .type('application/json')
+      .send(await upstream.text());
+  });
   app.use(express.static(assets));
-  app.use((_req, res) => res.sendFile(resolve(assets, 'index.html')));
+  app.use((_req, res) => {
+    res.set(
+      'Content-Security-Policy',
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    );
+    res.sendFile(resolve(assets, 'index.html'));
+  });
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const origin = 'http://127.0.0.1:' + server.address().port;
@@ -110,7 +126,7 @@ async function verifyHealthBrowser(build, apiOrigin, operator, sign) {
     const session = { _id: operator._id, name: operator.name, role: operator.role };
     const page = await browser.page({
       init: `if (location.origin === ${JSON.stringify(origin)}) {
-        globalThis.__DEVINSIGHT_API_ORIGIN__ = ${JSON.stringify(apiOrigin)};
+        globalThis.__DEVINSIGHT_API_ORIGIN__ = location.origin;
         localStorage.setItem('token', ${JSON.stringify(sign(operator))});
         localStorage.setItem('user', ${JSON.stringify(JSON.stringify(session))});
         localStorage.setItem('loginExpiry', String(Date.now() + 600000));
@@ -119,11 +135,22 @@ async function verifyHealthBrowser(build, apiOrigin, operator, sign) {
     try {
       await page.navigate(origin + '/super-admin/health');
       await page.wait(
-        `[...document.querySelectorAll('tr')].some(row =>
-        row.innerText.includes('Email Retry Queue Worker') && row.innerText.includes('Idle') &&
-        row.innerText.includes('No due work')) && document.body.innerText.includes('Last Success')`,
+        `[...document.querySelectorAll('app-sa-system-health tr')].some(row =>
+        row.textContent.includes('Email Retry Queue Worker') && row.textContent.includes('Idle') &&
+        row.textContent.includes('No due work')) &&
+        [...document.querySelectorAll('app-sa-system-health th')].some(th =>
+          th.textContent.trim() === 'Last Success')`,
         'live remote worker health at the Angular route'
       );
+    } catch (error) {
+      const state = await page.evaluate(`({
+        route: location.pathname,
+        loaded: Boolean(document.querySelector('app-sa-system-health')),
+        hasHealthTable: document.body.textContent.includes('Oldest Due Work'),
+        emailRow: [...document.querySelectorAll('tr')].some(row =>
+          row.textContent.includes('Email Retry Queue Worker'))
+      })`);
+      throw Error(error.message + ': ' + JSON.stringify(state), { cause: error });
     } finally {
       await page.close();
     }
@@ -133,6 +160,50 @@ async function verifyHealthBrowser(build, apiOrigin, operator, sign) {
     await new Promise((resolveClose) => server.close(resolveClose));
   }
 }
+
+test('graceful drain retains its lease and releases it after the active cycle', async (t) => {
+  const mongo = await startMongo({ replicaSet: 'e2-drain' });
+  t.after(async () => {
+    await mongoose.disconnect();
+    await mongo.stop();
+  });
+  await mongoose.connect(mongo.uri);
+  const { readWorkerProgress, startWorkerRuntime } = require('../../core/workers/workerRuntime');
+  const key = 'fixtureDrain';
+  const options = { heartbeatMs: 350, leaseMs: 6000 };
+  const read = async () => (await readWorkerProgress([key])).get(key);
+  const gate = Promise.withResolvers();
+  let standbyStarts = 0;
+  const owner = startWorkerRuntime(
+    [{ key, enabled: () => true, start: ({ run }) => void run(() => gate.promise), stop() {} }],
+    options
+  );
+  let standby;
+  try {
+    const active = await eventually(async () => {
+      const row = await read();
+      return row?.active && row.current && row;
+    }, 'active cycle owns a current lease');
+    const drained = owner.stop();
+    standby = startWorkerRuntime(
+      [{ key, enabled: () => true, start: () => standbyStarts++, stop() {} }],
+      options
+    );
+    await eventually(async () => {
+      const row = await read();
+      return row?.current && row.active && +row.heartbeatAt > +active.leaseUntil;
+    }, 'owner renewed past the initial lease while draining');
+    assert.equal(standbyStarts, 0);
+    gate.resolve();
+    await drained;
+    await eventually(() => standbyStarts === 1, 'standby acquired the released lease');
+    assert.equal((await read()).active, false);
+    assert.ok((await read()).lastSuccessAt);
+  } finally {
+    gate.resolve();
+    await Promise.allSettled([owner.stop(), standby?.stop()]);
+  }
+});
 
 test(
   'runtime ownership, live remote worker health and durable recovery',
@@ -172,8 +243,10 @@ test(
       WEEKLY_REPORT_SCHEDULER_ENABLED: 'true',
       WEEKLY_REPORT_DRY_RUN: 'true',
       WEEKLY_REPORT_CRON: '*/2 * * * * *',
-      INTERVIEW_QUESTION_INGEST_CRON: '*/2 * * * * *',
-      INTERVIEW_QUESTION_MAINTENANCE_CRON: '1-59/2 * * * * *',
+      INTERVIEW_QUESTION_INGEST_CRON: fresh ? '*/12 * * * * *' : '*/2 * * * * *',
+      INTERVIEW_QUESTION_MAINTENANCE_CRON: fresh
+        ? '6,18,30,42,54 * * * * *'
+        : '1,5,9,13,17,21,25,29,33,37,41,45,49,53,57 * * * * *',
       INTERVIEW_QUESTION_INGEST_TOPICS: 'javascript'
     };
     process.env.JWT_SECRET = secret;
@@ -189,7 +262,7 @@ test(
     if (previousToken === undefined) delete process.env.UPSTASH_REDIS_TOKEN;
     else process.env.UPSTASH_REDIS_TOKEN = previousToken;
 
-    function launch(mode, port, tasks, entry = 'index.js') {
+    function launch(mode, port, tasks, entry = 'index.js', overrides = {}) {
       const child = spawn(
         process.execPath,
         [
@@ -202,7 +275,8 @@ test(
             ...env,
             APP_PROCESS_ROLE: mode,
             PORT: String(port),
-            ...(tasks && { WORKER_TASKS: tasks })
+            ...(tasks && { WORKER_TASKS: tasks }),
+            ...overrides
           },
           windowsHide: true,
           stdio: ['ignore', 'pipe', 'pipe', 'ipc']
@@ -241,6 +315,7 @@ test(
     });
     await redis.start();
     await mongoose.connect(mongo.uri);
+    const Coordination = require('../../modules/interview-prep/models/interviewCoordination');
     const User = require('../../modules/auth/models/user');
     const Org = require('../../modules/admin/models/organization');
     const Notification = require('../../modules/notifications/models/notification');
@@ -319,7 +394,7 @@ test(
     const request = (route, actor) =>
       fetch(origin + route, {
         headers: actor ? { Authorization: 'Bearer ' + sign(actor) } : {},
-        signal: AbortSignal.timeout(3500)
+        signal: AbortSignal.timeout(12000)
       });
     async function health() {
       const res = await request('/api/super-admin/health', ops);
@@ -350,6 +425,12 @@ test(
       assert.equal((await request('/api/super-admin/health')).status, 401);
       const initialHealth = await workerHealth('emailRetryQueue');
       assert.equal(initialHealth.status, 'unavailable');
+      assert.equal((await workerHealth('courseCatalogMaintenance')).status, 'disabled');
+      assert.equal(
+        await Coordination.countDocuments({ _id: /^platform-worker:/ }),
+        0,
+        'API process must not create scheduler ownership records'
+      );
       assert.ok(initialHealth.oldestDueAgeMs >= 120000);
       assert.equal((await health()).cache.status, 'healthy');
       assert.equal((await findJob(initial)).status, 'pending');
@@ -378,6 +459,14 @@ test(
       const primary = launch('worker', workerPort, tasks);
       const standby = launch('worker', await freePort(), tasks);
       evidence.apiOnly.duringWorkerStartupApiMs = await sampleApi();
+      if (fresh) {
+        await eventually(
+          async () => (await workerHealth('interviewQuestionIngestion')).status === 'degraded',
+          'remote health shows the controlled failed interview cycle',
+          50000
+        );
+        evidence.observedDegraded = true;
+      }
       await eventually(
         async () => (await findJob(initial)).status === 'sent',
         'committed invitation delivery'
@@ -395,10 +484,14 @@ test(
         'integration catch-up'
       );
       assert.ok(await Notification.exists({ _id: retained._id }));
-      await eventually(async () => {
-        const rows = await readWorkerProgress(tasks.split(','));
-        return tasks.split(',').every((key) => rows.get(key)?.lastSuccessAt);
-      }, 'assigned worker progress');
+      await eventually(
+        async () => {
+          const rows = await readWorkerProgress(tasks.split(','));
+          return tasks.split(',').every((key) => rows.get(key)?.lastSuccessAt);
+        },
+        'assigned worker progress',
+        fresh ? 55000 : 25000
+      );
       await assert.rejects(
         fetch('http://127.0.0.1:' + workerPort, { signal: AbortSignal.timeout(1500) })
       );
@@ -418,9 +511,39 @@ test(
       };
       const browserBuild = process.env.DPA_E2_BROWSER_BUILD;
       if (browserBuild) {
-        await verifyHealthBrowser(browserBuild, origin, ops, sign);
-        evidence.browser = true;
+        await t.test('built System Health page renders shared worker state', async () => {
+          await verifyHealthBrowser(browserBuild, origin, ops, sign);
+          evidence.browser = true;
+        });
       }
+
+      const courseSlot = Math.floor(Date.now() / 3600000) * 3600000;
+      await Coordination.create({
+        _id: 'platform-worker:v1:courseCatalogMaintenance',
+        expiresAt: new Date(Date.now() + 86400000),
+        value: {
+          active: true,
+          activeSlot: courseSlot,
+          leaseUntil: new Date(0)
+        }
+      });
+      const scheduled = 'newsIngestion,courseCatalogMaintenance,courseGapDiscovery';
+      const auxiliary = launch('worker', await freePort(), scheduled, 'index.js', {
+        NEWS_INGESTION_ENABLED: 'true',
+        COURSES_MAINTENANCE_ENABLED: 'true'
+      });
+      await eventually(async () => {
+        const rows = await readWorkerProgress(scheduled.split(','));
+        return scheduled.split(',').every((key) => rows.get(key)?.lastSuccessAt);
+      }, 'news and course schedules complete in a remote worker');
+      assert.ok(events.some(({ type }) => type === 'newsPoolRefresh'));
+      assert.ok(events.some(({ type }) => type === 'courseHead'));
+      assert.ok(events.some(({ type }) => type === 'courseAcquisition'));
+      assert.equal((await workerHealth('courseCatalogMaintenance')).status, 'idle');
+      const courseRun = await Coordination.findById('platform-worker:v1:courseCatalogMaintenance');
+      assert.equal(courseRun.value.lastCompletedSlot, courseSlot);
+      evidence.additionalAssigned = scheduled.split(',');
+      await stopChild(auxiliary);
 
       // Identify the actual lease owner using the provider acknowledgement observed
       // over IPC. Stop the non-owner so the API can observe the stale state first.
@@ -455,6 +578,7 @@ test(
         async () => (await findJob(held)).status === 'failed',
         'E1 post-handoff quarantine'
       );
+      const recoveredAfterMs = Date.now() - killedAt;
       assert.match((await findJob(held)).lastError, /outcome unknown/);
       assert.equal(events.filter(({ kind }) => kind === 'held').length, 1);
       const draining = await invite('draining');
@@ -469,7 +593,7 @@ test(
       assert.equal(stopped.status, 'unavailable');
       evidence.recovery = {
         staleAfterMs,
-        recoveredAfterMs: Date.now() - killedAt,
+        recoveredAfterMs,
         heldProviderCalls: 1,
         activeDeliveryDrainMs: Date.now() - drainedAt,
         afterGracefulStop: stopped.status,

@@ -94,6 +94,7 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
             $set: {
               'value.startedAt': '$$NOW',
               'value.active': true,
+              'value.activeToken': handle.token,
               'value.activeSlot': slot ?? null
             }
           }
@@ -103,10 +104,10 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
       if (!began.matchedCount) return;
 
       let successful = false;
+      const shouldContinue = () => !stopping && handles.get(key) === handle;
       try {
-        const outcome = await operation({
-          shouldContinue: () => !stopping && handles.get(key) === handle
-        });
+        if (!shouldContinue()) return;
+        const outcome = await operation({ shouldContinue });
         successful = !(outcome?.degraded || outcome?.error || outcome?.skipped || outcome?.busy);
         return outcome;
       } finally {
@@ -116,6 +117,7 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
             {
               $set: {
                 'value.active': false,
+                'value.activeToken': null,
                 'value.finishedAt': '$$NOW',
                 'value.degraded': !successful,
                 ...(successful && {
@@ -136,7 +138,9 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
 
   async function relinquish(spec, handle, releaseOwnership) {
     handles.delete(spec.key);
-    await Promise.all([Promise.resolve().then(spec.stop), handle.active]);
+    const results = await Promise.allSettled([Promise.resolve().then(spec.stop), handle.active]);
+    if (results.some(({ status }) => status === 'rejected'))
+      throw Error('Worker cycle drain failed.');
     if (releaseOwnership) await release(spec.key, handle.token);
   }
 
@@ -144,13 +148,18 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
     const task = relinquish(spec, handle, releaseOwnership).finally(() =>
       draining.delete(spec.key)
     );
-    draining.set(spec.key, task);
+    draining.set(spec.key, { task, handle, releaseOwnership });
     task.catch(() => console.warn('Worker scheduler drain failed.'));
     return task;
   }
 
   async function reconcile(spec) {
-    if (draining.has(spec.key)) return;
+    const drain = draining.get(spec.key);
+    if (drain) {
+      if (drain.releaseOwnership) await claim(spec.key, drain.handle.token, leaseMs, true);
+      return;
+    }
+    if (stopping) return;
     const handle = handles.get(spec.key);
     if (!spec.enabled()) {
       if (handle) queueDrain(spec, handle, true);
@@ -188,7 +197,7 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
   }
 
   const tick = () => {
-    if (stopping || supervision) return supervision;
+    if (supervision) return supervision;
     supervision = Promise.allSettled(specs.map(reconcile))
       .then((results) => {
         if (results.some(({ status }) => status === 'rejected')) {
@@ -208,27 +217,41 @@ function startWorkerRuntime(specs, { heartbeatMs = HEARTBEAT_MS, leaseMs = LEASE
     stop() {
       if (shutdown) return shutdown;
       stopping = true;
-      clearInterval(timer);
       shutdown = (async () => {
         await supervision;
         const jobs = specs.filter((spec) => handles.has(spec.key));
         const results = await Promise.allSettled([
-          ...draining.values(),
+          ...Array.from(draining.values(), ({ task }) => task),
           ...jobs.map((spec) => queueDrain(spec, handles.get(spec.key), true))
         ]);
         if (results.some(({ status }) => status === 'rejected'))
           throw Error('Worker drain failed.');
-      })();
+      })().finally(() => clearInterval(timer));
       return shutdown;
     }
   };
 }
 
 const readWorkerProgress = (keys) =>
-  State.find({ _id: { $in: keys.map(id) } })
-    .select('_id value')
-    .maxTimeMS(1500)
-    .lean()
+  State.aggregate([
+    { $match: { _id: { $in: keys.map(id) } } },
+    {
+      $project: {
+        'value.heartbeatAt': 1,
+        'value.leaseUntil': 1,
+        'value.stopped': 1,
+        'value.degraded': 1,
+        'value.lastSuccessAt': 1,
+        'value.current': {
+          $and: [{ $ne: ['$value.stopped', true] }, { $gt: ['$value.leaseUntil', '$$NOW'] }]
+        },
+        'value.active': {
+          $and: ['$value.active', { $eq: ['$value.activeToken', '$token'] }]
+        }
+      }
+    }
+  ])
+    .option({ maxTimeMS: 1500 })
     .then((rows) => new Map(rows.map((row) => [row._id.slice(PREFIX.length), row.value])));
 
 const localCycle = (operation) => operation({ shouldContinue: () => true });

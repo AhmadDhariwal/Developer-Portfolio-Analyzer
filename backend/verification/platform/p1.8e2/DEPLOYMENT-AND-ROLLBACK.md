@@ -1,6 +1,6 @@
 # Deployment and rollback plan
 
-No placement or production change was made in E2. The default remains the combined process. Use a controlled staging rollout with the same MongoDB coordination collection available to API and worker processes. Before changing placement, confirm the existing unique IDs, TTL index, E1 invitation job index, runtime permissions and feature flags. Verify the worker host has the same approved provider settings and required Redis connectivity for Redis-governed jobs.
+The default remains the combined process. Use a controlled staging rollout with the same MongoDB coordination collection available to API and worker processes. Before changing placement, confirm the existing unique IDs, TTL index, E1 invitation job index, runtime permissions and feature flags. Align the API and worker health-relevant feature flags. Verify the worker host has the same approved provider settings and required Redis connectivity for Redis-governed jobs.
 
 1. Drain legacy scheduler processes before enabling the shared ownership runtime. Coordinate writer and worker versions for E1, including its token-free invitation intents and quarantine behavior.
 2. Start the new combined mode first. Check current owner heartbeats and completion of eligible work. Verify protected API health, oldest-due reporting, E1 terminal states and scheduled jobs whose feature gates are enabled.

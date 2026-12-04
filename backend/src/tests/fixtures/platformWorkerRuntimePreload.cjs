@@ -29,8 +29,11 @@ snapshots.ingest = async () => {
 };
 
 const questions = require('../../modules/interview-prep/providers/interviewScraperProvider');
+let ingestionCalls = 0;
 questions.scrapeQuestionsForTopic = async () => {
   process.send?.({ type: 'interviewProvider' });
+  if (process.env.DPA_E2_DEFAULT_LEASE && ++ingestionCalls === 1)
+    throw Error('Controlled interview provider failure.');
   return [];
 };
 const interview = require('../../modules/interview-prep/services/interviewPrepService');
@@ -43,6 +46,23 @@ const jobs = require('../../modules/jobs/services/jobService');
 jobs.refreshJobCache = async () => {
   process.send?.({ type: 'jobSourceProvider' });
   return { liveResult: { diagnostics: { liveJobsFetched: 0, sourceFailures: [] } } };
+};
+
+const newsPool = require('../../modules/news/services/newsPoolService');
+newsPool.refreshPool = async () => {
+  process.send?.({ type: 'newsPoolRefresh' });
+  return { skipped: false };
+};
+const newsDiscovery = require('../../modules/news/services/newsDiscoveryService');
+newsDiscovery.prewarm = async () => ({ skipped: false });
+
+require('axios').head = async () => {
+  process.send?.({ type: 'courseHead' });
+  return { status: 200, headers: {} };
+};
+const courseAcquisition = require('../../modules/courses/services/courseCatalogAcquisitionService');
+courseAcquisition.refresh = async () => {
+  process.send?.({ type: 'courseAcquisition' });
 };
 
 const runtime = require('../../core/workers/workerRuntime');

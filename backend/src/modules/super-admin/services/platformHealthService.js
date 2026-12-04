@@ -309,7 +309,7 @@ const checkWorkersHealth = async (databaseReady) => {
         enabled = true;
       }
       const heartbeatAt = row?.heartbeatAt || null;
-      const current = row && !row.stopped && +new Date(row.leaseUntil) > now;
+      const current = row?.current === true;
       let status = 'unavailable';
       let detail = progress
         ? 'No active scheduler has been verified.'
