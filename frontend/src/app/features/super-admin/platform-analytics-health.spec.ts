@@ -162,6 +162,24 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
             resumeTrendPct: 0,
             recommendationTrendPct: 50,
           },
+          observedAiUsage: {
+            status: 'available',
+            scope: 'organization',
+            window: { from: '2026-03-01T00:00:00Z', to: '2026-03-01T12:00:00Z' },
+            executions: 2,
+            attempts: 3,
+            succeeded: 1,
+            failed: 1,
+            ambiguous: 1,
+            pending: 0,
+            unresolved: 1,
+            inputTokens: 14,
+            outputTokens: null,
+            attemptsWithUsage: 0,
+            costUsdNanos: null,
+            pricedAttempts: 0,
+            providers: [{ provider: 'openai', attempts: 3 }],
+          },
           recruiterPerformance: {
             activeRecruiters: 3,
             inactiveRecruiters: 1,
@@ -223,6 +241,11 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(text).toContain('Operational Capacity');
     expect(text).toContain('Est. Daily AI Records (UTC)');
     expect(text).toContain('Document-count estimate vs configured target');
+    expect(text).toContain('Observed AI provider usage');
+    expect(text).toContain('Estimated AI activity by saved artifact');
+    expect(text).toContain('Selected organization');
+    expect(text).toContain('Unknown output');
+    expect(text).toContain('of 3 attempts priced');
     expect(text).toContain('Alpha Systems');
     expect(text).toContain('Exceeded');
   });

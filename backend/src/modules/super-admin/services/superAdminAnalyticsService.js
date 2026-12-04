@@ -512,6 +512,8 @@ const mapRecentAnalysis = (analysis) => ({
   tone: 'indigo'
 });
 
+const { summarizeUsage } = require('../../../core/ai/aiUsageLedger');
+
 const getPlatformAnalyticsData = async (query = {}) => {
   const filters = {
     organizationId: String(query.organizationId || '').trim(),
@@ -561,7 +563,13 @@ const getPlatformAnalyticsData = async (query = {}) => {
     ...(hasUserFilters ? { recruiterId: recruiterScope.recruiterId } : {})
   };
 
-  const healthSnapshot = await getMetricRegistrySnapshot();
+  const [healthSnapshot, observedAiUsage] = await Promise.all([
+    getMetricRegistrySnapshot(),
+    summarizeUsage(analyticsWindow.start, new Date(+analyticsWindow.end + 1), {
+      organizationId: filters.organizationId,
+      hasUnsupportedFilters: Boolean(filters.role || filters.stack)
+    })
+  ]);
   const entities = await getAuthoritativeEntityCounts(filters);
 
   const windowRange = { $gte: analyticsWindow.start, $lte: analyticsWindow.end };
@@ -939,6 +947,7 @@ const getPlatformAnalyticsData = async (query = {}) => {
         platformGrowthPct,
         organizationGrowthPct: platformGrowthPct
       },
+      observedAiUsage,
       aiUsage: {
         scope: analyticsWindow.hasExplicitRange ? 'window' : 'all_time',
         githubAnalyses: displayedGithubAnalyses,

@@ -145,6 +145,7 @@ const updateWeeklyReportEmailStatus = async (
 };
 
 const { startOfWeek, endOfWeek, previousWeekRange } = require('./weeklyReportCalendar');
+const { authorizedAiScope, getAiUsageScope } = require('../../../core/ai/aiUsageScope');
 
 const computeResumeScore = (resumeAnalysis) => {
   if (!resumeAnalysis) return 0;
@@ -879,7 +880,7 @@ const generateWeeklyReportCore = async (userId, options = {}) => {
 
   const user = await User.findById(userId)
     .select(
-      'name email githubUsername activeGithubUsername careerStack experienceLevel activeCareerStack activeExperienceLevel defaultResumeFileId notifications activeResumeFileId',
+      'name email githubUsername activeGithubUsername careerStack experienceLevel activeCareerStack activeExperienceLevel defaultResumeFileId notifications activeResumeFileId organizationId',
     )
     .lean();
   if (!user) return null;
@@ -1325,6 +1326,11 @@ const generateWeeklyReportCore = async (userId, options = {}) => {
         '\nGrounded narrative: copy the progressSummary exactly and only reorder the supplied list entries. Never add or paraphrase facts.\n' +
         JSON.stringify(fallback),
       fallback,
+      undefined,
+      {
+        feature: 'weekly-report',
+        accountingScope: getAiUsageScope() || authorizedAiScope(user, 'worker'),
+      },
     );
     const validAINarrative =
       aiResult !== fallback && require('./weeklyReportNarrative').isGrounded(aiResult, fallback);
