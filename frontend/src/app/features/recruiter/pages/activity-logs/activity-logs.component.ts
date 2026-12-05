@@ -1,12 +1,34 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
-import { PerformanceChartItem } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { ActivityTimelineComponent } from '../../components/activity-timeline/activity-timeline.component';
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import {
+  PerformanceChartItem,
+  RecruiterPerformanceChartComponent,
+} from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
 import { formatAuditActionLabel } from '../../../../shared/utils/audit-action.utils';
 
 @Component({
   selector: 'app-recruiter-activity-logs',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    UiErrorStateComponent,
+    LoaderComponent,
+    EmptyStateComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+    ActivityTimelineComponent,
+    SearchableSelectComponent,
+  ],
   templateUrl: './activity-logs.component.html',
   styleUrl: './activity-logs.component.scss',
 })

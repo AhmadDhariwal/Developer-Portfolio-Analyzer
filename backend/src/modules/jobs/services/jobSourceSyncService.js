@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const { refreshJobCache } = require('./jobService');
+const { localCycle, utcSlot } = require('../../../core/workers/workerRuntime');
 
 const JOB_SYNC_INTERVAL_MS = Math.max(
   60 * 60 * 1000,
@@ -65,26 +66,34 @@ async function runJobSourceSync(reason = 'scheduled') {
   }
 }
 
-function startJobSourceSyncWorker() {
+function startJobSourceSyncWorker({ run = localCycle } = {}) {
   if (timer) return timer;
 
-  timer = setInterval(() => {
+  const tick = (reason) => {
     if (activeTick) return;
-    activeTick = runJobSourceSync('scheduled')
+    activeTick = Promise.resolve(
+      run(async () => {
+        const result = await runJobSourceSync(reason);
+        return {
+          degraded: Boolean(
+            result.error ||
+            result.skipped ||
+            result.results?.some((profile) => profile.skipped || profile.sourceFailures.length)
+          )
+        };
+      }, utcSlot(JOB_SYNC_INTERVAL_MS))
+    )
       .catch((error) => {
         console.error('[JobSourceSync] Scheduled tick failed:', error.message);
       })
       .finally(() => {
         activeTick = null;
       });
-  }, JOB_SYNC_INTERVAL_MS);
+  };
+  timer = setInterval(() => tick('scheduled'), JOB_SYNC_INTERVAL_MS);
 
   if (typeof timer.unref === 'function') timer.unref();
-  activeTick = runJobSourceSync('prewarm')
-    .catch(() => {})
-    .finally(() => {
-      activeTick = null;
-    });
+  tick('prewarm');
   console.log(`Job source sync worker started. Interval: ${JOB_SYNC_INTERVAL_MS}ms`);
 }
 

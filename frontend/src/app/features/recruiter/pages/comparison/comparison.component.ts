@@ -1,14 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { DestroyRef as PolicyDestroyRef } from '@angular/core';
 import { takeUntilDestroyed as takeUntilPolicyDestroyed } from '@angular/core/rxjs-interop';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
 import { finalize } from 'rxjs/operators';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { ComparisonTableComponent } from '../../components/comparison-table/comparison-table.component';
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
 import {
   ChartTone,
   PerformanceChartDataset,
+  RecruiterPerformanceChartComponent,
 } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { CandidateService } from '../../services/candidate.service';
 import { RecruiterJobService } from '../../services/recruiter-job.service';
 import { RecruiterMatchService } from '../../services/recruiter-match.service';
@@ -17,7 +27,19 @@ import { RecruiterMatchService } from '../../services/recruiter-match.service';
   selector: 'app-recruiter-comparison',
   templateUrl: './comparison.component.html',
   styleUrl: './comparison.component.scss',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    EmptyStateComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+    ComparisonTableComponent,
+    SearchableSelectComponent,
+  ],
 })
 export class ComparisonComponent implements OnInit {
   readonly policies = inject(OrganizationPolicyState);

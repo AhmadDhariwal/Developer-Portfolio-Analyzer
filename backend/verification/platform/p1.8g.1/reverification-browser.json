@@ -1,0 +1,123 @@
+{
+  "mode": "verify",
+  "measuredAt": "2026-12-05T09:45:17.141Z",
+  "bundle": {
+    "initialRawBytes": 467212,
+    "initialGzipBytes": 135198,
+    "initialAssetCount": 13,
+    "lazyAssetCount": 140,
+    "overBudgetStylesheets": []
+  },
+  "checks": [
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/jobs",
+      "role": "developer",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/jobs?view=internal",
+      "role": "developer",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/dashboard",
+      "role": "developer",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter/dashboard",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter/jobs",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter/profile",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/admin/dashboard",
+      "role": "admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/super-admin/dashboard",
+      "role": "super_admin",
+      "passed": true
+    },
+    {
+      "type": "jobs_defer_internal_and_navbar_search",
+      "passed": true
+    },
+    {
+      "type": "role_guard_and_anonymous_redirect",
+      "passed": true
+    },
+    {
+      "type": "same_tab_logout_role_and_tenant_switch",
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/app/jobs",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/app/recruiter/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/app/jobs",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/app/recruiter/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/app/jobs",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/app/recruiter/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    }
+  ],
+  "passedCount": 18,
+  "totalChecks": 18
+}

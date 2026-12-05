@@ -83,7 +83,9 @@ const executeStepHandler = async (stepKey, context) => {
     );
 
     const fallback = { yourSkills: [], missingSkills: [], coverage: 0, missing: 100, roadmap: [], totalWeeks: 'N/A' };
-    const result = await aiService.runAIAnalysis(prompt, fallback);
+    const result = await aiService.runAIAnalysis(prompt, fallback, undefined, {
+      feature: 'workflow-skill-gap'
+    });
     state.skillGap = result;
     await createVersion({
       userId: input.userId,
@@ -109,7 +111,9 @@ const executeStepHandler = async (stepKey, context) => {
     );
 
     const fallback = { projects: [], technologies: [], careerPaths: [] };
-    const result = await aiService.runAIAnalysis(prompt, fallback);
+    const result = await aiService.runAIAnalysis(prompt, fallback, undefined, {
+      feature: 'workflow-recommendations'
+    });
     state.recommendations = result;
     await createVersion({
       userId: input.userId,
@@ -129,7 +133,9 @@ const executeStepHandler = async (stepKey, context) => {
       breakdown: { codeQuality: 70, skillCoverage: 70, industryReadiness: 70, projectImpact: 70 },
       summary: 'Baseline score calculated from available profile data.'
     };
-    const result = await aiService.runAIAnalysis(prompt, fallback);
+    const result = await aiService.runAIAnalysis(prompt, fallback, undefined, {
+      feature: 'workflow-portfolio'
+    });
     state.portfolio = result;
     await createVersion({
       userId: input.userId,

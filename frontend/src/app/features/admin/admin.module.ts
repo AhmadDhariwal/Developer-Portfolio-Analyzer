@@ -14,12 +14,10 @@ import { AdminDashboardPageComponent } from './pages/admin-dashboard/admin-dashb
 import { AdminRecruitersPageComponent } from './pages/admin-recruiters/admin-recruiters.component';
 import { AdminDevelopersPageComponent } from './pages/admin-developers/admin-developers.component';
 import { AdminJobsPageComponent } from './pages/admin-jobs/admin-jobs.component';
-import { AdminConsolePageComponent } from './pages/admin-console/admin-console.component';
 import { AdminActivityLogsComponent } from './pages/activity-logs/admin-activity-logs.component';
 import { AdminTeamsPageComponent } from './pages/admin-teams/admin-teams.component';
 
 @NgModule({
-  declarations: [AdminDashboardPageComponent, AdminDevelopersPageComponent, AdminJobsPageComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -30,8 +28,18 @@ import { AdminTeamsPageComponent } from './pages/admin-teams/admin-teams.compone
     AdminLoaderComponent,
     AdminStatCardComponent,
     AdminChartComponent,
+    AdminDashboardPageComponent,
     AdminRecruitersPageComponent,
-    AdminConsolePageComponent,
+    AdminDevelopersPageComponent,
+    AdminJobsPageComponent,
+    AdminActivityLogsComponent,
+    AdminTeamsPageComponent,
+  ],
+  exports: [
+    AdminDashboardPageComponent,
+    AdminRecruitersPageComponent,
+    AdminDevelopersPageComponent,
+    AdminJobsPageComponent,
     AdminActivityLogsComponent,
     AdminTeamsPageComponent,
   ],

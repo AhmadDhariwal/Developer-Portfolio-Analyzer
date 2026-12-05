@@ -4,6 +4,7 @@ const developerContext = require('../../../core/developer-context/developerConte
 const nodemailer = require('nodemailer');
 const sendgrid = require('@sendgrid/mail');
 const cron = require('node-cron');
+const { localCycle, cronSlot } = require('../../../core/workers/workerRuntime');
 const crypto = require('node:crypto');
 const WeeklyReport = require('../models/weeklyReport');
 const User = require('../../auth/models/user');
@@ -144,6 +145,7 @@ const updateWeeklyReportEmailStatus = async (
 };
 
 const { startOfWeek, endOfWeek, previousWeekRange } = require('./weeklyReportCalendar');
+const { authorizedAiScope, getAiUsageScope } = require('../../../core/ai/aiUsageScope');
 
 const computeResumeScore = (resumeAnalysis) => {
   if (!resumeAnalysis) return 0;
@@ -878,7 +880,7 @@ const generateWeeklyReportCore = async (userId, options = {}) => {
 
   const user = await User.findById(userId)
     .select(
-      'name email githubUsername activeGithubUsername careerStack experienceLevel activeCareerStack activeExperienceLevel defaultResumeFileId notifications activeResumeFileId',
+      'name email githubUsername activeGithubUsername careerStack experienceLevel activeCareerStack activeExperienceLevel defaultResumeFileId notifications activeResumeFileId organizationId',
     )
     .lean();
   if (!user) return null;
@@ -1324,6 +1326,11 @@ const generateWeeklyReportCore = async (userId, options = {}) => {
         '\nGrounded narrative: copy the progressSummary exactly and only reorder the supplied list entries. Never add or paraphrase facts.\n' +
         JSON.stringify(fallback),
       fallback,
+      undefined,
+      {
+        feature: 'weekly-report',
+        accountingScope: getAiUsageScope() || authorizedAiScope(user, 'worker'),
+      },
     );
     const validAINarrative =
       aiResult !== fallback && require('./weeklyReportNarrative').isGrounded(aiResult, fallback);
@@ -1523,7 +1530,14 @@ const generateWeeklyReport = (userId, options = {}) => {
   if (generationInflight.has(weekKey)) return generationInflight.get(weekKey);
   const pending = require('./weeklyReportCoordinationService')
     .withLease(`generation:${weekKey}`, (fence) =>
-      generateWeeklyReportCore(userId, { ...options, fence, weekStartDate }),
+      generateWeeklyReportCore(userId, {
+        ...options,
+        weekStartDate,
+        fence: async (session) => {
+          await options.fence?.(session);
+          await fence(session);
+        },
+      }),
     )
     .finally(() => generationInflight.delete(weekKey));
   generationInflight.set(weekKey, pending);
@@ -1665,12 +1679,13 @@ const runWeeklyReportBatchCore = async ({
           return;
         }
         try {
-          const report = await generate(user._id);
+          const report = await generate(user._id, { fence });
           if (!report || wasWeeklyReportSmartSkipped(report)) {
             stats.skipped += 1;
             return;
           }
           stats.generated += 1;
+          await fence();
           const emailResult = user?.email
             ? await sendEmail(report, user)
             : await updateEmailStatus(report._id, {
@@ -1696,9 +1711,14 @@ const runWeeklyReportBatchCore = async ({
 
 const runWeeklyReportBatch = (options = {}) => {
   if (options.usersOverride) return runWeeklyReportBatchCore(options);
-  return require('./weeklyReportCoordinationService').withLease('scheduler', async (fence) => {
+  return require('./weeklyReportCoordinationService').withLease('scheduler', async (renew) => {
     const State = require('../models/weeklyReportCoordination');
     const week = startOfWeek();
+    const fence = async (session) => {
+      if (options.shouldContinue && (!options.shouldContinue() || +startOfWeek() !== +week))
+        throw Error('Weekly report scheduler stopped or changed reporting period.');
+      await renew(session);
+    };
     const checkpointId = `scheduler-week:${week.toISOString()}`;
     const dryRun =
       options.dryRun ??
@@ -1758,7 +1778,14 @@ const isEnabledFlag = (value) =>
       .toLowerCase(),
   );
 
-const startWeeklyReportScheduler = () => {
+let schedulerRetryTimer;
+const startWeeklyReportScheduler = ({
+  run = localCycle,
+  recovery,
+  recoveredSlot,
+  catchup,
+  startupCatchup,
+} = {}) => {
   const scheduleExpr = process.env.WEEKLY_REPORT_CRON || '0 8 * * 1';
   const timezone = String(process.env.WEEKLY_REPORT_TIMEZONE || '').trim();
   const dryRun =
@@ -1784,21 +1811,51 @@ const startWeeklyReportScheduler = () => {
     return weeklyReportSchedulerTask;
   }
 
+  let retrySlot;
+  const tick = (slot) => {
+    if (schedulerRun) return schedulerRun;
+    schedulerRun = Promise.resolve(
+      run(async ({ shouldContinue }) => {
+        if (+startOfWeek(new Date(slot)) !== +startOfWeek()) return { skipped: true };
+        try {
+          const result = await runWeeklyReportBatch({ dryRun, shouldContinue });
+          return { degraded: result.failed > 0 };
+        } catch (error) {
+          if (shouldContinue()) throw error;
+          return { degraded: true };
+        }
+      }, slot),
+    )
+      .then((result) => {
+        retrySlot = result?.degraded ? slot : undefined;
+      })
+      .catch((error) => {
+        retrySlot = slot;
+        console.error('[WeeklyReportScheduler] batch failed', { error: error.message });
+      })
+      .finally(() => {
+        schedulerRun = null;
+      });
+    return schedulerRun;
+  };
   weeklyReportSchedulerTask = cron.schedule(
     scheduleExpr,
-    () => {
-      if (schedulerRun) return schedulerRun;
-      schedulerRun = runWeeklyReportBatch({ dryRun })
-        .catch((error) => {
-          console.error('[WeeklyReportScheduler] batch failed', { error: error.message });
-        })
-        .finally(() => {
-          schedulerRun = null;
-        });
-      return schedulerRun;
-    },
+    () => tick(cronSlot(scheduleExpr)),
     timezone ? { timezone } : undefined,
   );
+  schedulerRetryTimer = setInterval(() => {
+    if (retrySlot !== undefined) tick(retrySlot);
+  }, 60000);
+  schedulerRetryTimer.unref?.();
+  if (catchup || recovery || startupCatchup) {
+    const now = new Date();
+    const week = startOfWeek(now);
+    const interrupted = recovery && recoveredSlot >= +week && recoveredSlot <= +now;
+    const dueSlot = interrupted
+      ? recoveredSlot
+      : require('./weeklyReportDueSlot').latestDueSlot(scheduleExpr, timezone, week, now);
+    if (dueSlot !== null || startupCatchup) tick(dueSlot ?? cronSlot(scheduleExpr));
+  }
 
   console.info(
     `[WeeklyReports] Scheduler enabled (${scheduleExpr})${timezone ? ` in ${timezone}` : ' using server timezone'}${dryRun ? ' in dry-run mode' : ''}.`,
@@ -1806,6 +1863,8 @@ const startWeeklyReportScheduler = () => {
   return weeklyReportSchedulerTask;
 };
 const stopWeeklyReportScheduler = () => {
+  clearInterval(schedulerRetryTimer);
+  schedulerRetryTimer = null;
   weeklyReportSchedulerTask?.stop();
   weeklyReportSchedulerTask?.destroy?.();
   cron.getTasks?.()?.delete?.(weeklyReportSchedulerTask?.options?.name);
@@ -1815,7 +1874,7 @@ const stopWeeklyReportScheduler = () => {
 const getWeeklyReportSchedulerStatus = () => ({
   running: Boolean(weeklyReportSchedulerTask),
   activeRun: Boolean(schedulerRun),
-  enabled: isEnabledFlag(process.env.WEEKLY_REPORT_SCHEDULER_ENABLED)
+  enabled: isEnabledFlag(process.env.WEEKLY_REPORT_SCHEDULER_ENABLED),
 });
 module.exports = {
   stopWeeklyReportScheduler,

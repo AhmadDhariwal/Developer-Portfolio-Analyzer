@@ -46,7 +46,7 @@
         [value]="searchQuery"
         (input)="onSearchInput($event)"
         (blur)="closeSearch()"
-        (focus)="showSuggestions = suggestions.length > 0"
+        (focus)="onSearchFocus()"
       />
       <!-- Suggestions dropdown -->
       <div

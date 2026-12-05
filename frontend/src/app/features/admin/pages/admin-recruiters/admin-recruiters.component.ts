@@ -3,12 +3,14 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   OnInit,
   inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin, of } from 'rxjs';
+import { Subscription, forkJoin, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
 import {
@@ -24,7 +26,9 @@ import { ConfirmDialogComponent } from '../../../../shared/components/confirm-di
 import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
 import { SharedEmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { SharedMessageComponent } from '../../../../shared/components/message/message.component';
+import { AuthService } from '../../../../shared/services/auth.service';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
+import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 
 @Component({
   selector: 'app-admin-recruiters-page',
@@ -46,6 +50,13 @@ import { OrganizationPolicyState } from '../../../../shared/services/organizatio
 export class AdminRecruitersPageComponent implements OnInit {
   readonly policies = inject(OrganizationPolicyState);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly tenantContext = inject(TenantContextService, { optional: true });
+  private readonly authService = inject(AuthService, { optional: true });
+  private contextRequest?: Subscription;
+  private teamsRequest?: Subscription;
+  private recruitersRequest?: Subscription;
+  private invitationsRequest?: Subscription;
   loading = false;
   directLoading = false;
   message = '';
@@ -112,42 +123,64 @@ export class AdminRecruitersPageComponent implements OnInit {
   }
 
   loadContext(): void {
-    this.adminService.getOverview().subscribe({
-      next: (overview) => {
-        this.organizationId = overview.organizationId || '';
-        if (this.organizationId) {
-          this.loadTeams();
-        }
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.organizationId = '';
-        this.teams = [];
-        this.cdr.markForCheck();
-      },
-    });
+    const existingOrgId = String(
+      this.tenantContext?.snapshot?.organizationId ||
+        this.authService?.getCurrentUser?.()?.['organizationId'] ||
+        '',
+    ).trim();
+    if (existingOrgId) {
+      this.organizationId = existingOrgId;
+      this.loadTeams();
+      this.cdr.markForCheck();
+      return;
+    }
+
+    this.contextRequest?.unsubscribe();
+    this.contextRequest = this.adminService
+      .getOverview()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (overview) => {
+          this.organizationId = overview.organizationId || '';
+          if (this.organizationId) {
+            this.loadTeams();
+          }
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.organizationId = '';
+          this.teams = [];
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   loadTeams(): void {
+    this.teamsRequest?.unsubscribe();
     if (!this.organizationId) {
       this.teams = [];
       this.cdr.markForCheck();
       return;
     }
 
-    this.adminService.getTeams(this.organizationId).subscribe({
-      next: (teams) => {
-        this.teams = teams;
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.teams = [];
-        this.cdr.markForCheck();
-      },
-    });
+    this.teamsRequest = this.adminService
+      .getTeams(this.organizationId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (teams) => {
+          this.teams = teams;
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.teams = [];
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   loadAll(): void {
+    this.recruitersRequest?.unsubscribe();
+    this.invitationsRequest?.unsubscribe();
     this.loading = true;
     let done = 0;
     const finish = () => {
@@ -158,31 +191,37 @@ export class AdminRecruitersPageComponent implements OnInit {
       }
     };
 
-    this.adminService.getRecruiters().subscribe({
-      next: (recruiters) => {
-        this.recruiters = recruiters;
-        this.updateCounts();
-        finish();
-      },
-      error: () => {
-        this.messageType = 'error';
-        this.message = 'Failed to load recruiters.';
-        this.recruiters = [];
-        this.updateCounts();
-        finish();
-      },
-    });
+    this.recruitersRequest = this.adminService
+      .getRecruiters()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (recruiters) => {
+          this.recruiters = recruiters;
+          this.updateCounts();
+          finish();
+        },
+        error: () => {
+          this.messageType = 'error';
+          this.message = 'Failed to load recruiters.';
+          this.recruiters = [];
+          this.updateCounts();
+          finish();
+        },
+      });
 
-    this.adminService.getPendingInvitations().subscribe({
-      next: (invitations) => {
-        this.pendingInvitations = invitations;
-        this.updateInvitationExpiry();
-        finish();
-      },
-      error: () => {
-        finish();
-      },
-    });
+    this.invitationsRequest = this.adminService
+      .getPendingInvitations()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (invitations) => {
+          this.pendingInvitations = invitations;
+          this.updateInvitationExpiry();
+          finish();
+        },
+        error: () => {
+          finish();
+        },
+      });
   }
 
   loadRecruiters(): void {

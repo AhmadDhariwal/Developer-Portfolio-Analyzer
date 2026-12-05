@@ -5,7 +5,9 @@ const mongoose = require('mongoose');
 const axios = require('axios');
 const catalog = require('./sharedCourseCatalogService');
 const { safeCourseUrl, digest } = require('../utils/courseIdentity');
-const { acquirePoolLease, releasePoolLease } = require('./courseGovernanceService');
+const { acquirePoolLease, fencePoolLease, releasePoolLease } = require('./courseGovernanceService');
+const { transaction } = require('../../integrations/services/integrationMongoGovernanceService');
+const { localCycle, utcSlot } = require('../../../core/workers/workerRuntime');
 let task;
 let discoveryTask;
 let maintenanceRun;
@@ -34,14 +36,14 @@ async function probe(url, platform) {
   return { status: 'redirect-review', url: current };
 }
 
-async function maintain({ probeCourse = probe } = {}) {
-  if (running || mongoose.connection.readyState !== 1) return;
+async function maintain({ probeCourse = probe, shouldContinue = () => true } = {}) {
+  if (running || mongoose.connection.readyState !== 1) return { skipped: true };
   running = true;
   let lease;
   try {
     await catalog.initialize();
     lease = await acquirePoolLease('catalog-maintenance', 180_000);
-    if (!lease.acquired) return;
+    if (!lease.acquired || !lease.token) return { skipped: true };
     const courses = require('./courseService');
     const source = [...require('../data/courseCatalog'), ...require('../data/openLearningCatalog')];
     await catalog.getCurated(courses.buildFallbackPool('All', 200), digest(source));
@@ -55,6 +57,7 @@ async function maintain({ probeCourse = probe } = {}) {
       )
       .slice(0, 4);
     for (const course of due) {
+      if (!shouldContinue()) return { degraded: true };
       let audit;
       try {
         audit = await probeCourse(course.url, course.platform);
@@ -70,22 +73,32 @@ async function maintain({ probeCourse = probe } = {}) {
         : audit.status === 200
           ? false
           : previous?.archived === true;
-      await db.updateOne(
-        { _id: 'curated', version: row.version },
-        {
-          $set: {
-            auditRevision: new Date().toISOString(),
-            [`audits.${course.id}`]: {
-              ...audit,
-              missingCount: failures,
-              archived,
-              checkedAt: new Date(),
+      const applied = await transaction(async (session) => {
+        if (
+          !shouldContinue() ||
+          !(await fencePoolLease('catalog-maintenance', lease.token, session))
+        )
+          return false;
+        const result = await db.updateOne(
+          { _id: 'curated', version: row.version },
+          {
+            $set: {
+              auditRevision: new Date().toISOString(),
+              [`audits.${course.id}`]: {
+                ...audit,
+                missingCount: failures,
+                archived,
+                checkedAt: new Date(),
+              },
             },
           },
-        },
-        { timeoutMS: 5000 },
-      );
+          { session },
+        );
+        return result.matchedCount === 1;
+      });
+      if (!applied) return { degraded: true };
     }
+    if (!shouldContinue()) return { degraded: true };
     catalog.clearMemory();
     await require('./courseCatalogCoverageService').auditInventory({
       requestDiscovery: require('./courseCatalogSearchService').recordGap,
@@ -99,6 +112,7 @@ async function maintain({ probeCourse = probe } = {}) {
         .maxTimeMS(5000)
         .toArray();
       for (const item of stale) {
+        if (!shouldContinue()) return { degraded: true };
         await catalog
           .getYouTube({
             topic: item.topic,
@@ -116,38 +130,62 @@ async function maintain({ probeCourse = probe } = {}) {
   }
 }
 
-function start() {
+function startMaintenance({ run = localCycle, recovery, recoveredSlot } = {}) {
   if (task || process.env.COURSES_MAINTENANCE_ENABLED === 'false') return null;
-  task = cron.schedule('17 * * * *', () => {
+  const tick = (slot) => {
     if (maintenanceRun) return maintenanceRun;
-    maintenanceRun = maintain()
+    maintenanceRun = Promise.resolve(run(maintain, slot))
       .catch(() => console.warn('[Courses] Catalog maintenance deferred.'))
       .finally(() => {
         maintenanceRun = null;
       });
     return maintenanceRun;
-  });
-  if (process.env.COURSES_GAP_DISCOVERY_ENABLED !== 'false')
-    discoveryTask = cron.schedule('* * * * *', () => {
-      if (discoveryRun) return discoveryRun;
-      discoveryRun = require('./courseCatalogAcquisitionService')
-        .refresh()
-        .then(() => require('./courseCatalogSearchService').processDiscoveryQueue())
-        .catch(() => console.warn('[Courses] Shared topic discovery deferred.'))
-        .finally(() => {
-          discoveryRun = null;
-        });
-      return discoveryRun;
-    });
+  };
+  task = cron.schedule('17 * * * *', () => tick(utcSlot(3600000)));
+  if (recovery) tick(recoveredSlot);
 }
-function stop() {
+function startDiscovery({ run = localCycle } = {}) {
+  if (
+    discoveryTask ||
+    process.env.COURSES_MAINTENANCE_ENABLED === 'false' ||
+    process.env.COURSES_GAP_DISCOVERY_ENABLED === 'false'
+  )
+    return null;
+  const tick = () => {
+    if (discoveryRun) return discoveryRun;
+    discoveryRun = Promise.resolve(
+      run(async () => {
+        await require('./courseCatalogAcquisitionService').refresh();
+        await require('./courseCatalogSearchService').processDiscoveryQueue();
+      }),
+    )
+      .catch(() => console.warn('[Courses] Shared topic discovery deferred.'))
+      .finally(() => {
+        discoveryRun = null;
+      });
+    return discoveryRun;
+  };
+  discoveryTask = cron.schedule('* * * * *', tick);
+  tick();
+}
+function start() {
+  startMaintenance();
+  startDiscovery();
+}
+function stopMaintenance() {
   task?.stop();
   cron.getTasks?.()?.delete?.(task?.options?.name);
   task = null;
+  return maintenanceRun;
+}
+function stopDiscovery() {
   discoveryTask?.stop();
   cron.getTasks?.()?.delete?.(discoveryTask?.options?.name);
   discoveryTask = null;
-  return Promise.allSettled([maintenanceRun, discoveryRun]);
+  return discoveryRun;
+}
+function stop() {
+  return Promise.allSettled([stopMaintenance(), stopDiscovery()]);
 }
 async function coverageReport() {
   await catalog.initialize();
@@ -194,7 +232,18 @@ function getStatus() {
     running: Boolean(task),
     discoveryRunning: Boolean(discoveryTask),
     activeRun: Boolean(running),
-    enabled: process.env.COURSES_MAINTENANCE_ENABLED !== 'false'
+    enabled: process.env.COURSES_MAINTENANCE_ENABLED !== 'false',
   };
 }
-module.exports = { start, stop, maintain, probe, coverageReport, getStatus };
+module.exports = {
+  start,
+  stop,
+  startMaintenance,
+  stopMaintenance,
+  startDiscovery,
+  stopDiscovery,
+  maintain,
+  probe,
+  coverageReport,
+  getStatus,
+};

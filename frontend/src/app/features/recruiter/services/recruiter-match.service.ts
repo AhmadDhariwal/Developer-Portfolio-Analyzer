@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../../../shared/services/api.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RecruiterMatchService {
   constructor(private readonly api: ApiService) {}
 

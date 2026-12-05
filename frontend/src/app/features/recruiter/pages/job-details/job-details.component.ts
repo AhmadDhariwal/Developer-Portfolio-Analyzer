@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   DestroyRef as PolicyDestroyRef,
   effect as policyEffect,
@@ -7,14 +8,28 @@ import { takeUntilDestroyed as takeUntilPolicyDestroyed } from '@angular/core/rx
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
 import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, map, of, Subscription, switchMap } from 'rxjs';
+import { JobApplicantsComponent } from '../../../../shared/components/direct-applications/job-applicants.component';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterBackButtonComponent } from '../../components/recruiter-back-button/recruiter-back-button.component';
 import { RecruiterJobService } from '../../services/recruiter-job.service';
 import { RecruiterMatchService } from '../../services/recruiter-match.service';
 
 @Component({
   selector: 'app-recruiter-job-details',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterLink,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    RecruiterBackButtonComponent,
+    JobApplicantsComponent,
+  ],
   templateUrl: './job-details.component.html',
   styleUrl: './job-details.component.scss',
 })

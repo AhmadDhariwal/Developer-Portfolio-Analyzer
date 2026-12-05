@@ -2648,6 +2648,7 @@ const analyzeSkillGap = async (req, res) => {
       const aiMeta = await timer.time("aiResponseMs", () =>
         aiService
           .runAIAnalysis(prompt, narrativeFallback, skillGapAiRetries, {
+            feature: "skill-gap",
             timeoutMs: 7000,
             requestPolicy: {
               allowedProviders: ["gemini"],
