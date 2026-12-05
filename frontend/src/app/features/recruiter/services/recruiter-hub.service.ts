@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { ApiService } from '../../../shared/services/api.service';
 import { RecruiterProfileCacheService } from '../../../shared/services/recruiter-profile-cache.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RecruiterHubService {
   constructor(
     private readonly api: ApiService,

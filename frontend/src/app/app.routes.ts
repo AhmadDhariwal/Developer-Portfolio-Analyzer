@@ -6,6 +6,7 @@ import { recruiterRoleGuard } from './core/guards/recruiter-role.guard';
 import { noAdminTabsGuard } from './core/guards/no-admin-tabs.guard';
 import { superAdminGuard } from './core/guards/super-admin.guard';
 import { SUPER_ADMIN_ROUTES } from './features/super-admin/super-admin.routes';
+import { RECRUITER_CHILD_ROUTES } from './features/recruiter/recruiter.routes';
 
 export const routes: Routes = [
   // Public routes
@@ -277,10 +278,7 @@ export const routes: Routes = [
       {
         path: 'recruiter',
         canActivate: [noAdminTabsGuard, recruiterRoleGuard],
-        loadChildren: () =>
-          import('./features/recruiter/recruiter-hub-routing.module').then(
-            (m) => m.RECRUITER_ROUTES,
-          ),
+        children: RECRUITER_CHILD_ROUTES,
       },
 
       // Org Admin Console — now lives inside /app/admin/console

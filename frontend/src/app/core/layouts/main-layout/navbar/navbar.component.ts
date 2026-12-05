@@ -759,13 +759,20 @@ export class Navbar implements OnInit {
       });
   }
 
+  onSearchFocus(): void {
+    this.ensureGithubReposLoaded();
+    this.showSuggestions = this.suggestions.length > 0;
+  }
+
   onSearchInput(event: Event): void {
+    this.ensureGithubReposLoaded();
     const value = (event.target as HTMLInputElement).value;
     this.searchQuery = value;
     this.searchSubject.next(value);
   }
 
   runSearch(query: string): void {
+    this.ensureGithubReposLoaded();
     this.activeSuggestion = -1;
     const q = query.trim().toLowerCase();
     if (!q) {
@@ -1039,9 +1046,18 @@ export class Navbar implements OnInit {
 
     this.cdr.markForCheck();
 
-    if (this.userHandle && this.lastLoadedGithubHandle !== this.userHandle) {
-      this.lastLoadedGithubHandle = this.userHandle;
-      this.loadGithubRepos(this.userHandle);
+    if (this.lastLoadedGithubHandle && this.lastLoadedGithubHandle !== this.userHandle) {
+      this.cachedRepos = [];
+      this.cachedSkills = [];
+      this.lastLoadedGithubHandle = '';
     }
+  }
+
+  private ensureGithubReposLoaded(): void {
+    if (!this.userHandle || this.lastLoadedGithubHandle === this.userHandle) {
+      return;
+    }
+    this.lastLoadedGithubHandle = this.userHandle;
+    this.loadGithubRepos(this.userHandle);
   }
 }

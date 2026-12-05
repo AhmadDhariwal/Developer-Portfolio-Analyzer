@@ -277,4 +277,61 @@ describe('Navbar', () => {
     recruiterCache.getProfile().subscribe();
     expect(getProfileSpy).toHaveBeenCalledTimes(2);
   });
+
+  it('defers GitHub repository search prefetch until search interaction and resets on user switch', () => {
+    const auth = TestBed.inject(AuthService);
+    const http = TestBed.inject(HttpClient);
+    const httpGetSpy = vi
+      .spyOn(http, 'get')
+      .mockReturnValue(of([{ name: 'portfolio', language: 'TypeScript' }]) as any);
+
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue({
+      _id: 'dev-gh-1',
+      role: 'developer',
+      name: 'Dev One',
+      githubUsername: 'dev-gh-one',
+    } as any);
+
+    const freshFixture = TestBed.createComponent(Navbar);
+    const freshNavbar = freshFixture.componentInstance;
+    freshFixture.detectChanges();
+
+    expect(httpGetSpy.mock.calls.some((call) => String(call[0]).includes('api.github.com'))).toBe(
+      false,
+    );
+
+    freshNavbar.onSearchFocus();
+    expect(
+      httpGetSpy.mock.calls.filter((call) =>
+        String(call[0]).includes('api.github.com/users/dev-gh-one/repos'),
+      ).length,
+    ).toBe(1);
+
+    freshNavbar.onSearchFocus();
+    expect(
+      httpGetSpy.mock.calls.filter((call) =>
+        String(call[0]).includes('api.github.com/users/dev-gh-one/repos'),
+      ).length,
+    ).toBe(1);
+
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue({
+      _id: 'dev-gh-2',
+      role: 'developer',
+      name: 'Dev Two',
+      githubUsername: 'dev-gh-two',
+    } as any);
+    (freshNavbar as any).syncUserState(auth.getCurrentUser());
+    expect(httpGetSpy.mock.calls.some((call) => String(call[0]).includes('dev-gh-two'))).toBe(
+      false,
+    );
+
+    freshNavbar.runSearch('dev');
+    expect(
+      httpGetSpy.mock.calls.filter((call) =>
+        String(call[0]).includes('api.github.com/users/dev-gh-two/repos'),
+      ).length,
+    ).toBe(1);
+
+    freshFixture.destroy();
+  });
 });
