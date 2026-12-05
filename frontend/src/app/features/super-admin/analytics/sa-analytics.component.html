@@ -141,6 +141,12 @@
             <dd>
               {{ usage.pending | number }} pending, {{ usage.unresolved | number }} unresolved
             </dd>
+            <dt>Retries and recovery</dt>
+            <dd>
+              {{ usage.retries ?? 0 | number }} retries,
+              {{ usage.fallbacks ?? 0 | number }} fallbacks,
+              {{ usage.recovered ?? 0 | number }} recovered attempts
+            </dd>
             <dt>Reported input and output tokens</dt>
             <dd>
               {{ usage.inputTokens == null ? 'Unknown' : (usage.inputTokens | number) }} input,
@@ -156,6 +162,8 @@
                   : (usage.costUsdNanos / 1000000000 | currency: 'USD' : 'symbol' : '1.2-9')
               }}
               · {{ usage.pricedAttempts | number }} of {{ usage.attempts | number }} attempts priced
+              · {{ usage.unknownCostAttempts ?? usage.attempts - usage.pricedAttempts | number }}
+              with unknown cost
             </dd>
           </dl>
           @if (usage.providers.length) {

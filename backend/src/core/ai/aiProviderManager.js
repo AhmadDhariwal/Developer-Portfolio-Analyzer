@@ -150,7 +150,8 @@ class AIProviderManager {
 
   settingsProviderConfig() {
     const settings = getAiSnapshotSync();
-    const provider = settings?.configured === false ? '' : this.normalizeProvider(settings?.provider);
+    const provider =
+      settings?.configured === false ? '' : this.normalizeProvider(settings?.provider);
     return {
       enabled: settings?.enabled !== false,
       provider,
@@ -237,7 +238,9 @@ class AIProviderManager {
 
     return {
       priority: this.providerPriority(),
-      enabledProviders: providers.filter((provider) => provider.enabled).map((provider) => provider.provider),
+      enabledProviders: providers
+        .filter((provider) => provider.enabled)
+        .map((provider) => provider.provider),
       disabledProviders: providers
         .filter((provider) => !provider.enabled)
         .map((provider) => ({
@@ -261,7 +264,11 @@ class AIProviderManager {
       if (!state.hasRawKey) {
         this.log('provider_missing_key', { provider, envKey: PROVIDERS[provider].envKey }, 'warn');
       } else if (!state.hasKey) {
-        this.log('provider_key_mismatch', { provider, envKey: PROVIDERS[provider].envKey }, 'error');
+        this.log(
+          'provider_key_mismatch',
+          { provider, envKey: PROVIDERS[provider].envKey },
+          'error'
+        );
       } else if (!state.hasModels) {
         this.log('provider_missing_model', { provider }, 'error');
       }
@@ -273,8 +280,16 @@ class AIProviderManager {
         });
     }
 
-    if (settings.model && settings.provider && !this.isCompatibleModel(settings.provider, settings.model)) {
-      this.log('settings_model_ignored', { provider: settings.provider, model: settings.model }, 'error');
+    if (
+      settings.model &&
+      settings.provider &&
+      !this.isCompatibleModel(settings.provider, settings.model)
+    ) {
+      this.log(
+        'settings_model_ignored',
+        { provider: settings.provider, model: settings.model },
+        'error'
+      );
     }
 
     const enabled = Object.values(states).filter((state) => state.enabled);
@@ -292,7 +307,9 @@ class AIProviderManager {
 
   getProviderHealth(provider) {
     const health = this.health[provider] || this.createHealthState(provider);
-    const successRate = health.requests ? Number(((health.successes / health.requests) * 100).toFixed(1)) : 0;
+    const successRate = health.requests
+      ? Number(((health.successes / health.requests) * 100).toFixed(1))
+      : 0;
     return {
       requests: health.requests,
       successes: health.successes,
@@ -363,7 +380,11 @@ class AIProviderManager {
       return 'transient';
     if (PERMANENT_STATUS.has(statusCode)) return 'permanent';
     if (TRANSIENT_STATUS.has(statusCode)) return 'transient';
-    if (message.includes('quota') || message.includes('resource_exhausted') || message.includes('rate'))
+    if (
+      message.includes('quota') ||
+      message.includes('resource_exhausted') ||
+      message.includes('rate')
+    )
       return 'transient';
     return 'unknown';
   }
@@ -373,7 +394,9 @@ class AIProviderManager {
   }
 
   shouldFailover(error) {
-    return ['transient', 'configuration', 'invalid_json', 'incomplete_output'].includes(this.classify(error));
+    return ['transient', 'configuration', 'invalid_json', 'incomplete_output'].includes(
+      this.classify(error)
+    );
   }
 
   classify(error) {
@@ -413,7 +436,8 @@ class AIProviderManager {
       return 'billing';
     if (status === '429') return 'rate_limited';
     if (status === '403') return 'configuration';
-    if (PERMANENT_STATUS.has(status) || ['405', '415', '422'].includes(status)) return 'invalid_request';
+    if (PERMANENT_STATUS.has(status) || ['405', '415', '422'].includes(status))
+      return 'invalid_request';
     if (
       status === 'timeout' ||
       TRANSIENT_STATUS.has(status) ||
@@ -461,7 +485,8 @@ class AIProviderManager {
       body.max_completion_tokens = body.max_tokens;
       delete body.max_tokens;
     }
-    if (provider === 'groq' && modelName.startsWith('openai/gpt-oss-')) body.reasoning_effort = 'low';
+    if (provider === 'groq' && modelName.startsWith('openai/gpt-oss-'))
+      body.reasoning_effort = 'low';
 
     const headers = {
       Authorization: `Bearer ${apiKey}`,
@@ -474,7 +499,7 @@ class AIProviderManager {
       timeout: timeoutMs,
       signal
     });
-    accounting?.observe(response.data?.usage, response.data?.model);
+    accounting?.observe(response.data?.usage, response.data?.model, response.data?.service_tier);
 
     const choice = response.data?.choices?.[0];
     if (
@@ -483,7 +508,8 @@ class AIProviderManager {
       choice?.message?.content?.some?.((part) => part.type === 'refusal')
     )
       throw providerError('safety_refusal');
-    if (choice?.finish_reason && choice.finish_reason !== 'stop') throw providerError('incomplete_output');
+    if (choice?.finish_reason && choice.finish_reason !== 'stop')
+      throw providerError('incomplete_output');
     const content = choice?.message?.content;
     const text = Array.isArray(content)
       ? content
@@ -590,7 +616,10 @@ class AIProviderManager {
     accounting?.observe(response.data?.usage, response.data?.model);
 
     if (response.data?.stop_reason === 'refusal') throw providerError('safety_refusal');
-    if (response.data?.stop_reason && !['end_turn', 'stop_sequence'].includes(response.data.stop_reason))
+    if (
+      response.data?.stop_reason &&
+      !['end_turn', 'stop_sequence'].includes(response.data.stop_reason)
+    )
       throw providerError('incomplete_output');
     const text = (response.data?.content || [])
       .map((block) => block?.text || '')
@@ -665,9 +694,12 @@ class AIProviderManager {
   ) {
     const { states } = this.getProviderState();
     const state = states[provider];
-    if (!state?.enabled) return { ok: false, failover: true, reason: state?.disabledReason || 'disabled' };
+    if (!state?.enabled)
+      return { ok: false, failover: true, reason: state?.disabledReason || 'disabled' };
     const modelName =
-      preferredModel && this.isCompatibleModel(provider, preferredModel) ? preferredModel : state.models[0];
+      preferredModel && this.isCompatibleModel(provider, preferredModel)
+        ? preferredModel
+        : state.models[0];
     const identity = admission.fingerprint(provider, state.apiKey, modelName);
     const deadline = budget.deadline || Date.now() + timeoutMs;
     if (!(await admission.circuit(identity, deadline))) {
@@ -688,7 +720,11 @@ class AIProviderManager {
       let accounting;
       const started = Date.now();
       try {
-        lease = await admission.enter(provider, deadline, Math.max(1000, deadline - Date.now() + 2000));
+        lease = await admission.enter(
+          provider,
+          deadline,
+          Math.max(1000, deadline - Date.now() + 2000)
+        );
         const remaining = deadline - Date.now();
         if (remaining < 1) throw providerError('timeout');
         budget.remaining--;
@@ -801,7 +837,11 @@ class AIProviderManager {
         if (!retryable || attempt + 1 >= attempts || budget.remaining < 1)
           return { ok: false, failover, reason };
         const delay = Math.min(100 + Math.floor(Math.random() * 100), deadline - Date.now());
-        this.log('retry_scheduled', { provider, attempt: attempt + 1, delayMs: delay, reason }, 'warn');
+        this.log(
+          'retry_scheduled',
+          { provider, attempt: attempt + 1, delayMs: delay, reason },
+          'warn'
+        );
         if (delay < 1) return { ok: false, failover: false, reason: 'timeout' };
         await bounded(
           () => new Promise((resolve) => setTimeout(resolve, delay)),
@@ -862,7 +902,8 @@ class AIProviderManager {
                 reason: states[name]?.disabledReason || 'missing_configuration'
               });
           const priority = order.filter(
-            (provider) => states[provider]?.enabled && (!Array.isArray(allowed) || allowed.includes(provider))
+            (provider) =>
+              states[provider]?.enabled && (!Array.isArray(allowed) || allowed.includes(provider))
           );
           if (!priority.length) return { ok: false, reason: 'no_provider' };
           const budget = {
@@ -881,7 +922,10 @@ class AIProviderManager {
             allowRetry: !requestPolicy?.operation && priority.length === 1
           };
           if (requestPolicy?.attemptBudget)
-            budget.remaining = Math.min(budget.remaining, Math.max(0, requestPolicy.attemptBudget.remaining));
+            budget.remaining = Math.min(
+              budget.remaining,
+              Math.max(0, requestPolicy.attemptBudget.remaining)
+            );
           const sharedBudgetStart = requestPolicy?.attemptBudget?.remaining;
           const localBudgetStart = budget.remaining;
           let lease;
@@ -895,7 +939,10 @@ class AIProviderManager {
               if (Date.now() >= deadline) return { ok: false, reason: 'timeout' };
               if (requestSignal.aborted) return { ok: false, reason: 'cancelled' };
               if (budget.remaining < 1)
-                return { ok: false, reason: lastReason === 'no_provider' ? 'attempt_budget' : finalReason() };
+                return {
+                  ok: false,
+                  reason: lastReason === 'no_provider' ? 'attempt_budget' : finalReason()
+                };
               if (lastReason !== 'no_provider')
                 this.log('provider_switched', { provider, reason: lastReason }, 'warn');
               const result = await this.tryProvider(

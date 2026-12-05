@@ -1,0 +1,130 @@
+{
+  "branch": "fix/architect-1",
+  "head": "99eb89c65807e9696d7f8f6cf8f4135b65201c7f",
+  "originalStagedCount": 18,
+  "originalStagedEntriesPreserved": [
+    "100644 2c6ff976f56eb54e3ef9e56e71deedf38cbaac6f 0\tbackend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+    "100644 e217937abab7c3e06d2d2f27c7cd3277e9fd3d69 0\tbackend/verification/platform/p1.8g.3/BROWSER-VERIFICATION.json",
+    "100644 9bda9bafb47640692abe8769d6e4652de0515f39 0\tbackend/verification/platform/p1.8g.3/BUNDLE-ANALYSIS.md",
+    "100644 8ba624fa00082984fbebd8173c2a50bcf1b3d4cf 0\tbackend/verification/platform/p1.8g.3/FILE-INVENTORY.json",
+    "100644 584d41880f54bc7b5e37538fc15a28ef67cee86e 0\tbackend/verification/platform/p1.8g.3/FINAL-ACCEPTANCE.md",
+    "100644 e9624374601c61681a344f12246101310d21f06f 0\tbackend/verification/platform/p1.8g.3/GIT-PRESERVATION-REPORT.md",
+    "100644 70e2055c1fb7c504a4ade8fdf8c33db6bdd502a9 0\tbackend/verification/platform/p1.8g.3/IMPLEMENTATION-REPORT.md",
+    "100644 48eaf726e3936f62c72e93a7d2c65e49e8a1353b 0\tbackend/verification/platform/p1.8g.3/PERFORMANCE-COMPARISON.md",
+    "100644 0637abea79d6aed2e0118acfb63a6eb8f8eb34df 0\tbackend/verification/platform/p1.8g.3/RAW-PERFORMANCE-SAMPLES.json",
+    "100644 4c6860779fe45fbaf79757345cc769619e61340c 0\tbackend/verification/platform/p1.8g.3/ROOT-CAUSE-ANALYSIS.md",
+    "100644 03dbda879719310853fab4158e7ae834e7530a7d 0\tbackend/verification/platform/p1.8g.3/TEST-EVIDENCE.json",
+    "100644 587bf1fdf0ba16745accf0b278cd9fc9b73f8c23 0\tfrontend/src/app/core/services/workspace-route-preloader.service.spec.ts",
+    "100644 403a70bd6e00ed1eaef584641e186b215b89faf0 0\tfrontend/src/app/core/services/workspace-route-preloader.service.ts",
+    "100644 be6bc6bf250e0c505bc5ed34e22bb2c2e659ee04 0\tfrontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.ts",
+    "100644 52129466578d82090c24f852331cdeb630921125 0\tfrontend/src/app/features/developer/pages/dashboard/dashboard.component.ts",
+    "100644 3e51a5b88d7bb65124ebb25fd2cc4ada69546aa3 0\tfrontend/src/app/features/recruiter/pages/recruiter-dashboard/recruiter-dashboard.component.ts",
+    "100644 27f94036e211e1e693fdaf9544289cb8915b8034 0\tfrontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+    "100644 9773534ef623312da6603c6a1b915538ff2964de 0\tfrontend/src/index.html"
+  ],
+  "indexFingerprint": "89b583de23f8cac163a382c11ba0cf7be0aab6e6",
+  "modifiedSources": [
+    {
+      "path": "backend/src/core/ai/aiProviderManager.js",
+      "bytes": 33677,
+      "sha256": "62a7ba223853b2f9ab2699a41690aa72a082fa8d4dc018e99a98a5ace0b3c13f"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageLedger.js",
+      "bytes": 11230,
+      "sha256": "0a29e5e10f94b864ec65fbf9101cb36ee2af8c8bd6e290027a32e267fb6b89d7"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsagePricing.js",
+      "bytes": 8333,
+      "sha256": "d92df0aa43f33aff3f48948593b2b57e2b09bae43cb339238d555a2cfe89ec32"
+    },
+    {
+      "path": "backend/src/tests/core/aiUsage.integration.test.js",
+      "bytes": 19088,
+      "sha256": "50d90df03e5a85e47b63dabb58365be8405f5e9de567e894c3ffb1a960fc32a1"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+      "bytes": 16632,
+      "sha256": "737c9b37a55b9b589c81a2f3171d35b3017d9a71cab8a95e2882e598efd84291"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts",
+      "bytes": 13707,
+      "sha256": "e7e73b0e5b1c82bcdb4633071092b85613aaf83f44d117eb7837ad6c13cd17f6"
+    }
+  ],
+  "addedSources": [
+    {
+      "path": "backend/src/core/ai/aiUsageReconciliation.js",
+      "bytes": 5287,
+      "sha256": "a45b0208c18188dba3d2a83b7dc96615efe552a9d55c8eb8b7aa3b1e366d1444"
+    },
+    {
+      "path": "backend/src/scripts/reconcileAiUsage.js",
+      "bytes": 624,
+      "sha256": "fc8b97f9adf30dd9a85242fd3eff21ab248461589eac766752be46043d672106"
+    },
+    {
+      "path": "backend/src/tests/core/aiUsageCapacity.integration.test.js",
+      "bytes": 3176,
+      "sha256": "9bf9d5342f6a5b9147f569a603dc2d0fd2f7bc67de66750113c26dc1ed30e2cb"
+    },
+    {
+      "path": "backend/src/tests/core/aiUsageReadiness.test.js",
+      "bytes": 6834,
+      "sha256": "771fe2795e0ecd20619c2d35d7c8ed753d0b950729b194b9570c894b25b801c1"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "backend/verification/platform/p1.8h/FINAL-ACCEPTANCE.md",
+      "bytes": 1127,
+      "sha256": "8de3f9bebc87f484a446ee057dd052956e2e82a1f35693647b5d63c0cc9e070a"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/IMPLEMENTATION-REPORT.md",
+      "bytes": 1429,
+      "sha256": "b43f9869cd3ff54d95ccbae2883f42c830a29ff39d0c0675311ba2915024391a"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/AI-COVERAGE-MATRIX.md",
+      "bytes": 3994,
+      "sha256": "55e54793c10ed3e362d219b787617a1cae6b03ffa6e25a486724a9f5c9e15cee"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/PRICING-AND-COST-REPORT.md",
+      "bytes": 2494,
+      "sha256": "b7d3ee0ec9f7a4186afe6b3240ef50f971e026fe6de016c56fc3606ba53a0778"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/RECOVERY-AND-RECONCILIATION.md",
+      "bytes": 2977,
+      "sha256": "0c091b7255be2bb8ccb4f4054a586d0db436d46c7192e56441a05aac0d096db4"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/PERFORMANCE-AND-CAPACITY.md",
+      "bytes": 1995,
+      "sha256": "4f3b450d840a2f6b9b8c2cd0c02b29c9d752e6fa7921e8dd79f7cead7f556919"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/TEST-EVIDENCE.json",
+      "bytes": 2144,
+      "sha256": "895c20814b0940ce425d4a9822396d3fbb87fd3ef9e1f8fc30fcfb36463ec107"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/GIT-PRESERVATION-REPORT.md",
+      "bytes": 3807,
+      "sha256": "398c3df63c5a34e5a2f11126d5ec26e4016acae97b30303a03b93a0df7571b6f"
+    },
+    {
+      "path": "backend/verification/platform/p1.8h/REMAINING-LIMITATIONS.md",
+      "bytes": 1258,
+      "sha256": "04bc982ddcd97e234b788212cb02c3421668b94947e8818cc112b9f1fdb6623f"
+    }
+  ],
+  "self": "backend/verification/platform/p1.8h/FILE-INVENTORY.json",
+  "moved": [],
+  "deletedWorkspaceFiles": []
+}

@@ -171,6 +171,9 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
             succeeded: 1,
             failed: 1,
             ambiguous: 1,
+            retries: 1,
+            fallbacks: 0,
+            recovered: 1,
             pending: 0,
             unresolved: 1,
             inputTokens: 14,
@@ -178,6 +181,7 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
             attemptsWithUsage: 0,
             costUsdNanos: null,
             pricedAttempts: 0,
+            unknownCostAttempts: 3,
             providers: [{ provider: 'openai', attempts: 3 }],
           },
           recruiterPerformance: {
@@ -246,6 +250,8 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(text).toContain('Selected organization');
     expect(text).toContain('Unknown output');
     expect(text).toContain('of 3 attempts priced');
+    expect(text).toContain('1 retries, 0 fallbacks, 1 recovered attempts');
+    expect(text).toContain('3 with unknown cost');
     expect(text).toContain('Alpha Systems');
     expect(text).toContain('Exceeded');
   });

@@ -2,7 +2,13 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { Counter } = require('prom-client');
 const State = require('../../modules/interview-prep/models/interviewCoordination');
 const { registry } = require('../observability/metricsService');
-const { modelLabel, normalizeUsage, estimateCost } = require('./aiUsagePricing');
+const {
+  modelLabel,
+  normalizeUsage,
+  estimateCost,
+  validatePricingEvidence,
+  sanitizeUsageDimensions
+} = require('./aiUsagePricing');
 const { authorizedAiScope, featureLabel, scopeLabel } = require('./aiUsageScope');
 const { PROVIDERS } = require('../config/aiProviders');
 
@@ -26,7 +32,7 @@ function reportWriteFailure(phase, id, record) {
   );
 }
 
-async function persistOutcome(id, expiresAt, record) {
+async function persistOutcome(id, expiresAt, record, phase = 'outcome') {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       // The first terminal observation wins even if a retry, a late intent,
@@ -59,7 +65,7 @@ async function persistOutcome(id, expiresAt, record) {
       if (attempt < 2) await delay(50 * (attempt + 1), undefined, { ref: false });
     }
   }
-  reportWriteFailure('outcome', id, record);
+  reportWriteFailure(phase, id, record);
   return false;
 }
 
@@ -70,7 +76,7 @@ async function reconcileOutcomeEvidence(event) {
   const parts = /^ai-usage:v1:(\d{13}):([\da-f-]{36}):([1-5])$/.exec(id);
   if (
     event?.event !== 'ai_usage_write_failed' ||
-    event.phase !== 'outcome' ||
+    !['outcome', 'recovery'].includes(event.phase) ||
     !parts ||
     !Object.hasOwn(PROVIDERS, event.provider) ||
     !['succeeded', 'failed', 'ambiguous', 'not_dispatched'].includes(event.outcome) ||
@@ -78,26 +84,39 @@ async function reconcileOutcomeEvidence(event) {
   )
     return false;
   const time = Number(parts[1]);
-  if (time + retentionMs <= Date.now() || time > Date.now()) return false;
+  const now = Date.now();
+  if (time + retentionMs <= now || time > now) return false;
+  const observedStart = Date.parse(event.startedAt);
+  const startedAt = observedStart >= time && observedStart <= now ? observedStart : time;
   const knownInt = (value) => (Number.isSafeInteger(value) && value >= 0 ? value : null);
-  const priceVersion = modelLabel(event.priceVersion);
-  return persistOutcome(id, new Date(time + retentionMs), {
-    execution: parts[2],
-    ordinal: Number(parts[3]),
-    startedAt: new Date(time),
-    feature: featureLabel(event.feature),
-    scope: scopeLabel(),
-    provider: event.provider,
-    model: modelLabel(event.model),
-    observedModel: modelLabel(event.observedModel),
-    relation: event.relation,
-    outcome: event.outcome,
-    durationMs: knownInt(event.durationMs),
-    inputTokens: knownInt(event.inputTokens),
-    outputTokens: knownInt(event.outputTokens),
-    costUsdNanos: priceVersion ? knownInt(event.costUsdNanos) : null,
-    priceVersion
-  });
+  const claimedCost = knownInt(event.costUsdNanos);
+  const pricing = validatePricingEvidence(event.pricing, startedAt, claimedCost);
+  const priceVersion = event.pricing && !pricing ? null : modelLabel(event.priceVersion);
+  return persistOutcome(
+    id,
+    new Date(time + retentionMs),
+    {
+      execution: parts[2],
+      ordinal: Number(parts[3]),
+      startedAt: new Date(startedAt),
+      feature: featureLabel(event.feature),
+      scope: scopeLabel(),
+      provider: event.provider,
+      model: modelLabel(event.model),
+      observedModel: modelLabel(event.observedModel),
+      relation: event.relation,
+      outcome: event.outcome,
+      durationMs: knownInt(event.durationMs),
+      inputTokens: knownInt(event.inputTokens),
+      outputTokens: knownInt(event.outputTokens),
+      usageDimensions: sanitizeUsageDimensions(event.usageDimensions),
+      costUsdNanos: priceVersion ? claimedCost : null,
+      priceVersion,
+      ...(priceVersion && pricing && { pricing }),
+      recoveredAt: new Date()
+    },
+    'recovery'
+  );
 }
 
 function startAttempt(execution, provider, model, ordinal, attemptTimeoutMs) {
@@ -139,10 +158,11 @@ function startAttempt(execution, provider, model, ordinal, attemptTimeoutMs) {
     dispatch() {
       dispatchedAt = performance.now();
     },
-    observe(rawUsage, rawModel) {
+    observe(rawUsage, rawModel, serviceTier) {
       responseObserved = true;
       observedModel = modelLabel(rawModel);
       usage = normalizeUsage(provider, rawUsage);
+      if (serviceTier && !['default', 'standard'].includes(serviceTier)) usage.adjusted = true;
     },
     finish(success, providerResponse = false) {
       if (completion) return completion;
@@ -162,6 +182,7 @@ function startAttempt(execution, provider, model, ordinal, attemptTimeoutMs) {
           dispatchedAt === undefined ? null : Math.round(performance.now() - dispatchedAt),
         inputTokens: usage?.input ?? null,
         outputTokens: usage?.output ?? null,
+        usageDimensions: usage?.dimensions ?? null,
         ...estimateCost(provider, observedModel, usage, startedAt)
       });
       return completion;
@@ -204,6 +225,9 @@ async function summarizeUsage(from, to, { organizationId, hasUnsupportedFilters 
                 succeeded: count(outcome('succeeded')),
                 failed: count(outcome('failed')),
                 ambiguous: count(outcome('ambiguous')),
+                retries: count({ $and: [dispatched, { $eq: ['$value.relation', 'retry'] }] }),
+                fallbacks: count({ $and: [dispatched, { $eq: ['$value.relation', 'fallback'] }] }),
+                recovered: count({ $and: [dispatched, has('$value.recoveredAt')] }),
                 pending: count({
                   $and: [outcome('pending'), { $gt: ['$value.unresolvedAfter', now] }]
                 }),
@@ -243,11 +267,15 @@ async function summarizeUsage(from, to, { organizationId, hasUnsupportedFilters 
       succeeded: totals.succeeded || 0,
       failed: totals.failed || 0,
       ambiguous: totals.ambiguous || 0,
+      retries: totals.retries || 0,
+      fallbacks: totals.fallbacks || 0,
+      recovered: totals.recovered || 0,
       pending: totals.pending || 0,
       unresolved: totals.unresolved || 0,
       attemptsWithUsage: totals.measured || 0,
       tenantAttributedAttempts: totals.attributed || 0,
       pricedAttempts: totals.priced || 0,
+      unknownCostAttempts: (totals.attempts || 0) - (totals.priced || 0),
       inputTokens: totals.inputsObserved ? totals.inputTokens : null,
       outputTokens: totals.outputsObserved ? totals.outputTokens : null,
       costUsdNanos: totals.priced ? totals.costUsdNanos : null,

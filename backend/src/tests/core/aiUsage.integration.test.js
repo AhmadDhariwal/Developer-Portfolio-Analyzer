@@ -251,6 +251,13 @@ test(
     const summary = await report();
     assert.ok(summary.aiUsage);
     assert.equal(summary.observedAiUsage.executions, 12);
+    assert.ok(summary.observedAiUsage.retries > 0);
+    assert.ok(summary.observedAiUsage.fallbacks > 0);
+    assert.equal(summary.observedAiUsage.recovered, 0);
+    assert.equal(
+      summary.observedAiUsage.unknownCostAttempts,
+      summary.observedAiUsage.attempts - summary.observedAiUsage.pricedAttempts
+    );
     assert.equal(summary.observedAiUsage.costUsdNanos, perOpenai * 7);
     assert.equal(summary.observedAiUsage.inputTokens, input * 11);
     assert.equal(summary.observedAiUsage.outputTokens, output * 11 - 2);
@@ -362,15 +369,36 @@ test(
       (await collection()).find((row) => row._id === event.attemptId).value.outcome,
       'pending'
     );
-    assert.equal(await reconcileOutcomeEvidence(event), true);
-    assert.equal(await reconcileOutcomeEvidence(event), true);
+    const recoveryLog = t.mock.method(console, 'error', () => {});
+    const outage = t.mock.method(State, 'updateOne', async () => {
+      throw Error('fixture-private-recovery-outage');
+    });
+    let retryEvidence;
+    try {
+      assert.equal(await reconcileOutcomeEvidence(event), false);
+      assert.equal(outage.mock.callCount(), 3);
+      retryEvidence = JSON.parse(recoveryLog.mock.calls[0].arguments[0]);
+      assert.equal(retryEvidence.phase, 'recovery');
+      assertSafe(retryEvidence);
+    } finally {
+      outage.mock.restore();
+      recoveryLog.mock.restore();
+    }
+    assert.deepEqual(
+      await Promise.all([reconcileOutcomeEvidence(event), reconcileOutcomeEvidence(retryEvidence)]),
+      [true, true]
+    );
     const replayed = (await recorded(18)).find((row) => row._id === event.attemptId);
     assert.equal(replayed.value.costUsdNanos, perOpenai);
     assert.equal(replayed.value.scope.tenant, scopeA.tenant);
+    assert.ok(replayed.value.recoveredAt instanceof Date);
+    assert.deepEqual(replayed.value.pricing, event.pricing);
+    assert.equal((await report()).observedAiUsage.recovered, 1);
     evidence.recovery = {
       pendingAfterKill: 1,
       duplicateWritesCollapsed: true,
       recoveredWriteRetries: 2,
+      replayExhaustionObservable: true,
       exhaustedWriteReconciled: true
     };
 
@@ -414,6 +442,8 @@ test(
             `(() => { const body = document.body.textContent.replace(/\\s+/g, ' ');
           return body.includes('Observed AI provider usage') &&
           body.includes('Estimated AI activity by saved artifact') &&
+          body.includes('1 recovered attempts') &&
+          body.includes('with unknown cost') &&
           body.includes('of 28 attempts priced'); })()`,
             'observed and estimated AI views in the built Analytics page'
           );
