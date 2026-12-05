@@ -29,6 +29,7 @@ test(
       resolveOrganizationContext,
       requireOrganizationContext
     } = require('../../core/middleware/orgMiddleware');
+    const { resolveTenant } = require('../../core/middleware/organizationContextResolver');
     const evidence = [];
     let server;
     t.after(async () => {
@@ -217,6 +218,29 @@ test(
         assert.equal(String(context.organizationId), String(org._id));
         assert.equal((await request(account, legacy[0][1])).status, 200);
         assert.equal((await request(account, hub[0][1])).status, 200);
+        for (const path of [
+          '/api/recruiter/jobs',
+          '/api/recruiter/capabilities',
+          '/api/recruiter-hub/candidates',
+          '/api/recruiter-hub/capabilities'
+        ])
+          assert.equal((await request(account, path)).status, 200, path);
+        const payload = {
+          title: 'Fallback fixture role',
+          role: 'Engineer',
+          stack: 'Node.js',
+          location: 'Remote',
+          requiredSkills: ['JavaScript'],
+          status: 'draft'
+        };
+        const created = await request(account, '/api/recruiter-hub/jobs', 'POST', payload);
+        assert.equal(created.status, 201, JSON.stringify(created.data));
+        const job = await Job.findOne({ recruiterId: account._id, title: payload.title });
+        assert.equal(String(job.organizationId), String(org._id));
+        const foreignOrg = await organization();
+        const foreign = await user('recruiter', { organizationId: foreignOrg._id });
+        assert.equal((await request(foreign, '/api/recruiter-hub/jobs/' + job._id)).status, 404);
+        assert.equal((await User.findById(account._id)).organizationId, null);
         assert.deepEqual(await grants(), before);
         evidence.push({
           case: 'team fallback',
@@ -224,10 +248,132 @@ test(
           denied: 403,
           affiliationNotPersistedOnDenial: true,
           missingDirectTeamCompatibility: 200,
-          fallbackMembershipRole: 'manager'
+          fallbackMembershipRole: 'manager',
+          membershipFallbackJobCreated: 201,
+          foreignTenantJobDenied: 404,
+          affiliationNotPersistedOnSuccess: true
         });
       }
     );
+
+    await t.test('tenant resolution is read-only on valid and damaged records', async (subtest) => {
+      const other = await organization();
+      const owner = await user('admin');
+      const owned = await organization({ ownerId: owner._id });
+      const revokedOwner = await user('admin');
+      const revokedOwned = await organization({ ownerId: revokedOwner._id });
+      const absent = await user('recruiter');
+      const malformed = await user('recruiter');
+      const dangling = await user('recruiter');
+      const invalidGrant = await user('recruiter');
+      const competing = await user('recruiter');
+      const suspendedOrg = await organization({ isSuspended: true });
+      const suspended = await user('admin', { organizationId: suspendedOrg._id });
+      await Membership.create({
+        userId: revokedOwner._id,
+        organizationId: revokedOwned._id,
+        role: 'admin',
+        status: 'disabled'
+      });
+      const staleToken = sign(competing);
+      await User.collection.updateOne({ _id: competing._id }, { $inc: { sessionRevision: 1 } });
+      await User.collection.updateOne(
+        { _id: malformed._id },
+        { $set: { organizationId: 'malformed-fixture-reference' } }
+      );
+      await User.collection.updateOne(
+        { _id: dangling._id },
+        { $set: { organizationId: new mongoose.Types.ObjectId() } }
+      );
+      await Membership.collection.insertOne({
+        userId: invalidGrant._id,
+        teamId: null,
+        organizationId: 'malformed-fixture-grant',
+        role: 'member',
+        status: 'active',
+        updatedAt: new Date()
+      });
+      await Membership.insertMany([
+        {
+          userId: competing._id,
+          organizationId: other._id,
+          role: 'member',
+          updatedAt: new Date('2026-01-01T00:00:00Z')
+        },
+        {
+          userId: competing._id,
+          organizationId: org._id,
+          role: 'member',
+          updatedAt: new Date('2026-01-02T00:00:00Z')
+        }
+      ]);
+
+      const rawSnapshot = () =>
+        Promise.all(
+          [User, Organization, Membership, Team].map((Model) =>
+            Model.collection.find({}).sort({ _id: 1 }).toArray()
+          )
+        );
+      const before = await rawSnapshot();
+      const spies = [];
+      for (const Model of [User, Organization, Membership, Team]) {
+        spies.push(subtest.mock.method(Model, 'findByIdAndUpdate'));
+        for (const method of [
+          'insertOne',
+          'insertMany',
+          'updateOne',
+          'updateMany',
+          'replaceOne',
+          'deleteOne',
+          'deleteMany',
+          'findOneAndUpdate',
+          'findOneAndDelete',
+          'bulkWrite'
+        ])
+          spies.push(subtest.mock.method(Model.collection, method));
+      }
+      const warn = subtest.mock.method(console, 'warn', () => {});
+      for (const [actor, expected, organizationId] of [
+        [owner, 'valid', owned._id],
+        [revokedOwner, 'invalid', null],
+        [absent, 'absent', null],
+        [malformed, 'invalid', null],
+        [dangling, 'invalid', null],
+        [invalidGrant, 'invalid', null],
+        [competing, 'ambiguous', org._id],
+        [suspended, 'suspended', null]
+      ]) {
+        const outcome = await resolveTenant(actor._id);
+        assert.equal(outcome.status, expected);
+        const fresh = await User.findById(actor._id);
+        const response = await request(fresh, '/context');
+        assert.equal(response.status, organizationId ? 200 : 403);
+        if (organizationId) assert.equal(response.data.organizationId, String(organizationId));
+      }
+      assert.equal((await request(staleToken, '/context')).status, 401);
+      assert.equal((await request(owner, '/api/admin/overview')).status, 200);
+      assert.equal((await request(owner, '/api/admin-console/overview')).status, 200);
+      assert.ok(spies.every((spy) => spy.mock.callCount() === 0));
+      assert.deepEqual(await rawSnapshot(), before);
+      const warnings = warn.mock.calls.map((call) => String(call.arguments[0]));
+      for (const reason of [
+        'malformed_affiliation',
+        'dangling_affiliation',
+        'malformed_membership',
+        'competing_fallback_references'
+      ])
+        assert.ok(warnings.some((line) => line.includes('Organization context: ' + reason)));
+      assert.ok(warnings.every((line) => !line.includes('malformed-fixture')));
+      evidence.push({
+        case: 'read-only context resolution',
+        outcomes: ['valid', 'absent', 'invalid', 'ambiguous', 'suspended'],
+        resolverAndOverviewWriteSpyCalls: 0,
+        rawGovernanceSnapshotsEqual: true,
+        conflictingFallbackKeepsLatestSelection: true,
+        staleSession: 401,
+        sanitizedWarnings: true
+      });
+    });
 
     await t.test(
       'suspended organization denies both route families despite active grants',

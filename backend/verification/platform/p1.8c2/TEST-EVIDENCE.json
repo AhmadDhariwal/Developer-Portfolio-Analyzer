@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "branch": "fix/architecture",
+  "head": "506afa9b7783fb2ddf73b274326d9f0e0deb1ef9",
+  "focusedBackend": {
+    "command": "node --test --test-concurrency=2 --test-reporter=tap backend/src/tests/recruiter/reportingConsistency.integration.test.js backend/src/tests/recruiter/candidateAnalytics.integration.test.js backend/src/tests/recruiter/recruiterHttp.integration.test.js",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 72862.1648,
+    "c1Parity": {
+      "variant": "implementation",
+      "expected": {
+        "closure": 60,
+        "alphaClosure": 50,
+        "shortlistedMatches": 1
+      },
+      "observed": {
+        "recruiter": {
+          "window": null,
+          "jobs": {
+            "total": 5,
+            "closed": 3,
+            "closureRate": 60
+          },
+          "matches": {
+            "total": 3,
+            "shortlisted": 1,
+            "shortlistConversion": 33
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": {
+            "total": 4,
+            "submitted": 1,
+            "reviewing": 1,
+            "rejected": 1,
+            "withdrawn": 1
+          },
+          "analysisEvents": 2
+        },
+        "organization": {
+          "window": null,
+          "jobs": {
+            "total": 6,
+            "closed": 3,
+            "closureRate": 50
+          },
+          "matches": {
+            "total": 3,
+            "shortlisted": 1,
+            "shortlistConversion": 33
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": {
+            "total": 4,
+            "submitted": 1,
+            "reviewing": 1,
+            "rejected": 1,
+            "withdrawn": 1
+          },
+          "analysisEvents": 2
+        },
+        "red": {
+          "window": null,
+          "jobs": {
+            "total": 2,
+            "closed": 1,
+            "closureRate": 50
+          },
+          "matches": {
+            "total": 2,
+            "shortlisted": 1,
+            "shortlistConversion": 50
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": null,
+          "analysisEvents": 1
+        },
+        "historic": {
+          "window": {
+            "since": "2026-03-03T00:00:00.000Z",
+            "until": "2026-03-10T00:00:00.000Z"
+          },
+          "jobs": {
+            "total": 0,
+            "closed": 0,
+            "closureRate": null
+          },
+          "matches": {
+            "total": 0,
+            "shortlisted": 0,
+            "shortlistConversion": null
+          },
+          "shortlists": {
+            "candidate": 0,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 0,
+            "submitted": 0,
+            "reviewing": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "analysisEvents": 2
+        },
+        "empty": {
+          "window": null,
+          "jobs": {
+            "total": 0,
+            "closed": 0,
+            "closureRate": null
+          },
+          "matches": {
+            "total": 0,
+            "shortlisted": 0,
+            "shortlistConversion": null
+          },
+          "shortlists": {
+            "candidate": 0,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 0,
+            "submitted": 0,
+            "reviewing": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "analysisEvents": 0
+        }
+      },
+      "historicalTeamInvariant": true,
+      "teamDirectoryParity": true,
+      "browserRoutes": [],
+      "ownRoleBoundaries": true,
+      "privateEvidenceExcluded": true,
+      "sourceFactsUnchangedOnReads": true,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 377,
+        "productionDataUsed": false
+      }
+    }
+  },
+  "finalPass": {
+    "reviewer": "Same agent, separate fresh fixture and independently calculated counts",
+    "command": "node backend/src/scripts/platformReadPerformance.cjs fresh-final --fresh",
+    "cardinality": {
+      "candidates": 96,
+      "jobs": 24,
+      "matches": 960,
+      "shortlists": 320,
+      "applications": 48,
+      "analyses": 97,
+      "audits": 600,
+      "teams": 2
+    },
+    "expected": {
+      "closureRate": 25,
+      "conversions": 240,
+      "shortlistRows": 320,
+      "analysisEvents": 171
+    },
+    "verification": {
+      "dashboardAnalyticsParity": true,
+      "crossTenantAndWrongRoleDenied": true,
+      "emptyMatchAndApplicationCohorts": true,
+      "distinctCandidatesAcrossTwoPages": 10,
+      "unchangedFactsOnRead": true,
+      "concurrentReads": [240, 240, 240, 240, 240, 240],
+      "committedShortlisted": 241,
+      "staleWriteStatus": 409
+    },
+    "operations": {
+      "recruiterDashboard": {
+        "http": {
+          "200": 12
+        },
+        "reporting": {
+          "window": null,
+          "jobs": {
+            "total": 24,
+            "closed": 6,
+            "closureRate": 25
+          },
+          "matches": {
+            "total": 960,
+            "shortlisted": 240,
+            "shortlistConversion": 25
+          },
+          "shortlists": {
+            "candidate": 320,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 48,
+            "submitted": 12,
+            "reviewing": 12,
+            "rejected": 12,
+            "withdrawn": 12
+          },
+          "analysisEvents": 171
+        },
+        "dtoHash": "f41e4d3d739fbe6e7c52834b54da47503ed4bb2334e5a44558b1ee87e314eb31"
+      },
+      "recruiterAnalytics": {
+        "http": {
+          "200": 12
+        },
+        "reporting": {
+          "window": null,
+          "jobs": {
+            "total": 24,
+            "closed": 6,
+            "closureRate": 25
+          },
+          "matches": {
+            "total": 960,
+            "shortlisted": 240,
+            "shortlistConversion": 25
+          },
+          "shortlists": {
+            "candidate": 320,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 48,
+            "submitted": 12,
+            "reviewing": 12,
+            "rejected": 12,
+            "withdrawn": 12
+          },
+          "analysisEvents": 171
+        },
+        "dtoHash": "9ee7d83182e89e1a112d30afa7eef2f134bcb92ff704312b40dbe9ca7d75e2de"
+      },
+      "developer": {
+        "http": {
+          "200": 12
+        },
+        "dtoHash": "be63537791bac2f61b2e3300facd3ad7c6b2272883de01b0fa4041299d3db3b4"
+      },
+      "admin": {
+        "http": {
+          "200": 12
+        },
+        "dtoHash": "5a8ecbe6f84060736261891456a879ff925482bfdb2ba197a88016371ece7fe3"
+      },
+      "superAdmin": {
+        "http": {
+          "200": 12
+        },
+        "dtoHash": "bab069e53c0d55550810b4e72d66421e7fe15f0b90b9c1cf8404c8c4278d05ca"
+      },
+      "adminPerformance": {
+        "http": {
+          "200": 12
+        },
+        "reporting": {
+          "snapshot": {
+            "window": null,
+            "jobs": {
+              "total": 24,
+              "closed": 6,
+              "closureRate": 25
+            },
+            "matches": {
+              "total": 960,
+              "shortlisted": 240,
+              "shortlistConversion": 25
+            },
+            "shortlists": {
+              "candidate": 320,
+              "applicationLinked": 0
+            },
+            "applications": {
+              "total": 48,
+              "submitted": 12,
+              "reviewing": 12,
+              "rejected": 12,
+              "withdrawn": 12
+            },
+            "analysisEvents": 171
+          },
+          "window": {
+            "window": {
+              "since": "2026-11-04T00:00:00.000Z",
+              "until": "2026-12-04T00:00:00.000Z"
+            },
+            "jobs": {
+              "total": 24,
+              "closed": 6,
+              "closureRate": 25
+            },
+            "matches": {
+              "total": 960,
+              "shortlisted": 240,
+              "shortlistConversion": 25
+            },
+            "shortlists": {
+              "candidate": 320,
+              "applicationLinked": 0
+            },
+            "applications": {
+              "total": 48,
+              "submitted": 12,
+              "reviewing": 12,
+              "rejected": 12,
+              "withdrawn": 12
+            },
+            "analysisEvents": 171
+          },
+          "unattributedJobs": 6,
+          "unattributedActivity": 376
+        },
+        "dtoHash": "2df390f5831a3727b0f99aa043d251d4879cef9a7cf6a5a0c7906097d8fc029e"
+      },
+      "superAdminAnalytics": {
+        "http": {
+          "200": 12
+        },
+        "dtoHash": "448fdb53d0f27396f25321896d47a8ccd96cb29e80bc8a39fc05b14d73f542fd"
+      }
+    },
+    "fixtureCleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 382,
+      "productionDataUsed": false
+    }
+  },
+  "staticChecks": {
+    "backendSyntax": "PASS",
+    "prettierWriteAndCheck": "PASS",
+    "indexWhitespace": "PASS",
+    "worktreeWhitespace": "PASS",
+    "sourceHashes": "file-inventory.json"
+  },
+  "reusedEvidence": [
+    "P1.8B1.3 tenant resolution and authorization closure",
+    "P1.8B2.1 telemetry and watch thresholds",
+    "P1.8C1 canonical metric contract and reference fixture"
+  ],
+  "excludedSuites": [
+    "Angular",
+    "Redis",
+    "Browser",
+    "Application-wide regression"
+  ]
+}

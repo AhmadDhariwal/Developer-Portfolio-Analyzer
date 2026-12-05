@@ -121,10 +121,11 @@ test(
       })),
       { organizationId: org._id, userId: member._id, teamId: secondTeam._id, role: 'member' }
     ]);
-    const email = require('../../core/messaging/emailService');
-    const delivery = t.mock.method(email, 'sendRecruiterInvitationEmail', async () => ({
-      sent: false,
-      reason: 'isolated test provider'
+    const email = require('../../core/messaging/invitationEmailService');
+    t.mock.method(email, 'getEmailProviderStatus', () => ({ configured: true, provider: 'smtp' }));
+    const delivery = t.mock.method(email, 'sendInvitationEmail', async () => ({
+      sent: true,
+      provider: 'smtp'
     }));
     const app = express();
     app.use(express.json());

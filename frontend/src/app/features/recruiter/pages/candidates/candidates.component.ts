@@ -1,10 +1,17 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Subscription, combineLatest, distinctUntilChanged, map, of } from 'rxjs';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { finalize } from 'rxjs/operators';
+import { CandidateCardComponent } from '../../components/candidate-card/candidate-card.component';
+import { CandidateFilterBarComponent } from '../../components/candidate-filter-bar/candidate-filter-bar.component';
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { CandidateFilters, DEFAULT_CANDIDATE_FILTERS } from '../../models/recruiter.model';
 import { CandidateService } from '../../services/candidate.service';
 import { RecruiterMatchService } from '../../services/recruiter-match.service';
@@ -13,7 +20,16 @@ import { RecruiterMatchService } from '../../services/recruiter-match.service';
   selector: 'app-recruiter-candidates',
   templateUrl: './candidates.component.html',
   styleUrl: './candidates.component.scss',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    UiErrorStateComponent,
+    LoaderComponent,
+    EmptyStateComponent,
+    RecruiterStatCardComponent,
+    CandidateFilterBarComponent,
+    CandidateCardComponent,
+  ],
 })
 export class CandidatesComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);

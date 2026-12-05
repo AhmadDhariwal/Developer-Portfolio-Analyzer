@@ -14,7 +14,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Chart, registerables } from 'chart.js';
+import { Subscription } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { Chart } from 'chart.js';
+import { registerAppCharts } from '../../../shared/utils/chart-registration';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { SuperAdminService } from '../shared/super-admin.service';
 import { PlatformCapacityResponse } from '../shared/platform-read.models';
@@ -26,7 +29,7 @@ import {
 } from './components/sa-analytics-kpi-row.component';
 import { SaCapacityPanelComponent } from './components/sa-capacity-panel.component';
 
-Chart.register(...registerables);
+registerAppCharts();
 
 type AnalyticsFilters = {
   organizationId: string;
@@ -80,6 +83,9 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   private readonly theme = inject(ThemeService);
+  private analyticsRequest?: Subscription;
+  private capacityRequest?: Subscription;
+  private orgsRequest?: Subscription;
   private charts: Chart[] = [];
   private viewReady = false;
   private dataReady = false;
@@ -115,10 +121,11 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   loadAnalytics(): void {
+    this.analyticsRequest?.unsubscribe();
     this.loading = true;
     this.error = '';
 
-    this.sa
+    this.analyticsRequest = this.sa
       .getAnalytics(this.requestParams())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -147,12 +154,13 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   loadCapacity(): void {
     if (typeof this.sa.getCapacity !== 'function') return;
+    this.capacityRequest?.unsubscribe();
     this.capacityLoading = true;
     this.capacityError = '';
     const params: Record<string, string | number> = { limit: 20 };
     if (this.filters.organizationId) params['organizationId'] = this.filters.organizationId;
 
-    this.sa
+    this.capacityRequest = this.sa
       .getCapacity(params)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -273,9 +281,17 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
   }
 
+  get jobClosureRate(): number | null {
+    const summary = this.data?.summary?.recruiterPerformance;
+    return summary?.reporting
+      ? summary.reporting.jobs.closureRate
+      : (summary?.hiringSuccessPct ?? null);
+  }
+
   get recruiterCards(): AnalyticsCard[] {
     const summary = this.data?.summary?.recruiterPerformance || {};
-    const hiring = summary.hiringSuccessPct;
+    const closure = this.jobClosureRate;
+    const jobs = summary.reporting?.jobs;
     return [
       {
         label: 'Active recruiters',
@@ -284,9 +300,9 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
         tone: 'green',
       },
       {
-        label: 'Candidates analyzed',
-        value: summary.candidatesAnalyzed ?? 0,
-        sub: 'Pipeline activity in range',
+        label: 'Candidate analyses',
+        value: summary.reporting?.analysisEvents ?? summary.candidatesAnalyzed ?? 0,
+        sub: 'Successful recorded analysis events',
         trend: summary.trendPct,
         tone: 'blue',
       },
@@ -298,8 +314,8 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       {
         label: 'Job closure rate',
-        value: hiring === null || hiring === undefined ? 'No jobs' : `${hiring}%`,
-        sub: `${summary.closedJobs ?? 0} closed / ${summary.totalJobs ?? 0} jobs`,
+        value: closure === null ? 'No jobs' : `${closure}%`,
+        sub: `${jobs?.closed ?? summary.closedJobs ?? 0} closed / ${jobs?.total ?? summary.totalJobs ?? 0} jobs`,
         tone: 'orange',
       },
     ];
@@ -470,17 +486,24 @@ export class SaAnalyticsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private loadOrganizations(): void {
-    this.sa
-      .getOrganizations({ page: '1', limit: '100' })
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (res) => {
-          this.organizations = res?.organizations || [];
-          try {
-            this.cdr.detectChanges();
-          } catch {}
-        },
-      });
+    this.orgsRequest?.unsubscribe();
+    const request$ =
+      typeof this.sa.getOrganizationOptions === 'function'
+        ? this.sa
+            .getOrganizationOptions()
+            .pipe(map((orgs: unknown) => (Array.isArray(orgs) ? orgs : [])))
+        : this.sa
+            .getOrganizations({ page: '1', limit: '100' })
+            .pipe(map((res) => res?.organizations || []));
+
+    this.orgsRequest = request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (orgs) => {
+        this.organizations = orgs;
+        try {
+          this.cdr.detectChanges();
+        } catch {}
+      },
+    });
   }
 
   private renderCharts(): void {

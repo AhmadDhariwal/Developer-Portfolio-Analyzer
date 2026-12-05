@@ -1,7 +1,21 @@
-import { Injectable } from '@angular/core';
+import { DestroyRef, Injectable, Optional } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, forkJoin, map, catchError, of } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  EMPTY,
+  Observable,
+  catchError,
+  filter,
+  finalize,
+  forkJoin,
+  map,
+  of,
+  shareReplay,
+  tap,
+  throwError,
+} from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { AuthService } from '../../../shared/services/auth.service';
 import { readPlatformDirectory } from './platform-directory-pages';
 import {
   OrganizationDetail,
@@ -11,11 +25,44 @@ import {
   PlatformSystemHealth,
 } from './platform-read.models';
 
+interface OptionsCacheEntry {
+  identityKey: string;
+  value: any[];
+  cachedAt: number;
+}
+
+interface OptionsInFlightEntry {
+  identityKey: string;
+  request$: Observable<any[]>;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SuperAdminService {
   private readonly base = `${environment.apiBaseUrl}/super-admin`;
+  private readonly directoryOptionsTtlMs = 60_000;
+  private identityKey = '';
+  private directoryOptionsGeneration = 0;
+  private orgOptionsCache: OptionsCacheEntry | null = null;
+  private orgOptionsInFlight: OptionsInFlightEntry | null = null;
+  private teamOptionsCache: OptionsCacheEntry | null = null;
+  private teamOptionsInFlight: OptionsInFlightEntry | null = null;
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    @Optional() private readonly auth?: AuthService,
+    @Optional() private readonly destroyRef?: DestroyRef,
+  ) {
+    this.identityKey = this.buildIdentityKey(this.auth?.getCurrentUser?.());
+    const userStream$ = this.destroyRef
+      ? this.auth?.currentUser$?.pipe(takeUntilDestroyed(this.destroyRef))
+      : this.auth?.currentUser$;
+    userStream$?.subscribe((user) => {
+      const nextKey = this.buildIdentityKey(user);
+      if (nextKey === this.identityKey) return;
+      this.identityKey = nextKey;
+      this.invalidateDirectoryOptions();
+    });
+  }
 
   getDashboard(): Observable<any> {
     return this.http.get(`${this.base}/dashboard`);
@@ -56,19 +103,90 @@ export class SuperAdminService {
   }
 
   getOrganizationOptions(): Observable<any[]> {
-    return readPlatformDirectory<any>((params) =>
-      this.getOrganizations(params).pipe(
-        map((page) => ({ items: page.organizations || [], totalPages: page.totalPages })),
+    return this.readCachedOptions('org', () =>
+      readPlatformDirectory<any>((params) =>
+        this.getOrganizations(params).pipe(
+          map((page) => ({ items: page.organizations || [], totalPages: page.totalPages })),
+        ),
       ),
     );
   }
 
   getTeamOptions(): Observable<any[]> {
-    return readPlatformDirectory<any>((params) =>
-      this.getTeams(params).pipe(
-        map((page) => ({ items: page.teams || [], totalPages: page.totalPages })),
+    return this.readCachedOptions('team', () =>
+      readPlatformDirectory<any>((params) =>
+        this.getTeams(params).pipe(
+          map((page) => ({ items: page.teams || [], totalPages: page.totalPages })),
+        ),
       ),
     );
+  }
+
+  invalidateDirectoryOptions(): void {
+    this.directoryOptionsGeneration++;
+    this.orgOptionsCache = null;
+    this.orgOptionsInFlight = null;
+    this.teamOptionsCache = null;
+    this.teamOptionsInFlight = null;
+  }
+
+  private readCachedOptions(
+    kind: 'org' | 'team',
+    loader: () => Observable<any[]>,
+  ): Observable<any[]> {
+    const key = this.resolveIdentityKey();
+    const cache = kind === 'org' ? this.orgOptionsCache : this.teamOptionsCache;
+    if (cache && cache.identityKey === key) {
+      if (Date.now() - cache.cachedAt < this.directoryOptionsTtlMs) {
+        return of(cache.value);
+      }
+      if (kind === 'org') this.orgOptionsCache = null;
+      else this.teamOptionsCache = null;
+    }
+
+    const inFlight = kind === 'org' ? this.orgOptionsInFlight : this.teamOptionsInFlight;
+    if (inFlight && inFlight.identityKey === key) {
+      return inFlight.request$;
+    }
+
+    const generation = this.directoryOptionsGeneration;
+    const isCurrent = () =>
+      this.resolveIdentityKey() === key && this.directoryOptionsGeneration === generation;
+    const request$ = loader().pipe(
+      filter(isCurrent),
+      tap((items) => {
+        const entry: OptionsCacheEntry = { identityKey: key, value: items, cachedAt: Date.now() };
+        if (kind === 'org') this.orgOptionsCache = entry;
+        else this.teamOptionsCache = entry;
+      }),
+      catchError((error) => (isCurrent() ? throwError(() => error) : EMPTY)),
+      finalize(() => {
+        if (kind === 'org' && this.orgOptionsInFlight?.request$ === request$) {
+          this.orgOptionsInFlight = null;
+        } else if (kind === 'team' && this.teamOptionsInFlight?.request$ === request$) {
+          this.teamOptionsInFlight = null;
+        }
+      }),
+      shareReplay({ bufferSize: 1, refCount: true }),
+    );
+
+    if (kind === 'org') this.orgOptionsInFlight = { identityKey: key, request$ };
+    else this.teamOptionsInFlight = { identityKey: key, request$ };
+    return request$;
+  }
+
+  private resolveIdentityKey(): string {
+    const liveKey = this.buildIdentityKey(this.auth?.getCurrentUser?.());
+    if (liveKey !== this.identityKey) {
+      this.identityKey = liveKey;
+      this.invalidateDirectoryOptions();
+    }
+    return this.identityKey;
+  }
+
+  private buildIdentityKey(user: any): string {
+    if (!user) return '';
+    return [user._id || user.id || '', user.role || '', user['sessionRevision'] ?? ''].join(':');
   }
 
   getOrganizationDetail(
@@ -86,11 +204,15 @@ export class SuperAdminService {
   }
 
   suspendOrganization(id: string): Observable<any> {
-    return this.http.patch(`${this.base}/organizations/${id}/suspend`, {});
+    return this.http
+      .patch(`${this.base}/organizations/${id}/suspend`, {})
+      .pipe(tap(() => this.invalidateDirectoryOptions()));
   }
 
   activateOrganization(id: string): Observable<any> {
-    return this.http.patch(`${this.base}/organizations/${id}/activate`, {});
+    return this.http
+      .patch(`${this.base}/organizations/${id}/activate`, {})
+      .pipe(tap(() => this.invalidateDirectoryOptions()));
   }
 
   getAdmins(params: Record<string, string> = {}): Observable<any> {
@@ -142,10 +264,14 @@ export class SuperAdminService {
   }
 
   assignTeamToRecruiter(recruiterId: string, teamId: string): Observable<any> {
-    return this.http.post(`${this.base}/recruiters/${recruiterId}/teams`, { teamId });
+    return this.http
+      .post(`${this.base}/recruiters/${recruiterId}/teams`, { teamId })
+      .pipe(tap(() => this.invalidateDirectoryOptions()));
   }
 
   removeRecruiterTeam(recruiterId: string, teamId: string): Observable<any> {
-    return this.http.delete(`${this.base}/recruiters/${recruiterId}/teams/${teamId}`);
+    return this.http
+      .delete(`${this.base}/recruiters/${recruiterId}/teams/${teamId}`)
+      .pipe(tap(() => this.invalidateDirectoryOptions()));
   }
 }

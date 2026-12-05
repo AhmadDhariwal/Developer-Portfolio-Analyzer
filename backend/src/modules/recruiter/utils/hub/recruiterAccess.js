@@ -3,12 +3,13 @@ const Team = require('../../../admin/models/team');
 
 const { requireObjectId } = require('../recruiterValidation');
 
-const getRecruiterMemberships = async ({ recruiterId, organizationId }) => {
+const getRecruiterMemberships = async ({ recruiterId, organizationId, session = null }) => {
   return Membership.find({
     userId: recruiterId,
     organizationId,
     status: 'active'
   })
+    .session(session)
     .populate({
       path: 'teamId',
       select: 'name',
@@ -22,12 +23,7 @@ const getRecruiterScope = async (req) => {
   const recruiterId = requireObjectId(req.user?._id, 'recruiterId');
   const organizationId = requireObjectId(req.organizationId, 'organizationId');
   const memberships = await getRecruiterMemberships({ recruiterId, organizationId });
-  const teams = memberships
-    .filter((membership) => membership.teamId?._id)
-    .map((membership) => ({
-      _id: String(membership.teamId._id),
-      name: membership.teamId.name || 'Team'
-    }));
+  const teams = membershipTeams(memberships);
 
   return {
     recruiterId,
@@ -38,6 +34,14 @@ const getRecruiterScope = async (req) => {
     teams
   };
 };
+
+const membershipTeams = (memberships) =>
+  memberships
+    .filter((membership) => membership.teamId?._id)
+    .map((membership) => ({
+      _id: String(membership.teamId._id),
+      name: membership.teamId.name || 'Team'
+    }));
 
 const assertRecruiterTeamAccess = async ({ recruiterId, organizationId, teamId }) => {
   if (!teamId) return null;
@@ -77,5 +81,7 @@ const assertRecruiterTeamAccess = async ({ recruiterId, organizationId, teamId }
 
 module.exports = {
   getRecruiterScope,
+  getRecruiterMemberships,
+  membershipTeams,
   assertRecruiterTeamAccess
 };

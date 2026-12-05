@@ -80,7 +80,6 @@ const Invitation = require(path.join(root, 'backend/src/modules/admin/models/inv
 const AuditLog = require(path.join(root, 'backend/src/modules/admin/models/auditLog'));
 const Job = require(path.join(root, 'backend/src/modules/recruiter/models/Job'));
 
-const emailService = require(path.join(root, 'backend/src/core/messaging/emailService'));
 const invitationEmailService = require(
   path.join(root, 'backend/src/core/messaging/invitationEmailService')
 );
@@ -101,7 +100,7 @@ test(
     const auditWriteErrors = [];
     const emailAttempts = [];
     const origAuditCreate = AuditLog.create;
-    const origSendRecruiter = emailService.sendRecruiterInvitationEmail;
+    const origProviderStatus = invitationEmailService.getEmailProviderStatus;
     const origSendInvite = invitationEmailService.sendInvitationEmail;
 
     const evidence = {
@@ -122,7 +121,7 @@ test(
         await Promise.allSettled([...pendingAudits]);
       } finally {
         AuditLog.create = origAuditCreate;
-        emailService.sendRecruiterInvitationEmail = origSendRecruiter;
+        invitationEmailService.getEmailProviderStatus = origProviderStatus;
         invitationEmailService.sendInvitationEmail = origSendInvite;
         authSessionToken.sign = originalSign;
         settingsService.stopSettingsSynchronization();
@@ -152,13 +151,10 @@ test(
       return p;
     };
 
-    emailService.sendRecruiterInvitationEmail = async (payload) => {
-      emailAttempts.push({ transport: 'sendRecruiterInvitationEmail', to: payload?.to || '' });
-      return { sent: false, reason: 'QA isolated email stub' };
-    };
+    invitationEmailService.getEmailProviderStatus = () => ({ configured: true, provider: 'smtp' });
     invitationEmailService.sendInvitationEmail = async (payload) => {
       emailAttempts.push({ transport: 'sendInvitationEmail', to: payload?.to || '' });
-      return { sent: false, reason: 'QA isolated email stub' };
+      return { sent: true, provider: 'smtp' };
     };
 
     await settingsService.startSettingsSynchronization();

@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -8,8 +9,13 @@ import {
   inject,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { BehaviorSubject, Subject, of } from 'rxjs';
 import { catchError, debounceTime, filter, switchMap, tap } from 'rxjs/operators';
+
+import { SharedEmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { SharedMessageComponent } from '../../../../shared/components/message/message.component';
+import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
 
 import {
   AdminHiringService,
@@ -42,7 +48,14 @@ type SortOption = {
 
 @Component({
   selector: 'app-admin-jobs-page',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    SharedMessageComponent,
+    SharedEmptyStateComponent,
+    AdminLoaderComponent,
+  ],
   templateUrl: './admin-jobs.component.html',
   styleUrls: ['./admin-jobs.component.scss'],
 })

@@ -1,0 +1,7 @@
+# P1.8H implementation
+
+The existing provider manager remains the only provider dispatch boundary. The five adapters still use the configured order, admission, retry, fallbacks and request deadlines. The accounting change captures the provider-returned model, validates billing dimensions and stores the rate line items for priced attempts. Existing token totals remain available to the Analytics API. No production price schedule is installed.
+
+Recovery continues to use the existing bounded, majority-acknowledged writes and unique attempt ID. Replays retain the first terminal observation and the original intent scope, sanitize recovered dimensions, validate the cost calculation and record when the terminal outcome was recovered. Exhausted replay uses the existing write-failure metric and a distinct recovery phase. Recovery evidence excludes scope and remains dependent on a retained log destination.
+
+The offline comparison accepts normalized approved exports and produces aggregate period, provider and exact-model discrepancies. It does not connect to a provider or a database and cannot mark a report reconciled. Super Admin Analytics adds aggregate retries, fallbacks, recovered attempts and unknown-cost counts through its existing authorized endpoint. The saved-artifact estimate remains a separate section. No provider configuration, MongoDB schema, index, dependency, route permission or Angular budget changed.

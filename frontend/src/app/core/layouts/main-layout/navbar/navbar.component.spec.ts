@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { ApiService } from '../../../../shared/services/api.service';
+import { RecruiterProfileCacheService } from '../../../../shared/services/recruiter-profile-cache.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -228,5 +229,182 @@ describe('Navbar', () => {
     const host: HTMLElement = fixture.nativeElement;
     expect(component.showWorkspaceScopeBar).toBe(false);
     expect(host.querySelector('.team-switcher')).toBeNull();
+  });
+
+  it('deduplicates developer getTeams calls during workspace sync and shares Recruiter profile cache across Navbar and RecruiterProfileCacheService', async () => {
+    const auth = TestBed.inject(AuthService);
+    const api = TestBed.inject(ApiService);
+    const tenant = TestBed.inject(TenantContextService);
+    const recruiterCache = TestBed.inject(RecruiterProfileCacheService);
+
+    const devUser = { _id: 'dev-org-1', role: 'developer', name: 'Dev', email: 'dev@org.test' };
+    vi.spyOn(auth, 'isLoggedIn').mockReturnValue(true);
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue(devUser as any);
+    vi.spyOn(api, 'getOrganizations').mockReturnValue(
+      of({ organizations: [{ _id: 'org-dev-1', name: 'Org One', myRole: 'member' }] }),
+    );
+    const getTeamsSpy = vi
+      .spyOn(api, 'getTeams')
+      .mockReturnValue(of({ teams: [{ _id: 'team-1', name: 'Core' }] }));
+
+    tenant.clearAll();
+    component.loadOrganizations();
+    await Promise.resolve();
+    await Promise.resolve();
+    component.loadOrganizations();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(getTeamsSpy).toHaveBeenCalledTimes(1);
+    expect(getTeamsSpy).toHaveBeenCalledWith('org-dev-1');
+
+    const getProfileSpy = vi
+      .spyOn(api, 'getRecruiterHubProfile')
+      .mockReturnValue(of({ profile: { organization: { name: 'Org One' }, teams: [] } }));
+
+    recruiterCache.invalidate();
+    component.loadRecruiterTeams();
+    recruiterCache.getProfile().subscribe();
+    await Promise.resolve();
+
+    expect(getProfileSpy).toHaveBeenCalledTimes(1);
+
+    // Identity change invalidates recruiter profile cache.
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue({
+      _id: 'rec-other',
+      role: 'recruiter',
+    } as any);
+    recruiterCache.getProfile().subscribe();
+    expect(getProfileSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('defers GitHub repository search prefetch until search interaction and resets on user switch', () => {
+    const auth = TestBed.inject(AuthService);
+    vi.spyOn(auth, 'getToken').mockReturnValue('test-session');
+    const http = TestBed.inject(HttpClient);
+    const httpGetSpy = vi
+      .spyOn(http, 'get')
+      .mockReturnValue(of([{ name: 'portfolio', language: 'TypeScript' }]) as any);
+
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue({
+      _id: 'dev-gh-1',
+      role: 'developer',
+      name: 'Dev One',
+      githubUsername: 'dev-gh-one',
+    } as any);
+
+    const freshFixture = TestBed.createComponent(Navbar);
+    const freshNavbar = freshFixture.componentInstance;
+    freshFixture.detectChanges();
+
+    expect(httpGetSpy.mock.calls.some((call) => String(call[0]).includes('api.github.com'))).toBe(
+      false,
+    );
+
+    freshNavbar.onSearchFocus();
+    expect(
+      httpGetSpy.mock.calls.filter((call) =>
+        String(call[0]).includes('api.github.com/users/dev-gh-one/repos'),
+      ).length,
+    ).toBe(1);
+
+    freshNavbar.onSearchFocus();
+    expect(
+      httpGetSpy.mock.calls.filter((call) =>
+        String(call[0]).includes('api.github.com/users/dev-gh-one/repos'),
+      ).length,
+    ).toBe(1);
+
+    vi.spyOn(auth, 'getCurrentUser').mockReturnValue({
+      _id: 'dev-gh-2',
+      role: 'developer',
+      name: 'Dev Two',
+      githubUsername: 'dev-gh-two',
+    } as any);
+    (freshNavbar as any).syncUserState(auth.getCurrentUser());
+    expect(httpGetSpy.mock.calls.some((call) => String(call[0]).includes('dev-gh-two'))).toBe(
+      false,
+    );
+
+    freshNavbar.runSearch('dev');
+    expect(
+      httpGetSpy.mock.calls.filter((call) =>
+        String(call[0]).includes('api.github.com/users/dev-gh-two/repos'),
+      ).length,
+    ).toBe(1);
+
+    freshFixture.destroy();
+  });
+
+  function setupRepositorySearch() {
+    const auth = TestBed.inject(AuthService);
+    const user = vi.spyOn(auth, 'getCurrentUser');
+    const token = vi.spyOn(auth, 'getToken');
+    const setAccount = (id: string | null, session = id) => {
+      user.mockReturnValue(id ? { _id: id, role: 'developer', githubUsername: 'shared' } : null);
+      token.mockReturnValue(session);
+      Reflect.get(component, 'syncUserState').call(component, auth.getCurrentUser());
+    };
+    const first = new Subject<object[]>();
+    const second = new Subject<object[]>();
+    const request = vi
+      .spyOn(TestBed.inject(HttpClient), 'get')
+      .mockReturnValueOnce(first)
+      .mockReturnValueOnce(second);
+    const labels = () =>
+      component.suggestions.filter(({ type }) => type === 'repo').map(({ label }) => label);
+    setAccount('first');
+    return { setAccount, first, second, request, labels };
+  }
+
+  it('renders a delayed response for the newest active query', () => {
+    const { first, labels, request } = setupRepositorySearch();
+    component.runSearch('first');
+    component.runSearch('latest');
+    expect(labels()).toEqual([]);
+    first.next([{ name: 'first-repo' }, { name: 'latest-repo' }]);
+    expect(labels()).toEqual(['latest-repo']);
+    expect(component.showSuggestions).toBe(true);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['closed', 'cleared'])('keeps delayed results hidden when the query is %s', (state) => {
+    const { first, labels } = setupRepositorySearch();
+    component.runSearch('repo');
+    if (state === 'closed')
+      component.onSearchKeydown(new KeyboardEvent('keydown', { key: 'Escape' }));
+    else component.runSearch('');
+    first.next([{ name: 'first-repo' }]);
+    expect(labels()).toEqual([]);
+    expect(component.showSuggestions).toBe(false);
+  });
+
+  it('ignores reverse-order responses across accounts with the same handle', () => {
+    const { setAccount, first, second, request, labels } = setupRepositorySearch();
+    component.runSearch('repo');
+    setAccount('second');
+    expect(first.observed).toBe(false);
+    component.runSearch('repo');
+    second.next([{ name: 'second-repo' }]);
+    first.next([{ name: 'first-repo' }]);
+    component.runSearch('repo');
+    expect(labels()).toEqual(['second-repo']);
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request.mock.calls[0][0]).toBe(request.mock.calls[1][0]);
+  });
+
+  it.each(['switch', 'rotate', 'logout'])('clears visible search state on %s', (transition) => {
+    const { setAccount, first, labels } = setupRepositorySearch();
+    component.runSearch('repo');
+    first.next([{ name: 'first-repo', language: 'TypeScript' }]);
+    expect(labels()).toEqual(['first-repo']);
+    component.activeSuggestion = 0;
+    if (transition === 'rotate') setAccount('first', 'new-session');
+    else setAccount(transition === 'logout' ? null : 'second');
+    first.next([{ name: 'obsolete-repo' }]);
+    expect(component.searchQuery).toBe('');
+    expect(component.suggestions).toEqual([]);
+    expect(component.showSuggestions).toBe(false);
+    expect(component.activeSuggestion).toBe(-1);
   });
 });

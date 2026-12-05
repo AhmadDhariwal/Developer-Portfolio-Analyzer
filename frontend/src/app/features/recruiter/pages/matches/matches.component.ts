@@ -1,11 +1,23 @@
+import { CommonModule } from '@angular/common';
 import { DestroyRef as PolicyDestroyRef } from '@angular/core';
 import { takeUntilDestroyed as takeUntilPolicyDestroyed } from '@angular/core/rxjs-interop';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
-import { PerformanceChartItem } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { MatchCardComponent } from '../../components/match-card/match-card.component';
+import {
+  PerformanceChartItem,
+  RecruiterPerformanceChartComponent,
+} from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { CandidateService } from '../../services/candidate.service';
 import { RecruiterJobService } from '../../services/recruiter-job.service';
 import { RecruiterMatchService } from '../../services/recruiter-match.service';
@@ -16,7 +28,19 @@ export type MatchStatusFilter = 'all' | 'generated' | 'shortlisted' | 'rejected'
   selector: 'app-recruiter-matches',
   templateUrl: './matches.component.html',
   styleUrl: './matches.component.scss',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    EmptyStateComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+    MatchCardComponent,
+    SearchableSelectComponent,
+  ],
 })
 export class MatchesComponent implements OnInit {
   readonly policies = inject(OrganizationPolicyState);

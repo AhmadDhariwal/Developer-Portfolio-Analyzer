@@ -1,9 +1,6 @@
 import { NgModule } from '@angular/core';
-import { JobApplicantsComponent } from '../../shared/components/direct-applications/job-applicants.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog/confirm-dialog.component';
-import { SearchableSelectComponent } from '../../shared/components/searchable-select/searchable-select.component';
 import { RecruiterHubRoutingModule } from './recruiter-hub-routing.module';
 import { RecruiterHubSharedModule } from './recruiter-hub-shared.module';
 import { RecruiterHubService } from './services/recruiter-hub.service';
@@ -23,7 +20,12 @@ import { RecruiterActivityLogsComponent } from './pages/activity-logs/activity-l
 import { RecruiterProfileComponent } from './pages/recruiter-profile/recruiter-profile.component';
 
 @NgModule({
-  declarations: [
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RecruiterHubSharedModule,
+    RecruiterHubRoutingModule,
     RecruiterDashboardComponent,
     CandidatesComponent,
     CandidateDetailsComponent,
@@ -36,15 +38,18 @@ import { RecruiterProfileComponent } from './pages/recruiter-profile/recruiter-p
     RecruiterActivityLogsComponent,
     RecruiterProfileComponent,
   ],
-  imports: [
-    JobApplicantsComponent,
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    SearchableSelectComponent,
-    ConfirmDialogComponent,
-    RecruiterHubSharedModule,
-    RecruiterHubRoutingModule,
+  exports: [
+    RecruiterDashboardComponent,
+    CandidatesComponent,
+    CandidateDetailsComponent,
+    JobsComponent,
+    JobDetailsComponent,
+    MatchesComponent,
+    ShortlistsComponent,
+    ComparisonComponent,
+    RecruiterAnalyticsComponent,
+    RecruiterActivityLogsComponent,
+    RecruiterProfileComponent,
   ],
   providers: [RecruiterHubService, CandidateService, RecruiterJobService, RecruiterMatchService],
 })

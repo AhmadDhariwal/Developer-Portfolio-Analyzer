@@ -19,7 +19,8 @@ type CacheOwner =
   | 'notifications'
   | 'support'
   | 'saved-previews'
-  | 'organizations';
+  | 'organizations'
+  | 'recruiter-profile';
 
 @Injectable({ providedIn: 'root' })
 export class FrontendCacheInvalidationService implements OnDestroy {
@@ -94,6 +95,7 @@ export class FrontendCacheInvalidationService implements OnDestroy {
     this.run('support');
     this.run('saved-previews');
     this.run('organizations');
+    this.run('recruiter-profile');
   }
 
   clearProfileCache(): void {

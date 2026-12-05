@@ -220,7 +220,9 @@ const getPortfolioReadiness = async (req, res) => {
       summary: 'Solid portfolio with room for improvement in niche areas.',
     };
 
-    const aiResult = profileMode ? null : await aiService.runAIAnalysis(prompt, fallback);
+    const aiResult = profileMode
+      ? null
+      : await aiService.runAIAnalysis(prompt, fallback, undefined, { feature: 'portfolio-score' });
 
     const transparentResult = calculateTransparentScore(
       {

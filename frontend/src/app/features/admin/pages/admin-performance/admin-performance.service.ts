@@ -15,6 +15,7 @@ export interface RecruiterMetric {
   githubAnalyses: number;
   resumeAnalyses: number;
   hiringSuccessRate: number;
+  jobClosureRate?: number | null;
   matchesGenerated: number;
   aiUsage: number;
   activityScore: number;
@@ -27,9 +28,24 @@ export interface RecruiterMetric {
   draftJobs?: number;
   closedJobs?: number;
   shortlists?: number;
-  recentJobsList?: Array<{ _id: string; title: string; status: string; stack: string; createdAt: string; updatedAt: string }>;
+  recentJobsList?: Array<{
+    _id: string;
+    title: string;
+    status: string;
+    stack: string;
+    createdAt: string;
+    updatedAt: string;
+  }>;
   recentCandidates?: Array<{ fullName: string; stack: string; createdAt: string }>;
-  recentActivity?: Array<{ _id: string; action: string; method: string; route: string; statusCode: number; timestamp: string; actorName: string }>;
+  recentActivity?: Array<{
+    _id: string;
+    action: string;
+    method: string;
+    route: string;
+    statusCode: number;
+    timestamp: string;
+    actorName: string;
+  }>;
   score: number;
   joinedAt: string;
 }
@@ -50,20 +66,59 @@ export interface TeamMetric {
   aiUsage?: number;
   matchesGenerated?: number;
   hiringPerformance: number;
+  jobClosureRate?: number | null;
   engagementScore: number;
   performanceScore?: number;
   activityCount?: number;
-  activityTimeline?: Array<{ _id: string; action: string; method: string; route: string; statusCode: number; timestamp: string; actorName: string }>;
-  recentActions?: Array<{ _id: string; action: string; method: string; route: string; statusCode: number; timestamp: string; actorName: string }>;
-  recentJobsList?: Array<{ _id: string; title: string; status: string; stack: string; createdAt: string; updatedAt: string }>;
+  activityTimeline?: Array<{
+    _id: string;
+    action: string;
+    method: string;
+    route: string;
+    statusCode: number;
+    timestamp: string;
+    actorName: string;
+  }>;
+  recentActions?: Array<{
+    _id: string;
+    action: string;
+    method: string;
+    route: string;
+    statusCode: number;
+    timestamp: string;
+    actorName: string;
+  }>;
+  recentJobsList?: Array<{
+    _id: string;
+    title: string;
+    status: string;
+    stack: string;
+    createdAt: string;
+    updatedAt: string;
+  }>;
   recentCandidates?: Array<{ fullName: string; stack: string; createdAt: string }>;
   createdAt: string;
 }
 
-export interface StackItem { stack: string; count: number; }
-export interface TrendItem { label: string; count: number; }
-export interface RecruiterAnalysisUsage { name: string; count: number; recentCount?: number; }
-export interface PerformanceComparison { current: number; previous: number; delta: number; deltaPct: number; }
+export interface StackItem {
+  stack: string;
+  count: number;
+}
+export interface TrendItem {
+  label: string;
+  count: number;
+}
+export interface RecruiterAnalysisUsage {
+  name: string;
+  count: number;
+  recentCount?: number;
+}
+export interface PerformanceComparison {
+  current: number;
+  previous: number;
+  delta: number;
+  deltaPct: number;
+}
 
 export interface PerformanceData {
   period: { days: number; since: string; until?: string; previousSince?: string };
@@ -80,10 +135,20 @@ export interface PerformanceData {
   recruiterMetrics: RecruiterMetric[];
   teamMetrics: TeamMetric[];
   hiringAnalytics: {
-    total: number; open: number; draft: number; closed: number; recentJobs: number;
+    total: number;
+    open: number;
+    draft: number;
+    closed: number;
+    recentJobs: number;
     stackDistribution: StackItem[];
     monthlyTrend: TrendItem[];
-    invitationFunnel: { total: number; pending: number; accepted: number; expired: number; revoked: number };
+    invitationFunnel: {
+      total: number;
+      pending: number;
+      accepted: number;
+      expired: number;
+      revoked: number;
+    };
     acceptanceRate: number;
   };
   aiStats: {
@@ -100,11 +165,20 @@ export interface PerformanceData {
     timestamp: string;
     actorName: string;
   }>;
-  candidateAnalytics?: { candidatesAnalyzed: number; aiEnhancedCandidates: number };
+  candidateAnalytics?: {
+    candidatesAnalyzed: number;
+    aiEnhancedCandidates: number;
+    aiEnhancementVerified?: boolean;
+  };
   aiEffectiveness?: { aiRankCalls: number; matchCalls: number; aiEnhancedRate: number };
   engagementMeta?: { formula?: string; notes?: string[] };
   skillGapTrends?: Array<{ skill: string; count: number }>;
-  portfolioQuality?: { avgGithubScore: number; avgResumeScore: number; avgGrowthPotential: number; sampleSize: number };
+  portfolioQuality?: {
+    avgGithubScore: number;
+    avgResumeScore: number;
+    avgGrowthPotential: number;
+    sampleSize: number;
+  };
   engagementHeatmap?: { days: string[]; buckets: string[]; grid: number[][]; max: number };
   comparisons?: {
     jobsCreated?: PerformanceComparison;
@@ -143,7 +217,7 @@ export class AdminPerformanceService {
 
   getPerformance(
     days = 30,
-    filters: { teamId?: string; recruiterId?: string; stack?: string; jobStatus?: string } = {}
+    filters: { teamId?: string; recruiterId?: string; stack?: string; jobStatus?: string } = {},
   ): Observable<PerformanceData> {
     const params = new URLSearchParams();
     params.set('days', String(days));

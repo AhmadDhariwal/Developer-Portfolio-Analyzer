@@ -1,10 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Optional } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../../../shared/services/api.service';
+import { RecruiterProfileCacheService } from '../../../shared/services/recruiter-profile-cache.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RecruiterHubService {
-  constructor(private readonly api: ApiService) {}
+  constructor(
+    private readonly api: ApiService,
+    @Optional() private readonly profileCache?: RecruiterProfileCacheService,
+  ) {}
 
   getDashboard(): Observable<any> {
     return this.api.getRecruiterHubDashboard();
@@ -19,10 +23,12 @@ export class RecruiterHubService {
   }
 
   getProfile(): Observable<any> {
-    return this.api.getRecruiterHubProfile();
+    return this.profileCache ? this.profileCache.getProfile() : this.api.getRecruiterHubProfile();
   }
 
   updateProfile(payload: Record<string, unknown>): Observable<any> {
-    return this.api.updateRecruiterHubProfile(payload);
+    return this.profileCache
+      ? this.profileCache.updateProfile(payload)
+      : this.api.updateRecruiterHubProfile(payload);
   }
 }

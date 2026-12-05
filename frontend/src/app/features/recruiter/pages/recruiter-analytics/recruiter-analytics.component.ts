@@ -1,10 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs/operators';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterPerformanceChartComponent } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
 
 @Component({
   selector: 'app-recruiter-analytics',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterLink,
+    UiErrorStateComponent,
+    LoaderComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+  ],
   templateUrl: './recruiter-analytics.component.html',
   styleUrl: './recruiter-analytics.component.scss',
 })
@@ -58,12 +72,22 @@ export class RecruiterAnalyticsComponent implements OnInit {
   }
 
   get successGaugeItems(): Array<{ label: string; value: number }> {
-    return [{ label: 'Success', value: Number(this.analytics?.metrics?.successRate || 0) }];
+    const value = this.analytics?.reporting
+      ? this.analytics.reporting.matches.shortlistConversion
+      : this.analytics?.metrics?.successRate;
+    return typeof value === 'number' ? [{ label: 'Shortlisted matches', value }] : [];
+  }
+
+  get shortlistConversionLabel(): string {
+    const value = this.successGaugeItems[0]?.value;
+    return value === undefined ? 'No matches' : `${value}%`;
   }
 
   get successRateHint(): string {
-    const shortlistCount = Number(this.analytics?.metrics?.shortlistedCandidates || 0);
-    return `${shortlistCount} shortlisted`;
+    const shortlistCount = this.analytics?.reporting?.matches?.shortlisted;
+    return shortlistCount === undefined
+      ? 'Share of matches marked shortlisted'
+      : `${shortlistCount} matches marked shortlisted`;
   }
 
   get hasSupplyDemandDemand(): boolean {
@@ -127,6 +151,7 @@ export class RecruiterAnalyticsComponent implements OnInit {
     const payload = response?.analytics || response || {};
     const defaults = this.defaultAnalytics();
     return {
+      reporting: payload?.reporting || null,
       meta: payload?.meta || {},
       metrics: {
         ...defaults.metrics,

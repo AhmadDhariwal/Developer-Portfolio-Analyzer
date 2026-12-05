@@ -1,14 +1,23 @@
 const nodemailer = require('nodemailer');
 const sendgrid = require('@sendgrid/mail');
+const { getEmailConfig } = require('./emailService');
 
-const FRONTEND_BASE_URL = String(process.env.FRONTEND_BASE_URL || '').replace(/\/$/, '');
 const TRANSPORT_TIMEOUT_MS = 30_000;
 const APP_NAME = String(process.env.APP_NAME || 'DevInsight AI');
 const APP_LOGO_URL = String(process.env.APP_LOGO_URL || '').trim();
 const APP_PRIMARY_COLOR = String(process.env.APP_PRIMARY_COLOR || '#0f766e').trim();
 const APP_ACCENT_COLOR = String(process.env.APP_ACCENT_COLOR || '#f59e0b').trim();
 
-const getProvider = () => {
+const legacySmtpConfig = () => {
+  try {
+    return getEmailConfig();
+  } catch {
+    return null;
+  }
+};
+
+const getProvider = (recruiter = false) => {
+  if (recruiter && legacySmtpConfig()) return 'smtp';
   if (process.env.SENDGRID_API_KEY && process.env.SENDGRID_FROM_EMAIL) {
     return 'sendgrid';
   }
@@ -26,8 +35,8 @@ const getProvider = () => {
   return null;
 };
 
-const getEmailProviderStatus = () => {
-  const provider = getProvider();
+const getEmailProviderStatus = (recruiter = false) => {
+  const provider = getProvider(recruiter);
   if (provider) {
     return {
       configured: true,
@@ -39,8 +48,7 @@ const getEmailProviderStatus = () => {
   return {
     configured: false,
     provider: null,
-    reason:
-      'No email provider configured. Set SENDGRID_API_KEY and SENDGRID_FROM_EMAIL, or SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and SMTP_FROM_EMAIL.'
+    reason: 'No email provider configured.'
   };
 };
 
@@ -48,6 +56,25 @@ const toSafeText = (value) =>
   String(value || '')
     .replace(/[<>]/g, '')
     .trim();
+
+const buildInvitationLink = (token) =>
+  `${String(process.env.FRONTEND_BASE_URL || '').replace(/\/+$/, '')}/invitations/accept/${encodeURIComponent(token)}`;
+
+async function withTransportDeadline(send) {
+  let timer;
+  try {
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error('Invitation transport deadline exceeded.')),
+        TRANSPORT_TIMEOUT_MS
+      );
+      timer.unref();
+    });
+    return await Promise.race([send(), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const buildInvitationPayload = ({
   to,
@@ -136,36 +163,42 @@ const buildInviteEmailText = ({
 const sendWithSendGrid = async ({ to, subject, html, text }) => {
   sendgrid.setApiKey(process.env.SENDGRID_API_KEY);
   sendgrid.setTimeout(TRANSPORT_TIMEOUT_MS);
-  await sendgrid.send({
+  const [receipt] = await sendgrid.send({
     to,
     from: process.env.SENDGRID_FROM_EMAIL,
     subject,
     html,
     text
   });
+  return { accepted: receipt?.statusCode >= 200 && receipt.statusCode < 300 };
 };
 
-const sendWithSmtp = async ({ to, subject, html, text }) => {
+const sendWithSmtp = async ({ to, subject, html, text, recruiter }) => {
+  const legacy = recruiter ? legacySmtpConfig() : null;
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number.parseInt(process.env.SMTP_PORT, 10) || 587,
     secure: String(process.env.SMTP_SECURE || 'false').toLowerCase() === 'true',
-    connectionTimeout: TRANSPORT_TIMEOUT_MS,
-    greetingTimeout: TRANSPORT_TIMEOUT_MS,
-    socketTimeout: TRANSPORT_TIMEOUT_MS,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS
-    }
+    },
+    ...legacy?.transport,
+    connectionTimeout: TRANSPORT_TIMEOUT_MS,
+    greetingTimeout: TRANSPORT_TIMEOUT_MS,
+    socketTimeout: TRANSPORT_TIMEOUT_MS
   });
 
-  await transporter.sendMail({
-    from: process.env.SMTP_FROM_EMAIL,
+  const receipt = await transporter.sendMail({
+    from: legacy?.from || process.env.SMTP_FROM_EMAIL,
     to,
     subject,
     html,
     text
   });
+  return {
+    accepted: receipt.accepted?.some((recipient) => String(recipient).toLowerCase() === to)
+  };
 };
 
 const sendInvitationEmail = async ({
@@ -185,15 +218,16 @@ const sendInvitationEmail = async ({
     inviterName
   });
 
-  const provider = getProvider();
-  const invitationLink = `${FRONTEND_BASE_URL}/invitations/accept/${normalized.token}`;
+  const recruiter = normalized.role === 'recruiter';
+  const provider = getProvider(recruiter);
+  const invitationLink = buildInvitationLink(normalized.token);
 
   if (!provider) {
-    const status = getEmailProviderStatus();
+    const status = getEmailProviderStatus(recruiter);
     return {
       sent: false,
       provider: null,
-      invitationLink,
+      retryable: true,
       reason: status.reason
     };
   }
@@ -215,29 +249,30 @@ const sendInvitationEmail = async ({
   });
 
   try {
-    if (provider === 'sendgrid') {
-      await sendWithSendGrid({ to: normalized.to, subject, html, text });
-    } else {
-      await sendWithSmtp({ to: normalized.to, subject, html, text });
-    }
-
-    return {
-      sent: true,
-      provider,
-      invitationLink
-    };
+    const { accepted } = await withTransportDeadline(() =>
+      provider === 'sendgrid'
+        ? sendWithSendGrid({ to: normalized.to, subject, html, text })
+        : sendWithSmtp({ to: normalized.to, subject, html, text, recruiter })
+    );
+    return { sent: Boolean(accepted), provider, deliveryUncertain: !accepted };
   } catch (error) {
     const httpStatus = Number(error.response?.statusCode || error.response?.status);
+    const smtpStatus = Number(error.responseCode);
+    const knownSmtpFailure =
+      (smtpStatus >= 400 && smtpStatus < 600) ||
+      ['EAUTH', 'EENVELOPE', 'EDNS'].includes(error.code);
     return {
       sent: false,
       provider,
-      invitationLink,
       // A transport error after submission may have lost the delivery acknowledgment.
       deliveryUncertain:
         provider === 'sendgrid'
-          ? !httpStatus || httpStatus === 408 || httpStatus >= 500
-          : !error.responseCode && !['EAUTH', 'EENVELOPE', 'EDNS'].includes(error.code),
-      reason: error.message || 'Email provider error.'
+          ? !(httpStatus >= 400 && httpStatus < 500) || httpStatus === 408
+          : !knownSmtpFailure,
+      retryable:
+        provider === 'sendgrid'
+          ? httpStatus === 429
+          : (smtpStatus >= 400 && smtpStatus < 500) || error.code === 'EDNS'
     };
   }
 };
@@ -245,5 +280,6 @@ const sendInvitationEmail = async ({
 module.exports = {
   sendInvitationEmail,
   buildInvitationPayload,
+  buildInvitationLink,
   getEmailProviderStatus
 };

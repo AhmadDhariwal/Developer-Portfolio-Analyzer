@@ -1,0 +1,144 @@
+{
+  "task": "DPA P1.8B1.2",
+  "fixture": "Fresh isolated MongoDB replica sets and mounted Recruiter Hub/legacy Express routes on loopback",
+  "command": "node --test --test-concurrency=2 --test-reporter=tap backend/src/tests/recruiter/recruiterProfileTenantAccess.integration.test.js backend/src/tests/recruiter/recruiterOrganizationAuthorization.integration.test.js",
+  "result": {
+    "exitCode": 0,
+    "suites": 2,
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 43455.1102
+  },
+  "profile": {
+    "checks": [
+      {
+        "kind": "affiliation",
+        "get": 200,
+        "patch": 200,
+        "getModelWrites": 0,
+        "rawGetStateUnchanged": true,
+        "affiliationUnchanged": true,
+        "auditEvents": 1
+      },
+      {
+        "kind": "direct fallback",
+        "get": 200,
+        "patch": 200,
+        "getModelWrites": 0,
+        "rawGetStateUnchanged": true,
+        "affiliationUnchanged": true,
+        "auditEvents": 1
+      },
+      {
+        "kind": "team fallback",
+        "get": 200,
+        "patch": 200,
+        "getModelWrites": 0,
+        "rawGetStateUnchanged": true,
+        "affiliationUnchanged": true,
+        "auditEvents": 1
+      },
+      {
+        "case": "denials",
+        "http": [
+          {
+            "label": "disabled direct grant veto",
+            "status": 403
+          },
+          {
+            "label": "invited direct grant veto",
+            "status": 403
+          },
+          {
+            "label": "suspended",
+            "status": 403
+          },
+          {
+            "label": "wrong role",
+            "status": 403
+          },
+          {
+            "label": "stale",
+            "status": 401
+          }
+        ],
+        "wrongTenantServiceGetAndPatch": 403,
+        "rawStateUnchanged": true
+      },
+      {
+        "case": "audit failure",
+        "status": 500,
+        "rawStateUnchanged": true
+      },
+      {
+        "case": "direct revocation",
+        "status": 403,
+        "profileUnchanged": true,
+        "profileAuditEvents": 0
+      },
+      {
+        "case": "team revocation",
+        "status": 403,
+        "profileUnchanged": true,
+        "profileAuditEvents": 0
+      },
+      {
+        "case": "team deactivation",
+        "status": 403,
+        "profileUnchanged": true,
+        "profileAuditEvents": 0
+      },
+      {
+        "case": "suspension",
+        "status": 403,
+        "profileUnchanged": true,
+        "profileAuditEvents": 0
+      },
+      {
+        "case": "tenant move",
+        "status": 403,
+        "profileUnchanged": true,
+        "profileAuditEvents": 0
+      }
+    ],
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 235,
+      "productionDataUsed": false
+    }
+  },
+  "existingAuthorization": {
+    "resolverReadOnly": {
+      "case": "read-only context resolution",
+      "outcomes": ["valid", "absent", "invalid", "ambiguous", "suspended"],
+      "resolverAndOverviewWriteSpyCalls": 0,
+      "rawGovernanceSnapshotsEqual": true,
+      "conflictingFallbackKeepsLatestSelection": true,
+      "staleSession": 401,
+      "sanitizedWarnings": true
+    },
+    "teamFallback": {
+      "case": "team fallback",
+      "nonActiveDirectStatuses": ["disabled", "invited"],
+      "denied": 403,
+      "affiliationNotPersistedOnDenial": true,
+      "missingDirectTeamCompatibility": 200,
+      "fallbackMembershipRole": "manager",
+      "membershipFallbackJobCreated": 201,
+      "foreignTenantJobDenied": 404,
+      "affiliationNotPersistedOnSuccess": true
+    },
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 373,
+      "productionDataUsed": false
+    }
+  },
+  "staticChecks": {
+    "javascriptSyntaxFiles": 6,
+    "prettierWriteAndCheck": true,
+    "gitWhitespace": true
+  }
+}

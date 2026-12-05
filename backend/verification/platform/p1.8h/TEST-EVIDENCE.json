@@ -1,0 +1,81 @@
+{
+  "verdict": "CONDITIONAL PASS",
+  "backendUnit": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      "backend/src/tests/core/aiUsageReadiness.test.js",
+      "backend/src/tests/core/aiProviderPlatform.test.js"
+    ]
+  },
+  "providerAdmission": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "database": "disposable loopback MongoDB",
+    "included": [
+      "atomic quota",
+      "independent worker concurrency",
+      "lease expiration",
+      "shared circuit recovery"
+    ]
+  },
+  "workerSettings": {
+    "status": "PASS",
+    "fixture": "disposable Redis and MongoDB",
+    "note": "Default sandbox denied the first MongoDB loopback connection; permitted rerun passed."
+  },
+  "accountingFresh": {
+    "status": "PASS",
+    "browser": "Chrome against built Angular assets",
+    "knownFixtureCostUsdNanos": 6205500,
+    "attempts": 14,
+    "executions": 12,
+    "priced": 7,
+    "inputTokens": 2387,
+    "outputTokens": 471,
+    "tenantAttempts": [6, 8],
+    "cacheHitDispatches": 0,
+    "recovery": {
+      "pendingAfterKill": 1,
+      "duplicateWritesCollapsed": true,
+      "recoveredWriteRetries": 2,
+      "replayExhaustionObservable": true,
+      "concurrentReplayPersistedOneTerminal": true
+    },
+    "cleanup": {
+      "mongoStopped": true,
+      "temporaryFilesRemoved": 207,
+      "productionDataUsed": false
+    }
+  },
+  "capacity": {
+    "status": "PASS",
+    "records": 10000,
+    "selected": 5000,
+    "keysExamined": 5000,
+    "samples": 12,
+    "p50Ms": 113.03,
+    "p95Ms": 163.38,
+    "unresolved": 500
+  },
+  "frontend": {
+    "angularPassed": 5,
+    "angularFailed": 0,
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "budgetWarnings": 0,
+    "initialRawBytes": 467212,
+    "initialGzipBytes": 135188
+  },
+  "static": {
+    "prettier": "PASS",
+    "nodeSyntax": "PASS",
+    "workingTreeWhitespace": "PASS",
+    "stagedWhitespace": "Six pre-existing Markdown hard-break lines flagged across three staged P1.8G.3 reports. Left intact as required."
+  },
+  "liveProviderCalls": 0,
+  "productionInvoiceEvidence": "not supplied",
+  "productionAlertDelivery": "not verified"
+}

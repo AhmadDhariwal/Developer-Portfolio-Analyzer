@@ -1,0 +1,207 @@
+{
+  "branch": "fix/architect-1",
+  "head": "2b14c9815b3460ac3641c79775c1b03f8288c072",
+  "targetBranch": null,
+  "initialStagedAndPreserved": [
+    {
+      "change": "M",
+      "path": "backend/src/core/workers/workerRuntime.js",
+      "headBlob": "4066d47864d531fd9ef1852bcc579b774a526a85",
+      "indexBlob": "1eb437da28dabb393c37569e6dd86a601a9e929b"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/super-admin/services/platformHealthService.js",
+      "headBlob": "439bfd9186e45fba445279707e6e73d9a607556d",
+      "indexBlob": "1c3cce4fc475c90657923461c13509177c6a4231"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/tests/core/workerRuntime.integration.test.js",
+      "headBlob": "139def237649f567087c0b3eb5a186ffabd92acb",
+      "indexBlob": "ce8041c0da72193902f8dd088175629193b122c1"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/tests/fixtures/platformWorkerRuntimePreload.cjs",
+      "headBlob": "3ccdefa0fff39b5ca3a856368ca7327769ad10da",
+      "indexBlob": "8121c4bc04220d1f2e35f198ce64d23e0d47b6db"
+    },
+    {
+      "change": "M",
+      "path": "backend/verification/platform/p1.8e2/DEPLOYMENT-AND-ROLLBACK.md",
+      "headBlob": "4544f64dfdf019e06d0c87c07de72d01c69ec455",
+      "indexBlob": "e782c55625fa98bbde45063da31a8b5f4b3db09a"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/FILE-INVENTORY.json",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "f475654be28c2b4e5d2148f05951298359bea56f"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/FINAL-ACCEPTANCE.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "262d052b7dcd404ac182ce1b66d2aef95481bddd"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/GIT-PRESERVATION-REPORT.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "cf8c8f0647f4f774d4fea20ec61848ead58a82f1"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/HEALTH-EVIDENCE.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "5f29ac5fdf8d79575f92bf9c3d437cb797afe6dc"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/IMPLEMENTATION-REPORT.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "7ccb153e0f6cef78486bd4b489899425beca0bd4"
+    },
+    {
+      "change": "M",
+      "path": "backend/verification/platform/p1.8e2/RUNTIME-AND-RECOVERY-CONTRACT.md",
+      "headBlob": "6340f2d458c068912e712f476dc5b55f6d38f058",
+      "indexBlob": "6c510b442737e34dfa2d931d0c58cd8b70fe3e9e"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/TEST-EVIDENCE.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "269604602c8d89a493055bcb890b5cf3a52a0b7a"
+    },
+    {
+      "change": "M",
+      "path": "backend/verification/platform/p1.8e2/WORKER-OWNERSHIP-MATRIX.md",
+      "headBlob": "75e24f4ddb10241a7a61fa3dad9d330e32d5f0c9",
+      "indexBlob": "a935fb31d5f574124b89547e513fe26a855e7010"
+    }
+  ],
+  "e21WorkingTree": [
+    {
+      "change": "M",
+      "path": "backend/src/core/messaging/emailRetryQueueService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/workers/workerCatalog.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/workers/workerRuntime.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/courses/services/courseCatalogMaintenanceService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionIngestionService.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportDueSlot.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/core/workerResilience.integration.test.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/fixtures/platformWorkerResilienceProcess.cjs"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/FAILURE-EVIDENCE.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/FILE-INVENTORY.json"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/FINAL-ACCEPTANCE.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/GIT-PRESERVATION-REPORT.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/IMPLEMENTATION-REPORT.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/PERFORMANCE-EVIDENCE.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/PRODUCTION-GATES.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/SCHEDULER-RECOVERY-MATRIX.md"
+    }
+  ],
+  "finalTestedSources": [
+    {
+      "path": "backend/src/core/messaging/emailRetryQueueService.js",
+      "sha256": "dd8cffc35b3cd41154835a72ac2ee9bce2cce590d0457eae24023b85b6a2c3f6"
+    },
+    {
+      "path": "backend/src/core/workers/workerCatalog.js",
+      "sha256": "6a5a2058d7efb92443d28fbd182dced5d5a0e9e4fe10223f020a9a2ee7f31a3b"
+    },
+    {
+      "path": "backend/src/core/workers/workerRuntime.js",
+      "sha256": "d7935b9c6d80fb8a0090abf2dc8c9088a870271f275682f3b53ca4cc0bea10b1"
+    },
+    {
+      "path": "backend/src/modules/courses/services/courseCatalogMaintenanceService.js",
+      "sha256": "606054630792584e556ac3ba7c07d480cef341dadad7be0a03d997523995ffe3"
+    },
+    {
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionIngestionService.js",
+      "sha256": "11f38f6acfc6c776abdda117ab33227dfe92ae72932a3531af8fa1a099ece120"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformHealthService.js",
+      "sha256": "5647a56fea80cac0de5f2786373b674ccde2a8b6501abca2b13b5baa667570ca"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportDueSlot.js",
+      "sha256": "73f10d8dcecd03352f271d07c15441ac63b6684f6ab2dbdeceedcbaf85a43247"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js",
+      "sha256": "cdd934195e7bca332f3993c71e08237b786bc3f818b2b1fe5afe96a00efb2fbd"
+    },
+    {
+      "path": "backend/src/tests/core/workerResilience.integration.test.js",
+      "sha256": "fa2b878244922ffb21051eb7c541b24c4588d12251cb82931e85c444b92fdbb1"
+    },
+    {
+      "path": "backend/src/tests/core/workerRuntime.integration.test.js",
+      "sha256": "4cc074994498478d4cc18f56a75084f4c55ec602c5250c6ad1e87daaa345294d"
+    },
+    {
+      "path": "backend/src/tests/fixtures/platformWorkerResilienceProcess.cjs",
+      "sha256": "2bd5e1e3808857de67ee520e9f297d4f420efdb11ee8a1ca3c5a837a016f622f"
+    },
+    {
+      "path": "backend/src/tests/fixtures/platformWorkerRuntimePreload.cjs",
+      "sha256": "d70fe7148c37cdec5ba557a946d6f0fdde0f8ad132767d2f6ce046b043080dab"
+    }
+  ],
+  "moved": [],
+  "deleted": []
+}

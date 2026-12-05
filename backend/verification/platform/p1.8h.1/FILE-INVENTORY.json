@@ -1,0 +1,117 @@
+{
+  "branch": "fix/architect-1",
+  "head": "342ded55e287734136a723c3233a0b44c7d928c4",
+  "preflightAndFinalIndexFingerprint": "8e5f08661427d1887b62339f7c6f0fff995724f6",
+  "preservedIndexEntries": [
+    "100644 050d63e555b1d242711f11d26628dbba2cce7ce0 0\tbackend/src/core/ai/aiProviderManager.js",
+    "100644 c37d29d1ac7e9a370a02ba3c7f89d0e5af1d8675 0\tbackend/src/core/ai/aiUsageLedger.js",
+    "100644 eeda58cba1e787452c9d2f6a4d0dafe770c7d18b 0\tbackend/src/core/ai/aiUsagePricing.js",
+    "100644 2bc681a44de021f44fcd3d16a27ad8fd019c663c 0\tbackend/src/core/ai/aiUsageReconciliation.js",
+    "100644 b005fd4692ed147400013115cf4f442c9471c63a 0\tbackend/src/scripts/reconcileAiUsage.js",
+    "100644 b1f77ae70d1e813abd5b1df9bfd4d73e368c2035 0\tbackend/src/tests/core/aiUsage.integration.test.js",
+    "100644 929ecab6b9859e871df4c3224969a543f010f1d4 0\tbackend/src/tests/core/aiUsageCapacity.integration.test.js",
+    "100644 4502550b6a1afd99666bf0baeb52c339b38451da 0\tbackend/src/tests/core/aiUsageReadiness.test.js",
+    "100644 89506d18314c940e39ec78d5ed4fb6279056c01e 0\tbackend/verification/platform/p1.8h/AI-COVERAGE-MATRIX.md",
+    "100644 d9e6cebaaaa01cdc0fe8a7a10efdd901250d5393 0\tbackend/verification/platform/p1.8h/FILE-INVENTORY.json",
+    "100644 f0a35bb950cde56e5889835dd550852e5903aa41 0\tbackend/verification/platform/p1.8h/FINAL-ACCEPTANCE.md",
+    "100644 8087587f86b806401c26b786730ef2b3a5a6c7dd 0\tbackend/verification/platform/p1.8h/GIT-PRESERVATION-REPORT.md",
+    "100644 367ad17591aea8b1e8be51d6a5f190cb51e23915 0\tbackend/verification/platform/p1.8h/IMPLEMENTATION-REPORT.md",
+    "100644 e1c839313d611d354b34699a98e942ba8b51ea1e 0\tbackend/verification/platform/p1.8h/PERFORMANCE-AND-CAPACITY.md",
+    "100644 ad16e19617dbc66ac051e7d104e0a2b814efd9e9 0\tbackend/verification/platform/p1.8h/PRICING-AND-COST-REPORT.md",
+    "100644 5dcd9f463b4186d86c8649cd6c2acdebf1884f40 0\tbackend/verification/platform/p1.8h/RECOVERY-AND-RECONCILIATION.md",
+    "100644 d7c18661fc684308da08bc7777ba844d18751c74 0\tbackend/verification/platform/p1.8h/REMAINING-LIMITATIONS.md",
+    "100644 a781be123aee2621cb899115d3f2b3c501b8cf0e 0\tbackend/verification/platform/p1.8h/TEST-EVIDENCE.json",
+    "100644 7764b19ddd7b8841b4995ad907ca559bcd79a264 0\tfrontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+    "100644 2e5f2647d98517e77529a39af2df4d006400ef1d 0\tfrontend/src/app/features/super-admin/platform-analytics-health.spec.ts"
+  ],
+  "modified": [
+    {
+      "path": "backend/observability/prometheus-alerts.yml",
+      "sha256": "8232e9059840eebf61ceae316ed055f54980bce41eaa1888f85a4488638a54a1",
+      "bytes": 1481
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageLedger.js",
+      "sha256": "c1b705a3e47eb3347630c3b7c486c1630bb8e0bcf20d83727652628fec0a70b7",
+      "bytes": 11407
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageReconciliation.js",
+      "sha256": "1b4123b1c2949b89b75db4ab460382b6964204fcaccb0dc6ca4b17e6a0ab2cdf",
+      "bytes": 5682
+    }
+  ],
+  "addedCodeAndFixtures": [
+    {
+      "path": "backend/observability/prometheus-alerts.test.yml",
+      "sha256": "d67f5f4cd46f2a2f1da6ad2db7f133d49ab9a49c2c84c785afb2adadc5451feb",
+      "bytes": 2050
+    },
+    {
+      "path": "backend/src/tests/core/aiProductionGates.test.js",
+      "sha256": "8e5ebd04e0a5423c40cb615cc4a2843bdc4c3eecf513ca8573e0e5b1dd68c062",
+      "bytes": 3967
+    },
+    {
+      "path": "backend/src/tests/fixtures/p18h1Reconciliation.json",
+      "sha256": "8c485c8a3c7cce5a4af575e68ea3c36e81bed55e4b7fe3ffff89326ae6a13fee",
+      "bytes": 1486
+    }
+  ],
+  "evidence": [
+    {
+      "path": "backend/verification/platform/p1.8h.1/FINAL-ACCEPTANCE.md",
+      "sha256": "b4310a9c75b1ce9ec1601e4e759d2f4290721b8f6f6900fa79d03823815d6ed0",
+      "bytes": 2167
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/GIT-PRESERVATION-REPORT.md",
+      "sha256": "4a03443839beeb444ed61f1260cbe5585646f038b19a319f7d9d552bbeafc63b",
+      "bytes": 2103
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/INVOICE-RECONCILIATION-READINESS.md",
+      "sha256": "816c8caee8c6910cca8bf4e09f2bf9130dd89399df5cdcfbce3682c49daae32d",
+      "bytes": 3286
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/PRICING-COVERAGE.md",
+      "sha256": "2840f758b78bf2c5d1a0f3ea9e00aabea4f0e3a116d1c43b94a479769ecb4b63",
+      "bytes": 2913
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/PRODUCTION-READINESS-MATRIX.md",
+      "sha256": "d72e9acfb2789dcf29204680dcebd395b94c4eb48dc73a4bcd388e9d69de3527",
+      "bytes": 2570
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/PROVIDER-WORKER-COVERAGE.md",
+      "sha256": "73c7d313618763a4870347960530a759c180fc7a3b02f94e413dd9ba0f72973a",
+      "bytes": 4478
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/RECOVERY-ALERT-VERIFICATION.md",
+      "sha256": "4c180ef949846c9611f24706291a3bc8e895873af9c72008aa587bf7d886e5da",
+      "bytes": 2952
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/REMAINING-LIMITATIONS.md",
+      "sha256": "22d4b6ab3bcebcfd4939e74c8a5611a58b85f75fc361da5cc2b84c881a4e2b15",
+      "bytes": 1030
+    },
+    {
+      "path": "backend/verification/platform/p1.8h.1/TEST-EVIDENCE.json",
+      "sha256": "cbf4e0439a74fd9f982d31011d21cc8f81ecffcdd1c4679f1d482dd4ce7eb6bc",
+      "bytes": 3475
+    }
+  ],
+  "inventorySelf": "backend/verification/platform/p1.8h.1/FILE-INVENTORY.json",
+  "moved": [],
+  "deletedRepositoryFiles": [],
+  "staticChecks": {
+    "nodeSyntax": "passed",
+    "sourceAndFixtureFormatting": "passed",
+    "gitStagedWhitespace": "passed",
+    "gitUnstagedWhitespace": "passed"
+  }
+}

@@ -7,8 +7,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: 'High API latency'
-          description: 'P95 latency is above 1.8s for 5 minutes.'
+          summary: "High API latency"
+          description: "P95 latency is above 1.8s for 5 minutes."
 
       - alert: DPAHighErrorRate
         expr: (sum(rate(dpa_http_errors_total[5m])) / sum(rate(dpa_http_requests_total[5m]))) > 0.2
@@ -16,5 +16,21 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: 'High API error rate'
-          description: '5xx error rate is above 20% for 5 minutes.'
+          summary: "High API error rate"
+          description: "5xx error rate is above 20% for 5 minutes."
+
+      - alert: DPAAIUsageRecoveryExhausted
+        expr: sum by (environment, deployment, phase) (increase(dpa_ai_usage_write_failures_total{phase="recovery"}[15m])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "AI usage recovery retries exhausted"
+          description: "Check the retained recovery stream and unresolved accounting backlog."
+
+      - alert: DPAAIUsageRepeatedWriteFailures
+        expr: sum by (environment, deployment, phase) (increase(dpa_ai_usage_write_failures_total{phase=~"intent|outcome"}[15m])) >= 2
+        labels:
+          severity: warning
+        annotations:
+          summary: "Repeated AI usage accounting write failures"
+          description: "Check accounting database availability and retained recovery events."

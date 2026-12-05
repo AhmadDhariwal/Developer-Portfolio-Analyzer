@@ -57,7 +57,7 @@ const getRedisUrl = () => {
   if (!host) return '';
   const requestedPort = Number.parseInt(
     process.env.UPSTASH_REDIS_PORT || String(UPSTASH_DEFAULT_PORT),
-    10,
+    10
   );
   const port =
     Number.isInteger(requestedPort) && requestedPort > 0 && requestedPort <= 65535
@@ -78,7 +78,7 @@ const runWithCommandTimeout = async (operation, commandTimeoutMs = REDIS_COMMAND
           reject(error);
         }, commandTimeoutMs);
         timeout.unref?.();
-      }),
+      })
     ]);
   } finally {
     if (timeout) clearTimeout(timeout);
@@ -101,12 +101,12 @@ const createCommandProxy = (redisClient, commandTimeoutMs = REDIS_COMMAND_TIMEOU
             return: () =>
               typeof iterator.return === 'function'
                 ? iterator.return()
-                : Promise.resolve({ done: true }),
+                : Promise.resolve({ done: true })
           };
         };
       }
       return (...args) => runWithCommandTimeout(() => value.apply(target, args), commandTimeoutMs);
-    },
+    }
   });
 
 const scheduleReconnect = () => {
@@ -160,8 +160,8 @@ const initRedisCache = async ({ silent = false, probeOnly = false } = {}) => {
         reconnectStrategy: (retries) => {
           if (closing || retries >= 2) return false;
           return Math.min(500, 150 * (retries + 1));
-        },
-      },
+        }
+      }
     });
   } catch (error) {
     if (!silent)
@@ -232,7 +232,7 @@ const getCacheJsonWithMeta = async (key) => {
       layer: 'memory',
       expiresAt: memoryCache.get(key).expiresAt,
       memoryMs: nowMs() - startedAt,
-      redisMs: 0,
+      redisMs: 0
     };
   }
   const memoryMs = nowMs() - startedAt;
@@ -243,7 +243,7 @@ const getCacheJsonWithMeta = async (key) => {
     const readStartedAt = Date.now();
     const [raw, remainingMs] = await redis.eval(
       "local value = redis.call('GET', KEYS[1]); if not value then return {false, -2} end; return {value, redis.call('PTTL', KEYS[1])}",
-      { keys: [key], arguments: [] },
+      { keys: [key], arguments: [] }
     );
     const redisMs = nowMs() - redisStartedAt;
     if (!raw || Number(remainingMs) <= 0) return { value: null, layer: 'miss', memoryMs, redisMs };
@@ -253,7 +253,7 @@ const getCacheJsonWithMeta = async (key) => {
     // replacement value's longer TTL during a concurrent write.
     const ttlMs = Math.min(
       Number(remainingMs),
-      (isInterviewKey(key) ? INTERVIEW_MEMORY_TTL_SECONDS : CACHE_TTL_SECONDS) * 1000,
+      (isInterviewKey(key) ? INTERVIEW_MEMORY_TTL_SECONDS : CACHE_TTL_SECONDS) * 1000
     );
     if (ttlMs > 0)
       setMemoryCacheJson(key, value, Math.max(0, readStartedAt + ttlMs - Date.now()) / 1000);
@@ -262,7 +262,7 @@ const getCacheJsonWithMeta = async (key) => {
       layer: 'redis',
       expiresAt: readStartedAt + Number(remainingMs),
       memoryMs,
-      redisMs,
+      redisMs
     };
   } catch {
     console.warn('[redis] cache read failed; using application fallback.');
@@ -370,7 +370,7 @@ const releaseCacheLock = async (key, token) => {
   try {
     await redis.eval(
       "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end",
-      { keys: [key], arguments: [token] },
+      { keys: [key], arguments: [token] }
     );
   } catch {
     console.warn('[redis] cache lock release failed; continuing without Redis.');
@@ -383,7 +383,7 @@ const releaseCacheLock = async (key, token) => {
 const resolveInterviewCacheKey = async (key, topicKey) => {
   const names = [
     'interview:revision:global',
-    `interview:revision:topic=${encodeURIComponent(topicKey)}`,
+    `interview:revision:topic=${encodeURIComponent(topicKey)}`
   ];
   const redis = getRedisCacheClient();
   if (redis) {
@@ -524,6 +524,7 @@ const closeRedisCache = async () => {
 };
 
 module.exports = {
+  isRedisConfigured: () => Boolean(getRedisUrl()),
   CACHE_TTL_SECONDS,
   initRedisCache,
   closeRedisCache,
@@ -540,5 +541,5 @@ module.exports = {
   acquireCacheLock,
   releaseCacheLock,
   invalidateInterviewPrepCache,
-  resolveInterviewCacheKey,
+  resolveInterviewCacheKey
 };

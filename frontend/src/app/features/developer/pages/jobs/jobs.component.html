@@ -54,7 +54,11 @@
     <section class="internal-jobs-tab" aria-label="Internal jobs and direct applications">
       @for (owner of [contextOwner]; track owner) {
         @if (owner) {
-          <app-internal-jobs />
+          @defer (when view === 'internal') {
+            <app-internal-jobs />
+          } @placeholder {
+            <p class="feed-note" role="status">Loading internal jobs…</p>
+          }
         }
       }
     </section>

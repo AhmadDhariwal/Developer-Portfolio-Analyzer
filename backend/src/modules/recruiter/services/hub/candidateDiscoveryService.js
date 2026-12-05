@@ -1,4 +1,7 @@
 const mongoose = require('mongoose');
+const {
+  hasRecruiterMembershipFallback
+} = require('../../../../core/middleware/organizationContextResolver');
 const User = require('../../../auth/models/user');
 const Organization = require('../../../admin/models/organization');
 const Membership = require('../../../admin/models/membership');
@@ -46,12 +49,11 @@ async function withCandidateReadScope(
         if (scope.recruiterId) {
           const actor = await User.findOne({
             _id: scope.recruiterId,
-            organizationId: orgId,
             role: 'recruiter',
             isActive: { $ne: false }
           })
             .session(session)
-            .select('sessionRevision')
+            .select('organizationId role sessionRevision')
             .lean();
           const membership = await Membership.findOne({
             userId: scope.recruiterId,
@@ -61,10 +63,14 @@ async function withCandidateReadScope(
             .session(session)
             .select('status')
             .lean();
+          const hasAffiliation =
+            actor?.organizationId instanceof mongoose.Types.ObjectId &&
+            actor.organizationId.equals(orgId);
           if (
             !actor ||
             Number(actor.sessionRevision || 0) !== Number(sessionRevision) ||
-            (membership && membership.status !== 'active')
+            (membership && membership.status !== 'active') ||
+            (!hasAffiliation && !(await hasRecruiterMembershipFallback(actor, orgId, session)))
           )
             throw unavailable('Recruiter access is unavailable.', 403);
         }

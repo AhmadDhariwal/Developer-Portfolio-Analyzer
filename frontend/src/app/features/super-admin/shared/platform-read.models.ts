@@ -1,6 +1,7 @@
 export type CapacityStatus = 'within_limit' | 'near_limit' | 'at_limit' | 'exceeded';
 
 export type HealthStatus = 'healthy' | 'degraded' | 'unavailable' | 'unconfigured' | 'unverified';
+export type WorkerHealthStatus = HealthStatus | 'disabled' | 'idle' | 'running' | 'stale';
 
 export interface OrganizationDirectoryPage {
   records: {
@@ -184,7 +185,13 @@ export interface PlatformSystemHealth {
     running: boolean;
     enabled: boolean;
     intervalMs: number | null;
-    status: HealthStatus;
+    status: WorkerHealthStatus;
     detail: string;
+    source?: 'shared' | 'local';
+    heartbeatAt?: string | null;
+    lastSuccessAt?: string | null;
+    oldestDueAt?: string | null;
+    oldestDueAgeMs?: number | null;
+    backlogVerified?: boolean;
   }[];
 }
