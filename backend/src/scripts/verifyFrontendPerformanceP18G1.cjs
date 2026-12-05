@@ -14,6 +14,7 @@ const mongoose = require('mongoose');
 
 const { startMongo } = require('../tests/fixtures/disposableRequestMongo');
 const { startBrowser } = require('../tests/fixtures/disposableBrowser');
+const { verifyNavbarSearch } = require('./p18g2SearchVerification.cjs');
 
 // Isolate fixture process from local .env and external providers.
 require('dotenv').config = () => ({ parsed: {} });
@@ -140,13 +141,18 @@ function pctDelta(before, after) {
 function analyzeCompiledDist(distPath) {
   const root = path.resolve(distPath);
   const browserRoot = path.join(root, 'browser');
-  assert.ok(fs.existsSync(path.join(browserRoot, 'index.html')), 'Missing browser/index.html in ' + root);
+  assert.ok(
+    fs.existsSync(path.join(browserRoot, 'index.html')),
+    'Missing browser/index.html in ' + root
+  );
   const indexHtml = fs.readFileSync(path.join(browserRoot, 'index.html'), 'utf8');
   const initialNames = new Set(
     [...indexHtml.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => m[1])
   );
   const statsPath = path.join(root, 'stats.json');
-  const stats = fs.existsSync(statsPath) ? JSON.parse(fs.readFileSync(statsPath, 'utf8')) : { outputs: {} };
+  const stats = fs.existsSync(statsPath)
+    ? JSON.parse(fs.readFileSync(statsPath, 'utf8'))
+    : { outputs: {} };
   const outputByBasename = new Map(
     Object.entries(stats.outputs || {}).map(([file, meta]) => [path.basename(file), meta])
   );
@@ -171,7 +177,9 @@ function analyzeCompiledDist(distPath) {
     .map((name) => {
       const fullPath = path.join(browserRoot, name);
       const buf = fs.readFileSync(fullPath);
-      const outputMatch = Object.entries(stats.outputs || {}).find(([file]) => path.basename(file) === name);
+      const outputMatch = Object.entries(stats.outputs || {}).find(
+        ([file]) => path.basename(file) === name
+      );
       return {
         name,
         type: name.endsWith('.css') ? 'css' : 'js',
@@ -219,7 +227,7 @@ function analyzeCompiledDist(distPath) {
   };
 }
 
-async function seedFixture() {
+async function seedFixture(searchVariant) {
   const id = () => new mongoose.Types.ObjectId();
   const orgId = id();
   const otherOrgId = id();
@@ -319,11 +327,44 @@ async function seedFixture() {
   ]);
 
   await Team.create([
-    { _id: teamId, organizationId: orgId, name: 'Platform Core', slug: 'platform-core', createdBy: admin._id },
-    { _id: teamTwoId, organizationId: orgId, name: 'Applied AI', slug: 'applied-ai', createdBy: admin._id }
+    {
+      _id: teamId,
+      organizationId: orgId,
+      name: 'Platform Core',
+      slug: 'platform-core',
+      createdBy: admin._id
+    },
+    {
+      _id: teamTwoId,
+      organizationId: orgId,
+      name: 'Applied AI',
+      slug: 'applied-ai',
+      createdBy: admin._id
+    }
   ]);
 
   await User.collection.insertMany([...actors, otherAdmin].map((user) => ({ ...user, password })));
+  const otherDeveloperEmail = 'p18g-search-other@fixture.test';
+  if (searchVariant) {
+    const otherDeveloperId = id();
+    await User.collection.insertOne({
+      ...developer,
+      _id: otherDeveloperId,
+      email: otherDeveloperEmail,
+      name: 'P18G Search Developer',
+      organizationId: otherOrgId,
+      githubUsername: 'p18g-search-other',
+      activeGithubUsername: 'p18g-search-other',
+      isPublic: false,
+      password
+    });
+    await Membership.create({
+      userId: otherDeveloperId,
+      organizationId: otherOrgId,
+      role: 'member',
+      status: 'active'
+    });
+  }
 
   await Membership.create([
     { userId: admin._id, organizationId: orgId, role: 'admin', status: 'active' },
@@ -332,7 +373,13 @@ async function seedFixture() {
     { userId: developer._id, organizationId: orgId, teamId, role: 'member', status: 'active' },
     { userId: recruiter._id, organizationId: orgId, role: 'member', status: 'active' },
     { userId: recruiter._id, organizationId: orgId, teamId, role: 'manager', status: 'active' },
-    { userId: recruiter._id, organizationId: orgId, teamId: teamTwoId, role: 'member', status: 'active' }
+    {
+      userId: recruiter._id,
+      organizationId: orgId,
+      teamId: teamTwoId,
+      role: 'member',
+      status: 'active'
+    }
   ]);
 
   const candidates = Array.from({ length: 40 }, (_, i) => ({
@@ -514,23 +561,35 @@ async function seedFixture() {
   ]);
 
   const identities = Object.fromEntries(
-    actors.map(({ _id, name, email, role, organizationId, githubUsername, activeCareerStack, activeExperienceLevel, sessionRevision }) => [
-      role,
-      {
-        token: sign({ _id, role, sessionRevision }),
-        user: {
-          _id: String(_id),
-          name,
-          email,
-          role,
-          organizationId: organizationId ? String(organizationId) : null,
-          githubUsername,
-          activeCareerStack,
-          activeExperienceLevel,
-          sessionRevision
+    actors.map(
+      ({
+        _id,
+        name,
+        email,
+        role,
+        organizationId,
+        githubUsername,
+        activeCareerStack,
+        activeExperienceLevel,
+        sessionRevision
+      }) => [
+        role,
+        {
+          token: sign({ _id, role, sessionRevision }),
+          user: {
+            _id: String(_id),
+            name,
+            email,
+            role,
+            organizationId: organizationId ? String(organizationId) : null,
+            githubUsername,
+            activeCareerStack,
+            activeExperienceLevel,
+            sessionRevision
+          }
         }
-      }
-    ])
+      ]
+    )
   );
 
   return {
@@ -539,6 +598,8 @@ async function seedFixture() {
     teamId: String(teamId),
     identities,
     fixturePassword,
+    otherDeveloperEmail,
+    searchVariant,
     otherAdminEmail: otherAdmin.email
   };
 }
@@ -549,7 +610,9 @@ function createFixtureServer(browserRoot) {
   app.use(express.json());
   app.use(async (req, _res, next) => {
     const idx = oneTimeDelays.findIndex(
-      (rule) => req.path.includes(rule.pathMatch) && (!rule.queryMatch || req.originalUrl.includes(rule.queryMatch))
+      (rule) =>
+        req.path.includes(rule.pathMatch) &&
+        (!rule.queryMatch || req.originalUrl.includes(rule.queryMatch))
     );
     if (idx !== -1) {
       const [rule] = oneTimeDelays.splice(idx, 1);
@@ -604,7 +667,9 @@ const SHELL_OPTIONAL_API_PATTERNS = [
 ];
 
 function classifyApiPath(pathname) {
-  return SHELL_OPTIONAL_API_PATTERNS.some((p) => pathname.startsWith(p)) ? 'optional_shell' : 'route_critical';
+  return SHELL_OPTIONAL_API_PATTERNS.some((p) => pathname.startsWith(p))
+    ? 'optional_shell'
+    : 'route_critical';
 }
 
 function attachPageMetrics(browser, allowedOrigins) {
@@ -706,7 +771,11 @@ function attachPageMetrics(browser, allowedOrigins) {
       errs = [];
       errorsBySession.set(sessionId, errs);
     }
-    errs.push(params?.exceptionDetails?.exception?.description || params?.exceptionDetails?.text || 'Runtime error');
+    errs.push(
+      params?.exceptionDetails?.exception?.description ||
+        params?.exceptionDetails?.text ||
+        'Runtime error'
+    );
   });
 
   return {
@@ -717,7 +786,8 @@ function attachPageMetrics(browser, allowedOrigins) {
     },
     hasPendingApi(sessionId) {
       return [...(requestsBySession.get(sessionId)?.values() || [])].some(
-        (rec) => rec.isApi && !rec.pathname.endsWith('/stream') && rec.endPerfMs === null && !rec.failed
+        (rec) =>
+          rec.isApi && !rec.pathname.endsWith('/stream') && rec.endPerfMs === null && !rec.failed
       );
     },
     hasPendingCriticalApi(sessionId) {
@@ -798,7 +868,9 @@ async function waitForInPageCondition(page, collector, readyExpr, label, timeout
     await delay(20);
   }
   const diag = await page
-    .evaluate(`JSON.stringify({ href: location.href, readyState: document.readyState, text: (document.body?.innerText || '').slice(0, 350), html: (document.body?.innerHTML || '').slice(0, 400) })`)
+    .evaluate(
+      `JSON.stringify({ href: location.href, readyState: document.readyState, text: (document.body?.innerText || '').slice(0, 350), html: (document.body?.innerHTML || '').slice(0, 400) })`
+    )
     .catch(() => 'unavailable');
   const snap = collector ? collector.snapshot(page.sessionId) : null;
   const externalStalled = Boolean(
@@ -821,7 +893,11 @@ async function waitForInPageCondition(page, collector, readyExpr, label, timeout
 async function waitForApiIdle(page, collector, timeoutMs = 8000) {
   const deadline = performance.now() + timeoutMs;
   while (collector.hasPendingApi(page.sessionId) && performance.now() < deadline) await delay(20);
-  assert.equal(collector.hasPendingApi(page.sessionId), false, 'Timed out waiting for fixture API responses');
+  assert.equal(
+    collector.hasPendingApi(page.sessionId),
+    false,
+    'Timed out waiting for fixture API responses'
+  );
 }
 
 async function waitForSettledUi(page, readyExpr, label) {
@@ -830,14 +906,24 @@ async function waitForSettledUi(page, readyExpr, label) {
 }
 
 function summarizeRun(metrics, navPerf, timings, finalPath) {
-  const apiCompleted = metrics.api.filter((a) => a.endMs !== null && !a.pathname.includes('/api/notifications/stream'));
+  const apiCompleted = metrics.api.filter(
+    (a) => a.endMs !== null && !a.pathname.includes('/api/notifications/stream')
+  );
   const criticalCompleted = apiCompleted.filter((a) => a.apiRole === 'route_critical');
-  const firstCriticalStart = criticalCompleted.length ? Math.min(...criticalCompleted.map((a) => a.startMs)) : null;
-  const lastCriticalEnd = criticalCompleted.length ? Math.max(...criticalCompleted.map((a) => a.endMs)) : null;
-  const firstApiStart = apiCompleted.length ? Math.min(...apiCompleted.map((a) => a.startMs)) : null;
+  const firstCriticalStart = criticalCompleted.length
+    ? Math.min(...criticalCompleted.map((a) => a.startMs))
+    : null;
+  const lastCriticalEnd = criticalCompleted.length
+    ? Math.max(...criticalCompleted.map((a) => a.endMs))
+    : null;
+  const firstApiStart = apiCompleted.length
+    ? Math.min(...apiCompleted.map((a) => a.startMs))
+    : null;
   const lastApiEnd = apiCompleted.length ? Math.max(...apiCompleted.map((a) => a.endMs)) : null;
   const apiWaterfallSpanMs = apiCompleted.length ? round(lastApiEnd - firstApiStart, 1) : 0;
-  const criticalApiSpanMs = criticalCompleted.length ? round(lastCriticalEnd - firstCriticalStart, 1) : 0;
+  const criticalApiSpanMs = criticalCompleted.length
+    ? round(lastCriticalEnd - firstCriticalStart, 1)
+    : 0;
 
   return {
     finalPath,
@@ -957,7 +1043,12 @@ async function runSingleColdSample(browser, collector, baseUrl, identities, def,
         };
       })()`);
       const snap = collector.snapshot(page.sessionId);
-      return summarizeRun(snap, navPerf, { meaningfulReadyMs, settledNoPadReadyMs }, navPerf.finalPath);
+      return summarizeRun(
+        snap,
+        navPerf,
+        { meaningfulReadyMs, settledNoPadReadyMs },
+        navPerf.finalPath
+      );
     } catch (err) {
       if (err.externalStalled && attempt === 0) {
         console.error(`[p18g.1] External CDN stall detected on ${def.key}, retrying once...`);
@@ -971,7 +1062,7 @@ async function runSingleColdSample(browser, collector, baseUrl, identities, def,
   }
 }
 
-async function clickSpaLink(page, targetHref) {
+async function clickSpaLink(page, targetHref, readyExpression) {
   const clicked = await page.evaluate(`(() => {
     const links = Array.from(document.querySelectorAll('a[href]'));
     const match = links.find((a) => {
@@ -980,6 +1071,30 @@ async function clickSpaLink(page, targetHref) {
       } catch { return false; }
     });
     if (!match) return false;
+    const ready = ${readyExpression ? `() => (${readyExpression})` : 'null'};
+    if (ready) {
+      const start = performance.now();
+      window.__p18gWarmFrame = new Promise((resolve) => {
+        function observe() {
+          if (!ready()) {
+            requestAnimationFrame(observe);
+            return;
+          }
+          const domReadyMs = performance.now() - start;
+          requestAnimationFrame(() => resolve({
+            domReadyMs,
+            nextFrameMs: performance.now() - start,
+            documentNavigation: performance.getEntriesByType('navigation').map(entry => ({
+              type: entry.type, domContentLoadedMs: entry.domContentLoadedEventEnd, loadEventMs: entry.loadEventEnd
+            })),
+            documentPaints: performance.getEntriesByType('paint').map(entry => ({
+              name: entry.name, startMs: entry.startTime
+            }))
+          }));
+        }
+        requestAnimationFrame(observe);
+      });
+    }
     match.click();
     return true;
   })()`);
@@ -990,52 +1105,136 @@ const WARM_JOURNEYS = [
   {
     role: 'developer',
     entry: '/app/dashboard',
-    entryReady: "!!document.querySelector('app-dashboard') && !document.querySelector('app-dashboard .skeleton-card')",
+    entryReady:
+      "!!document.querySelector('app-dashboard') && !document.querySelector('app-dashboard .skeleton-card')",
     steps: [
-      { path: '/app/jobs', ready: "location.pathname === '/app/jobs' && !!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')" },
-      { path: '/app/notifications', ready: "location.pathname === '/app/notifications' && !!document.querySelector('app-notifications')" },
-      { path: '/app/dashboard', ready: "location.pathname === '/app/dashboard' && !!document.querySelector('app-dashboard') && !document.querySelector('app-dashboard .skeleton-card')" }
+      {
+        path: '/app/jobs',
+        ready:
+          "location.pathname === '/app/jobs' && !!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')"
+      },
+      {
+        path: '/app/notifications',
+        ready:
+          "location.pathname === '/app/notifications' && !!document.querySelector('app-notifications')"
+      },
+      {
+        path: '/app/dashboard',
+        ready:
+          "location.pathname === '/app/dashboard' && !!document.querySelector('app-dashboard') && !document.querySelector('app-dashboard .skeleton-card')"
+      }
     ]
   },
   {
     role: 'recruiter',
     entry: '/app/recruiter/dashboard',
-    entryReady: "!!document.querySelector('app-recruiter-dashboard .metric-grid') && !document.querySelector('.dashboard-loading')",
+    entryReady:
+      "!!document.querySelector('app-recruiter-dashboard .metric-grid') && !document.querySelector('.dashboard-loading')",
     steps: [
-      { path: '/app/recruiter/jobs', ready: "location.pathname === '/app/recruiter/jobs' && document.body.innerText.includes('Senior Engineer')" },
-      { path: '/app/recruiter/profile', ready: "location.pathname === '/app/recruiter/profile' && !!document.querySelector('app-recruiter-profile') && !document.querySelector('app-recruiter-profile .skeleton')" },
-      { path: '/app/recruiter/analytics', ready: "location.pathname === '/app/recruiter/analytics' && !!document.querySelector('app-recruiter-analytics')" },
-      { path: '/app/recruiter/dashboard', ready: "location.pathname === '/app/recruiter/dashboard' && !!document.querySelector('app-recruiter-dashboard .metric-grid')" }
+      {
+        path: '/app/recruiter/jobs',
+        ready:
+          "location.pathname === '/app/recruiter/jobs' && document.body.innerText.includes('Senior Engineer')"
+      },
+      {
+        path: '/app/recruiter/profile',
+        ready:
+          "location.pathname === '/app/recruiter/profile' && !!document.querySelector('app-recruiter-profile') && !document.querySelector('app-recruiter-profile .skeleton')"
+      },
+      {
+        path: '/app/recruiter/analytics',
+        ready:
+          "location.pathname === '/app/recruiter/analytics' && !!document.querySelector('app-recruiter-analytics')"
+      },
+      {
+        path: '/app/recruiter/dashboard',
+        ready:
+          "location.pathname === '/app/recruiter/dashboard' && !!document.querySelector('app-recruiter-dashboard .metric-grid')"
+      }
     ]
   },
   {
     role: 'admin',
     entry: '/app/admin/dashboard',
-    entryReady: "!!document.querySelector('app-admin-dashboard-page') && !document.querySelector('.dash-skeleton-stack')",
+    entryReady:
+      "!!document.querySelector('app-admin-dashboard-page') && !document.querySelector('.dash-skeleton-stack')",
     steps: [
-      { path: '/app/admin/organization', ready: "location.pathname === '/app/admin/organization' && document.body.innerText.includes('Nexora Systems')" },
-      { path: '/app/admin/organization/settings', ready: "location.pathname === '/app/admin/organization/settings' && !!document.querySelector('#name')" },
-      { path: '/app/admin/recruiters', ready: "location.pathname === '/app/admin/recruiters' && document.body.innerText.includes('P18G Recruiter')" },
-      { path: '/app/admin/performance', ready: "location.pathname === '/app/admin/performance' && !!document.querySelector('app-admin-performance')" },
-      { path: '/app/admin/dashboard', ready: "location.pathname === '/app/admin/dashboard' && !!document.querySelector('app-admin-dashboard-page')" }
+      {
+        path: '/app/admin/organization',
+        ready:
+          "location.pathname === '/app/admin/organization' && document.body.innerText.includes('Nexora Systems')"
+      },
+      {
+        path: '/app/admin/organization/settings',
+        ready:
+          "location.pathname === '/app/admin/organization/settings' && !!document.querySelector('#name')"
+      },
+      {
+        path: '/app/admin/recruiters',
+        ready:
+          "location.pathname === '/app/admin/recruiters' && document.body.innerText.includes('P18G Recruiter')"
+      },
+      {
+        path: '/app/admin/performance',
+        ready:
+          "location.pathname === '/app/admin/performance' && !!document.querySelector('app-admin-performance')"
+      },
+      {
+        path: '/app/admin/dashboard',
+        ready:
+          "location.pathname === '/app/admin/dashboard' && !!document.querySelector('app-admin-dashboard-page')"
+      }
     ]
   },
   {
     role: 'super_admin',
     entry: '/super-admin/dashboard',
-    entryReady: "!!document.querySelector('app-super-admin-dashboard') && !document.querySelector('.sa-loading-panel') && document.body.innerText.includes('Organizations')",
+    entryReady:
+      "!!document.querySelector('app-super-admin-dashboard') && !document.querySelector('.sa-loading-panel') && document.body.innerText.includes('Organizations')",
     steps: [
-      { path: '/super-admin/organizations', ready: "location.pathname === '/super-admin/organizations' && document.body.innerText.includes('Nexora Systems')" },
-      { path: '/super-admin/admins', ready: "location.pathname === '/super-admin/admins' && document.body.innerText.includes('P18G Admin')" },
-      { path: '/super-admin/recruiters', ready: "location.pathname === '/super-admin/recruiters' && document.body.innerText.includes('P18G Recruiter')" },
-      { path: '/super-admin/analytics', ready: "location.pathname === '/super-admin/analytics' && !!document.querySelector('app-sa-analytics')" },
-      { path: '/super-admin/health', ready: "location.pathname === '/super-admin/health' && !!document.querySelector('app-sa-system-health')" },
-      { path: '/super-admin/dashboard', ready: "location.pathname === '/super-admin/dashboard' && !!document.querySelector('app-super-admin-dashboard')" }
+      {
+        path: '/super-admin/organizations',
+        ready:
+          "location.pathname === '/super-admin/organizations' && document.body.innerText.includes('Nexora Systems')"
+      },
+      {
+        path: '/super-admin/admins',
+        ready:
+          "location.pathname === '/super-admin/admins' && document.body.innerText.includes('P18G Admin')"
+      },
+      {
+        path: '/super-admin/recruiters',
+        ready:
+          "location.pathname === '/super-admin/recruiters' && document.body.innerText.includes('P18G Recruiter')"
+      },
+      {
+        path: '/super-admin/analytics',
+        ready:
+          "location.pathname === '/super-admin/analytics' && !!document.querySelector('app-sa-analytics')"
+      },
+      {
+        path: '/super-admin/health',
+        ready:
+          "location.pathname === '/super-admin/health' && !!document.querySelector('app-sa-system-health')"
+      },
+      {
+        path: '/super-admin/dashboard',
+        ready:
+          "location.pathname === '/super-admin/dashboard' && !!document.querySelector('app-super-admin-dashboard')"
+      }
     ]
   }
 ];
 
-async function runSingleWarmJourney(browser, collector, baseUrl, identities, journey, stallLog) {
+async function runSingleWarmJourney(
+  browser,
+  collector,
+  baseUrl,
+  identities,
+  journey,
+  stallLog,
+  details = false
+) {
   const actor = identities[journey.role];
   for (let attempt = 0; attempt < 2; attempt++) {
     const page = await browser.page({
@@ -1044,6 +1243,7 @@ async function runSingleWarmJourney(browser, collector, baseUrl, identities, jou
     });
     const stepResults = [];
     try {
+      if (details) await page.command('Performance.enable');
       collector.reset(page.sessionId);
       const entryStart = performance.now();
       await page.navigate(baseUrl + journey.entry);
@@ -1055,22 +1255,53 @@ async function runSingleWarmJourney(browser, collector, baseUrl, identities, jou
       stepResults.push({
         step: 'entry',
         path: journey.entry,
-        ...summarizeRun(entrySnap, null, { meaningfulReadyMs: entryMeaningfulMs, settledNoPadReadyMs: entrySettledMs }, journey.entry)
+        ...summarizeRun(
+          entrySnap,
+          null,
+          { meaningfulReadyMs: entryMeaningfulMs, settledNoPadReadyMs: entrySettledMs },
+          journey.entry
+        )
       });
 
-      for (const step of journey.steps) {
+      const documentStart = await page.evaluate('performance.timeOrigin');
+      const steps = details ? [...journey.steps, ...journey.steps] : journey.steps;
+      for (const [index, step] of steps.entries()) {
+        const beforeMetrics = details ? await page.command('Performance.getMetrics') : null;
         collector.reset(page.sessionId);
         const start = performance.now();
-        await clickSpaLink(page, step.path);
+        await clickSpaLink(page, step.path, details ? step.ready : undefined);
         await waitForInPageCondition(page, collector, step.ready, journey.role + ':' + step.path);
         const meaningfulReadyMs = performance.now() - start;
         await waitForApiIdle(page, collector);
         const settledNoPadReadyMs = performance.now() - start;
         const navCount = await page.evaluate(`performance.getEntriesByType('navigation').length`);
-        assert.equal(navCount, 1, 'Warm navigation must be client-side SPA routing without reload: ' + step.path);
+        assert.equal(await page.evaluate('performance.timeOrigin'), documentStart);
+        assert.equal(
+          navCount,
+          1,
+          'Warm navigation must be client-side SPA routing without reload: ' + step.path
+        );
         const snap = collector.snapshot(page.sessionId);
+        const browserTiming = details ? await page.evaluate('window.__p18gWarmFrame') : undefined;
+        const afterMetrics = details ? await page.command('Performance.getMetrics') : null;
+        const rendererWorkMs = details
+          ? Object.fromEntries(
+              ['TaskDuration', 'ScriptDuration', 'LayoutDuration', 'RecalcStyleDuration'].map(
+                (name) => [
+                  name,
+                  round(
+                    1000 *
+                      (afterMetrics.metrics.find((metric) => metric.name === name).value -
+                        beforeMetrics.metrics.find((metric) => metric.name === name).value)
+                  )
+                ]
+              )
+            )
+          : undefined;
         stepResults.push({
-          step: 'spa_nav',
+          step: index < journey.steps.length ? 'spa_nav' : 'cached_spa_nav',
+          browserTiming,
+          rendererWorkMs,
           path: step.path,
           ...summarizeRun(snap, null, { meaningfulReadyMs, settledNoPadReadyMs }, step.path)
         });
@@ -1087,8 +1318,14 @@ async function runSingleWarmJourney(browser, collector, baseUrl, identities, jou
       };
     } catch (err) {
       if (err.externalStalled && attempt === 0) {
-        console.error(`[p18g.1] External CDN stall detected on warm ${journey.role}, retrying once...`);
-        stallLog?.push({ route: `warm:${journey.role}`, url: baseUrl + journey.entry, external: err.external });
+        console.error(
+          `[p18g.1] External CDN stall detected on warm ${journey.role}, retrying once...`
+        );
+        stallLog?.push({
+          route: `warm:${journey.role}`,
+          url: baseUrl + journey.entry,
+          external: err.external
+        });
         continue;
       }
       throw err;
@@ -1098,10 +1335,17 @@ async function runSingleWarmJourney(browser, collector, baseUrl, identities, jou
   }
 }
 
-async function capturePairedComparison(browser, collector, baselineUrl, candidateUrl, identities, options = {}) {
+async function capturePairedComparison(
+  browser,
+  collector,
+  baselineUrl,
+  candidateUrl,
+  identities,
+  options = {}
+) {
   const coldComparison = {};
   const externalStalls = [];
-  for (const def of COLD_ROUTE_DEFS) {
+  for (const def of options.warmOnly ? [] : COLD_ROUTE_DEFS) {
     const pairsCount = options.coldPairsOverride || def.iterations;
     console.error(`[p18g.1] Paired alternating cold route: ${def.key} (${pairsCount} pairs)`);
     const baselineRuns = [];
@@ -1112,14 +1356,25 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
       const order = i % 2 === 0 ? ['baseline', 'candidate'] : ['candidate', 'baseline'];
       for (const side of order) {
         const url = side === 'baseline' ? baselineUrl : candidateUrl;
-        const run = await runSingleColdSample(browser, collector, url, identities, def, externalStalls);
+        const run = await runSingleColdSample(
+          browser,
+          collector,
+          url,
+          identities,
+          def,
+          externalStalls
+        );
         if (side === 'baseline') baselineRuns.push(run);
         else candidateRuns.push(run);
       }
     }
 
-    const pairedMeaningfulDeltasMs = candidateRuns.map((c, idx) => round(c.meaningfulReadyMs - baselineRuns[idx].meaningfulReadyMs, 1));
-    const pairedSettledDeltasMs = candidateRuns.map((c, idx) => round(c.settledNoPadReadyMs - baselineRuns[idx].settledNoPadReadyMs, 1));
+    const pairedMeaningfulDeltasMs = candidateRuns.map((c, idx) =>
+      round(c.meaningfulReadyMs - baselineRuns[idx].meaningfulReadyMs, 1)
+    );
+    const pairedSettledDeltasMs = candidateRuns.map((c, idx) =>
+      round(c.settledNoPadReadyMs - baselineRuns[idx].settledNoPadReadyMs, 1)
+    );
 
     const bMeaningful = summarizeStats(baselineRuns.map((r) => r.meaningfulReadyMs));
     const cMeaningful = summarizeStats(candidateRuns.map((r) => r.meaningfulReadyMs));
@@ -1139,7 +1394,9 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
         medianLoadMs: median(baselineRuns.map((r) => r.loadEventMs || 0)),
         medianFcpMs: median(baselineRuns.map((r) => r.firstContentfulPaintMs || 0)),
         medianFirstApiStartMs: median(baselineRuns.map((r) => r.firstApiStartMs || 0)),
-        medianFirstCriticalApiStartMs: median(baselineRuns.map((r) => r.firstCriticalApiStartMs || 0)),
+        medianFirstCriticalApiStartMs: median(
+          baselineRuns.map((r) => r.firstCriticalApiStartMs || 0)
+        ),
         medianApiWaterfallSpanMs: median(baselineRuns.map((r) => r.apiWaterfallSpanMs)),
         medianCriticalApiSpanMs: median(baselineRuns.map((r) => r.criticalApiSpanMs)),
         apiCount: bRep.apiCount,
@@ -1172,7 +1429,9 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
         medianLoadMs: median(candidateRuns.map((r) => r.loadEventMs || 0)),
         medianFcpMs: median(candidateRuns.map((r) => r.firstContentfulPaintMs || 0)),
         medianFirstApiStartMs: median(candidateRuns.map((r) => r.firstApiStartMs || 0)),
-        medianFirstCriticalApiStartMs: median(candidateRuns.map((r) => r.firstCriticalApiStartMs || 0)),
+        medianFirstCriticalApiStartMs: median(
+          candidateRuns.map((r) => r.firstCriticalApiStartMs || 0)
+        ),
         medianApiWaterfallSpanMs: median(candidateRuns.map((r) => r.apiWaterfallSpanMs)),
         medianCriticalApiSpanMs: median(candidateRuns.map((r) => r.criticalApiSpanMs)),
         apiCount: cRep.apiCount,
@@ -1218,14 +1477,24 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
   const warmComparison = {};
   const warmPairsCount = options.warmPairsCount || 3;
   for (const journey of WARM_JOURNEYS) {
-    console.error(`[p18g.1] Paired alternating warm journey: ${journey.role} (${warmPairsCount} pairs)`);
+    console.error(
+      `[p18g.1] Paired alternating warm journey: ${journey.role} (${warmPairsCount} pairs)`
+    );
     const baselineJourneys = [];
     const candidateJourneys = [];
     for (let i = 0; i < warmPairsCount; i++) {
       const order = i % 2 === 0 ? ['baseline', 'candidate'] : ['candidate', 'baseline'];
       for (const side of order) {
         const url = side === 'baseline' ? baselineUrl : candidateUrl;
-        const j = await runSingleWarmJourney(browser, collector, url, identities, journey, externalStalls);
+        const j = await runSingleWarmJourney(
+          browser,
+          collector,
+          url,
+          identities,
+          journey,
+          externalStalls,
+          options.warmOnly
+        );
         if (side === 'baseline') baselineJourneys.push(j);
         else candidateJourneys.push(j);
       }
@@ -1233,16 +1502,28 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
 
     const stepPaths = journey.steps.map((s) => s.path);
     const stepComparison = stepPaths.map((stepPath, idx) => {
-      const bVals = baselineJourneys.map((j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].meaningfulReadyMs);
-      const cVals = candidateJourneys.map((j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].meaningfulReadyMs);
-      const bSettledVals = baselineJourneys.map((j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].settledNoPadReadyMs);
-      const cSettledVals = candidateJourneys.map((j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].settledNoPadReadyMs);
+      const bVals = baselineJourneys.map(
+        (j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].meaningfulReadyMs
+      );
+      const cVals = candidateJourneys.map(
+        (j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].meaningfulReadyMs
+      );
+      const bSettledVals = baselineJourneys.map(
+        (j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].settledNoPadReadyMs
+      );
+      const cSettledVals = candidateJourneys.map(
+        (j) => j.steps.filter((s) => s.step === 'spa_nav')[idx].settledNoPadReadyMs
+      );
       const bMed = median(bVals);
       const cMed = median(cVals);
       const bSettledMed = median(bSettledVals);
       const cSettledMed = median(cSettledVals);
-      const repStep = candidateJourneys[candidateJourneys.length - 1].steps.filter((s) => s.step === 'spa_nav')[idx];
-      const baseStep = baselineJourneys[baselineJourneys.length - 1].steps.filter((s) => s.step === 'spa_nav')[idx];
+      const repStep = candidateJourneys[candidateJourneys.length - 1].steps.filter(
+        (s) => s.step === 'spa_nav'
+      )[idx];
+      const baseStep = baselineJourneys[baselineJourneys.length - 1].steps.filter(
+        (s) => s.step === 'spa_nav'
+      )[idx];
       return {
         path: stepPath,
         beforeMeaningfulMs: bMed,
@@ -1266,6 +1547,7 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
     const cSettledTotalMed = median(candidateJourneys.map((j) => j.totalWarmSettledNoPadMs));
 
     warmComparison[journey.role] = {
+      ...(options.warmOnly ? { baselineJourneys, candidateJourneys } : {}),
       pairsCount: warmPairsCount,
       beforeTotalMeaningfulMs: bTotalMed,
       afterTotalMeaningfulMs: cTotalMed,
@@ -1275,8 +1557,10 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
       afterTotalSettledMs: cSettledTotalMed,
       beforeTotalApiCalls: baselineJourneys[baselineJourneys.length - 1].totalApiCalls,
       afterTotalApiCalls: candidateJourneys[candidateJourneys.length - 1].totalApiCalls,
-      beforeAssetTransferBytes: baselineJourneys[baselineJourneys.length - 1].totalAssetTransferBytes,
-      afterAssetTransferBytes: candidateJourneys[candidateJourneys.length - 1].totalAssetTransferBytes,
+      beforeAssetTransferBytes:
+        baselineJourneys[baselineJourneys.length - 1].totalAssetTransferBytes,
+      afterAssetTransferBytes:
+        candidateJourneys[candidateJourneys.length - 1].totalAssetTransferBytes,
       pageErrors: [
         ...baselineJourneys.flatMap((j) => j.pageErrors),
         ...candidateJourneys.flatMap((j) => j.pageErrors)
@@ -1288,12 +1572,15 @@ async function capturePairedComparison(browser, collector, baselineUrl, candidat
   return { coldComparison, warmComparison, externalStalls };
 }
 
-async function verifySessionTransitions(browser, collector, baseUrl, fixture) {
+async function verifySessionTransitions(browser, collector, baseUrl, fixture, search = false) {
   const page = await browser.page({});
   collector.reset(page.sessionId);
   const signIn = async (email, target) => {
     if ((await page.evaluate('location.pathname')) !== '/auth/login') {
-      await page.wait("!!document.querySelector('a[href=\"/auth/login\"]')", 'landing_sign_in_link');
+      await page.wait(
+        '!!document.querySelector(\'a[href="/auth/login"]\')',
+        'landing_sign_in_link'
+      );
       await clickSpaLink(page, '/auth/login');
     }
     await page.wait("!!document.querySelector('#login-password')", 'login_form');
@@ -1328,6 +1615,18 @@ async function verifySessionTransitions(browser, collector, baseUrl, fixture) {
   };
 
   try {
+    if (search) {
+      return await verifyNavbarSearch({
+        browser,
+        page,
+        signIn,
+        logout,
+        snapshot: () => collector.snapshot(page.sessionId),
+        navigateToLogin: () => page.navigate(baseUrl + '/auth/login'),
+        emails: [fixture.identities.developer.user.email, fixture.otherDeveloperEmail],
+        variant: fixture.searchVariant
+      });
+    }
     await page.navigate(baseUrl + '/auth/login');
     const documentStart = await page.evaluate('performance.timeOrigin');
     await signIn(fixture.identities.developer.user.email, '/app/dashboard');
@@ -1356,15 +1655,54 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
 
   // 1. Deep links & full refresh across affected routes and @defer tabs
   const deepLinks = [
-    { role: 'developer', path: '/app/jobs', ready: "!!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')" },
-    { role: 'developer', path: '/app/jobs?view=internal', ready: "!!document.querySelector('app-internal-jobs') && document.body.innerText.includes('Direct applications')" },
-    { role: 'developer', path: '/app/dashboard', ready: "!!document.querySelector('app-dashboard')" },
-    { role: 'recruiter', path: '/app/recruiter', ready: "location.pathname === '/app/recruiter/dashboard' && !!document.querySelector('app-recruiter-dashboard .metric-grid')" },
-    { role: 'recruiter', path: '/app/recruiter/dashboard', ready: "!!document.querySelector('app-recruiter-dashboard .metric-grid')" },
-    { role: 'recruiter', path: '/app/recruiter/jobs', ready: "document.body.innerText.includes('Senior Engineer')" },
-    { role: 'recruiter', path: '/app/recruiter/profile', ready: "!!document.querySelector('app-recruiter-profile')" },
-    { role: 'admin', path: '/app/admin/dashboard', ready: "!!document.querySelector('app-admin-dashboard-page')" },
-    { role: 'super_admin', path: '/super-admin/dashboard', ready: "!!document.querySelector('app-super-admin-dashboard')" }
+    {
+      role: 'developer',
+      path: '/app/jobs',
+      ready:
+        "!!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')"
+    },
+    {
+      role: 'developer',
+      path: '/app/jobs?view=internal',
+      ready:
+        "!!document.querySelector('app-internal-jobs') && document.body.innerText.includes('Direct applications')"
+    },
+    {
+      role: 'developer',
+      path: '/app/dashboard',
+      ready: "!!document.querySelector('app-dashboard')"
+    },
+    {
+      role: 'recruiter',
+      path: '/app/recruiter',
+      ready:
+        "location.pathname === '/app/recruiter/dashboard' && !!document.querySelector('app-recruiter-dashboard .metric-grid')"
+    },
+    {
+      role: 'recruiter',
+      path: '/app/recruiter/dashboard',
+      ready: "!!document.querySelector('app-recruiter-dashboard .metric-grid')"
+    },
+    {
+      role: 'recruiter',
+      path: '/app/recruiter/jobs',
+      ready: "document.body.innerText.includes('Senior Engineer')"
+    },
+    {
+      role: 'recruiter',
+      path: '/app/recruiter/profile',
+      ready: "!!document.querySelector('app-recruiter-profile')"
+    },
+    {
+      role: 'admin',
+      path: '/app/admin/dashboard',
+      ready: "!!document.querySelector('app-admin-dashboard-page')"
+    },
+    {
+      role: 'super_admin',
+      path: '/super-admin/dashboard',
+      ready: "!!document.querySelector('app-super-admin-dashboard')"
+    }
   ];
 
   for (const dl of deepLinks) {
@@ -1384,8 +1722,17 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
       await page.wait(`performance.timeOrigin !== ${beforeRefresh}`, 'new_document:' + dl.path);
       await waitForSettledUi(page, dl.ready, 'refresh:' + dl.path);
       const snap = collector.snapshot(page.sessionId);
-      assert.equal(snap.pageErrors.length, 0, 'Uncaught page error on ' + dl.path + ': ' + snap.pageErrors.join('; '));
-      checks.push({ type: 'deep_link_and_refresh', path: dl.path, role: dl.role || 'public', passed: true });
+      assert.equal(
+        snap.pageErrors.length,
+        0,
+        'Uncaught page error on ' + dl.path + ': ' + snap.pageErrors.join('; ')
+      );
+      checks.push({
+        type: 'deep_link_and_refresh',
+        path: dl.path,
+        role: dl.role || 'public',
+        passed: true
+      });
     } finally {
       await page.close();
     }
@@ -1406,21 +1753,25 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
         "!!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')",
         'jobs_discover_initial'
       );
-      await page.evaluate(`Array.from(document.querySelectorAll('button.tab-btn')).find(b => b.textContent.includes('Internal jobs')).click()`);
+      await page.evaluate(
+        `Array.from(document.querySelectorAll('button.tab-btn')).find(b => b.textContent.includes('Internal jobs')).click()`
+      );
       await waitForSettledUi(
         page,
         "!!document.querySelector('app-internal-jobs') && document.body.innerText.includes('Direct applications')",
         'jobs_defer_internal_tab'
       );
       await page.evaluate(`(() => {
-        const input = document.querySelector('.navbar input[type="search"], .search-bar input');
-        if (input) {
-          input.dispatchEvent(new FocusEvent('focus'));
-          input.value = 'Dash';
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        }
+        const input = document.querySelector('[aria-label="Search workspace"]');
+        if (!input?.checkVisibility()) throw Error('Expected a visible workspace search input');
+        input.focus();
+        input.value = 'Dash';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
       })()`);
-      await delay(350);
+      await page.wait(
+        "Array.from(document.querySelectorAll('#workspace-search-results [role=option]')).some(option => option.innerText.includes('Dashboard') && option.checkVisibility())",
+        'visible Dashboard search suggestion'
+      );
       const snap = collector.snapshot(page.sessionId);
       assert.equal(snap.pageErrors.length, 0);
       checks.push({ type: 'jobs_defer_internal_and_navbar_search', passed: true });
@@ -1448,7 +1799,10 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
     const loggedOutPage = await browser.page({});
     try {
       await loggedOutPage.navigate(baseUrl + '/app/recruiter/dashboard');
-      await loggedOutPage.wait("location.pathname.startsWith('/auth/login')", 'logout_redirects_to_login');
+      await loggedOutPage.wait(
+        "location.pathname.startsWith('/auth/login')",
+        'logout_redirects_to_login'
+      );
       checks.push({ type: 'role_guard_and_anonymous_redirect', passed: true });
     } finally {
       await loggedOutPage.close();
@@ -1456,6 +1810,7 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
   }
 
   checks.push(await verifySessionTransitions(browser, collector, baseUrl, fixture));
+  checks.push(await verifySessionTransitions(browser, collector, baseUrl, fixture, true));
 
   // 4. Responsive & Light/Dark/System themes on affected routes
   const viewports = [
@@ -1465,8 +1820,17 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
   ];
   const themes = ['light', 'dark', 'system'];
   const routes = [
-    { role: 'developer', path: '/app/jobs', ready: "!!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')" },
-    { role: 'recruiter', path: '/app/recruiter/dashboard', ready: "!!document.querySelector('app-recruiter-dashboard .metric-grid')" }
+    {
+      role: 'developer',
+      path: '/app/jobs',
+      ready:
+        "!!document.querySelector('app-jobs') && document.body.innerText.includes('Staff Frontend Architect')"
+    },
+    {
+      role: 'recruiter',
+      path: '/app/recruiter/dashboard',
+      ready: "!!document.querySelector('app-recruiter-dashboard .metric-grid')"
+    }
   ];
   for (const vp of viewports) {
     for (const r of routes) {
@@ -1481,11 +1845,18 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
       try {
         await page.navigate(baseUrl + r.path);
         await waitForSettledUi(page, r.ready, `${vp.name}:${r.path}`);
-        const overflow = await page.evaluate('document.documentElement.scrollWidth - window.innerWidth');
-        assert.ok(overflow <= 1, `Horizontal overflow ${overflow}px on ${r.path} at ${vp.width}x${vp.height}`);
+        const overflow = await page.evaluate(
+          'document.documentElement.scrollWidth - window.innerWidth'
+        );
+        assert.ok(
+          overflow <= 1,
+          `Horizontal overflow ${overflow}px on ${r.path} at ${vp.width}x${vp.height}`
+        );
         if (vp.name === 'desktop') {
           for (const themePref of themes) {
-            await page.evaluate(`localStorage.setItem('devinsight_theme', ${JSON.stringify(themePref)})`);
+            await page.evaluate(
+              `localStorage.setItem('devinsight_theme', ${JSON.stringify(themePref)})`
+            );
             await page.navigate(baseUrl + r.path);
             await waitForSettledUi(page, r.ready, `theme:${themePref}:${r.path}`);
             const attr = await page.evaluate(`document.documentElement.getAttribute('data-theme')`);
@@ -1497,7 +1868,13 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
           }
         }
         assert.deepEqual(collector.snapshot(page.sessionId).pageErrors, []);
-        checks.push({ type: 'responsive_and_themes', viewport: vp.name, path: r.path, overflowPx: overflow, passed: true });
+        checks.push({
+          type: 'responsive_and_themes',
+          viewport: vp.name,
+          path: r.path,
+          overflowPx: overflow,
+          passed: true
+        });
       } finally {
         await page.close();
       }
@@ -1510,7 +1887,7 @@ async function runTargetedVerificationSuite(browser, collector, baseUrl, fixture
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const mode = args.mode || 'compare';
-  assert.ok(['diagnose', 'compare', 'verify'].includes(mode), 'Unsupported --mode');
+  assert.ok(['diagnose', 'compare', 'verify', 'warm'].includes(mode), 'Unsupported --mode');
   const candidateDist = args['candidate-dist'] || args.dist;
   assert.ok(candidateDist, '--candidate-dist (or --dist) is required');
   const outPath = args.out;
@@ -1518,7 +1895,7 @@ async function main() {
 
   const candidateBundle = analyzeCompiledDist(candidateDist);
   let baselineBundle = null;
-  if (mode === 'diagnose' || mode === 'compare') {
+  if (mode !== 'verify') {
     assert.ok(args['baseline-dist'], '--baseline-dist is required for diagnose/compare');
     baselineBundle = analyzeCompiledDist(args['baseline-dist']);
   }
@@ -1531,7 +1908,11 @@ async function main() {
   try {
     await mongoose.connect(mongo.uri);
     for (const model of MODEL_LIST) await model.init();
-    await governance.requestWindow(`notifications:v1:rate:fixture:${randomBytes(32).toString('hex')}`, 1, 60000);
+    await governance.requestWindow(
+      `notifications:v1:rate:fixture:${randomBytes(32).toString('hex')}`,
+      1,
+      60000
+    );
     await Settings.create({
       scope: 'global',
       recruiter: { enableRecruiterAccess: true, candidateVisibility: 'organization' }
@@ -1539,7 +1920,9 @@ async function main() {
     await settings.startSettingsSynchronization();
 
     console.error('[p18g.1] Seeding fixture...');
-    const fixture = await seedFixture();
+    const fixture = await seedFixture(
+      mode === 'verify' ? args['search-variant'] || 'primary' : null
+    );
 
     const candidateFixture = createFixtureServer(candidateBundle.browserRoot);
     candidateServerInfo = await listen(candidateFixture.app);
@@ -1556,7 +1939,7 @@ async function main() {
     const collector = attachPageMetrics(browser, allowedOrigins);
 
     let output;
-    if (mode === 'diagnose' || mode === 'compare') {
+    if (mode !== 'verify') {
       const paired = await capturePairedComparison(
         browser,
         collector,
@@ -1564,6 +1947,7 @@ async function main() {
         candidateServerInfo.url,
         fixture.identities,
         {
+          warmOnly: mode === 'warm',
           coldPairsOverride: args.pairs ? Number(args.pairs) : undefined,
           warmPairsCount: args['warm-pairs'] ? Number(args['warm-pairs']) : 3
         }
@@ -1602,9 +1986,15 @@ async function main() {
           },
           deltas: {
             initialRawBytes: candidateBundle.initialRawBytes - baselineBundle.initialRawBytes,
-            initialRawPct: pctDelta(baselineBundle.initialRawBytes, candidateBundle.initialRawBytes),
+            initialRawPct: pctDelta(
+              baselineBundle.initialRawBytes,
+              candidateBundle.initialRawBytes
+            ),
             initialGzipBytes: candidateBundle.initialGzipBytes - baselineBundle.initialGzipBytes,
-            initialGzipPct: pctDelta(baselineBundle.initialGzipBytes, candidateBundle.initialGzipBytes),
+            initialGzipPct: pctDelta(
+              baselineBundle.initialGzipBytes,
+              candidateBundle.initialGzipBytes
+            ),
             belowFourMbBudget: candidateBundle.initialRawBytes < 4_000_000,
             zeroStylesheetBudgetWarnings: candidateBundle.overBudgetStylesheets.length === 0
           }
@@ -1612,7 +2002,12 @@ async function main() {
         ...paired
       };
     } else {
-      const checks = await runTargetedVerificationSuite(browser, collector, candidateServerInfo.url, fixture);
+      const checks = await runTargetedVerificationSuite(
+        browser,
+        collector,
+        candidateServerInfo.url,
+        fixture
+      );
       output = {
         mode: 'verify',
         measuredAt: new Date().toISOString(),
@@ -1631,7 +2026,9 @@ async function main() {
 
     fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
     fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n');
-    console.log(JSON.stringify({ mode, outPath, ok: true, initialRawBytes: candidateBundle.initialRawBytes }));
+    console.log(
+      JSON.stringify({ mode, outPath, ok: true, initialRawBytes: candidateBundle.initialRawBytes })
+    );
   } finally {
     if (browser) await browser.stop().catch(() => {});
     for (const s of [baselineServerInfo, candidateServerInfo]) {

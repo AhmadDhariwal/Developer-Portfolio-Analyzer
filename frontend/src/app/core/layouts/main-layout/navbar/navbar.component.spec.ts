@@ -280,6 +280,7 @@ describe('Navbar', () => {
 
   it('defers GitHub repository search prefetch until search interaction and resets on user switch', () => {
     const auth = TestBed.inject(AuthService);
+    vi.spyOn(auth, 'getToken').mockReturnValue('test-session');
     const http = TestBed.inject(HttpClient);
     const httpGetSpy = vi
       .spyOn(http, 'get')
@@ -333,5 +334,77 @@ describe('Navbar', () => {
     ).toBe(1);
 
     freshFixture.destroy();
+  });
+
+  function setupRepositorySearch() {
+    const auth = TestBed.inject(AuthService);
+    const user = vi.spyOn(auth, 'getCurrentUser');
+    const token = vi.spyOn(auth, 'getToken');
+    const setAccount = (id: string | null, session = id) => {
+      user.mockReturnValue(id ? { _id: id, role: 'developer', githubUsername: 'shared' } : null);
+      token.mockReturnValue(session);
+      Reflect.get(component, 'syncUserState').call(component, auth.getCurrentUser());
+    };
+    const first = new Subject<object[]>();
+    const second = new Subject<object[]>();
+    const request = vi
+      .spyOn(TestBed.inject(HttpClient), 'get')
+      .mockReturnValueOnce(first)
+      .mockReturnValueOnce(second);
+    const labels = () =>
+      component.suggestions.filter(({ type }) => type === 'repo').map(({ label }) => label);
+    setAccount('first');
+    return { setAccount, first, second, request, labels };
+  }
+
+  it('renders a delayed response for the newest active query', () => {
+    const { first, labels, request } = setupRepositorySearch();
+    component.runSearch('first');
+    component.runSearch('latest');
+    expect(labels()).toEqual([]);
+    first.next([{ name: 'first-repo' }, { name: 'latest-repo' }]);
+    expect(labels()).toEqual(['latest-repo']);
+    expect(component.showSuggestions).toBe(true);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['closed', 'cleared'])('keeps delayed results hidden when the query is %s', (state) => {
+    const { first, labels } = setupRepositorySearch();
+    component.runSearch('repo');
+    if (state === 'closed')
+      component.onSearchKeydown(new KeyboardEvent('keydown', { key: 'Escape' }));
+    else component.runSearch('');
+    first.next([{ name: 'first-repo' }]);
+    expect(labels()).toEqual([]);
+    expect(component.showSuggestions).toBe(false);
+  });
+
+  it('ignores reverse-order responses across accounts with the same handle', () => {
+    const { setAccount, first, second, request, labels } = setupRepositorySearch();
+    component.runSearch('repo');
+    setAccount('second');
+    expect(first.observed).toBe(false);
+    component.runSearch('repo');
+    second.next([{ name: 'second-repo' }]);
+    first.next([{ name: 'first-repo' }]);
+    component.runSearch('repo');
+    expect(labels()).toEqual(['second-repo']);
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request.mock.calls[0][0]).toBe(request.mock.calls[1][0]);
+  });
+
+  it.each(['switch', 'rotate', 'logout'])('clears visible search state on %s', (transition) => {
+    const { setAccount, first, labels } = setupRepositorySearch();
+    component.runSearch('repo');
+    first.next([{ name: 'first-repo', language: 'TypeScript' }]);
+    expect(labels()).toEqual(['first-repo']);
+    component.activeSuggestion = 0;
+    if (transition === 'rotate') setAccount('first', 'new-session');
+    else setAccount(transition === 'logout' ? null : 'second');
+    first.next([{ name: 'obsolete-repo' }]);
+    expect(component.searchQuery).toBe('');
+    expect(component.suggestions).toEqual([]);
+    expect(component.showSuggestions).toBe(false);
+    expect(component.activeSuggestion).toBe(-1);
   });
 });

@@ -1,0 +1,83 @@
+{
+  "angular": {
+    "status": "pass",
+    "total": 69,
+    "specs": [
+      {
+        "name": "navbar.component.spec.ts",
+        "passed": 18,
+        "added": 7
+      },
+      {
+        "name": "recruiter-hub.service.spec.ts",
+        "passed": 4
+      },
+      {
+        "name": "admin-routing.module.spec.ts",
+        "passed": 20
+      },
+      {
+        "name": "direct-applications-ui.spec.ts",
+        "passed": 6
+      },
+      {
+        "name": "recruiter-guards.spec.ts",
+        "passed": 3
+      },
+      {
+        "name": "auth.service.spec.ts",
+        "passed": 13
+      },
+      {
+        "name": "auth.interceptor.spec.ts",
+        "passed": 5
+      }
+    ]
+  },
+  "typescript": {
+    "status": "pass",
+    "command": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json"
+  },
+  "productionBuild": {
+    "status": "pass",
+    "command": "npm run build -- --configuration production --stats-json",
+    "initialRawBytes": 467212,
+    "initialGzipBytes": 135199,
+    "budgetWarnings": 0,
+    "statsSha256": "b6ea184ba1e9ec8297532b00a8045cf05502a0e5180c82b93570a270ce8f2b46"
+  },
+  "baselineBuild": {
+    "status": "pass",
+    "ref": "f388b0aa52192e0477f3f7a413f0a1fa74982256",
+    "initialRawBytes": 4193342,
+    "initialGzipBytes": 865010,
+    "budgetWarnings": 3,
+    "statsSha256": "2e7cf958c92af04d8cab4f2f5547556f4d098f2c70bc8c02da07bf7d624e0602"
+  },
+  "runs": [
+    {
+      "file": "BROWSER-VERIFICATION.json",
+      "profile": "primary",
+      "browser": "Chrome 158.0.8127.89",
+      "passed": 19,
+      "total": 19,
+      "exitCode": 0
+    },
+    {
+      "file": "BROWSER-FRESH-FIXTURE.json",
+      "profile": "fresh",
+      "browser": "Chrome 158.0.8127.89",
+      "passed": 19,
+      "total": 19,
+      "obsoleteDelivery": "cancelled"
+    }
+  ],
+  "browserCoverage": "Existing 18 checks plus a search scenario using two real fixture accounts and CDP-controlled responses. Role boundaries, deep links, reloads, responsive layouts and theme preferences are covered by the retained suite.",
+  "initialValidationFailures": "An initial candidate build and test compilation reported TS4111 for two indexed properties. Corrected field access and reran both successfully.",
+  "performanceProfile": "Local loopback, desktop Chrome, fresh browser context per journey, shared disposable fixtures and default network/CPU conditions. Third-party CSS and fonts remain live.",
+  "staticChecks": {
+    "prettier": "pass for all changed source files",
+    "nodeSyntax": "pass for all three changed backend files",
+    "gitWhitespace": "pass for staged and unstaged diffs"
+  }
+}

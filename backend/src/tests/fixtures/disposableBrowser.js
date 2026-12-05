@@ -158,6 +158,7 @@ async function startBrowser() {
       };
       return {
         sessionId,
+        command,
         evaluate,
         wait,
         navigate: async (url) => {
