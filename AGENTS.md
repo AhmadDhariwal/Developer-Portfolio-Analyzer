@@ -5,6 +5,44 @@ in the task plan and complete it after implementation and testing, before report
 completion. Read and follow these rules when running project commands. A passing test
 suite alone does not mean the task is complete.
 
+## Mandatory consolidated reporting
+
+For every DPA implementation milestone, audit, performance task, security review, or
+production-readiness phase, create one self-contained primary report at
+`backend/verification/platform/<phase>/MASTER-REPORT.md`. Plan for this report
+before implementation and finalize it after verification. Supporting artifacts are
+allowed. Summarize every material finding, result, failure, and unresolved dependency
+in the master report so it can be read and shared on its own.
+
+Include these sections in order:
+
+1. Executive Summary
+2. Previous Project Position
+3. Implementation Details
+4. Technical Results
+5. Testing and Verification
+6. Performance and Quality Analysis
+7. Security and Reliability
+8. Production Readiness
+9. Git and Repository Preservation
+10. Remaining Work
+11. Next Implementation Phase
+12. Final Verdict
+
+Record exact commands and pass/fail/skip counts, measured results, assumptions,
+paths, hashes, and initial and final Git state. Link supporting files with relative
+paths. Mark unrun and production-only checks explicitly. The production readiness
+table must state each requirement, status, evidence, owner, and remaining action.
+Distinguish implementation, local testing, infrastructure readiness, deployed
+configuration, approval, and production verification. For remaining issues,
+include priority, root cause where known, actions, dependencies, owners, and
+acceptance criteria. Include a complete copy-ready prompt for the next phase.
+Keep credentials and secrets out of the report.
+
+Verify that the report captures all major findings before delivery. The final
+response must link the exact report path, summarize the verdict and next phase,
+and include the complete report text when practical.
+
 ## Mandatory finalization: formatting, file organization and cleanup
 
 1. Follow existing modular folder conventions. Keep components, templates, styles,

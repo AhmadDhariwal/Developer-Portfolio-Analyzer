@@ -21,6 +21,8 @@ const writeFailures = new Counter({
   labelNames: ['phase'],
   registers: [registry]
 });
+// Expose a zero sample before the first failure so a later scrape can see the increase.
+for (const phase of ['intent', 'outcome', 'recovery']) writeFailures.inc({ phase }, 0);
 const enabled = () => process.env.AI_USAGE_ACCOUNTING_ENABLED !== 'false';
 const timestampKey = (date) => prefix + String(+date).padStart(13, '0') + ':';
 

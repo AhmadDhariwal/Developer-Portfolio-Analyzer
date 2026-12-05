@@ -112,14 +112,15 @@ function reconcileUsage({ from, to, provider, model, attempts, billingEvidence }
       );
     }
     evidenceSha256 = billingEvidence.sha256.toLowerCase();
+    const keys = new Set();
     for (const row of billingEvidence.rows) {
       if (!Object.hasOwn(PROVIDERS, row?.provider) || !modelLabel(row.model))
         throw new TypeError('Invalid billing row');
-      if (!selected(row.provider, row.model)) continue;
-      const group = getGroup(row.provider, row.model);
-      if (group.billed)
+      const key = JSON.stringify([row.provider, row.model]);
+      if (keys.has(key))
         throw new TypeError('Billing rows must be unique by provider and exact model');
-      group.billed = Object.fromEntries(
+      keys.add(key);
+      const billed = Object.fromEntries(
         counts.map((key) => {
           const value = row[key];
           if (typeof value !== 'string' || !/^\d{1,30}$/.test(value))
@@ -127,26 +128,34 @@ function reconcileUsage({ from, to, provider, model, attempts, billingEvidence }
           return [key, BigInt(value)];
         })
       );
+      if (selected(row.provider, row.model)) getGroup(row.provider, row.model).billed = billed;
     }
   }
 
   const stringify = (values) =>
     Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.toString()]));
+  const invoiceOnly = ({ confirmedAttempts, pending, notDispatched }) =>
+    Number(!confirmedAttempts && !pending && !notDispatched);
   return {
     from: new Date(start).toISOString(),
     to: new Date(end).toISOString(),
     evidenceSha256,
     status: evidenceSha256 ? 'comparison_requires_review' : 'billing_evidence_missing',
-    groups: Array.from(groups.values(), ({ known, billed, executions, ...group }) => ({
-      ...group,
-      executionsWithId: executions.size,
-      known: stringify(known),
-      billed: billed ? stringify(billed) : null,
-      billedMinusKnown: billed
-        ? stringify(Object.fromEntries(counts.map((key) => [key, billed[key] - known[key]])))
-        : null,
-      unmatchedBilling: Boolean(billed && !group.confirmedAttempts)
-    }))
+    groups: [...groups.entries()]
+      .sort(
+        ([a, left], [b, right]) =>
+          invoiceOnly(left) - invoiceOnly(right) || (a < b ? -1 : a > b ? 1 : 0)
+      )
+      .map(([, { known, billed, executions, ...group }]) => ({
+        ...group,
+        executionsWithId: executions.size,
+        known: stringify(known),
+        billed: billed ? stringify(billed) : null,
+        billedMinusKnown: billed
+          ? stringify(Object.fromEntries(counts.map((key) => [key, billed[key] - known[key]])))
+          : null,
+        unmatchedBilling: Boolean(billed && !group.confirmedAttempts)
+      }))
   };
 }
 
