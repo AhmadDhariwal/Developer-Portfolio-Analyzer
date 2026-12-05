@@ -4,31 +4,28 @@ const aiProviderManager = require('../../../core/ai/aiProviderManager');
 const b2ObjectStorage = require('../../../core/storage/b2ObjectStorageService');
 const {
   isRedisCacheEnabled,
+  isRedisConfigured,
   pingRedisCache
 } = require('../../../core/cache/redisCacheService');
-const {
-  getSettings,
-  getSettingsSyncStatus
-} = require('./platformSettingsService');
+const { getSettings, getSettingsSyncStatus } = require('./platformSettingsService');
 const { getMetricRegistrySnapshot } = require('./superAdminAnalyticsService');
 
-const { getStatus: getNotificationRetentionStatus } = require('../../notifications/services/notificationRetentionService');
-const { getEmailRetryWorkerStatus } = require('../../../core/messaging/emailRetryQueueService');
-const { getIntegrationSyncWorkerStatus } = require('../../integrations/services/integrationSyncService');
-const { getJobSourceSyncWorkerStatus } = require('../../jobs/services/jobSourceSyncService');
-const { getNewsIngestionSchedulerStatus } = require('../../news/services/newsService');
-const { getStatus: getCourseCatalogStatus } = require('../../courses/services/courseCatalogMaintenanceService');
-const { getWeeklyReportSchedulerStatus } = require('../../weekly-reports/services/weeklyReportService');
-const { getInterviewQuestionIngestionStatus } = require('../../interview-prep/services/interviewQuestionIngestionService');
-const { getInterviewQuestionMaintenanceStatus } = require('../../interview-prep/services/interviewQuestionMaintenanceService');
+const { workerCatalog } = require('../../../core/workers/workerCatalog');
+const { readWorkerProgress } = require('../../../core/workers/workerRuntime');
 
-const withTimeout = (promise, ms) =>
-  Promise.race([
-    promise,
-    new Promise((_, reject) =>
-      setTimeout(() => reject(Object.assign(new Error('Check timed out'), { code: 'ETIMEDOUT' })), ms)
-    )
-  ]);
+const withTimeout = async (promise, ms) => {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Health check timed out.')), ms);
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+};
 
 const checkDatabaseHealth = async () => {
   const readyState = mongoose.connection.readyState;
@@ -62,7 +59,7 @@ const checkDatabaseHealth = async () => {
 };
 
 const checkCacheHealth = async () => {
-  const configured = Boolean(String(process.env.REDIS_URL || '').trim());
+  const configured = isRedisConfigured();
   const enabled = isRedisCacheEnabled();
 
   if (!configured && !enabled) {
@@ -71,7 +68,7 @@ const checkCacheHealth = async () => {
       configured: false,
       enabled: false,
       latencyMs: null,
-      detail: 'REDIS_URL is not configured; using bounded in-process memory fallback.'
+      detail: 'Redis connection settings are absent. Using bounded in-process memory fallback.'
     };
   }
 
@@ -116,7 +113,8 @@ const checkIntegrationsHealth = async (settings, dbHealthy) => {
       const stats = provider.health || {};
       let status = 'unverified';
       let detail = 'Configured; no verified requests recorded yet.';
-      const configured = provider.disabledReason !== 'missing_key' && provider.disabledReason !== 'missing_model';
+      const configured =
+        provider.disabledReason !== 'missing_key' && provider.disabledReason !== 'missing_model';
 
       if (!configured) {
         status = 'unconfigured';
@@ -241,14 +239,14 @@ const checkIntegrationsHealth = async (settings, dbHealthy) => {
 
   const hasSendGrid = Boolean(
     String(process.env.SENDGRID_API_KEY || '').trim() &&
-      String(process.env.SENDGRID_FROM_EMAIL || '').trim()
+    String(process.env.SENDGRID_FROM_EMAIL || '').trim()
   );
   const hasSmtp = Boolean(
     String(process.env.SMTP_HOST || '').trim() &&
-      String(process.env.SMTP_PORT || '').trim() &&
-      String(process.env.SMTP_USER || '').trim() &&
-      String(process.env.SMTP_PASS || '').trim() &&
-      String(process.env.SMTP_FROM_EMAIL || '').trim()
+    String(process.env.SMTP_PORT || '').trim() &&
+    String(process.env.SMTP_USER || '').trim() &&
+    String(process.env.SMTP_PASS || '').trim() &&
+    String(process.env.SMTP_FROM_EMAIL || '').trim()
   );
   const emailConfigured = hasSendGrid || hasSmtp;
   let emailStatus = emailConfigured ? 'unverified' : 'unconfigured';
@@ -278,91 +276,83 @@ const checkIntegrationsHealth = async (settings, dbHealthy) => {
   return items;
 };
 
-const checkWorkersHealth = () => {
-  const safeCall = (fn) => {
-    try {
-      return fn();
-    } catch {
-      return { running: false, enabled: false };
-    }
+const checkWorkersHealth = async (databaseReady) => {
+  const catalog = workerCatalog();
+  const progress = databaseReady
+    ? await withTimeout(readWorkerProgress(catalog.map((spec) => spec.key)), 1700).catch(() => null)
+    : null;
+  const sync = getSettingsSyncStatus();
+  const settingsSync = {
+    key: 'settingsSync',
+    name: 'Platform Settings Sync',
+    running: Boolean(sync.running),
+    enabled: true,
+    intervalMs: null,
+    status: sync.running ? (sync.cacheFresh ? 'idle' : 'degraded') : 'unavailable',
+    detail: sync.running
+      ? 'Local settings synchronization.'
+      : 'Local settings synchronization is stopped.',
+    source: 'local',
+    heartbeatAt: sync.lastSyncedAt || null,
+    lastSuccessAt: sync.lastSyncedAt || null,
+    oldestDueAt: null,
+    oldestDueAgeMs: null
   };
-
-  const specs = [
-    {
-      key: 'settingsSync',
-      name: 'Platform Settings Sync',
-      data: safeCall(getSettingsSyncStatus)
-    },
-    {
-      key: 'emailRetryQueue',
-      name: 'Email Retry Queue Worker',
-      data: safeCall(getEmailRetryWorkerStatus)
-    },
-    {
-      key: 'notificationRetention',
-      name: 'Notification Retention Worker',
-      data: safeCall(getNotificationRetentionStatus)
-    },
-    {
-      key: 'integrationSync',
-      name: 'Integration Sync Worker',
-      data: safeCall(getIntegrationSyncWorkerStatus)
-    },
-    {
-      key: 'jobSourceSync',
-      name: 'Job Source Sync Worker',
-      data: safeCall(getJobSourceSyncWorkerStatus)
-    },
-    {
-      key: 'newsIngestion',
-      name: 'News Ingestion Scheduler',
-      data: safeCall(getNewsIngestionSchedulerStatus)
-    },
-    {
-      key: 'courseCatalogMaintenance',
-      name: 'Course Catalog Maintenance',
-      data: safeCall(getCourseCatalogStatus)
-    },
-    {
-      key: 'weeklyReport',
-      name: 'Weekly Report Scheduler',
-      data: safeCall(getWeeklyReportSchedulerStatus)
-    },
-    {
-      key: 'interviewQuestionIngestion',
-      name: 'Interview Question Ingestion',
-      data: safeCall(getInterviewQuestionIngestionStatus)
-    },
-    {
-      key: 'interviewQuestionMaintenance',
-      name: 'Interview Question Maintenance',
-      data: safeCall(getInterviewQuestionMaintenanceStatus)
-    }
-  ];
-
-  return specs.map(({ key, name, data }) => {
-    const running = Boolean(data?.running);
-    const enabled = data?.enabled !== false;
-    let status = 'unavailable';
-    let detail = 'Stopped or not started in this process.';
-    if (running) {
-      status = 'healthy';
-      detail = data?.activeRun || data?.activeTick ? 'Running active cycle.' : 'Active and scheduled.';
-    } else if (!enabled) {
-      status = 'unconfigured';
-      detail = 'Disabled by environment configuration.';
-    }
-
-    return {
-      key,
-      name,
-      running,
-      enabled,
-      intervalMs: Number.isFinite(data?.intervalMs) ? data.intervalMs : null,
-      status,
-      detail
-    };
-  });
+  const workers = await Promise.all(
+    catalog.map(async (spec) => {
+      const row = progress?.get(spec.key);
+      const now = Date.now();
+      let enabled;
+      try {
+        enabled = spec.enabled();
+      } catch {
+        enabled = true;
+      }
+      const heartbeatAt = row?.heartbeatAt || null;
+      const current = row?.current === true;
+      let status = 'unavailable';
+      let detail = progress
+        ? 'No active scheduler has been verified.'
+        : 'Shared worker state is unavailable.';
+      if (current) {
+        enabled = true;
+        status = row.active ? 'running' : row.degraded ? 'degraded' : 'idle';
+        detail = row.active
+          ? 'A remote-capable scheduler owns an active cycle.'
+          : row.degraded
+            ? 'The latest owned cycle did not complete successfully.'
+            : 'Scheduler heartbeat verified. No active cycle.';
+      } else if (row && !row.stopped && heartbeatAt) {
+        status = 'stale';
+        detail = 'Scheduler heartbeat expired. A worker can take over.';
+      } else if (!enabled && progress) {
+        status = 'disabled';
+        detail = 'Disabled by worker configuration.';
+      }
+      const due =
+        databaseReady && spec.due && (enabled || current)
+          ? await withTimeout(Promise.resolve().then(spec.due), 1500)
+              .then((date) => ({ date, verified: true }))
+              .catch(() => ({ date: null, verified: false }))
+          : { date: null, verified: false };
+      return {
+        key: spec.key,
+        name: spec.name,
+        running: Boolean(current),
+        enabled,
+        intervalMs: spec.intervalMs,
+        status,
+        detail,
+        source: 'shared',
+        heartbeatAt,
+        lastSuccessAt: row?.lastSuccessAt || null,
+        oldestDueAt: due.date,
+        oldestDueAgeMs: due.date ? Math.max(0, now - +new Date(due.date)) : null,
+        backlogVerified: due.verified
+      };
+    })
+  );
+  return [settingsSync, ...workers];
 };
 
 const getPlatformSystemHealth = async () => {
@@ -395,14 +385,22 @@ const getPlatformSystemHealth = async () => {
   };
 
   const integrations = await checkIntegrationsHealth(settings, database.status === 'healthy');
-  const workers = checkWorkersHealth();
+  const workers = await checkWorkersHealth(database.status !== 'unavailable');
 
   const allStatuses = [
     api.status,
     database.status,
     cache.status,
     ...integrations.map((item) => item.status),
-    ...workers.map((item) => item.status)
+    ...workers.map(
+      (item) =>
+        ({
+          idle: 'healthy',
+          running: 'healthy',
+          stale: 'degraded',
+          disabled: 'unconfigured'
+        })[item.status] || item.status
+    )
   ];
 
   const summary = {
@@ -420,7 +418,8 @@ const getPlatformSystemHealth = async () => {
     api.status === 'degraded' ||
     database.status === 'degraded' ||
     ['unavailable', 'degraded'].includes(cache.status) ||
-    integrations.some((item) => ['degraded', 'unavailable'].includes(item.status))
+    integrations.some((item) => ['degraded', 'unavailable'].includes(item.status)) ||
+    workers.some((item) => ['stale', 'degraded'].includes(item.status))
   ) {
     overallStatus = 'degraded';
   }

@@ -64,9 +64,14 @@ test(
       );
       return write;
     });
-    const emailService = require('../../core/messaging/emailService');
-    const sendEmail = t.mock.method(emailService, 'sendRecruiterInvitationEmail', async () => ({
-      sent: true
+    const emailService = require('../../core/messaging/invitationEmailService');
+    t.mock.method(emailService, 'getEmailProviderStatus', () => ({
+      configured: true,
+      provider: 'smtp'
+    }));
+    const sendEmail = t.mock.method(emailService, 'sendInvitationEmail', async () => ({
+      sent: true,
+      provider: 'smtp'
     }));
     const app = express();
     app.use(express.json());

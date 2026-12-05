@@ -74,14 +74,14 @@
           hint="Ranked candidate matches"
         />
         <app-recruiter-stat-card
-          label="Shortlists"
+          label="Candidate shortlist records"
           [value]="analytics.metrics.shortlistedCandidates"
           tone="green"
           hint="Active follow-up pipeline"
         />
         <app-recruiter-stat-card
-          label="Success Rate"
-          [value]="analytics.metrics.successRate + '%'"
+          label="Match-to-shortlist conversion"
+          [value]="shortlistConversionLabel"
           tone="orange"
           [hint]="successRateHint"
         />
@@ -244,7 +244,7 @@
           [items]="analytics.charts.skillDemandChart"
         />
         <app-recruiter-performance-chart
-          title="Success Rate"
+          title="Match-to-shortlist conversion"
           subtitle="Shortlisted outcomes relative to tracked candidate matches"
           tone="green"
           mode="gauge"

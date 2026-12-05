@@ -1,7 +1,13 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { BehaviorSubject, Subject, of } from 'rxjs';
 import { catchError, debounceTime, filter, switchMap, tap } from 'rxjs/operators';
+
+import { SharedEmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { SharedMessageComponent } from '../../../../shared/components/message/message.component';
+import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
 
 import {
   AdminDeveloper,
@@ -18,7 +24,14 @@ type SortOption = {
 
 @Component({
   selector: 'app-admin-developers-page',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    SharedMessageComponent,
+    SharedEmptyStateComponent,
+    AdminLoaderComponent,
+  ],
   templateUrl: './admin-developers.component.html',
   styleUrls: ['./admin-developers.component.scss'],
 })

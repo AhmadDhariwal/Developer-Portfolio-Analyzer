@@ -1,5 +1,7 @@
 const client = require('prom-client');
 const logger = require('./logger');
+const { routeLabel, methodLabel, statusLabel } = require('./metricRoute');
+const authorizeMetricsScrape = require('./metricsScrapeAccess');
 
 const registry = new client.Registry();
 client.collectDefaultMetrics({ register: registry, prefix: 'dpa_' });
@@ -27,24 +29,32 @@ registry.registerMetric(httpRequestDurationMs);
 registry.registerMetric(httpRequestsTotal);
 registry.registerMetric(httpErrorsTotal);
 
-const alertWindow = [];
-
-const trimWindow = (now) => {
-  const WINDOW_MS = 60 * 1000;
-  while (alertWindow.length && now - alertWindow[0].ts > WINDOW_MS) {
-    alertWindow.shift();
-  }
-};
+const windowSeconds = 60;
+const alertWindow = Array.from({ length: windowSeconds }, () => ({
+  second: -1,
+  requests: 0,
+  errors: 0
+}));
+let lastRateCheck = -1;
+let lastRateAlert = -windowSeconds;
+let lastLatencyAlert = -windowSeconds;
 
 const evaluateAlerts = ({ method, route, statusCode, durationMs }) => {
-  const now = Date.now();
-  alertWindow.push({ ts: now, statusCode, durationMs });
-  trimWindow(now);
+  const second = Math.floor(performance.now() / 1000);
+  const bucket = alertWindow[second % windowSeconds];
+  if (bucket.second !== second) {
+    bucket.second = second;
+    bucket.requests = 0;
+    bucket.errors = 0;
+  }
+  bucket.requests++;
+  if (statusCode >= 500 && statusCode <= 599) bucket.errors++;
 
   const latencyThreshold = Number(process.env.METRICS_ALERT_LATENCY_MS || 1800);
   const errorRateThreshold = Number(process.env.METRICS_ALERT_ERROR_RATE || 0.2);
 
-  if (durationMs >= latencyThreshold) {
+  if (durationMs >= latencyThreshold && second - lastLatencyAlert >= windowSeconds) {
+    lastLatencyAlert = second;
     logger.warn('latency alert threshold breached', {
       alertType: 'latency',
       method,
@@ -55,13 +65,21 @@ const evaluateAlerts = ({ method, route, statusCode, durationMs }) => {
     });
   }
 
-  const sampleSize = alertWindow.length;
+  if (second === lastRateCheck || second - lastRateAlert < windowSeconds) return;
+  lastRateCheck = second;
+  let sampleSize = 0;
+  let errors = 0;
+  for (const sample of alertWindow) {
+    if (sample.second >= 0 && second - sample.second < windowSeconds) {
+      sampleSize += sample.requests;
+      errors += sample.errors;
+    }
+  }
   if (sampleSize < 10) return;
-
-  const errors = alertWindow.filter((item) => Number(item.statusCode) >= 500).length;
   const errorRate = errors / sampleSize;
 
   if (errorRate >= errorRateThreshold) {
+    lastRateAlert = second;
     logger.error('error-rate alert threshold breached', {
       alertType: 'error_rate',
       sampleSize,
@@ -72,27 +90,21 @@ const evaluateAlerts = ({ method, route, statusCode, durationMs }) => {
   }
 };
 
-const normalizeRoute = (req) => {
-  if (req?.route?.path) return req.route.path;
-  const path = String(req?.baseUrl || '') + String(req?.path || '');
-  return path || 'unknown_route';
-};
-
 const metricsMiddleware = (req, res, next) => {
   const start = process.hrtime.bigint();
 
   res.on('finish', () => {
     const end = process.hrtime.bigint();
     const durationMs = Number(end - start) / 1_000_000;
-    const method = req.method;
-    const route = normalizeRoute(req);
-    const statusCode = String(res.statusCode);
+    const method = methodLabel(req.method);
+    const route = routeLabel(req);
+    const statusCode = statusLabel(res.statusCode);
 
     const labels = { method, route, status_code: statusCode };
     httpRequestDurationMs.observe(labels, durationMs);
     httpRequestsTotal.inc(labels, 1);
 
-    if (res.statusCode >= 500) {
+    if (res.statusCode >= 500 && res.statusCode <= 599) {
       httpErrorsTotal.inc(labels, 1);
     }
 
@@ -102,7 +114,9 @@ const metricsMiddleware = (req, res, next) => {
   next();
 };
 
-const metricsHandler = async (_req, res) => {
+const metricsHandler = async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!authorizeMetricsScrape(req)) return res.status(404).end();
   res.set('Content-Type', registry.contentType);
   res.end(await registry.metrics());
 };

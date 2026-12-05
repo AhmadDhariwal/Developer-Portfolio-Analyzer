@@ -12,7 +12,11 @@ const Job = require('../../recruiter/models/Job');
 const RecruiterMatch = require('../../recruiter/models/RecruiterMatch');
 const RecruiterShortlist = require('../../recruiter/models/RecruiterShortlist');
 const AuditLog = require('../models/auditLog');
-const { sendRecruiterInvitationEmail } = require('../../../core/messaging/emailService');
+const { buildInvitationLink } = require('../../../core/messaging/invitationEmailService');
+const {
+  persistInvitationDelivery,
+  dispatchInvitationDelivery
+} = require('../../../core/messaging/emailRetryQueueService');
 const { getRecruiterSettingsSync } = require('../../super-admin/services/platformSettingsService');
 const { validatePasswordAgainstPolicy } = require('../../auth/utils/passwordPolicy');
 const {
@@ -429,7 +433,7 @@ const inviteRecruiter = async (req, res) => {
     const token = crypto.randomBytes(32).toString('hex');
     const expiresAt = new Date(Date.now() + INVITATION_TTL_DAYS * 24 * 60 * 60 * 1000);
 
-    const invitation = await withOrganizationCapacityFence({
+    const { invitation, intent } = await withOrganizationCapacityFence({
       organizationId: req.organizationId,
       mutate: async (session, organizationId) => {
         const organization = await governance.organizationPolicyInSession(
@@ -498,25 +502,20 @@ const inviteRecruiter = async (req, res) => {
           ],
           { session }
         );
-        return createdInvitation;
+        const intent = await persistInvitationDelivery({
+          invitation: createdInvitation,
+          actorId: req.user._id,
+          session
+        });
+        return { invitation: createdInvitation, intent };
       }
     });
 
-    const frontendBase = String(process.env.FRONTEND_BASE_URL || '').replace(/\/$/, '');
-    const invitationLink = frontendBase
-      ? `${frontendBase}/invitations/accept/${token}`
-      : `/invitations/accept/${token}`;
-
-    const emailResult = await sendRecruiterInvitationEmail({
-      to: email,
-      inviteeName: name,
-      organizationName: organization?.name || 'DevInsight Organization',
-      invitationLink
-    });
-
+    const invitationLink = buildInvitationLink(token);
+    const emailResult = await dispatchInvitationDelivery(intent, true);
     const responseMessage = emailResult.sent
       ? 'Recruiter invitation sent successfully.'
-      : 'Recruiter invitation created. Email was not sent automatically; share the invitation link manually.';
+      : `Recruiter invitation created. ${emailResult.reason}`;
 
     return res.status(201).json({
       message: responseMessage,
@@ -540,7 +539,7 @@ const inviteRecruiter = async (req, res) => {
       return res
         .status(error.status)
         .json({ message: error.message, restriction: error.restriction });
-    console.error('Admin invite recruiter error:', error.message);
+    console.error('Admin invite recruiter failed.');
     return res.status(500).json({ message: 'Failed to invite recruiter.' });
   }
 };
@@ -974,7 +973,7 @@ const getPendingInvitations = async (req, res) => {
 
 const resendInvitation = async (req, res) => {
   try {
-    const invitation = await governance.withGovernance(
+    const { invitation, intent } = await governance.withGovernance(
       {
         actorId: req.user._id,
         organizationId: req.organizationId,
@@ -996,7 +995,7 @@ const resendInvitation = async (req, res) => {
           membership,
           platform
         });
-        return Invitation.findOne({
+        const invitation = await Invitation.findOne({
           _id: req.params.id,
           organizationId: req.organizationId,
           role: 'recruiter',
@@ -1005,6 +1004,10 @@ const resendInvitation = async (req, res) => {
         })
           .session(session)
           .lean();
+        const intent = invitation
+          ? await persistInvitationDelivery({ invitation, actorId: actor._id, session })
+          : null;
+        return { invitation, intent };
       },
       false
     );
@@ -1013,22 +1016,11 @@ const resendInvitation = async (req, res) => {
       return res.status(404).json({ message: 'Pending invitation not found.' });
     }
 
-    const organization = await Organization.findById(req.organizationId).select('name').lean();
-    const frontendBase = String(process.env.FRONTEND_BASE_URL || '').replace(/\/$/, '');
-    const invitationLink = frontendBase
-      ? `${frontendBase}/invitations/accept/${invitation.token}`
-      : `/invitations/accept/${invitation.token}`;
-    const emailResult = await sendRecruiterInvitationEmail({
-      to: invitation.email,
-      inviteeName: invitation.name,
-      organizationName: organization?.name || 'DevInsight Organization',
-      invitationLink
-    });
+    const invitationLink = buildInvitationLink(invitation.token);
+    const emailResult = await dispatchInvitationDelivery(intent, true);
 
     return res.status(200).json({
-      message: emailResult.sent
-        ? 'Invitation resent successfully.'
-        : 'Invitation resend attempted but email was not sent automatically.',
+      message: emailResult.sent ? 'Invitation email has been sent.' : emailResult.reason,
       invitationLink,
       email: {
         sent: emailResult.sent,
@@ -1040,7 +1032,7 @@ const resendInvitation = async (req, res) => {
       return res
         .status(error.statusCode || error.status)
         .json({ message: error.message, restriction: error.restriction });
-    console.error('Admin resend invitation error:', error.message);
+    console.error('Admin invitation resend failed.');
     return res.status(500).json({ message: 'Failed to resend invitation.' });
   }
 };

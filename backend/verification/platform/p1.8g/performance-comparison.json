@@ -1,0 +1,1379 @@
+{
+  "mode": "verify",
+  "measuredAt": "2026-12-04T14:00:42.174Z",
+  "environment": {
+    "node": "v24.19.0",
+    "os": "win32",
+    "arch": "x64",
+    "logicalCpus": 8,
+    "memoryBytes": 21264392192
+  },
+  "bundleComparison": {
+    "before": {
+      "initialRawBytes": 4193342,
+      "initialMegabytesSI": 4.19,
+      "initialGzipBytes": 865007,
+      "initialAssetCount": 7,
+      "lazyAssetCount": 4,
+      "lazyRawBytes": 2168326,
+      "lazyGzipBytes": 402526,
+      "overBudgetStylesheets": [
+        {
+          "output": "jobs.component-QEVZJSJG.css",
+          "rawBytes": 54398,
+          "kilobytesSI": 54.4,
+          "sources": [
+            "src/app/features/developer/pages/jobs/jobs.component.scss"
+          ]
+        },
+        {
+          "output": "public-portfolio.component-WNKQJNDJ.css",
+          "rawBytes": 49968,
+          "kilobytesSI": 49.97,
+          "sources": [
+            "src/app/features/public/pages/public-portfolio/public-portfolio.component.scss"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "initialRawBytes": 459868,
+      "initialMegabytesSI": 0.46,
+      "initialGzipBytes": 132903,
+      "initialAssetCount": 13,
+      "lazyAssetCount": 140,
+      "lazyRawBytes": 5802759,
+      "lazyGzipBytes": 1237627,
+      "overBudgetStylesheets": []
+    },
+    "deltas": {
+      "initialRawBytes": -3733474,
+      "initialRawPct": -89.03,
+      "initialGzipBytes": -732104,
+      "initialGzipPct": -84.64,
+      "belowFourMbBudget": true,
+      "zeroStylesheetBudgetWarnings": true
+    }
+  },
+  "coldComparison": {
+    "developer_dashboard": {
+      "path": "/app/dashboard",
+      "before": {
+        "readyMs": 3577.45,
+        "domContentLoadedMs": 665.5,
+        "loadEventMs": 1065.5,
+        "apiCount": 8,
+        "assetCount": 7,
+        "assetTransferBytes": 4195616,
+        "apiWaterfallSpanMs": 2521.25,
+        "duplicateGetApiCalls": [
+          {
+            "path": "/api/tenant/organizations/:id/teams",
+            "count": 3
+          }
+        ],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 731.4,
+            "endMs": 1004.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 733.8,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 735,
+            "endMs": 844.1,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/dashboard/summary",
+            "startMs": 765.3,
+            "endMs": 1003,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 916.3,
+            "endMs": 1017.7,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 917,
+            "endMs": 1058.8,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 917.5,
+            "endMs": 1105.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/dashboard/integration-analytics",
+            "startMs": 1016.9,
+            "endMs": 1058,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "after": {
+        "readyMs": 2911.95,
+        "domContentLoadedMs": 615.5,
+        "loadEventMs": 1264,
+        "apiCount": 6,
+        "assetCount": 27,
+        "assetTransferBytes": 1045942,
+        "apiWaterfallSpanMs": 1646.6,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 854,
+            "endMs": 1284.4,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 856.6,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 858.8,
+            "endMs": 1063.6,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/dashboard/integration-analytics",
+            "startMs": 896.2,
+            "endMs": 1070.9,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/dashboard/summary",
+            "startMs": 897.3,
+            "endMs": 1250.4,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 1133.5,
+            "endMs": 1286,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "deltas": {
+        "readyMsPct": -18.6,
+        "assetTransferPct": -75.07,
+        "apiCountDelta": -2,
+        "apiWaterfallSpanPct": -34.69
+      }
+    },
+    "developer_jobs": {
+      "path": "/app/jobs",
+      "before": {
+        "readyMs": 1932.95,
+        "domContentLoadedMs": 666,
+        "loadEventMs": 1268.5,
+        "apiCount": 7,
+        "assetCount": 7,
+        "assetTransferBytes": 4195616,
+        "apiWaterfallSpanMs": 677.6,
+        "duplicateGetApiCalls": [
+          {
+            "path": "/api/tenant/organizations/:id/teams",
+            "count": 3
+          }
+        ],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 731,
+            "endMs": 927.1,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 734.3,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 735.5,
+            "endMs": 861.3,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/jobs",
+            "startMs": 745.8,
+            "endMs": 899,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 1234.7,
+            "endMs": 1291.8,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 1236,
+            "endMs": 1350.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 1236.7,
+            "endMs": 1388,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "after": {
+        "readyMs": 3338.45,
+        "domContentLoadedMs": 785.5,
+        "loadEventMs": 1082.5,
+        "apiCount": 5,
+        "assetCount": 27,
+        "assetTransferBytes": 981035,
+        "apiWaterfallSpanMs": 1168.6,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 1273.2,
+            "endMs": 1599.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 1280.7,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 1281.9,
+            "endMs": 1477.7,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/jobs",
+            "startMs": 1296.8,
+            "endMs": 1537.4,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations/:id/teams",
+            "startMs": 1965.4,
+            "endMs": 2284.1,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "deltas": {
+        "readyMsPct": 72.71,
+        "assetTransferPct": -76.62,
+        "apiCountDelta": -2,
+        "apiWaterfallSpanPct": 72.46
+      }
+    },
+    "recruiter_dashboard": {
+      "path": "/app/recruiter",
+      "before": {
+        "readyMs": 2443.5,
+        "domContentLoadedMs": 680,
+        "loadEventMs": 1174,
+        "apiCount": 6,
+        "assetCount": 9,
+        "assetTransferBytes": 4687262,
+        "apiWaterfallSpanMs": 463.1,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 1493.3,
+            "endMs": 1796.6,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 1496.2,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 1497.2,
+            "endMs": 1590.1,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/recruiter-hub/capabilities",
+            "startMs": 1499.8,
+            "endMs": 1797.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/recruiter-hub/profile",
+            "startMs": 1501,
+            "endMs": 1759.9,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/recruiter-hub/analytics/dashboard",
+            "startMs": 1505.4,
+            "endMs": 1867.1,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "after": {
+        "readyMs": 4213.05,
+        "domContentLoadedMs": 1103,
+        "loadEventMs": 1374,
+        "apiCount": 6,
+        "assetCount": 37,
+        "assetTransferBytes": 1008015,
+        "apiWaterfallSpanMs": 1316.75,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 1315.9,
+            "endMs": 1746.9,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 1318.9,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 1319.9,
+            "endMs": 1483.1,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/recruiter-hub/capabilities",
+            "startMs": 1322,
+            "endMs": 1784.4,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/recruiter-hub/profile",
+            "startMs": 1323.7,
+            "endMs": 1747.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/recruiter-hub/analytics/dashboard",
+            "startMs": 1329.7,
+            "endMs": 1875.4,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "deltas": {
+        "readyMsPct": 72.42,
+        "assetTransferPct": -78.49,
+        "apiCountDelta": 0,
+        "apiWaterfallSpanPct": 184.33
+      }
+    },
+    "admin_dashboard": {
+      "path": "/app/admin/dashboard",
+      "before": {
+        "readyMs": 2405.3,
+        "domContentLoadedMs": 752.5,
+        "loadEventMs": 1349.5,
+        "apiCount": 8,
+        "assetCount": 9,
+        "assetTransferBytes": 5194259,
+        "apiWaterfallSpanMs": 628.85,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 816.2,
+            "endMs": 1152.3,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 819.5,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 820.6,
+            "endMs": 959.4,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin/overview",
+            "startMs": 834.1,
+            "endMs": 1081.1,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin-console/preferences",
+            "startMs": 835.1,
+            "endMs": 1099.7,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin/recruiters",
+            "startMs": 835.7,
+            "endMs": 1154.1,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin/developers",
+            "startMs": 836.4,
+            "endMs": 1207.6,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin-console/performance",
+            "startMs": 1210.1,
+            "endMs": 1298.7,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "after": {
+        "readyMs": 2477.3,
+        "domContentLoadedMs": 787.5,
+        "loadEventMs": 1074.5,
+        "apiCount": 8,
+        "assetCount": 34,
+        "assetTransferBytes": 1042677,
+        "apiWaterfallSpanMs": 491.65,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/notifications",
+            "startMs": 1284.3,
+            "endMs": 1495.9,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/notifications/stream",
+            "startMs": 1287.7,
+            "endMs": null,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/tenant/organizations",
+            "startMs": 1288.8,
+            "endMs": 1347.6,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin/developers",
+            "startMs": 1304.3,
+            "endMs": 1519.2,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin/overview",
+            "startMs": 1305.7,
+            "endMs": 1507.6,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin/recruiters",
+            "startMs": 1306.4,
+            "endMs": 1532.7,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin-console/preferences",
+            "startMs": 1307,
+            "endMs": 1479.6,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/admin-console/performance",
+            "startMs": 1547.3,
+            "endMs": 1691.9,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "deltas": {
+        "readyMsPct": 2.99,
+        "assetTransferPct": -79.93,
+        "apiCountDelta": 0,
+        "apiWaterfallSpanPct": -21.82
+      }
+    },
+    "super_admin_dashboard": {
+      "path": "/super-admin/dashboard",
+      "before": {
+        "readyMs": 1927.3,
+        "domContentLoadedMs": 804.5,
+        "loadEventMs": 1401,
+        "apiCount": 3,
+        "assetCount": 8,
+        "assetTransferBytes": 4885555,
+        "apiWaterfallSpanMs": 229.35,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/super-admin/dashboard",
+            "startMs": 755.3,
+            "endMs": 946.9,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/super-admin/analytics",
+            "startMs": 757.4,
+            "endMs": 987.3,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/super-admin/health",
+            "startMs": 758.2,
+            "endMs": 951.8,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "after": {
+        "readyMs": 1886.9,
+        "domContentLoadedMs": 749.5,
+        "loadEventMs": 1360.5,
+        "apiCount": 3,
+        "assetCount": 22,
+        "assetTransferBytes": 809860,
+        "apiWaterfallSpanMs": 217.6,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/super-admin/dashboard",
+            "startMs": 1032.4,
+            "endMs": 1160.5,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/super-admin/analytics",
+            "startMs": 1035,
+            "endMs": 1219.7,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "pathname": "/api/super-admin/health",
+            "startMs": 1035.6,
+            "endMs": 1210.2,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "deltas": {
+        "readyMsPct": -2.1,
+        "assetTransferPct": -83.42,
+        "apiCountDelta": 0,
+        "apiWaterfallSpanPct": -5.12
+      }
+    },
+    "public_portfolio": {
+      "path": "/p/p18g-dev",
+      "before": {
+        "readyMs": 1702.55,
+        "domContentLoadedMs": 683.5,
+        "loadEventMs": 1027,
+        "apiCount": 1,
+        "assetCount": 7,
+        "assetTransferBytes": 4195616,
+        "apiWaterfallSpanMs": 79.65,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/public-profiles/p18g-dev",
+            "startMs": 770.8,
+            "endMs": 837.3,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "after": {
+        "readyMs": 1552,
+        "domContentLoadedMs": 553,
+        "loadEventMs": 939.5,
+        "apiCount": 1,
+        "assetCount": 18,
+        "assetTransferBytes": 673861,
+        "apiWaterfallSpanMs": 50.1,
+        "duplicateGetApiCalls": [],
+        "representativeApiWaterfall": [
+          {
+            "method": "GET",
+            "pathname": "/api/public-profiles/p18g-dev",
+            "startMs": 604.9,
+            "endMs": 637.1,
+            "status": 200
+          }
+        ],
+        "pageErrors": 0
+      },
+      "deltas": {
+        "readyMsPct": -8.84,
+        "assetTransferPct": -83.94,
+        "apiCountDelta": 0,
+        "apiWaterfallSpanPct": -37.1
+      }
+    }
+  },
+  "warmComparison": {
+    "developer": {
+      "before": {
+        "totalApiCalls": 11,
+        "totalAssetTransferBytes": 4195616,
+        "steps": [
+          {
+            "path": "/app/jobs",
+            "readyMs": 761.4,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/notifications",
+            "readyMs": 560.2,
+            "apiCount": 0,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/dashboard",
+            "readyMs": 556.8,
+            "apiCount": 2,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "after": {
+        "totalApiCalls": 9,
+        "totalAssetTransferBytes": 1404710,
+        "steps": [
+          {
+            "path": "/app/jobs",
+            "readyMs": 778.8,
+            "apiCount": 1,
+            "assetCount": 4,
+            "assetTransferBytes": 264629
+          },
+          {
+            "path": "/app/notifications",
+            "readyMs": 639.2,
+            "apiCount": 0,
+            "assetCount": 1,
+            "assetTransferBytes": 94139
+          },
+          {
+            "path": "/app/dashboard",
+            "readyMs": 544.6,
+            "apiCount": 2,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "deltas": {
+        "totalApiCallsDelta": -2,
+        "totalAssetTransferPct": -66.52,
+        "stepReadyDeltasPct": [
+          {
+            "path": "/app/jobs",
+            "beforeMs": 761.4,
+            "afterMs": 778.8,
+            "deltaPct": 2.29
+          },
+          {
+            "path": "/app/notifications",
+            "beforeMs": 560.2,
+            "afterMs": 639.2,
+            "deltaPct": 14.1
+          },
+          {
+            "path": "/app/dashboard",
+            "beforeMs": 556.8,
+            "afterMs": 544.6,
+            "deltaPct": -2.19
+          }
+        ]
+      }
+    },
+    "recruiter": {
+      "before": {
+        "totalApiCalls": 10,
+        "totalAssetTransferBytes": 4687262,
+        "steps": [
+          {
+            "path": "/app/recruiter/jobs",
+            "readyMs": 840.1,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/recruiter/profile",
+            "readyMs": 542.8,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/recruiter/analytics",
+            "readyMs": 574.3,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/recruiter/dashboard",
+            "readyMs": 560.9,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "after": {
+        "totalApiCalls": 9,
+        "totalAssetTransferBytes": 1130365,
+        "steps": [
+          {
+            "path": "/app/recruiter/jobs",
+            "readyMs": 721.5,
+            "apiCount": 1,
+            "assetCount": 3,
+            "assetTransferBytes": 65919
+          },
+          {
+            "path": "/app/recruiter/profile",
+            "readyMs": 636.7,
+            "apiCount": 0,
+            "assetCount": 1,
+            "assetTransferBytes": 34160
+          },
+          {
+            "path": "/app/recruiter/analytics",
+            "readyMs": 684.8,
+            "apiCount": 1,
+            "assetCount": 1,
+            "assetTransferBytes": 22271
+          },
+          {
+            "path": "/app/recruiter/dashboard",
+            "readyMs": 555.9,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "deltas": {
+        "totalApiCallsDelta": -1,
+        "totalAssetTransferPct": -75.88,
+        "stepReadyDeltasPct": [
+          {
+            "path": "/app/recruiter/jobs",
+            "beforeMs": 840.1,
+            "afterMs": 721.5,
+            "deltaPct": -14.12
+          },
+          {
+            "path": "/app/recruiter/profile",
+            "beforeMs": 542.8,
+            "afterMs": 636.7,
+            "deltaPct": 17.3
+          },
+          {
+            "path": "/app/recruiter/analytics",
+            "beforeMs": 574.3,
+            "afterMs": 684.8,
+            "deltaPct": 19.24
+          },
+          {
+            "path": "/app/recruiter/dashboard",
+            "beforeMs": 560.9,
+            "afterMs": 555.9,
+            "deltaPct": -0.89
+          }
+        ]
+      }
+    },
+    "admin": {
+      "before": {
+        "totalApiCalls": 29,
+        "totalAssetTransferBytes": 5194259,
+        "steps": [
+          {
+            "path": "/app/admin/organization",
+            "readyMs": 815,
+            "apiCount": 6,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/admin/organization/settings",
+            "readyMs": 809,
+            "apiCount": 4,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/admin/recruiters",
+            "readyMs": 778.3,
+            "apiCount": 5,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/admin/performance",
+            "readyMs": 579.2,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/app/admin/dashboard",
+            "readyMs": 650.7,
+            "apiCount": 5,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "after": {
+        "totalApiCalls": 26,
+        "totalAssetTransferBytes": 1387001,
+        "steps": [
+          {
+            "path": "/app/admin/organization",
+            "readyMs": 660,
+            "apiCount": 5,
+            "assetCount": 6,
+            "assetTransferBytes": 129947
+          },
+          {
+            "path": "/app/admin/organization/settings",
+            "readyMs": 636.5,
+            "apiCount": 3,
+            "assetCount": 1,
+            "assetTransferBytes": 47703
+          },
+          {
+            "path": "/app/admin/recruiters",
+            "readyMs": 623.9,
+            "apiCount": 4,
+            "assetCount": 4,
+            "assetTransferBytes": 91070
+          },
+          {
+            "path": "/app/admin/performance",
+            "readyMs": 651.4,
+            "apiCount": 1,
+            "assetCount": 1,
+            "assetTransferBytes": 75604
+          },
+          {
+            "path": "/app/admin/dashboard",
+            "readyMs": 604.1,
+            "apiCount": 5,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "deltas": {
+        "totalApiCallsDelta": -3,
+        "totalAssetTransferPct": -73.3,
+        "stepReadyDeltasPct": [
+          {
+            "path": "/app/admin/organization",
+            "beforeMs": 815,
+            "afterMs": 660,
+            "deltaPct": -19.02
+          },
+          {
+            "path": "/app/admin/organization/settings",
+            "beforeMs": 809,
+            "afterMs": 636.5,
+            "deltaPct": -21.32
+          },
+          {
+            "path": "/app/admin/recruiters",
+            "beforeMs": 778.3,
+            "afterMs": 623.9,
+            "deltaPct": -19.84
+          },
+          {
+            "path": "/app/admin/performance",
+            "beforeMs": 579.2,
+            "afterMs": 651.4,
+            "deltaPct": 12.47
+          },
+          {
+            "path": "/app/admin/dashboard",
+            "beforeMs": 650.7,
+            "afterMs": 604.1,
+            "deltaPct": -7.16
+          }
+        ]
+      }
+    },
+    "super_admin": {
+      "before": {
+        "totalApiCalls": 16,
+        "totalAssetTransferBytes": 4885555,
+        "steps": [
+          {
+            "path": "/super-admin/organizations",
+            "readyMs": 656.8,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/super-admin/admins",
+            "readyMs": 663.9,
+            "apiCount": 2,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/super-admin/recruiters",
+            "readyMs": 671.1,
+            "apiCount": 3,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/super-admin/analytics",
+            "readyMs": 576.4,
+            "apiCount": 3,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/super-admin/health",
+            "readyMs": 558,
+            "apiCount": 1,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          },
+          {
+            "path": "/super-admin/dashboard",
+            "readyMs": 587.9,
+            "apiCount": 3,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "after": {
+        "totalApiCalls": 14,
+        "totalAssetTransferBytes": 1109006,
+        "steps": [
+          {
+            "path": "/super-admin/organizations",
+            "readyMs": 640.8,
+            "apiCount": 1,
+            "assetCount": 4,
+            "assetTransferBytes": 64143
+          },
+          {
+            "path": "/super-admin/admins",
+            "readyMs": 621.1,
+            "apiCount": 2,
+            "assetCount": 4,
+            "assetTransferBytes": 64715
+          },
+          {
+            "path": "/super-admin/recruiters",
+            "readyMs": 629.8,
+            "apiCount": 2,
+            "assetCount": 1,
+            "assetTransferBytes": 65817
+          },
+          {
+            "path": "/super-admin/analytics",
+            "readyMs": 700.7,
+            "apiCount": 2,
+            "assetCount": 1,
+            "assetTransferBytes": 62450
+          },
+          {
+            "path": "/super-admin/health",
+            "readyMs": 638.3,
+            "apiCount": 1,
+            "assetCount": 1,
+            "assetTransferBytes": 42021
+          },
+          {
+            "path": "/super-admin/dashboard",
+            "readyMs": 589.8,
+            "apiCount": 3,
+            "assetCount": 0,
+            "assetTransferBytes": 0
+          }
+        ]
+      },
+      "deltas": {
+        "totalApiCallsDelta": -2,
+        "totalAssetTransferPct": -77.3,
+        "stepReadyDeltasPct": [
+          {
+            "path": "/super-admin/organizations",
+            "beforeMs": 656.8,
+            "afterMs": 640.8,
+            "deltaPct": -2.44
+          },
+          {
+            "path": "/super-admin/admins",
+            "beforeMs": 663.9,
+            "afterMs": 621.1,
+            "deltaPct": -6.45
+          },
+          {
+            "path": "/super-admin/recruiters",
+            "beforeMs": 671.1,
+            "afterMs": 629.8,
+            "deltaPct": -6.15
+          },
+          {
+            "path": "/super-admin/analytics",
+            "beforeMs": 576.4,
+            "afterMs": 700.7,
+            "deltaPct": 21.56
+          },
+          {
+            "path": "/super-admin/health",
+            "beforeMs": 558,
+            "afterMs": 638.3,
+            "deltaPct": 14.39
+          },
+          {
+            "path": "/super-admin/dashboard",
+            "beforeMs": 587.9,
+            "afterMs": 589.8,
+            "deltaPct": 0.32
+          }
+        ]
+      }
+    }
+  },
+  "verificationChecks": [
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/dashboard",
+      "role": "developer",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/jobs",
+      "role": "developer",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/notifications",
+      "role": "developer",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter/dashboard",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter/jobs",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/recruiter/profile",
+      "role": "recruiter",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/admin/dashboard",
+      "role": "admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/admin/organization",
+      "role": "admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/admin/organization/settings",
+      "role": "admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/admin/recruiters",
+      "role": "admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/app/admin/performance",
+      "role": "admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/super-admin/dashboard",
+      "role": "super_admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/super-admin/organizations",
+      "role": "super_admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/super-admin/admins",
+      "role": "super_admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/super-admin/analytics",
+      "role": "super_admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/super-admin/health",
+      "role": "super_admin",
+      "passed": true
+    },
+    {
+      "type": "deep_link_and_refresh",
+      "path": "/p/p18g-dev",
+      "role": "public",
+      "passed": true
+    },
+    {
+      "type": "role_guard_and_anonymous_redirect",
+      "passed": true
+    },
+    {
+      "type": "same_tab_logout_role_and_tenant_switch",
+      "passed": true
+    },
+    {
+      "type": "delayed_response_race_safety",
+      "route": "/app/admin/dashboard",
+      "scopeText": "Nexora Systems · 90d | 1 | 8",
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/app/jobs",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/p/p18g-dev",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/app/admin/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/app/recruiter/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "desktop",
+      "path": "/super-admin/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/app/jobs",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/p/p18g-dev",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/app/admin/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/app/recruiter/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "tablet",
+      "path": "/super-admin/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/app/jobs",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/p/p18g-dev",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/app/admin/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/app/recruiter/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    },
+    {
+      "type": "responsive_and_themes",
+      "viewport": "mobile",
+      "path": "/super-admin/dashboard",
+      "overflowPx": -6,
+      "passed": true
+    }
+  ]
+}

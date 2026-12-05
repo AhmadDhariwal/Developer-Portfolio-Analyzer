@@ -818,17 +818,28 @@ const refreshNewsPool = () =>
 discovery.registerBroadRefresh?.(refreshNewsPool);
 let scheduler;
 let schedulerRun;
-const startNewsIngestionScheduler = () => {
+const startNewsIngestionScheduler = ({
+  run = require('../../../core/workers/workerRuntime').localCycle
+} = {}) => {
   if (scheduler || process.env.NEWS_INGESTION_ENABLED === 'false') return null;
   discovery.startWorker?.();
   const tick = () => {
     if (schedulerRun) return schedulerRun;
-    schedulerRun = Promise.allSettled([
-      refreshNewsPool().catch(() => logger.warn('news ingestion failed')),
-      discovery.prewarm().catch(() => logger.warn('news discovery failed'))
-    ]).finally(() => {
-      schedulerRun = null;
-    });
+    schedulerRun = Promise.resolve(
+      run(async () => {
+        const results = await Promise.allSettled([refreshNewsPool(), discovery.prewarm()]);
+        return {
+          degraded: results.some(
+            (result) =>
+              result.status === 'rejected' || result.value?.reason === 'quota_store_unavailable'
+          )
+        };
+      })
+    )
+      .catch(() => logger.warn('news scheduler coordination failed'))
+      .finally(() => {
+        schedulerRun = null;
+      });
     return schedulerRun;
   };
   scheduler = setInterval(tick, 60000);

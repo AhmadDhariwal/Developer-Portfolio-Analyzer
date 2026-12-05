@@ -15,13 +15,11 @@ const AnalysisCache = require('../../skill-gap/models/analysisCache');
 const Job = require('../../recruiter/models/Job');
 const RecruiterMatch = require('../../recruiter/models/RecruiterMatch');
 const RecruiterShortlist = require('../../recruiter/models/RecruiterShortlist');
+const { buildInvitationLink } = require('../../../core/messaging/invitationEmailService');
 const {
-  sendInvitationEmail,
-  buildInvitationPayload,
-  getEmailProviderStatus
-} = require('../../../core/messaging/invitationEmailService');
-const { enqueueInvitationRetry } = require('../../../core/messaging/emailRetryQueueService');
-const { logEmailDeliveryAudit } = require('../../../core/messaging/emailAuditService');
+  persistInvitationDelivery,
+  dispatchInvitationDelivery
+} = require('../../../core/messaging/emailRetryQueueService');
 const {
   normalizeSlug,
   canManageRole,
@@ -380,16 +378,12 @@ const inviteUser = async (req, res) => {
       return res.status(404).json({ message: 'Organization not found.' });
     }
 
-    let teamName = '';
     if (teamId) {
       const team = await Team.findOne({ _id: teamId, organizationId }).select('name').lean();
       if (!team) {
         return res.status(404).json({ message: 'Team not found in organization.' });
       }
-      teamName = team.name;
     }
-
-    const emailProviderStatus = getEmailProviderStatus();
 
     const invitedUser = await User.findOne({ email }).select('_id').lean();
     if (invitedUser) {
@@ -422,7 +416,7 @@ const inviteUser = async (req, res) => {
     const token = crypto.randomBytes(24).toString('hex');
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
-    const invitation = await withOrganizationCapacityFence({
+    const { invitation, intent } = await withOrganizationCapacityFence({
       organizationId,
       mutate: async (session) => {
         const organization = await governance.organizationPolicyInSession(
@@ -472,102 +466,40 @@ const inviteUser = async (req, res) => {
           ],
           { session }
         );
-        return created.toObject();
+        const intent = await persistInvitationDelivery({
+          invitation: created,
+          actorId: req.user._id,
+          session
+        });
+        return { invitation: created.toObject(), intent };
       }
     });
 
-    const emailPayload = buildInvitationPayload({
-      to: email,
-      token,
-      organizationName: organization.name,
-      teamName,
-      role,
-      inviterName: req.user?.name || '',
-      organizationId,
-      teamId,
-      actorId: req.user._id
-    });
-
-    const frontendBaseUrl = String(process.env.FRONTEND_BASE_URL || '').replace(/\/+$/, '');
-    const invitationLink = frontendBaseUrl
-      ? `${frontendBaseUrl}/invitations/accept/${token}`
-      : `/invitations/accept/${token}`;
-
-    // If no email provider, return success with the invitation link for manual sharing
-    if (!emailProviderStatus.configured) {
-      return res.status(201).json({
-        message:
-          'Invitation created. No email provider configured — share the link below manually.',
-        invitation: { ...invitation, token },
-        invitationLink,
-        emailDelivery: {
-          sent: false,
-          provider: null,
-          reason: emailProviderStatus.reason,
-          retryQueued: false
-        }
-      });
-    }
-
-    const emailResult = await sendInvitationEmail(emailPayload);
-
-    await logEmailDeliveryAudit({
-      actor: req.user._id,
-      organizationId,
-      teamId,
-      invitationId: String(invitation._id),
-      email,
-      role,
-      provider: emailResult.provider,
-      result: emailResult,
-      attemptType: 'initial',
-      attemptNumber: 1
-    });
-
-    let retryQueued = false;
-    if (!emailResult.sent && emailResult.provider && !emailResult.deliveryUncertain) {
-      const queuedJob = await enqueueInvitationRetry({
-        invitationId: invitation._id,
-        to: email,
-        payload: {
-          ...emailPayload,
-          invitationId: String(invitation._id)
-        }
-      });
-      retryQueued = Boolean(queuedJob);
-    }
-
-    if (!emailResult.sent) {
+    const { deliveryFailed, ...emailDelivery } = await dispatchInvitationDelivery(intent);
+    if (deliveryFailed) {
       return res.status(502).json({
-        message: emailResult.deliveryUncertain
-          ? 'Invitation created. Confirm delivery before resending because the provider outcome is unknown.'
-          : 'Invitation created but email delivery failed. Configure SENDGRID or SMTP environment variables and retry.',
+        message: `Invitation created. ${emailDelivery.reason}`,
         invitation,
-        emailDelivery: {
-          sent: false,
-          provider: emailResult.provider,
-          reason: emailResult.reason || null,
-          retryQueued
-        }
+        emailDelivery
       });
     }
 
     return res.status(201).json({
-      message: 'Invitation email sent successfully.',
+      message: emailDelivery.sent
+        ? 'Invitation email sent successfully.'
+        : intent
+          ? 'Invitation created. Email delivery is queued.'
+          : 'Invitation created. No email provider configured. Share the link manually.',
       invitation,
-      emailDelivery: {
-        sent: true,
-        provider: emailResult.provider,
-        reason: null,
-        retryQueued
-      }
+      ...(!emailDelivery.sent && { invitationLink: buildInvitationLink(token) }),
+      emailDelivery
     });
   } catch (error) {
     if (error.statusCode)
       return res
         .status(error.statusCode)
         .json({ message: error.message, restriction: error.restriction });
-    console.error('Invite user error:', error.message);
+    console.error('Invite user failed.');
     return res.status(500).json({ message: 'Failed to invite user.' });
   }
 };

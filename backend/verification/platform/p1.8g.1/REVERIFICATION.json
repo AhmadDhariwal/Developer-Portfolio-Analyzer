@@ -1,0 +1,173 @@
+{
+  "title": "P1.8G.1 independent re-verification of supplied summary",
+  "verdict": "CONDITIONAL PASS",
+  "scope": "Verification only. No implementation edits or branch integration. Stop before P1.8H.",
+  "git": {
+    "branch": "fix/architect-1",
+    "head": "a692f4cfbf8ecbeb05561d673b05a6e9a0e98e77",
+    "baseline": "f388b0aa52192e0477f3f7a413f0a1fa74982256",
+    "target": "not applicable",
+    "preExistingStagedFiles": 23,
+    "preExistingUnstagedFiles": 0,
+    "preExistingUntrackedFiles": 0,
+    "stagingByThisAudit": false,
+    "commitsPushesDeployments": false,
+    "permanentDatabaseWrites": false
+  },
+  "implementationCheck": {
+    "result": "Three described performance changes are present",
+    "details": [
+      "All three external stylesheets use media=print and onload with noscript fallbacks.",
+      "Recruiter route metadata is flattened; child loadComponent imports and parent guards are preserved. Four services are root provided and have no added mutable account state.",
+      "GitHub repository requests are deferred until search interaction. Internal Jobs is deferred until its view is selected.",
+      "No changes to API contracts, dependencies or angular.json budgets in HEAD-to-workspace diff."
+    ]
+  },
+  "findings": [
+    {
+      "id": "SEARCH-1",
+      "severity": "medium",
+      "file": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.ts",
+      "line": 742,
+      "issue": "An asynchronous repository response updates caches but does not refresh suggestions for the current query or mark the view for checking.",
+      "reproduction": "Synchronize alice; runSearch(project); deliver project-alice after runSearch returns.",
+      "observed": {
+        "cachedRepos": 1,
+        "displayedSuggestions": 0
+      },
+      "expected": {
+        "displayedSuggestions": 1
+      },
+      "closure": "Refresh the active query when its current-owner response arrives; add a delayed-response unit test."
+    },
+    {
+      "id": "SEARCH-2",
+      "severity": "medium",
+      "file": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.ts",
+      "line": 743,
+      "issue": "An in-flight repository response has no account/session ownership check. A response from alice can overwrite bob after switching accounts.",
+      "reproduction": "Start alice request; switch to bob and start bob request; deliver bob response, then alice response; search project.",
+      "observed": {
+        "currentHandle": "bob",
+        "displayedSuggestions": ["project-alice"]
+      },
+      "expected": {
+        "displayedSuggestions": ["project-bob"]
+      },
+      "closure": "Cancel obsolete requests or reject responses using account/session identity plus request generation; test reverse response ordering and logout. This is an unresolved correctness issue in the reviewed source, not evidence of private data disclosure or a proven newly introduced race."
+    },
+    {
+      "id": "SEARCH-3",
+      "severity": "medium",
+      "file": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.ts",
+      "line": 1049,
+      "issue": "Account-switch handling clears cachedRepos and cachedSkills but retains existing suggestions, query and dropdown state.",
+      "reproduction": "Load alice repositories and display project-alice; synchronize bob without running another search.",
+      "observed": {
+        "cachedRepos": 0,
+        "displayedSuggestions": ["project-alice"]
+      },
+      "expected": {
+        "displayedSuggestions": []
+      },
+      "closure": "Reset search UI state on account/logout/session changes; test visible suggestions and accounts sharing a GitHub handle."
+    },
+    {
+      "id": "HARNESS-1",
+      "severity": "medium",
+      "file": "backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+      "line": 1417,
+      "issue": "The browser search check conditionally skips interaction when input is absent, and asserts only absence of page errors. It never asserts a search result or deferred GitHub request.",
+      "closure": "Require the input and verify displayed results with a delayed controlled response plus account-switch coverage."
+    },
+    {
+      "id": "EVIDENCE-1",
+      "severity": "low",
+      "file": "backend/verification/platform/p1.8g.1/GIT-PRESERVATION-REPORT.md",
+      "line": 9,
+      "issue": "The retained report describes an empty index and untracked additions; current checkout has 23 staged files. All original inventory hashes match, so treat this as a historical state description rather than current status.",
+      "closure": "Reconcile final Git-state wording while preserving existing staging."
+    }
+  ],
+  "reproductionMethod": "Extracted the five actual Navbar methods from the TypeScript AST, transpiled them without edits, and exercised them in a fresh Node process with stub dependencies and controllable HTTP callbacks. These are isolated method probes, not Angular integration tests. All three observations reproduced. No temporary script was written.",
+  "performanceEvidenceCheck": {
+    "result": "Retained cold metrics internally consistent; not a new paired performance run",
+    "matchedInventoryHashes": 22,
+    "sourceAndScriptHashesMatched": 13,
+    "coldPairs": 34,
+    "coldPairsImproved": 34,
+    "initialRawBytes": 467212,
+    "initialGzipBytes": 135198,
+    "priorityMedianImprovementsPercent": {
+      "developerJobs": 49.72,
+      "recruiter": 42.61,
+      "recruiterDashboardDirect": 43.92
+    },
+    "warmJourneyDeltaMs": {
+      "developer": 167.5,
+      "recruiter": 170.9,
+      "admin": 203.8,
+      "superAdmin": 93.2
+    },
+    "limitations": [
+      "Baseline temporary build was previously removed; this audit did not rebuild it or rerun the ABBA comparisons.",
+      "Warm journeys are slower overall. Repeated dashboard steps with zero new assets still show +21.9 ms developer, +29.5 ms recruiter and +52.2 ms admin. Lazy chunks alone do not establish the cause of every warm delta; repeat cached-route samples and report dispersion before claiming full warm closure.",
+      "Browser fixture uses fresh contexts, matching viewport and default CPU/network settings, but no explicit CPU/network throttling profile or fixed external-CDN replay. Live CDN variation remains.",
+      "Duplicate GET lists, asset bytes and detailed waterfalls are retained for the last representative cold sample; the per-sample records do not retain duplicate lists. The evidence does not independently prove zero duplicates in every sample.",
+      "meaningfulReadyMs is measured using host performance.now around CDP navigation and DOM polling, not directly from browser navigationStart or a confirmed painted frame. Compare it as a consistent DOM-readiness proxy.",
+      "The original independent reviewer ID is documented in the retained reports; this audit does not independently authenticate that reviewer session."
+    ]
+  },
+  "validation": {
+    "angularTests": {
+      "result": "PASS",
+      "files": 4,
+      "tests": 41,
+      "command": "npm test -- --watch=false --include src/app/core/layouts/main-layout/navbar/navbar.component.spec.ts --include src/app/features/recruiter/services/recruiter-hub.service.spec.ts --include src/app/features/admin/admin-routing.module.spec.ts --include src/app/shared/components/direct-applications/direct-applications-ui.spec.ts"
+    },
+    "typescript": "PASS: node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+    "productionBuild": "PASS: npm run build -- --configuration production --stats-json; 467.21 kB initial; no budget warnings; jobs chunk 158.32 kB",
+    "frontendFormatting": "PASS: all 12 inventory frontend files",
+    "scriptSyntax": "PASS: node --check backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+    "browser": {
+      "result": "PASS",
+      "browser": "Google Chrome 158.0.8127.89 (headless CDP)",
+      "passed": 18,
+      "total": 18,
+      "evidence": "backend/verification/platform/p1.8g.1/reverification-browser.json",
+      "attempts": [
+        "Sandbox run: Mongo loopback EACCES.",
+        "Permitted Edge retry: browser exited during startup.",
+        "Permitted installed Chrome fallback: 18/18 checks passed; exit 0."
+      ],
+      "limitation": "Existing suite rerun unchanged. HARNESS-1 means its green search check does not validate suggestions. This is a fresh functional run, not a new ABBA benchmark or a separate agent review."
+    },
+    "whitespace": "PASS: staged and unstaged checks",
+    "freshBundle": {
+      "initialRawBytes": 467212,
+      "initialGzipBytes": 135198,
+      "initialAssetCount": 13,
+      "overBudgetStylesheets": []
+    }
+  },
+  "remainingProductionGates": [
+    "Real WAN latency, bandwidth and packet loss; external font/icon completion and visual stability.",
+    "Production CDN/cache/compression/TLS behavior.",
+    "Production MongoDB dataset scale and live Redis/AI provider load."
+  ],
+  "finalization": {
+    "implementationFilesChanged": [],
+    "filesAdded": [
+      "backend/verification/platform/p1.8g.1/REVERIFICATION.json",
+      "backend/verification/platform/p1.8g.1/reverification-browser.json"
+    ],
+    "filesMoved": [],
+    "filesDeleted": [],
+    "existingEvidencePreserved": true,
+    "existingStagingPreserved": true,
+    "temporaryScriptsCreated": 0,
+    "notes": "Build output refreshed in the existing ignored dist location. Disposable fixtures clean up their own exact task-owned files. No repository cleanup or deletion of user work.",
+    "auditFormatting": "Prettier --write then --check on both new JSON evidence files."
+  },
+  "generatedAt": "2026-12-05T09:47:44.646Z"
+}

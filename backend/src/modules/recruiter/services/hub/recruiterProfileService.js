@@ -1,4 +1,27 @@
 const User = require("../../../auth/models/user");
+const AuditLog = require("../../../admin/models/auditLog");
+const {
+  withRecruiterProfileAccess,
+  unavailable,
+} = require("../../utils/hub/recruiterProfileAccess");
+
+const profileFields =
+  "name email avatar phoneNumber countryCode githubUsername linkedin location bio jobTitle website notifications recruiterPreferences recruiterDetails";
+const auditFields = (profile) => ({
+  name: profile.name || "",
+  githubUsername: profile.githubUsername || "",
+  location: profile.location || "",
+});
+
+const mapRecruiterProfile = (profile, { organization, teams }) => ({
+  ...profile,
+  organizationId: organization,
+  organization: {
+    _id: String(organization._id),
+    name: organization.name || "",
+  },
+  teams,
+});
 
 const sanitizeString = (value) => String(value || "").trim();
 const sanitizeStringArray = (value, limit = 12) => {
@@ -10,21 +33,6 @@ const sanitizeStringArray = (value, limit = 12) => {
     .slice(0, limit);
 };
 
-const mapRecruiterProfile = (profile, teams = []) => {
-  if (!profile) return null;
-
-  return {
-    ...profile,
-    organization: profile.organizationId?._id
-      ? {
-          _id: String(profile.organizationId._id),
-          name: profile.organizationId.name || "",
-        }
-      : null,
-    teams,
-  };
-};
-
 const createValidationError = (message, errors = {}) => {
   const error = new Error(message);
   error.statusCode = 400;
@@ -32,31 +40,23 @@ const createValidationError = (message, errors = {}) => {
   return error;
 };
 
-const getRecruiterProfile = async ({ recruiterId, organizationId, teams = [] }) => {
-  const profile = await User.findOne({
-    _id: recruiterId,
-    organizationId,
-    role: "recruiter",
-  })
-    .select(
-      "name email avatar phoneNumber countryCode githubUsername linkedin location bio jobTitle website notifications recruiterPreferences recruiterDetails organizationId",
-    )
-    .populate("organizationId", "name")
-    .lean();
+const getRecruiterProfile = (scope) =>
+  withRecruiterProfileAccess(scope, async (context) => {
+    const { accountFilter, session } = context;
+    const profile = await User.findOne(accountFilter)
+      .select(profileFields)
+      .session(session)
+      .lean();
+    if (!profile) throw unavailable();
+    return mapRecruiterProfile(profile, context);
+  });
 
-  return mapRecruiterProfile(profile, teams);
-};
-
-const updateRecruiterProfile = async ({
-  recruiterId,
-  organizationId,
-  payload = {},
-  teams = [],
-}) => {
+const updateRecruiterProfile = async ({ payload = {}, route, ...scope }) => {
   const patch = {};
   const errors = {};
   if (payload.name !== undefined) patch.name = sanitizeString(payload.name);
-  if (payload.avatar !== undefined) patch.avatar = sanitizeString(payload.avatar);
+  if (payload.avatar !== undefined)
+    patch.avatar = sanitizeString(payload.avatar);
   if (payload.phoneNumber !== undefined)
     patch.phoneNumber = sanitizeString(payload.phoneNumber);
   if (payload.countryCode !== undefined)
@@ -144,8 +144,7 @@ const updateRecruiterProfile = async ({
     (!Number.isFinite(patch.recruiterDetails.yearsOfExperience) ||
       patch.recruiterDetails.yearsOfExperience > 50)
   ) {
-    errors.yearsOfExperience =
-      "Years of experience must be between 0 and 50.";
+    errors.yearsOfExperience = "Years of experience must be between 0 and 50.";
   }
   if (Object.keys(errors).length > 0) {
     throw createValidationError(
@@ -154,18 +153,44 @@ const updateRecruiterProfile = async ({
     );
   }
 
-  const profile = await User.findOneAndUpdate(
-    { _id: recruiterId, organizationId, role: "recruiter" },
-    { $set: patch },
-    { new: true },
-  )
-    .select(
-      "name email avatar phoneNumber countryCode githubUsername linkedin location bio jobTitle website notifications recruiterPreferences recruiterDetails organizationId",
-    )
-    .populate("organizationId", "name")
-    .lean();
-
-  return mapRecruiterProfile(profile, teams);
+  return withRecruiterProfileAccess(
+    scope,
+    async (context) => {
+      const { accountFilter, organization, teams, session } = context;
+      const before = await User.findOne(accountFilter)
+        .select(profileFields)
+        .session(session)
+        .lean();
+      if (!before) throw unavailable();
+      const profile = await User.findOneAndUpdate(
+        accountFilter,
+        { $set: patch },
+        { returnDocument: "after", session },
+      )
+        .select(profileFields)
+        .lean();
+      if (!profile) throw unavailable();
+      await AuditLog.create(
+        [
+          {
+            actor: profile._id,
+            organizationId: organization._id,
+            teamId: teams[0]?._id || null,
+            action: "RECRUITER_PROFILE_UPDATED",
+            method: "PATCH",
+            route,
+            before: auditFields(before),
+            after: auditFields(profile),
+            statusCode: 200,
+            timestamp: new Date(),
+          },
+        ],
+        { session },
+      );
+      return mapRecruiterProfile(profile, context);
+    },
+    { write: true },
+  );
 };
 
 module.exports = {

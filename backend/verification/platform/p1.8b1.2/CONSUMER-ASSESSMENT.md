@@ -1,0 +1,15 @@
+# Narrow tenant resolver consumer assessment
+
+The scan followed production mounts of `requireOrganizationContext`, then checked authenticated actor reads, tenant filters and uses of stored affiliation in their downstream paths. It distinguishes a second check on the caller from an intentional query over an organization's data.
+
+| Surface                                        | Observation and disposition                                                                                                                                                                                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Recruiter Hub own profile                      | Confirmed equivalent read and write failures from the same stored-affiliation predicate. Fixed both methods in the profile controller/service and added the scoped consistency helper.                                                         |
+| Recruiter legacy/Hub candidates and job access | Already adjusted in P1.8B1 to revalidate membership fallback inside snapshots or fenced transactions. Recruiter authorization rerun covers fallback and cross-tenant denial. No additional correction.                                         |
+| Recruiter evaluation and application shortlist | P1.8B1 already uses the verified organization for scoped filters and preserves application ownership. No new caller-affiliation predicate found. No additional correction.                                                                     |
+| Recruiter capabilities                         | Already uses the scoped fallback check in the existing governance transaction. No additional correction.                                                                                                                                       |
+| Recruiter analytics, dashboard and activity    | Jobs, matches, shortlists and activity already use resolved tenant and actor. Counts of accounts by stored affiliation are population semantics. No equivalent self-profile authorization failure demonstrated.                                |
+| Admin and Admin Console                        | Overview uses resolved tenant. Stronger governance operations still recheck owner/direct grant and account continuity. Explicit organization/team RBAC and the audit router have their own scope rules. No equivalent regression demonstrated. |
+| Developer-facing published jobs                | Stored affiliation remains part of its separate eligibility rule, as documented by P1.8B1. Outside this requested correction.                                                                                                                  |
+
+The review did not expand to non-resolver routes, historical metric semantics or a broader authorization redesign. See the [independent finding](../p1.8b1.1/FINAL-INDEPENDENT-ACCEPTANCE.md).

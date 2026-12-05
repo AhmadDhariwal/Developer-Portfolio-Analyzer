@@ -96,12 +96,15 @@ export class SaSystemHealthComponent {
   statusTone(status: string | undefined): SaTone {
     switch (status) {
       case 'healthy':
+      case 'running':
         return 'success';
       case 'degraded':
+      case 'stale':
         return 'warning';
       case 'unavailable':
         return 'danger';
       case 'unverified':
+      case 'idle':
         return 'info';
       default:
         return 'neutral';
@@ -121,5 +124,11 @@ export class SaSystemHealthComponent {
     if (ms >= 3600000) return `${Math.round(ms / 3600000)}h`;
     if (ms >= 60000) return `${Math.round(ms / 60000)}m`;
     return `${Math.round(ms / 1000)}s`;
+  }
+
+  formatBacklog(verified: boolean | undefined, age: number | null | undefined): string {
+    if (!verified) return 'Unavailable';
+    if (age == null) return 'No due work';
+    return age < 1000 ? '<1s' : this.formatInterval(age);
   }
 }

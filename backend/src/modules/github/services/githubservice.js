@@ -1189,6 +1189,7 @@ const buildAIInsights = async ({
   try {
     const aiResult = await Promise.race([
       aiService.runAIAnalysis(prompt, fallback, 0, {
+        feature: 'github-analysis',
         timeoutMs: GITHUB_AI_TIMEOUT_MS
       }),
       new Promise((resolve) => {

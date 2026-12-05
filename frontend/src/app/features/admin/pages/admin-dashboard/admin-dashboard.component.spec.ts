@@ -569,12 +569,101 @@ describe('AdminDashboardPageComponent', () => {
     const headings = Array.from(html.querySelectorAll('h2, h3')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(headings.filter((text) => text === 'Hiring Funnel')).toHaveLength(1);
+    expect(headings.filter((text) => text === 'Job status and recruiter invitations')).toHaveLength(
+      1,
+    );
     expect(headings).toContain('Invitations & Stack Demand');
     const overviewLabels = Array.from(html.querySelectorAll('.overview-band__label')).map((el) =>
       el.textContent?.trim(),
     );
     expect(overviewLabels).not.toContain('Org ID');
     expect(overviewLabels).toContain('Scope');
+  });
+
+  it('starts performance loading immediately after preferences without waiting on developers and caches derived arrays', () => {
+    const developersPending = new Subject<{ developers: any[] }>();
+    const developersNext = new Subject<{ developers: any[] }>();
+    const overview$ = new Subject<any>();
+    const recruiters$ = new Subject<any[]>();
+    const preferences$ = new Subject<any>();
+    const performance$ = new Subject<PerformanceData>();
+
+    getPerformance.mockReturnValue(performance$.asObservable());
+    const getDevelopers = vi
+      .fn()
+      .mockReturnValueOnce(developersPending.asObservable())
+      .mockReturnValueOnce(developersNext.asObservable());
+
+    const page = TestBed.runInInjectionContext(
+      () =>
+        new AdminDashboardPageComponent(
+          {
+            getOverview: () => overview$.asObservable(),
+            getRecruiters: () => recruiters$.asObservable(),
+            getDevelopers,
+          } as unknown as AdminHiringService,
+          { getPreferences: () => preferences$.asObservable() } as unknown as AdminConsoleService,
+          { getPerformance } as unknown as AdminPerformanceService,
+          {} as Router,
+        ),
+    );
+
+    page.loadDashboard();
+    expect(getPerformance).not.toHaveBeenCalled();
+
+    preferences$.next({ organization: { dashboardConfig: { preferredDateRangeDays: 7 } } });
+    preferences$.complete();
+
+    // Performance must start immediately without waiting for developers or overview/recruiters.
+    expect(getPerformance).toHaveBeenCalledOnce();
+    expect(getPerformance).toHaveBeenCalledWith(7, {
+      teamId: undefined,
+      recruiterId: undefined,
+      stack: undefined,
+      jobStatus: undefined,
+    });
+
+    overview$.next({
+      organizationId: 'org-1',
+      recruitersCount: 1,
+      jobsCount: 1,
+      globalDevelopersCount: 2,
+      pendingInvitationsCount: 0,
+      activeTeamsCount: 1,
+      recentActivityCount: 0,
+      recentActivity: [],
+    });
+    overview$.complete();
+    recruiters$.next([]);
+    recruiters$.complete();
+    performance$.next({
+      summary: { organizationPerformanceScore: 90, pendingInvitations: 1 },
+      teamMetrics: [
+        { _id: 't1', name: 'A', performanceScore: 80, engagementScore: 80 },
+        { _id: 't2', name: 'B', performanceScore: 95, engagementScore: 90 },
+      ],
+      recruiterMetrics: [{ _id: 'r1', name: 'Ava' }],
+      hiringAnalytics: {
+        total: 3,
+        open: 2,
+        draft: 1,
+        closed: 0,
+        invitationFunnel: { accepted: 1 },
+        monthlyTrend: [{ label: 'Jan', count: 2 }],
+      },
+      recentActivity: [],
+    } as unknown as PerformanceData);
+    performance$.complete();
+
+    expect(page.loading).toBe(false);
+    expect(page.topTeams).toBe(page.topTeams);
+    expect(page.lowActivityTeams).toBe(page.lowActivityTeams);
+    expect(page.hiringFunnelLegend).toBe(page.hiringFunnelLegend);
+    expect(page.topTeams.map((t) => t._id)).toEqual(['t2', 't1']);
+
+    // Late response after a new load cycle must be ignored.
+    page.refreshAll();
+    developersPending.next({ developers: [{ _id: 'stale-dev', name: 'Stale Dev' }] });
+    expect(page.developers).toEqual([]);
   });
 });

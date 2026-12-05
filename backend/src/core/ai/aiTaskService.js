@@ -830,6 +830,7 @@ const generateAiTasksWithLLM = async (input) =>
         return await withBudget(
           aiService
             .runAIAnalysis(prompt, aiFallback, 0, {
+              feature: 'career-sprint',
               returnMeta: true,
               timeoutMs: AI_TIMEOUT_MS,
               signal: AbortSignal.timeout(AI_TIMEOUT_MS),

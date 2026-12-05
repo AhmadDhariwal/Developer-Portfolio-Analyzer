@@ -13,7 +13,14 @@ const Job = require('../../recruiter/models/Job');
 const {
   aggregateUsage,
   listAnalyzedCandidates,
-  isRecruiterUsage
+  isRecruiterUsage,
+  loadRecruiterMetricFacts,
+  candidateShortlistsByRecruiter,
+  reportingPercentage,
+  utcReportingWindow,
+  recordedTeam,
+  recordedActivityTeam,
+  AMBIENT_CANDIDATE_ROUTE
 } = require('../../recruiter/services/hub/recruiterReportingService');
 
 // ── helpers ───────────────────────────────────────────────────────────────
@@ -229,8 +236,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     Math.max(7, Number.parseInt(String(query.days || String(DEFAULT_DASHBOARD_DATE_RANGE)), 10))
   );
   const now = new Date();
-  const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
-  const previousSince = new Date(since.getTime() - days * 24 * 60 * 60 * 1000);
+  const { since, until, previousSince } = utcReportingWindow(days, now);
   const selectedTeamId = String(query.teamId || '').trim();
   const selectedRecruiterId = String(query.recruiterId || '').trim();
   const selectedStack = String(query.stack || '').trim();
@@ -258,9 +264,15 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     return map;
   }, new Map());
 
-  const teamByRecruiter = new Map();
+  const tenantTeams = new Set(teams.map((team) => String(team._id)));
+  const currentTeamsByRecruiter = new Map();
   memberships.forEach((membership) => {
-    teamByRecruiter.set(String(membership.userId || ''), String(membership.teamId || ''));
+    const team = recordedTeam(membership.teamId, tenantTeams);
+    if (!team) return;
+    const recruiter = String(membership.userId);
+    const current = currentTeamsByRecruiter.get(recruiter) || new Set();
+    current.add(team);
+    currentTeamsByRecruiter.set(recruiter, current);
   });
 
   const recruiterById = recruiters.reduce((map, recruiter) => {
@@ -276,7 +288,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     );
   }
 
-  let scopedRecruiterIds = [...teamScopedRecruiterIds];
+  let scopedRecruiterIds = [...allRecruiterIds];
   if (selectedRecruiterId) {
     scopedRecruiterIds = scopedRecruiterIds.filter((id) => id === selectedRecruiterId);
   }
@@ -293,18 +305,13 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
 
   const jobMatch = { organizationId: orgId };
   if (selectedRecruiterId) jobMatch.recruiterId = { $in: scopedRecruiterObjectIds };
-  if (selectedTeamId) {
-    jobMatch.$or = [
-      { teamId: selectedTeamId },
-      { teamId: null, recruiterId: { $in: scopedRecruiterObjectIds } }
-    ];
-  }
+  if (selectedTeamId) jobMatch.teamId = selectedTeamId;
   if (selectedStack) jobMatch.stack = selectedStack;
   if (selectedJobStatus) jobMatch.status = selectedJobStatus;
 
   const invitationMatch = {
     organizationId: orgId,
-    createdAt: { $gte: previousSince, $lte: now }
+    createdAt: { $gte: previousSince, $lt: until }
   };
   if (selectedRecruiterId) invitationMatch.invitedBy = { $in: scopedRecruiterObjectIds };
   if (selectedTeamId) {
@@ -315,11 +322,12 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     ...tenantAuditBoundary(),
     organizationId: orgId,
     deleted: { $ne: true },
-    timestamp: { $gte: since, $lte: now }
+    timestamp: { $gte: since, $lt: until }
   };
   if (selectedRecruiterId) recentActivityMatch.actor = { $in: scopedRecruiterObjectIds };
   if (selectedTeamId) {
     recentActivityMatch.teamId = selectedTeamId;
+    recentActivityMatch.route = { $not: AMBIENT_CANDIDATE_ROUTE };
   }
 
   const [
@@ -329,6 +337,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     detailedActivityLogs,
     allTimeAnalysisUsage,
     periodAnalysisUsage,
+    teamUsage,
     jobStacks
   ] = await Promise.all([
     Job.find(jobMatch)
@@ -339,6 +348,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       organizationId: orgId,
       actorIds: scopedRecruiterObjectIds,
       since: previousSince,
+      until,
       stack: selectedStack,
       visibleOnly: true,
       teamId: selectedTeamId
@@ -360,31 +370,70 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       actorIds: scopedRecruiterObjectIds,
       since,
       previousSince,
+      until,
       visibleOnly: true,
       teamId: selectedTeamId
+    }),
+    aggregateUsage({
+      organizationId: orgId,
+      actorIds: scopedRecruiterObjectIds,
+      since,
+      previousSince,
+      until,
+      visibleOnly: true,
+      teamId: selectedTeamId,
+      groupByTeam: true
     }),
     Job.distinct(
       'stack',
       selectedTeamId
         ? {
             organizationId: orgId,
-            $or: [
-              { teamId: selectedTeamId },
-              { teamId: null, recruiterId: { $in: teamScopedRecruiterIds } }
-            ]
+            teamId: selectedTeamId
           }
         : { organizationId: orgId }
     )
   ]);
+  const reportOptions = {
+    organizationId: orgId,
+    actorIds: selectedRecruiterId ? scopedRecruiterObjectIds : undefined,
+    teamId: selectedTeamId,
+    ...(selectedStack || selectedJobStatus ? { jobIds: allJobs.map((job) => job._id) } : {}),
+    jobScope: {
+      ...(selectedStack && { stack: selectedStack }),
+      ...(selectedJobStatus && { status: selectedJobStatus })
+    }
+  };
+  const [snapshotReporting, windowReporting, candidateShortlists] = await Promise.all([
+    loadRecruiterMetricFacts(reportOptions),
+    loadRecruiterMetricFacts({ ...reportOptions, window: { since, until } }),
+    candidateShortlistsByRecruiter({ ...reportOptions, actorIds: scopedRecruiterObjectIds })
+  ]);
+  const shortlistsByRecruiter = new Map(
+    candidateShortlists.map((row) => [String(row._id), row.count])
+  );
+  const teamUsageById = new Map(
+    teamUsage
+      .filter((row) => recordedTeam(row._id, tenantTeams))
+      .map((row) => [String(row._id), row])
+  );
+  const reportableRecruiters = selectedTeamId
+    ? scopedRecruiters.filter(
+        (recruiter) =>
+          availableRecruiterSet.has(String(recruiter._id)) ||
+          allJobs.some((job) => String(job.recruiterId) === String(recruiter._id)) ||
+          periodAnalysisUsage.some((row) => String(row._id) === String(recruiter._id))
+      )
+    : scopedRecruiters;
 
   const recentCandidates = candidateWindow.filter((candidate) =>
-    isWithinWindow(candidate.createdAt, since)
+    isWithinWindow(candidate.createdAt, since, until)
   );
   const previousCandidates = candidateWindow.filter((candidate) =>
     isWithinWindow(candidate.createdAt, previousSince, since)
   );
   const currentInvitations = invitationWindow.filter((invitation) =>
-    isWithinWindow(invitation.createdAt, since)
+    isWithinWindow(invitation.createdAt, since, until)
   );
   const previousInvitations = invitationWindow.filter((invitation) =>
     isWithinWindow(invitation.createdAt, previousSince, since)
@@ -407,7 +456,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     const recruiterId = String(job.recruiterId || '');
     if (!recruiterId) return;
 
-    const teamId = String(job.teamId || teamByRecruiter.get(recruiterId) || '');
+    const teamId = recordedTeam(job.teamId, tenantTeams);
     const createdAt = job.createdAt ? new Date(job.createdAt) : null;
 
     jobsByRecruiter.set(recruiterId, (jobsByRecruiter.get(recruiterId) || 0) + 1);
@@ -422,7 +471,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       lastJobAtByRecruiter.set(recruiterId, createdAt);
     }
 
-    if (isWithinWindow(job.createdAt, since)) {
+    if (isWithinWindow(job.createdAt, since, until)) {
       recentJobsByRecruiter.set(recruiterId, (recentJobsByRecruiter.get(recruiterId) || 0) + 1);
       if (teamId) {
         currentJobsByTeam.set(teamId, (currentJobsByTeam.get(teamId) || 0) + 1);
@@ -452,7 +501,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       updatedAt: job.updatedAt || job.createdAt
     };
 
-    if (isWithinWindow(job.createdAt, since)) {
+    if (isWithinWindow(job.createdAt, since, until)) {
       pushLimited(recentJobsListByRecruiter, recruiterId, jobSummary);
       pushLimited(recentJobsListByTeam, teamId, jobSummary);
     }
@@ -510,17 +559,11 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     }
 
     pushLimited(recentActivityByRecruiter, recruiterId, activityItem);
-    pushLimited(
-      recentActivityByTeam,
-      String(log.teamId || teamByRecruiter.get(recruiterId) || ''),
-      activityItem
-    );
+    pushLimited(recentActivityByTeam, recordedActivityTeam(log, tenantTeams), activityItem);
   });
 
   const candidatesByRecruiter = new Map();
   const previousCandidatesByRecruiter = new Map();
-  const aiEnhancedCandidatesByRecruiter = new Map();
-  const previousAiEnhancedCandidatesByRecruiter = new Map();
   const lastCandidateAtByRecruiter = new Map();
   const recentCandidatesByRecruiter = new Map();
   const recentCandidatesByTeam = new Map();
@@ -533,13 +576,8 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     const recruiterId = String(candidate.createdBy || '');
     if (!recruiterId) return;
 
-    const teamId = String(teamByRecruiter.get(recruiterId) || '');
+    const teamId = recordedTeam(candidate.reportingTeamId, tenantTeams);
     const createdAt = candidate.createdAt ? new Date(candidate.createdAt) : null;
-    const aiSummary = String(candidate.aiInsight?.summary || '').trim();
-    const aiStrengths = Array.isArray(candidate.aiInsight?.strengths)
-      ? candidate.aiInsight.strengths
-      : [];
-    const aiUsed = aiSummary.length > 0 || aiStrengths.length > 0;
 
     if (
       createdAt &&
@@ -549,17 +587,10 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       lastCandidateAtByRecruiter.set(recruiterId, createdAt);
     }
 
-    if (isWithinWindow(candidate.createdAt, since)) {
+    if (isWithinWindow(candidate.createdAt, since, until)) {
       candidatesByRecruiter.set(recruiterId, (candidatesByRecruiter.get(recruiterId) || 0) + 1);
       if (teamId) {
         candidatesByTeam.set(teamId, (candidatesByTeam.get(teamId) || 0) + 1);
-      }
-
-      if (aiUsed) {
-        aiEnhancedCandidatesByRecruiter.set(
-          recruiterId,
-          (aiEnhancedCandidatesByRecruiter.get(recruiterId) || 0) + 1
-        );
       }
 
       const candidateSummary = {
@@ -594,16 +625,10 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       if (teamId) {
         previousCandidatesByTeam.set(teamId, (previousCandidatesByTeam.get(teamId) || 0) + 1);
       }
-      if (aiUsed) {
-        previousAiEnhancedCandidatesByRecruiter.set(
-          recruiterId,
-          (previousAiEnhancedCandidatesByRecruiter.get(recruiterId) || 0) + 1
-        );
-      }
     }
   });
 
-  const recruiterMetrics = scopedRecruiters
+  const recruiterMetrics = reportableRecruiters
     .map((recruiter) => {
       const recruiterId = String(recruiter._id);
       const totalJobs = jobsByRecruiter.get(recruiterId) || 0;
@@ -613,9 +638,10 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       const aiRankCalls = aiRankCallsByRecruiter.get(recruiterId) || 0;
       const totalAnalyses = recentAnalysesByRecruiter.get(recruiterId) || 0;
       const candidatesAnalyzed = candidatesByRecruiter.get(recruiterId) || 0;
-      const aiEnhancedCandidates = aiEnhancedCandidatesByRecruiter.get(recruiterId) || 0;
+      const currentTeamIds = [...(currentTeamsByRecruiter.get(recruiterId) || [])].sort();
       const matchesGenerated = matchCalls;
-      const hiringSuccessRate = totalJobs > 0 ? Math.round((closedJobs / totalJobs) * 100) : 0;
+      const jobClosureRate = reportingPercentage(closedJobs, totalJobs);
+      const hiringSuccessRate = jobClosureRate ?? 0;
       const aiUsage = totalAnalyses;
       const lastActiveAt =
         lastActivityAtByRecruiter.get(recruiterId) ||
@@ -637,22 +663,24 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
         name: recruiter.name,
         email: recruiter.email,
         isActive: recruiter.isActive !== false,
-        teamId: teamByRecruiter.get(recruiterId) || null,
+        teamId: currentTeamIds.length === 1 ? currentTeamIds[0] : null,
+        currentTeamIds,
         totalJobs,
         recentJobs,
         totalAnalyses,
         githubAnalyses: 0,
         resumeAnalyses: 0,
         hiringSuccessRate,
+        jobClosureRate,
         matchesGenerated,
-        shortlists: matchesGenerated,
+        shortlists: shortlistsByRecruiter.get(recruiterId) || 0,
         aiUsage,
         activityScore,
         lastActiveAt,
         candidatesAnalyzed,
         aiRankCalls,
         matchCalls,
-        aiEnhancedCandidates,
+        aiEnhancedCandidates: 0,
         openJobs: openJobsByRecruiter.get(recruiterId) || 0,
         draftJobs: draftJobsByRecruiter.get(recruiterId) || 0,
         closedJobs,
@@ -673,9 +701,10 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     ? [selectedTeamId]
     : [
         ...new Set(
-          scopedRecruiterIds
-            .map((recruiterId) => String(teamByRecruiter.get(recruiterId) || ''))
-            .filter(Boolean)
+          [
+            ...scopedRecruiterIds.flatMap((id) => [...(currentTeamsByRecruiter.get(id) || [])]),
+            ...jobsByTeam.keys()
+          ].filter(Boolean)
         )
       ];
 
@@ -693,41 +722,29 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     .map((team) => {
       const teamId = String(team._id);
       const teamMembers = membersByTeam.get(teamId) || [];
-      const scopedMemberIds = teamMembers.filter((memberId) => scopedRecruiterSet.has(memberId));
       const recruiterIdsForTeam = [...new Set(teamMembers)].filter((memberId) =>
         activeRecruiterIdSet.has(memberId)
       );
       const totalJobs = jobsByTeam.get(teamId) || 0;
       const recentJobs = currentJobsByTeam.get(teamId) || 0;
       const closedTeamJobs = allJobs.filter(
-        (job) =>
-          String(job.teamId || teamByRecruiter.get(String(job.recruiterId || '')) || '') ===
-            teamId && job.status === 'closed'
+        (job) => recordedTeam(job.teamId, tenantTeams) === teamId && job.status === 'closed'
       ).length;
       const openTeamJobs = allJobs.filter(
-        (job) =>
-          String(job.teamId || teamByRecruiter.get(String(job.recruiterId || '')) || '') ===
-            teamId && job.status === 'open'
+        (job) => recordedTeam(job.teamId, tenantTeams) === teamId && job.status === 'open'
       ).length;
       const draftTeamJobs = allJobs.filter(
-        (job) =>
-          String(job.teamId || teamByRecruiter.get(String(job.recruiterId || '')) || '') ===
-            teamId && job.status === 'draft'
+        (job) => recordedTeam(job.teamId, tenantTeams) === teamId && job.status === 'draft'
       ).length;
       const activeMembers = recruiterIdsForTeam.filter((memberId) =>
         activeRecruiterIdSet.has(memberId)
       ).length;
       const teamCandidates = candidatesByTeam.get(teamId) || 0;
-      const teamAiCalls = scopedMemberIds.reduce(
-        (sum, recruiterId) => sum + (aiRankCallsByRecruiter.get(recruiterId) || 0),
-        0
-      );
-      const teamMatchCalls = scopedMemberIds.reduce(
-        (sum, recruiterId) => sum + (matchCallsByRecruiter.get(recruiterId) || 0),
-        0
-      );
+      const teamAiCalls = teamUsageById.get(teamId)?.currentAiRankCalls || 0;
+      const teamMatchCalls = teamUsageById.get(teamId)?.currentMatchCalls || 0;
       const teamRecentActions = recentActivityByTeam.get(teamId) || [];
-      const hiringPerformance = totalJobs > 0 ? Math.round((closedTeamJobs / totalJobs) * 100) : 0;
+      const jobClosureRate = reportingPercentage(closedTeamJobs, totalJobs);
+      const hiringPerformance = jobClosureRate ?? 0;
       const engagementScore = clamp(
         recentJobs * 12 +
           teamCandidates * 5 +
@@ -755,6 +772,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
         aiUsage: teamAiCalls,
         matchesGenerated: teamMatchCalls,
         hiringPerformance,
+        jobClosureRate,
         engagementScore,
         performanceScore,
         activityCount: teamRecentActions.length,
@@ -770,7 +788,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
   const openJobs = allJobs.filter((job) => job.status === 'open').length;
   const draftJobs = allJobs.filter((job) => job.status === 'draft').length;
   const closedJobs = allJobs.filter((job) => job.status === 'closed').length;
-  const recentJobs = allJobs.filter((job) => isWithinWindow(job.createdAt, since)).length;
+  const recentJobs = allJobs.filter((job) => isWithinWindow(job.createdAt, since, until)).length;
   const previousJobs = allJobs.filter((job) =>
     isWithinWindow(job.createdAt, previousSince, since)
   ).length;
@@ -809,13 +827,17 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
 
   const monthlyTrend = [];
   for (let i = 5; i >= 0; i -= 1) {
-    const monthDate = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const label = monthDate.toLocaleString('default', { month: 'short', year: '2-digit' });
+    const monthDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+    const label = monthDate.toLocaleString('default', {
+      month: 'short',
+      year: '2-digit',
+      timeZone: 'UTC'
+    });
     const count = allJobs.filter((job) => {
       const jobDate = new Date(job.createdAt);
       return (
-        jobDate.getMonth() === monthDate.getMonth() &&
-        jobDate.getFullYear() === monthDate.getFullYear()
+        jobDate.getUTCMonth() === monthDate.getUTCMonth() &&
+        jobDate.getUTCFullYear() === monthDate.getUTCFullYear()
       );
     }).length;
     monthlyTrend.push({ label, count });
@@ -859,13 +881,6 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
   );
   const totalCandidatesAnalyzed = recentCandidates.length;
   const previousCandidatesAnalyzed = previousCandidates.length;
-  const totalAiEnhancedCandidates = Array.from(aiEnhancedCandidatesByRecruiter.values()).reduce(
-    (sum, count) => sum + Number(count || 0),
-    0
-  );
-  const previousAiEnhancedCandidates = Array.from(
-    previousAiEnhancedCandidatesByRecruiter.values()
-  ).reduce((sum, count) => sum + Number(count || 0), 0);
   const totalAiRankCalls = Array.from(aiRankCallsByRecruiter.values()).reduce(
     (sum, count) => sum + Number(count || 0),
     0
@@ -899,15 +914,13 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     100
   );
 
-  const previousRecruiterScores = scopedRecruiters.map((recruiter) => {
+  const previousRecruiterScores = reportableRecruiters.map((recruiter) => {
     const recruiterId = String(recruiter._id);
     const totalJobsForScore = jobsByRecruiter.get(recruiterId) || 0;
     const previousRecentJobs = previousJobsByRecruiter.get(recruiterId) || 0;
     const previousTotalAnalysesForRecruiter = previousAnalysesByRecruiter.get(recruiterId) || 0;
     const hiringSuccessRate =
-      totalJobsForScore > 0
-        ? Math.round(((closedJobsByRecruiter.get(recruiterId) || 0) / totalJobsForScore) * 100)
-        : 0;
+      reportingPercentage(closedJobsByRecruiter.get(recruiterId) || 0, totalJobsForScore) ?? 0;
     return clamp(
       totalJobsForScore * 8 +
         previousRecentJobs * 8 +
@@ -921,18 +934,12 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     const teamId = String(team._id);
     const previousRecentJobs = previousJobsByTeam.get(teamId) || 0;
     const previousTeamCandidates = previousCandidatesByTeam.get(teamId) || 0;
-    const previousTeamAiCalls = (membersByTeam.get(teamId) || []).reduce(
-      (sum, recruiterId) => sum + (previousAiRankCallsByRecruiter.get(recruiterId) || 0),
-      0
-    );
+    const previousTeamAiCalls = teamUsageById.get(teamId)?.previousAiRankCalls || 0;
     const closedTeamJobs = allJobs.filter(
-      (job) =>
-        String(job.teamId || teamByRecruiter.get(String(job.recruiterId || '')) || '') === teamId &&
-        job.status === 'closed'
+      (job) => recordedTeam(job.teamId, tenantTeams) === teamId && job.status === 'closed'
     ).length;
     const totalJobsForScore = jobsByTeam.get(teamId) || 0;
-    const hiringPerformance =
-      totalJobsForScore > 0 ? Math.round((closedTeamJobs / totalJobsForScore) * 100) : 0;
+    const hiringPerformance = reportingPercentage(closedTeamJobs, totalJobsForScore) ?? 0;
     const activeMembers = (membersByTeam.get(teamId) || []).filter((memberId) =>
       activeRecruiterIdSet.has(memberId)
     ).length;
@@ -980,10 +987,10 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
   const bumpHeatmap = (value) => {
     if (!value) return;
     const date = new Date(value);
-    if (Number.isNaN(date.getTime()) || date < since) return;
-    const dayIndex = dayToIndex(date.getDay());
+    if (!isWithinWindow(date, since, until)) return;
+    const dayIndex = dayToIndex(date.getUTCDay());
     const bucketIndex = HEATMAP_BUCKETS.findIndex(
-      (bucket) => date.getHours() >= bucket.start && date.getHours() <= bucket.end
+      (bucket) => date.getUTCHours() >= bucket.start && date.getUTCHours() <= bucket.end
     );
     if (dayIndex < 0 || bucketIndex < 0) return;
     heatmapGrid[dayIndex][bucketIndex] += 1;
@@ -992,14 +999,14 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
   allJobs.forEach((job) => bumpHeatmap(job.createdAt));
   recentCandidates.forEach((candidate) => bumpHeatmap(candidate.createdAt));
   const activityCountsByTeam = new Map();
+  let unattributedActivity = 0;
   for await (const activity of AuditLog.find(recentActivityMatch)
     .select('actor teamId action route statusCode timestamp')
     .lean()
     .cursor()) {
-    const teamId = String(
-      activity.teamId || teamByRecruiter.get(String(activity.actor || '')) || ''
-    );
+    const teamId = recordedActivityTeam(activity, tenantTeams);
     if (teamId) activityCountsByTeam.set(teamId, (activityCountsByTeam.get(teamId) || 0) + 1);
+    else if (!selectedTeamId) unattributedActivity++;
     if (isRecruiterUsage(activity)) bumpHeatmap(activity.timestamp);
   }
   for (const team of teamMetrics)
@@ -1016,7 +1023,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     period: {
       days,
       since,
-      until: now,
+      until,
       previousSince
     },
     filters: {
@@ -1034,6 +1041,12 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     },
     recruiterMetrics,
     teamMetrics,
+    reporting: {
+      snapshot: snapshotReporting,
+      window: windowReporting,
+      unattributedJobs: allJobs.filter((job) => !recordedTeam(job.teamId, tenantTeams)).length,
+      unattributedActivity
+    },
     hiringAnalytics: {
       total: allJobs.length,
       open: openJobs,
@@ -1071,8 +1084,8 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
         'clamp(recentJobs*12 + candidatesAnalyzed*5 + aiRankCalls*8 + activeRecruiters*10 + hiringPerformance*0.35, 0..100)',
       notes: [
         'recentJobs = jobs created in selected date range',
-        'candidatesAnalyzed = candidates created in selected date range',
-        'aiRankCalls = /api/recruiter/ai-rank POST count in selected date range',
+        'candidatesAnalyzed = successful analysis events for visible candidates in the selected date range',
+        'aiRankCalls = successful rank and candidate analysis operations in the selected date range',
         'activeRecruiters = active recruiters assigned to the team'
       ]
     },
@@ -1086,15 +1099,13 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
     },
     candidateAnalytics: {
       candidatesAnalyzed: totalCandidatesAnalyzed,
-      aiEnhancedCandidates: totalAiEnhancedCandidates
+      aiEnhancedCandidates: 0,
+      aiEnhancementVerified: false
     },
     aiEffectiveness: {
       aiRankCalls: totalAiRankCalls,
       matchCalls: totalMatchCalls,
-      aiEnhancedRate:
-        totalCandidatesAnalyzed > 0
-          ? Math.round((totalAiEnhancedCandidates / totalCandidatesAnalyzed) * 100)
-          : 0
+      aiEnhancedRate: 0
     },
     comparisons: {
       jobsCreated: buildPerformanceComparison(recentJobs, previousJobs),
@@ -1108,10 +1119,7 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
         previousCandidatesAnalyzed
       ),
       aiAnalyses: buildPerformanceComparison(recentAnalyses, previousAnalyses),
-      aiEnhancedCandidates: buildPerformanceComparison(
-        totalAiEnhancedCandidates,
-        previousAiEnhancedCandidates
-      ),
+      aiEnhancedCandidates: buildPerformanceComparison(),
       aiRankCalls: buildPerformanceComparison(totalAiRankCalls, previousAiRankCalls),
       matchCalls: buildPerformanceComparison(totalMatchCalls, previousMatchCalls),
       organizationPerformanceScore: buildPerformanceComparison(
@@ -1120,10 +1128,17 @@ const getConsolePerformanceData = async (orgId, query = {}) => {
       )
     },
     summary: {
-      totalRecruiters: scopedRecruiters.length,
-      activeRecruiters: scopedRecruiters.filter((recruiter) => recruiter.isActive !== false).length,
-      inactiveRecruiters: scopedRecruiters.filter((recruiter) => recruiter.isActive === false)
-        .length,
+      totalRecruiters: scopedRecruiters.filter((recruiter) =>
+        availableRecruiterSet.has(String(recruiter._id))
+      ).length,
+      activeRecruiters: scopedRecruiters.filter(
+        (recruiter) =>
+          availableRecruiterSet.has(String(recruiter._id)) && recruiter.isActive !== false
+      ).length,
+      inactiveRecruiters: scopedRecruiters.filter(
+        (recruiter) =>
+          availableRecruiterSet.has(String(recruiter._id)) && recruiter.isActive === false
+      ).length,
       totalTeams: scopedTeams.length,
       pendingInvitations: invFunnel.pending,
       totalJobs: allJobs.length,

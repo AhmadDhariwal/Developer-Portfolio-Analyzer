@@ -1,6 +1,7 @@
 const crypto = require('node:crypto');
 const aiProviderManager = require('./aiProviderManager');
 const aiConfig = require('../config/aiProviders');
+const { modelLabel } = require('./aiUsagePricing');
 const { withAiBudget } = require('./utils/aiRequestBudget');
 const {
   getCacheJson,
@@ -105,7 +106,6 @@ class AIService {
       const metadata = withMetadata ? await getCacheJsonWithMeta(cacheKey) : null;
       const redisValue = withMetadata ? metadata.value : await getCacheJson(cacheKey);
       this.recordRedisTiming(redisValue ? 'redis_cache_hit' : 'redis_cache_miss', redisStartedAt, {
-        cacheKey: key.slice(0, 12),
         namespace
       });
       if (redisValue !== null) {
@@ -113,9 +113,9 @@ class AIService {
         return withMetadata ? metadata : redisValue;
       }
       this.metrics.redisMisses += 1;
-    } catch (error) {
+    } catch {
       this.metrics.redisErrors += 1;
-      this.log('redis_cache_error', { namespace, message: error.message }, 'warn');
+      this.log('redis_cache_error', { namespace }, 'warn');
     }
     return null;
   }
@@ -126,7 +126,6 @@ class AIService {
       const redisStartedAt = Date.now();
       await setCacheJson(cacheKey, value, ttlSeconds);
       this.recordRedisTiming('redis_cache_set', redisStartedAt, {
-        cacheKey: key.slice(0, 12),
         namespace,
         ttlSeconds
       });
@@ -317,7 +316,15 @@ class AIService {
     prompt,
     fallback,
     retries = 2,
-    { timeoutMs, returnMeta = false, preferredModel = '', signal, requestPolicy } = {}
+    {
+      timeoutMs,
+      returnMeta = false,
+      preferredModel = '',
+      signal,
+      requestPolicy,
+      feature,
+      accountingScope
+    } = {}
   ) {
     const startedAt = Date.now();
     const totalMs = Math.min(
@@ -355,7 +362,6 @@ class AIService {
       this.metrics.cacheHits += 1;
       this.metrics.totalLatencyMs += Date.now() - startedAt;
       this.log('prompt_cache_hit', {
-        cacheKey: cacheKey.slice(0, 12),
         durationMs: Date.now() - startedAt
       });
       if (signal?.aborted) return returnMeta ? { ok: false, value: fallback, reason: 'cancelled' } : fallback;
@@ -372,7 +378,7 @@ class AIService {
     }
 
     this.metrics.cacheMisses += 1;
-    this.log('prompt_cache_miss', { cacheKey: cacheKey.slice(0, 12) });
+    this.log('prompt_cache_miss');
 
     if (signal?.aborted) return returnMeta ? { ok: false, value: fallback, reason: 'cancelled' } : fallback;
     const status = aiProviderManager.getStatus();
@@ -396,6 +402,8 @@ class AIService {
       preferredModel,
       signal,
       requestPolicy,
+      feature,
+      accountingScope,
       parseJson: (text) => {
         const value = this.extractJson(text);
         if (requestPolicy?.validateResult && !requestPolicy.validateResult(value))
@@ -418,7 +426,7 @@ class AIService {
       this.metrics.totalLatencyMs += Date.now() - startedAt;
       this.log('ai_request_complete', {
         provider: result.provider,
-        model: result.model,
+        model: modelLabel(result.model),
         aiLatencyMs: result.latencyMs,
         durationMs: Date.now() - startedAt
       });

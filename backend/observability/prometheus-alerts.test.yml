@@ -1,0 +1,46 @@
+rule_files:
+  - prometheus-alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'dpa_ai_usage_write_failures_total{environment="synthetic",deployment="dpa",phase="recovery",instance="worker-1"}'
+        values: "0+0x7 1+0x12"
+      - series: 'dpa_ai_usage_write_failures_total{environment="synthetic",deployment="dpa",phase="recovery",instance="worker-2"}'
+        values: "0+0x7 1+0x12"
+      - series: 'dpa_ai_usage_write_failures_total{environment="synthetic",deployment="dpa",phase="outcome",instance="api-1"}'
+        values: "0+0x6 1+0x14"
+      - series: 'dpa_ai_usage_write_failures_total{environment="synthetic",deployment="dpa",phase="intent",instance="worker-1"}'
+        values: "0+0x6 1+0x14"
+      - series: 'dpa_ai_usage_write_failures_total{environment="synthetic",deployment="dpa",phase="intent",instance="worker-2"}'
+        values: "0+0x6 1+0x14"
+      - series: 'dpa_ai_usage_write_failures_total{environment="isolated",deployment="dpa",phase="recovery",instance="worker-3"}'
+        values: "0+0x20"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: DPAAIUsageRecoveryExhausted
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: DPAAIUsageRecoveryExhausted
+        exp_alerts:
+          - exp_labels:
+              environment: synthetic
+              deployment: dpa
+              phase: recovery
+              severity: critical
+            exp_annotations:
+              summary: "AI usage recovery retries exhausted"
+              description: "Check the retained recovery stream and unresolved accounting backlog."
+      - eval_time: 15m
+        alertname: DPAAIUsageRepeatedWriteFailures
+        exp_alerts:
+          - exp_labels:
+              environment: synthetic
+              deployment: dpa
+              phase: intent
+              severity: warning
+            exp_annotations:
+              summary: "Repeated AI usage accounting write failures"
+              description: "Check accounting database availability and retained recovery events."

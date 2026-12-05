@@ -6,7 +6,7 @@ const Organization = require('../../../admin/models/organization');
 const getRecruiterDashboard = async (req) => {
   const scope = await getRecruiterScope(req);
   const [analytics, activities, organization] = await Promise.all([
-    listRecruiterAnalytics(req, scope),
+    listRecruiterAnalytics(req, scope, { dashboard: true }),
     listRecruiterActivities({
       recruiterId: scope.recruiterId,
       organizationId: scope.organizationId,
@@ -19,6 +19,7 @@ const getRecruiterDashboard = async (req) => {
 
   return {
     metrics: analytics.metrics,
+    reporting: analytics.reporting,
     charts: analytics.charts,
     widgets: {
       assignedTeams: scope.teams,

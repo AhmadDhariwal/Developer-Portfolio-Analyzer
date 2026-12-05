@@ -1,10 +1,22 @@
+import { CommonModule } from '@angular/common';
 import { DestroyRef as PolicyDestroyRef } from '@angular/core';
 import { takeUntilDestroyed as takeUntilPolicyDestroyed } from '@angular/core/rxjs-interop';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
 import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
-import { ActivatedRoute } from '@angular/router';
-import { PerformanceChartItem } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import {
+  PerformanceChartItem,
+  RecruiterPerformanceChartComponent,
+} from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
+import { ShortlistCardComponent } from '../../components/shortlist-card/shortlist-card.component';
 import { RecruiterMatchService } from '../../services/recruiter-match.service';
 import { JobApplicationsService } from '../../../../shared/services/job-applications.service';
 
@@ -28,7 +40,20 @@ interface ConfirmState {
   selector: 'app-recruiter-shortlists',
   templateUrl: './shortlists.component.html',
   styleUrl: './shortlists.component.scss',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    EmptyStateComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+    ShortlistCardComponent,
+    ConfirmDialogComponent,
+  ],
 })
 export class ShortlistsComponent implements OnInit {
   readonly policies = inject(OrganizationPolicyState);

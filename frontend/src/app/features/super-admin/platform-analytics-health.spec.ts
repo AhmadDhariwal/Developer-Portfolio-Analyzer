@@ -119,8 +119,13 @@ const healthSample: PlatformSystemHealth = {
       running: false,
       enabled: true,
       intervalMs: 30000,
-      status: 'unavailable',
-      detail: 'Stopped or not started in this process.',
+      status: 'stale',
+      detail: 'Scheduler heartbeat expired.',
+      source: 'shared',
+      heartbeatAt: '2026-03-01T12:00:00.000Z',
+      lastSuccessAt: '2026-03-01T11:00:00.000Z',
+      oldestDueAgeMs: 120000,
+      backlogVerified: true,
     },
   ],
 };
@@ -156,6 +161,28 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
             githubTrendPct: null,
             resumeTrendPct: 0,
             recommendationTrendPct: 50,
+          },
+          observedAiUsage: {
+            status: 'available',
+            scope: 'organization',
+            window: { from: '2026-03-01T00:00:00Z', to: '2026-03-01T12:00:00Z' },
+            executions: 2,
+            attempts: 3,
+            succeeded: 1,
+            failed: 1,
+            ambiguous: 1,
+            retries: 1,
+            fallbacks: 0,
+            recovered: 1,
+            pending: 0,
+            unresolved: 1,
+            inputTokens: 14,
+            outputTokens: null,
+            attemptsWithUsage: 0,
+            costUsdNanos: null,
+            pricedAttempts: 0,
+            unknownCostAttempts: 3,
+            providers: [{ provider: 'openai', attempts: 3 }],
           },
           recruiterPerformance: {
             activeRecruiters: 3,
@@ -218,6 +245,13 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(text).toContain('Operational Capacity');
     expect(text).toContain('Est. Daily AI Records (UTC)');
     expect(text).toContain('Document-count estimate vs configured target');
+    expect(text).toContain('Observed AI provider usage');
+    expect(text).toContain('Estimated AI activity by saved artifact');
+    expect(text).toContain('Selected organization');
+    expect(text).toContain('Unknown output');
+    expect(text).toContain('of 3 attempts priced');
+    expect(text).toContain('1 retries, 0 fallbacks, 1 recovered attempts');
+    expect(text).toContain('3 with unknown cost');
     expect(text).toContain('Alpha Systems');
     expect(text).toContain('Exceeded');
   });
@@ -369,5 +403,13 @@ describe('Super Admin P1.7D analytics, capacity, security and system health', ()
     expect(fixture.componentInstance.isStale).toBe(true);
     expect(fixture.nativeElement.textContent).toContain('MongoDB Primary Store');
     expect(fixture.nativeElement.textContent).toContain('Email Retry Queue Worker');
+    const worker = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('tr')).find(
+      (row) =>
+        row.innerText?.includes('Email Retry Queue Worker') ||
+        row.textContent?.includes('Email Retry Queue Worker'),
+    );
+    expect(worker?.textContent).toContain('Stale');
+    expect(worker?.textContent).toContain('2m');
+    expect(fixture.nativeElement.textContent).toContain('Last Success');
   });
 });

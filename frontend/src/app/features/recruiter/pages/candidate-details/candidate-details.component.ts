@@ -1,8 +1,17 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
-import { PerformanceChartItem } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { ScoreMeterComponent } from '../../../../shared/components/score-meter/score-meter.component';
+import { UiBadgeComponent } from '../../../../shared/components/ui-badge/ui-badge.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterBackButtonComponent } from '../../components/recruiter-back-button/recruiter-back-button.component';
+import {
+  PerformanceChartItem,
+  RecruiterPerformanceChartComponent,
+} from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
 import { CandidateService } from '../../services/candidate.service';
 import { RecruiterMatchService } from '../../services/recruiter-match.service';
 
@@ -10,7 +19,16 @@ import { RecruiterMatchService } from '../../services/recruiter-match.service';
   selector: 'app-recruiter-candidate-details',
   templateUrl: './candidate-details.component.html',
   styleUrl: './candidate-details.component.scss',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    UiErrorStateComponent,
+    LoaderComponent,
+    RecruiterBackButtonComponent,
+    RecruiterPerformanceChartComponent,
+    UiBadgeComponent,
+    ScoreMeterComponent,
+  ],
 })
 export class CandidateDetailsComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);

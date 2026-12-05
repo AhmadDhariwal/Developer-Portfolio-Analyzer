@@ -1,19 +1,6 @@
 import { NgModule, inject } from '@angular/core';
 import { RouterModule, Routes, RedirectFunction, Router } from '@angular/router';
 
-import { AdminDashboardPageComponent } from './pages/admin-dashboard/admin-dashboard.component';
-import { AdminRecruitersPageComponent } from './pages/admin-recruiters/admin-recruiters.component';
-import { AdminDevelopersPageComponent } from './pages/admin-developers/admin-developers.component';
-import { AdminJobsPageComponent } from './pages/admin-jobs/admin-jobs.component';
-import { AdminPerformanceComponent } from './pages/admin-performance/admin-performance.component';
-import { AdminActivityLogsComponent } from './pages/activity-logs/admin-activity-logs.component';
-import { AdminTeamsPageComponent } from './pages/admin-teams/admin-teams.component';
-import { OrganizationOverviewComponent } from './pages/organization-overview/organization-overview.component';
-import { OrganizationSettingsComponent } from './pages/organization-settings/organization-settings.component';
-import { OrganizationPoliciesComponent } from './pages/organization-policies/organization-policies.component';
-import { OrganizationMembersComponent } from './pages/organization-members/organization-members.component';
-import { OrganizationInvitationsComponent } from './pages/organization-invitations/organization-invitations.component';
-import { OrganizationUsageComponent } from './pages/organization-usage/organization-usage.component';
 import { organizationUnsavedGuard } from './guards/organization-unsaved.guard';
 import { organizationAdminGuard } from './guards/organization-admin.guard';
 
@@ -36,52 +23,113 @@ export const consoleRedirect: RedirectFunction = ({ queryParams, params }) => {
 
 export const ADMIN_WORKSPACE_ROUTES: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-  { path: 'dashboard', component: AdminDashboardPageComponent },
-  { path: 'recruiters', component: AdminRecruitersPageComponent },
-  { path: 'teams', component: AdminTeamsPageComponent },
-  { path: 'developers', component: AdminDevelopersPageComponent },
-  { path: 'jobs', component: AdminJobsPageComponent },
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./pages/admin-dashboard/admin-dashboard.component').then(
+        (m) => m.AdminDashboardPageComponent,
+      ),
+  },
+  {
+    path: 'recruiters',
+    loadComponent: () =>
+      import('./pages/admin-recruiters/admin-recruiters.component').then(
+        (m) => m.AdminRecruitersPageComponent,
+      ),
+  },
+  {
+    path: 'teams',
+    loadComponent: () =>
+      import('./pages/admin-teams/admin-teams.component').then((m) => m.AdminTeamsPageComponent),
+  },
+  {
+    path: 'developers',
+    loadComponent: () =>
+      import('./pages/admin-developers/admin-developers.component').then(
+        (m) => m.AdminDevelopersPageComponent,
+      ),
+  },
+  {
+    path: 'jobs',
+    loadComponent: () =>
+      import('./pages/admin-jobs/admin-jobs.component').then((m) => m.AdminJobsPageComponent),
+  },
   {
     path: 'organization',
-    component: OrganizationOverviewComponent,
+    loadComponent: () =>
+      import('./pages/organization-overview/organization-overview.component').then(
+        (m) => m.OrganizationOverviewComponent,
+      ),
     title: 'Organization overview',
   },
   {
     path: 'organization/settings',
-    component: OrganizationSettingsComponent,
+    loadComponent: () =>
+      import('./pages/organization-settings/organization-settings.component').then(
+        (m) => m.OrganizationSettingsComponent,
+      ),
     title: 'General settings',
     canDeactivate: [organizationUnsavedGuard],
   },
   {
     path: 'organization/policies',
-    component: OrganizationPoliciesComponent,
+    loadComponent: () =>
+      import('./pages/organization-policies/organization-policies.component').then(
+        (m) => m.OrganizationPoliciesComponent,
+      ),
     title: 'Policies & permissions',
     canDeactivate: [organizationUnsavedGuard],
   },
   {
     path: 'organization/members',
-    component: OrganizationMembersComponent,
+    loadComponent: () =>
+      import('./pages/organization-members/organization-members.component').then(
+        (m) => m.OrganizationMembersComponent,
+      ),
     title: 'Members & access',
   },
   {
     path: 'organization/invitations',
-    component: OrganizationInvitationsComponent,
+    loadComponent: () =>
+      import('./pages/organization-invitations/organization-invitations.component').then(
+        (m) => m.OrganizationInvitationsComponent,
+      ),
     title: 'Invitations',
   },
-  { path: 'organization/usage', component: OrganizationUsageComponent, title: 'Resource usage' },
+  {
+    path: 'organization/usage',
+    loadComponent: () =>
+      import('./pages/organization-usage/organization-usage.component').then(
+        (m) => m.OrganizationUsageComponent,
+      ),
+    title: 'Resource usage',
+  },
   { path: 'console', redirectTo: consoleRedirect, pathMatch: 'full' },
   { path: 'console/performance-statistics', redirectTo: 'performance', pathMatch: 'full' },
   { path: 'console/:tab', redirectTo: consoleRedirect, pathMatch: 'full' },
-  { path: 'activity-logs', component: AdminActivityLogsComponent },
-  { path: 'performance', component: AdminPerformanceComponent, title: 'Performance & statistics' },
+  {
+    path: 'activity-logs',
+    loadComponent: () =>
+      import('./pages/activity-logs/admin-activity-logs.component').then(
+        (m) => m.AdminActivityLogsComponent,
+      ),
+  },
+  {
+    path: 'performance',
+    loadComponent: () =>
+      import('./pages/admin-performance/admin-performance.component').then(
+        (m) => m.AdminPerformanceComponent,
+      ),
+    title: 'Performance & statistics',
+  },
+];
+
+export const ADMIN_ROUTES: Routes = [
+  { path: '', canActivateChild: [organizationAdminGuard], children: ADMIN_WORKSPACE_ROUTES },
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forChild([
-      { path: '', canActivateChild: [organizationAdminGuard], children: ADMIN_WORKSPACE_ROUTES },
-    ]),
-  ],
+  imports: [RouterModule.forChild(ADMIN_ROUTES)],
   exports: [RouterModule],
 })
 export class AdminRoutingModule {}

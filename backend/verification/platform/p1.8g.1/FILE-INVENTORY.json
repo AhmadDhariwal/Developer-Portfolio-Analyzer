@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-05T09:13:48.680Z",
+  "branch": "fix/architect-1",
+  "head": "a692f4cfbf8ecbeb05561d673b05a6e9a0e98e77",
+  "baseline": "f388b0aa52192e0477f3f7a413f0a1fa74982256",
+  "bundleSummary": {
+    "initialRawBytes": 467212,
+    "initialGzipBytes": 135198,
+    "initialAssetCount": 13,
+    "lazyAssetCount": 140,
+    "overBudgetStylesheets": 0
+  },
+  "files": [
+    {
+      "path": "frontend/src/index.html",
+      "bytes": 2987,
+      "sha256": "20CDA8A2334BAFC56657BDF79BB8564F4068EBBBBE666CF0845776241DDE13DE"
+    },
+    {
+      "path": "frontend/src/app/app.routes.ts",
+      "bytes": 11597,
+      "sha256": "FD9B857F314AE7616DD0F36C8CEDE0DEA20DDD59239510C3AACF41F017C8A3D1"
+    },
+    {
+      "path": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.ts",
+      "bytes": 33488,
+      "sha256": "533728CCE6216D492F2392944529CE6F467F6EBABE5D55A764F5BCA98EB98661"
+    },
+    {
+      "path": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.html",
+      "bytes": 17620,
+      "sha256": "9E3B8CBD84298F1790F8E574EC422EE8E8AE38A0071CA3431AF9CD040E939845"
+    },
+    {
+      "path": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.spec.ts",
+      "bytes": 13538,
+      "sha256": "4C11741B334136C3A8C23E536FC92D6F83937B30B92BF88A5FB08C358491695D"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/jobs/jobs.component.html",
+      "bytes": 20625,
+      "sha256": "7FB03DCB3E69B010F352C36063A287F05DB3F84F02B32E2D527801C99286F34C"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/recruiter.routes.ts",
+      "bytes": 2115,
+      "sha256": "D12404D4CF7728D2502FEEADDC10779D410287BD0389AE221E7EFC9C9BD7C0B4"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/recruiter-hub-routing.module.ts",
+      "bytes": 832,
+      "sha256": "24FE565E6B4F61351600067B4DB8C8EE7336F7EA282D6F01328E376807AE6A71"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/services/recruiter-hub.service.ts",
+      "bytes": 1131,
+      "sha256": "8B003A88990110200504CC18456FD249F1209E5730D2E8BECE9D6E7476AFF493"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/services/candidate.service.ts",
+      "bytes": 620,
+      "sha256": "4113E415241F1C135A8DE4696C03B84BA8D0BDF0866519152E7A7CAE4220AB15"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/services/recruiter-job.service.ts",
+      "bytes": 1562,
+      "sha256": "AF1E85D8772C4D559CF6C5194BD97BECAEF43CC544831E281C76E93C1FDC0EC9"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/services/recruiter-match.service.ts",
+      "bytes": 1816,
+      "sha256": "601020078CED17C965877D716991686C2E4F79D71C3534E2FDD51502848272E3"
+    },
+    {
+      "path": "backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+      "bytes": 67440,
+      "sha256": "E612A947EF830C1C9F5700AFD20807B18E9B773B4BF88D5245CAC5E4C12AC8EF"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/ROOT-CAUSE-ANALYSIS.md",
+      "bytes": 5951,
+      "sha256": "FACD0E47B65D3CF669502463341C9D196305043BF1D086B5375192157303B928"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/IMPLEMENTATION-REPORT.md",
+      "bytes": 5136,
+      "sha256": "F03E265B8EF1149C7F98F782F35A86A9F9BCA2D12BE180F77C840FCAFFB1A680"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/PERFORMANCE-EVIDENCE.md",
+      "bytes": 6109,
+      "sha256": "B69EC989EAA7F31DA5223F7A44901210B2EE7C692CE7AEFF79B14A781D0F94EF"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/TEST-EVIDENCE.md",
+      "bytes": 4228,
+      "sha256": "53E32DA8FB7662627F4A209B715D17693BD3B13F716F8CF642C912EDB1923C55"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/FINAL-ACCEPTANCE.md",
+      "bytes": 3998,
+      "sha256": "7F6305AFAF8DC74B7610263743DD758ADA75562C5C5DE92683D5B0BD5EA3AD29"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/GIT-PRESERVATION-REPORT.md",
+      "bytes": 2395,
+      "sha256": "2125D2B1C37ACF1B1B9A4F9B1A3143DBCB25C9172E3745F100BEAD6EAA3C06ED"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/diagnose-comparison.json",
+      "bytes": 233395,
+      "sha256": "50FCCDD947DA80C1B08B23C4DA4AEABBC39877473D2B9F0C30F451A9DC89F9CF"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/performance-comparison.json",
+      "bytes": 231284,
+      "sha256": "53C03BC3647536204658845D78E8A30D264C0588293AB87867F37C3DAC07A128"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.1/browser-verification.json",
+      "bytes": 2747,
+      "sha256": "5685023400ECF6920CCE2A0165FF9FA8299CE059B4A0745C47F5673064445B29"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "task": "DPA P1.8B2",
+  "tests": {
+    "command": "node --test --test-reporter=tap backend/src/tests/core/httpTelemetry.integration.test.js backend/src/tests/dashboard/dashboardConsistency.test.js",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "covered": [
+      "normalized routing and real mount collisions",
+      "matched 404 vs unmatched sentinel",
+      "unsupported route templates and methods",
+      "identifier, credential and query label redaction",
+      "development loopback and production bearer access",
+      "HTTP request, error and histogram count agreement",
+      "existing Prometheus millisecond threshold compatibility"
+    ]
+  },
+  "baseline": {
+    "productionBuildExitCode": 0,
+    "benchmarkExitCode": 0,
+    "timedRoleRequests": 460,
+    "failedRoleRequests": 0,
+    "redisAvailable": true,
+    "stubbedAiAttempts": 12,
+    "browserRoutes": ["developer", "recruiter", "admin", "super_admin"],
+    "details": "PERFORMANCE-BASELINE.json"
+  },
+  "staticChecks": {
+    "syntaxFiles": 8,
+    "prettier": true,
+    "gitWhitespace": true
+  },
+  "retainedLimitations": [
+    "No Prometheus executable was available locally. Tested HTTP wire compatibility and repository alert contract.",
+    "The first exploratory run stopped at the browser capture and did not reach the AI stub due to fixture configuration. Both fixture issues were corrected and the final results passed."
+  ]
+}
