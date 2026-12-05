@@ -23,6 +23,7 @@ import { SharedMessageComponent } from '../../../../shared/components/message/me
 import { AuthService } from '../../../../shared/services/auth.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { ThemeService } from '../../../../shared/services/theme.service';
+import { WorkspaceRoutePreloaderService } from '../../../../core/services/workspace-route-preloader.service';
 import { AdminChartComponent } from '../../components/admin-chart/admin-chart.component';
 import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
 import { AdminStatCardComponent } from '../../components/admin-stat-card/admin-stat-card.component';
@@ -116,6 +117,8 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly routePreloader = inject(WorkspaceRoutePreloaderService, { optional: true });
+  private cancelRoutePreload?: () => void;
   private configApplied = false;
   private hasInitialized = false;
   private dashboardLoading = false;
@@ -200,6 +203,7 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
   }
 
   ngOnDestroy(): void {
+    this.cancelRoutePreload?.();
     this.dashboardRequest?.unsubscribe();
     this.developersRequest?.unsubscribe();
     this.performanceRequest?.unsubscribe();
@@ -459,6 +463,8 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
           this.performance = performance;
           this.chartsNeedRender = true;
           this.cdr.markForCheck();
+          this.cancelRoutePreload?.();
+          this.cancelRoutePreload = this.routePreloader?.scheduleForRole('admin');
         },
         error: (err) => {
           if (cycle !== this.loadCycle) return;
@@ -470,6 +476,7 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
   private resetDashboardContext(): void {
     this.loadCycle++;
+    this.cancelRoutePreload?.();
     this.dashboardRequest?.unsubscribe();
     this.developersRequest?.unsubscribe();
     this.performanceRequest?.unsubscribe();

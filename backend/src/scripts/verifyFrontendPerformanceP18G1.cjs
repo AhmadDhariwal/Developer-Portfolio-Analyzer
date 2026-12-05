@@ -116,14 +116,18 @@ function quantile(sorted, q) {
 
 function summarizeStats(values) {
   if (!values.length) {
-    return { count: 0, median: 0, mean: 0, min: 0, max: 0, p25: 0, p75: 0, iqr: 0 };
+    return { count: 0, p50: 0, median: 0, p95: 0, mean: 0, min: 0, max: 0, p25: 0, p75: 0, iqr: 0 };
   }
   const sorted = [...values].sort((a, b) => a - b);
   const p25 = round(quantile(sorted, 0.25));
+  const p50 = round(quantile(sorted, 0.5));
   const p75 = round(quantile(sorted, 0.75));
+  const p95 = round(quantile(sorted, 0.95));
   return {
     count: values.length,
-    median: median(values),
+    p50,
+    median: p50,
+    p95,
     mean: mean(values),
     min: round(sorted[0]),
     max: round(sorted[sorted.length - 1]),
@@ -131,6 +135,23 @@ function summarizeStats(values) {
     p75,
     iqr: round(p75 - p25)
   };
+}
+
+const CONTROLLED_THIRD_PARTY_URLS = [
+  'https://fonts.googleapis.com/*',
+  'https://fonts.gstatic.com/*',
+  'https://cdn.jsdelivr.net/*'
+];
+
+function parseRolePairsArg(spec) {
+  if (!spec || typeof spec !== 'string') return {};
+  const map = {};
+  for (const part of spec.split(',')) {
+    const [k, v] = part.trim().split('=');
+    const num = Number(v);
+    if (k && Number.isFinite(num) && num > 0) map[k.trim()] = Math.floor(num);
+  }
+  return map;
 }
 
 function pctDelta(before, after) {
@@ -722,6 +743,7 @@ function attachPageMetrics(browser, allowedOrigins) {
       responsePerfMs: null,
       endPerfMs: null,
       status: null,
+      cacheStatus: 'network',
       encodedBytes: 0,
       failed: false
     });
@@ -732,6 +754,9 @@ function attachPageMetrics(browser, allowedOrigins) {
     if (rec) {
       rec.status = params.response.status;
       rec.responsePerfMs = params.timestamp * 1000;
+      if (params.response.fromDiskCache) rec.cacheStatus = 'disk_cache';
+      else if (params.response.fromPrefetchCache) rec.cacheStatus = 'prefetch_cache';
+      else if (params.response.fromServiceWorker) rec.cacheStatus = 'service_worker';
       return;
     }
     const ext = externalBySession.get(sessionId)?.get(params?.requestId);
@@ -745,6 +770,9 @@ function attachPageMetrics(browser, allowedOrigins) {
     if (rec) {
       rec.endPerfMs = params.timestamp * 1000;
       rec.encodedBytes = params.encodedDataLength || 0;
+      if (rec.cacheStatus === 'network' && rec.encodedBytes === 0 && rec.status === 200) {
+        rec.cacheStatus = 'memory_cache';
+      }
       return;
     }
     const ext = externalBySession.get(sessionId)?.get(params?.requestId);
@@ -815,6 +843,7 @@ function attachPageMetrics(browser, allowedOrigins) {
         endMs: x.endPerfMs ? round(x.endPerfMs - baseTime, 1) : null,
         durationMs: x.endPerfMs ? round(x.endPerfMs - x.startPerfMs, 1) : null,
         status: x.status,
+        cacheStatus: x.cacheStatus,
         encodedBytes: x.encodedBytes,
         failed: x.failed
       });
@@ -1011,16 +1040,74 @@ const COLD_ROUTE_DEFS = [
   }
 ];
 
-async function runSingleColdSample(browser, collector, baseUrl, identities, def, stallLog) {
+const PERF_OBSERVER_INIT = `
+  window.__p18gLcpMs = null;
+  window.__p18gLongTasks = [];
+  window.__p18gDrainLongTasks = () => {
+    const items = window.__p18gLongTasks.slice();
+    window.__p18gLongTasks.length = 0;
+    return {
+      count: items.length,
+      totalMs: Math.round(items.reduce((s, x) => s + x.d, 0) * 10) / 10,
+      maxMs: items.length ? Math.round(Math.max(...items.map((x) => x.d)) * 10) / 10 : 0
+    };
+  };
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        window.__p18gLcpMs = Math.round(entry.startTime * 10) / 10;
+      }
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        window.__p18gLongTasks.push({
+          s: Math.round(entry.startTime),
+          d: Math.round(entry.duration * 10) / 10
+        });
+      }
+    }).observe({ type: 'longtask', buffered: true });
+  } catch {}
+`;
+
+function diffRendererCounters(beforeMetrics, afterMetrics) {
+  if (!beforeMetrics?.metrics || !afterMetrics?.metrics) return undefined;
+  return Object.fromEntries(
+    ['TaskDuration', 'ScriptDuration', 'LayoutDuration', 'RecalcStyleDuration'].map((name) => [
+      name,
+      round(
+        1000 *
+          ((afterMetrics.metrics.find((m) => m.name === name)?.value || 0) -
+            (beforeMetrics.metrics.find((m) => m.name === name)?.value || 0))
+      )
+    ])
+  );
+}
+
+async function runSingleColdSample(
+  browser,
+  collector,
+  baseUrl,
+  identities,
+  def,
+  stallLog,
+  controlThirdParty = false
+) {
   const actor = def.role ? identities[def.role] : null;
-  const initScript = actor
-    ? `localStorage.setItem('token', ${JSON.stringify(actor.token)});
-       localStorage.setItem('user', ${JSON.stringify(JSON.stringify(actor.user))});`
-    : '';
+  const initScript =
+    PERF_OBSERVER_INIT +
+    (actor
+      ? `localStorage.setItem('token', ${JSON.stringify(actor.token)});
+         localStorage.setItem('user', ${JSON.stringify(JSON.stringify(actor.user))});`
+      : '');
   for (let attempt = 0; attempt < 2; attempt++) {
     const page = await browser.page({ init: initScript });
+    if (controlThirdParty) {
+      await page.command('Network.setBlockedURLs', { urls: CONTROLLED_THIRD_PARTY_URLS });
+    }
     collector.reset(page.sessionId);
     try {
+      await page.command('Performance.enable');
+      const beforeMetrics = await page.command('Performance.getMetrics');
       const startedAt = performance.now();
       await page.navigate(baseUrl + def.path);
       await waitForInPageCondition(page, collector, def.readyExpr, def.key);
@@ -1028,6 +1115,7 @@ async function runSingleColdSample(browser, collector, baseUrl, identities, def,
 
       await waitForApiIdle(page, collector);
       const settledNoPadReadyMs = performance.now() - startedAt;
+      const afterMetrics = await page.command('Performance.getMetrics');
 
       const navPerf = await page.evaluate(`(() => {
         const e = performance.getEntriesByType('navigation')[0];
@@ -1039,16 +1127,23 @@ async function runSingleColdSample(browser, collector, baseUrl, identities, def,
           domContentLoadedMs: e ? Math.round(e.domContentLoadedEventEnd) : null,
           loadEventMs: e ? Math.round(e.loadEventEnd) : null,
           firstPaintMs: fp ? Math.round(fp.startTime) : null,
-          firstContentfulPaintMs: fcp ? Math.round(fcp.startTime) : null
+          firstContentfulPaintMs: fcp ? Math.round(fcp.startTime) : null,
+          lcpMs: window.__p18gLcpMs ?? null,
+          longTasks: window.__p18gDrainLongTasks ? window.__p18gDrainLongTasks() : null
         };
       })()`);
       const snap = collector.snapshot(page.sessionId);
-      return summarizeRun(
-        snap,
-        navPerf,
-        { meaningfulReadyMs, settledNoPadReadyMs },
-        navPerf.finalPath
-      );
+      return {
+        lcpMs: navPerf.lcpMs,
+        longTasks: navPerf.longTasks,
+        rendererWorkMs: diffRendererCounters(beforeMetrics, afterMetrics),
+        ...summarizeRun(
+          snap,
+          navPerf,
+          { meaningfulReadyMs, settledNoPadReadyMs },
+          navPerf.finalPath
+        )
+      };
     } catch (err) {
       if (err.externalStalled && attempt === 0) {
         console.error(`[p18g.1] External CDN stall detected on ${def.key}, retrying once...`);
@@ -1233,17 +1328,24 @@ async function runSingleWarmJourney(
   identities,
   journey,
   stallLog,
-  details = false
+  details = false,
+  controlThirdParty = false
 ) {
   const actor = identities[journey.role];
   for (let attempt = 0; attempt < 2; attempt++) {
     const page = await browser.page({
-      init: `localStorage.setItem('token', ${JSON.stringify(actor.token)});
-             localStorage.setItem('user', ${JSON.stringify(JSON.stringify(actor.user))});`
+      init:
+        (details ? PERF_OBSERVER_INIT : '') +
+        `localStorage.setItem('token', ${JSON.stringify(actor.token)});
+         localStorage.setItem('user', ${JSON.stringify(JSON.stringify(actor.user))});`
     });
+    if (controlThirdParty) {
+      await page.command('Network.setBlockedURLs', { urls: CONTROLLED_THIRD_PARTY_URLS });
+    }
     const stepResults = [];
     try {
       if (details) await page.command('Performance.enable');
+      const beforeEntryMetrics = details ? await page.command('Performance.getMetrics') : null;
       collector.reset(page.sessionId);
       const entryStart = performance.now();
       await page.navigate(baseUrl + journey.entry);
@@ -1251,13 +1353,33 @@ async function runSingleWarmJourney(
       const entryMeaningfulMs = performance.now() - entryStart;
       await waitForApiIdle(page, collector);
       const entrySettledMs = performance.now() - entryStart;
+      const afterEntryMetrics = details ? await page.command('Performance.getMetrics') : null;
+      const entryDomPerf = details
+        ? await page.evaluate(`(() => {
+            const e = performance.getEntriesByType('navigation')[0];
+            const paints = performance.getEntriesByType('paint');
+            const fp = paints.find((p) => p.name === 'first-paint');
+            const fcp = paints.find((p) => p.name === 'first-contentful-paint');
+            return {
+              domContentLoadedMs: e ? Math.round(e.domContentLoadedEventEnd) : null,
+              loadEventMs: e ? Math.round(e.loadEventEnd) : null,
+              firstPaintMs: fp ? Math.round(fp.startTime) : null,
+              firstContentfulPaintMs: fcp ? Math.round(fcp.startTime) : null,
+              lcpMs: window.__p18gLcpMs ?? null,
+              longTasks: window.__p18gDrainLongTasks ? window.__p18gDrainLongTasks() : null
+            };
+          })()`)
+        : null;
       const entrySnap = collector.snapshot(page.sessionId);
       stepResults.push({
         step: 'entry',
+        rendererWorkMs: diffRendererCounters(beforeEntryMetrics, afterEntryMetrics),
+        lcpMs: entryDomPerf?.lcpMs ?? null,
+        longTasks: entryDomPerf?.longTasks ?? null,
         path: journey.entry,
         ...summarizeRun(
           entrySnap,
-          null,
+          entryDomPerf,
           { meaningfulReadyMs: entryMeaningfulMs, settledNoPadReadyMs: entrySettledMs },
           journey.entry
         )
@@ -1266,6 +1388,9 @@ async function runSingleWarmJourney(
       const documentStart = await page.evaluate('performance.timeOrigin');
       const steps = details ? [...journey.steps, ...journey.steps] : journey.steps;
       for (const [index, step] of steps.entries()) {
+        if (details) {
+          await page.evaluate('window.__p18gDrainLongTasks && window.__p18gDrainLongTasks()');
+        }
         const beforeMetrics = details ? await page.command('Performance.getMetrics') : null;
         collector.reset(page.sessionId);
         const start = performance.now();
@@ -1283,25 +1408,14 @@ async function runSingleWarmJourney(
         );
         const snap = collector.snapshot(page.sessionId);
         const browserTiming = details ? await page.evaluate('window.__p18gWarmFrame') : undefined;
+        const longTasks = details ? await page.evaluate('window.__p18gDrainLongTasks()') : null;
         const afterMetrics = details ? await page.command('Performance.getMetrics') : null;
-        const rendererWorkMs = details
-          ? Object.fromEntries(
-              ['TaskDuration', 'ScriptDuration', 'LayoutDuration', 'RecalcStyleDuration'].map(
-                (name) => [
-                  name,
-                  round(
-                    1000 *
-                      (afterMetrics.metrics.find((metric) => metric.name === name).value -
-                        beforeMetrics.metrics.find((metric) => metric.name === name).value)
-                  )
-                ]
-              )
-            )
-          : undefined;
+        const rendererWorkMs = diffRendererCounters(beforeMetrics, afterMetrics);
         stepResults.push({
           step: index < journey.steps.length ? 'spa_nav' : 'cached_spa_nav',
           browserTiming,
           rendererWorkMs,
+          longTasks,
           path: step.path,
           ...summarizeRun(snap, null, { meaningfulReadyMs, settledNoPadReadyMs }, step.path)
         });
@@ -1362,7 +1476,8 @@ async function capturePairedComparison(
           url,
           identities,
           def,
-          externalStalls
+          externalStalls,
+          Boolean(options.controlThirdParty)
         );
         if (side === 'baseline') baselineRuns.push(run);
         else candidateRuns.push(run);
@@ -1475,8 +1590,16 @@ async function capturePairedComparison(
   }
 
   const warmComparison = {};
-  const warmPairsCount = options.warmPairsCount || 3;
-  for (const journey of WARM_JOURNEYS) {
+  const defaultWarmPairs = options.warmPairsCount !== undefined ? options.warmPairsCount : 3;
+  const rolePairsMap = options.rolePairs || {};
+  const rolesFilter = options.rolesFilter || null;
+  const selectedJourneys = WARM_JOURNEYS.filter((j) => !rolesFilter || rolesFilter.has(j.role));
+  const useWarmDetails = Boolean(options.warmDetails || options.warmOnly);
+
+  for (const journey of selectedJourneys) {
+    const warmPairsCount =
+      rolePairsMap[journey.role] !== undefined ? rolePairsMap[journey.role] : defaultWarmPairs;
+    if (warmPairsCount <= 0) continue;
     console.error(
       `[p18g.1] Paired alternating warm journey: ${journey.role} (${warmPairsCount} pairs)`
     );
@@ -1493,7 +1616,8 @@ async function capturePairedComparison(
           identities,
           journey,
           externalStalls,
-          options.warmOnly
+          useWarmDetails,
+          Boolean(options.controlThirdParty)
         );
         if (side === 'baseline') baselineJourneys.push(j);
         else candidateJourneys.push(j);
@@ -1546,8 +1670,131 @@ async function capturePairedComparison(
     const bSettledTotalMed = median(baselineJourneys.map((j) => j.totalWarmSettledNoPadMs));
     const cSettledTotalMed = median(candidateJourneys.map((j) => j.totalWarmSettledNoPadMs));
 
+    const summarizeLap = (stepTag) => {
+      const bSums = (fn) =>
+        baselineJourneys.map((j) =>
+          round(
+            j.steps.filter((s) => s.step === stepTag).reduce((acc, s) => acc + (fn(s) || 0), 0)
+          )
+        );
+      const cSums = (fn) =>
+        candidateJourneys.map((j) =>
+          round(
+            j.steps.filter((s) => s.step === stepTag).reduce((acc, s) => acc + (fn(s) || 0), 0)
+          )
+        );
+      const bFrames = bSums((s) => s.browserTiming?.nextFrameMs);
+      const cFrames = cSums((s) => s.browserTiming?.nextFrameMs);
+      const bHost = bSums((s) => s.meaningfulReadyMs);
+      const cHost = cSums((s) => s.meaningfulReadyMs);
+      const pairedFrameDeltas = cFrames.map((v, i) => round(v - bFrames[i]));
+      const zeroByteCount = candidateJourneys.reduce(
+        (acc, j) =>
+          acc + j.steps.filter((s) => s.step === stepTag && s.assetTransferBytes === 0).length,
+        0
+      );
+      const totalStepsCount = candidateJourneys.reduce(
+        (acc, j) => acc + j.steps.filter((s) => s.step === stepTag).length,
+        0
+      );
+      return {
+        pairsCount: warmPairsCount,
+        baselineFrame: summarizeStats(bFrames),
+        candidateFrame: summarizeStats(cFrames),
+        pairedFrameDelta: summarizeStats(pairedFrameDeltas),
+        baselineHost: summarizeStats(bHost),
+        candidateHost: summarizeStats(cHost),
+        baselineScriptMs: summarizeStats(bSums((s) => s.rendererWorkMs?.ScriptDuration)),
+        candidateScriptMs: summarizeStats(cSums((s) => s.rendererWorkMs?.ScriptDuration)),
+        baselineStyleLayoutMs: summarizeStats(
+          bSums(
+            (s) => (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+          )
+        ),
+        candidateStyleLayoutMs: summarizeStats(
+          cSums(
+            (s) => (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+          )
+        ),
+        baselineLongTaskMs: summarizeStats(bSums((s) => s.longTasks?.totalMs)),
+        candidateLongTaskMs: summarizeStats(cSums((s) => s.longTasks?.totalMs)),
+        baselineApiWaterfallMs: summarizeStats(bSums((s) => s.apiWaterfallSpanMs)),
+        candidateApiWaterfallMs: summarizeStats(cSums((s) => s.apiWaterfallSpanMs)),
+        baselineApiCallsP50: median(bSums((s) => s.apiCount)),
+        candidateApiCallsP50: median(cSums((s) => s.apiCount)),
+        baselineInternalBytesP50: median(bSums((s) => s.assetTransferBytes)),
+        candidateInternalBytesP50: median(cSums((s) => s.assetTransferBytes)),
+        zeroByteSteps: zeroByteCount,
+        totalSteps: totalStepsCount
+      };
+    };
+
+    const summarizeStepByTag = (stepTag) =>
+      stepPaths.map((stepPath, idx) => {
+        const pick = (js, fn) => js.map((j) => fn(j.steps.filter((s) => s.step === stepTag)[idx]));
+        const bFrames = pick(baselineJourneys, (s) => s.browserTiming?.nextFrameMs || 0);
+        const cFrames = pick(candidateJourneys, (s) => s.browserTiming?.nextFrameMs || 0);
+        const paired = cFrames.map((v, i) => round(v - bFrames[i]));
+        return {
+          path: stepPath,
+          baselineFrame: summarizeStats(bFrames),
+          candidateFrame: summarizeStats(cFrames),
+          pairedFrameDelta: summarizeStats(paired),
+          baselineScriptP50: median(
+            pick(baselineJourneys, (s) => s.rendererWorkMs?.ScriptDuration || 0)
+          ),
+          candidateScriptP50: median(
+            pick(candidateJourneys, (s) => s.rendererWorkMs?.ScriptDuration || 0)
+          ),
+          baselineStyleLayoutP50: median(
+            pick(
+              baselineJourneys,
+              (s) =>
+                (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+            )
+          ),
+          candidateStyleLayoutP50: median(
+            pick(
+              candidateJourneys,
+              (s) =>
+                (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+            )
+          ),
+          candidateAssetsP50: median(pick(candidateJourneys, (s) => s.assetCount || 0)),
+          candidateInternalBytesP50: median(
+            pick(candidateJourneys, (s) => s.assetTransferBytes || 0)
+          )
+        };
+      });
+
+    const entrySummary = useWarmDetails
+      ? {
+          path: journey.entry,
+          baselineMeaningfulReady: summarizeStats(
+            baselineJourneys.map((j) => j.steps[0].meaningfulReadyMs)
+          ),
+          candidateMeaningfulReady: summarizeStats(
+            candidateJourneys.map((j) => j.steps[0].meaningfulReadyMs)
+          ),
+          baselineFcp: summarizeStats(
+            baselineJourneys.map((j) => j.steps[0].firstContentfulPaintMs || 0)
+          ),
+          candidateFcp: summarizeStats(
+            candidateJourneys.map((j) => j.steps[0].firstContentfulPaintMs || 0)
+          ),
+          baselineLcp: summarizeStats(baselineJourneys.map((j) => j.steps[0].lcpMs || 0)),
+          candidateLcp: summarizeStats(candidateJourneys.map((j) => j.steps[0].lcpMs || 0)),
+          baselineLongTaskMs: summarizeStats(
+            baselineJourneys.map((j) => j.steps[0].longTasks?.totalMs || 0)
+          ),
+          candidateLongTaskMs: summarizeStats(
+            candidateJourneys.map((j) => j.steps[0].longTasks?.totalMs || 0)
+          )
+        }
+      : undefined;
+
     warmComparison[journey.role] = {
-      ...(options.warmOnly ? { baselineJourneys, candidateJourneys } : {}),
+      ...(useWarmDetails ? { baselineJourneys, candidateJourneys } : {}),
       pairsCount: warmPairsCount,
       beforeTotalMeaningfulMs: bTotalMed,
       afterTotalMeaningfulMs: cTotalMed,
@@ -1565,6 +1812,19 @@ async function capturePairedComparison(
         ...baselineJourneys.flatMap((j) => j.pageErrors),
         ...candidateJourneys.flatMap((j) => j.pageErrors)
       ],
+      ...(useWarmDetails
+        ? {
+            entrySummary,
+            lapSummary: {
+              first: summarizeLap('spa_nav'),
+              repeat: summarizeLap('cached_spa_nav')
+            },
+            stepSummary: {
+              first: summarizeStepByTag('spa_nav'),
+              repeat: summarizeStepByTag('cached_spa_nav')
+            }
+          }
+        : {}),
       stepComparison
     };
   }
@@ -1940,6 +2200,8 @@ async function main() {
 
     let output;
     if (mode !== 'verify') {
+      const rolesArg = typeof args.roles === 'string' ? new Set(args.roles.split(',').map((s) => s.trim()).filter(Boolean)) : null;
+      const rolePairs = parseRolePairsArg(args['role-pairs']);
       const paired = await capturePairedComparison(
         browser,
         collector,
@@ -1947,15 +2209,23 @@ async function main() {
         candidateServerInfo.url,
         fixture.identities,
         {
-          warmOnly: mode === 'warm',
+          warmOnly: mode === 'warm' || Boolean(args['warm-only']),
+          warmDetails: Boolean(args['warm-details']),
+          controlThirdParty: Boolean(args['control-third-party']),
           coldPairsOverride: args.pairs ? Number(args.pairs) : undefined,
-          warmPairsCount: args['warm-pairs'] ? Number(args['warm-pairs']) : 3
+          warmPairsCount: args['warm-pairs'] !== undefined ? Number(args['warm-pairs']) : 3,
+          rolePairs,
+          rolesFilter: rolesArg
         }
       );
 
       output = {
         mode,
         measuredAt: new Date().toISOString(),
+        controls: {
+          controlThirdParty: Boolean(args['control-third-party']),
+          blockedThirdPartyPatterns: args['control-third-party'] ? CONTROLLED_THIRD_PARTY_URLS : []
+        },
         environment: {
           node: process.version,
           os: process.platform,

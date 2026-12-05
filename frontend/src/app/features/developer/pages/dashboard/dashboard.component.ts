@@ -14,6 +14,7 @@ import {
   OnDestroy,
   OnInit,
   ViewChild,
+  inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -24,6 +25,7 @@ import { registerAppCharts } from '../../../../shared/utils/chart-registration';
 import { Observable, Subject, Subscription, of } from 'rxjs';
 import { distinctUntilChanged, finalize, shareReplay, skip, tap, takeUntil } from 'rxjs/operators';
 import { ApiService } from '../../../../shared/services/api.service';
+import { WorkspaceRoutePreloaderService } from '../../../../core/services/workspace-route-preloader.service';
 import { CareerProfileService } from '../../../../shared/services/career-profile.service';
 import {
   FrontendAnalysisCacheService,
@@ -364,6 +366,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, AfterViewCheck
   private destroyed = false;
   private themeObserver: MutationObserver | null = null;
   private readonly activeRequests = new Map<string, Observable<any>>();
+  private readonly routePreloader = inject(WorkspaceRoutePreloaderService, { optional: true });
+  private cancelRoutePreload?: () => void;
 
   readonly statIconHtml: Record<string, SafeHtml>;
   readonly recIconHtml: Record<string, SafeHtml>;
@@ -491,6 +495,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, AfterViewCheck
       next: (data: any) => {
         if (!this.isActiveCycle(cycle)) return;
         this.applyDashboardSummary(data, cycle);
+        this.cancelRoutePreload?.();
+        this.cancelRoutePreload = this.routePreloader?.scheduleForRole('developer');
         this.loadSecondaryDashboardData(true, cycle);
       },
       error: () => {
@@ -936,6 +942,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, AfterViewCheck
       this.onDeveloperDataChanged,
     );
     this.destroyed = true;
+    this.cancelRoutePreload?.();
     if (this.chartFrame !== null) cancelAnimationFrame(this.chartFrame);
     this.chartResizeObserver?.disconnect();
     this.dirtyCharts.clear();

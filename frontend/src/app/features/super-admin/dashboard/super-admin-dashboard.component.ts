@@ -17,6 +17,7 @@ import { Subscription } from 'rxjs';
 import { Chart } from 'chart.js';
 import { registerAppCharts } from '../../../shared/utils/chart-registration';
 import { ThemeService } from '../../../shared/services/theme.service';
+import { WorkspaceRoutePreloaderService } from '../../../core/services/workspace-route-preloader.service';
 import { SaPageHeaderComponent } from '../shared/components/sa-page-header/sa-page-header.component';
 import { SuperAdminService } from '../shared/super-admin.service';
 import {
@@ -59,6 +60,8 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   @ViewChild('analysisChart') analysisRef!: ElementRef<HTMLCanvasElement>;
 
   private readonly theme = inject(ThemeService);
+  private readonly routePreloader = inject(WorkspaceRoutePreloaderService, { optional: true });
+  private cancelRoutePreload?: () => void;
   analyticsUnavailable = false;
   healthUnavailable = false;
   loading = true;
@@ -139,6 +142,8 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
           this.error = '';
           this.loading = false;
           this.dataReady = true;
+          this.cancelRoutePreload?.();
+          this.cancelRoutePreload = this.routePreloader?.scheduleForRole('super_admin');
 
           setTimeout(() => {
             try {
@@ -173,6 +178,7 @@ export class SuperAdminDashboardComponent implements OnInit, AfterViewInit, OnDe
   }
 
   ngOnDestroy(): void {
+    this.cancelRoutePreload?.();
     this.destroyCharts();
   }
 

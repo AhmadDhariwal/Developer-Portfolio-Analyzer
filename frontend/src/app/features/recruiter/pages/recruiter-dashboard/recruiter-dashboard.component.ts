@@ -12,6 +12,7 @@ import { LoaderComponent } from '../../components/loader/loader.component';
 import { RecruiterPerformanceChartComponent } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
 import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { AuthService } from '../../../../shared/services/auth.service';
+import { WorkspaceRoutePreloaderService } from '../../../../core/services/workspace-route-preloader.service';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 
@@ -36,6 +37,8 @@ export class RecruiterDashboardComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly authService = inject(AuthService, { optional: true });
+  private readonly routePreloader = inject(WorkspaceRoutePreloaderService, { optional: true });
+  private cancelRoutePreload?: () => void;
   private dashboardRequest?: Subscription;
   loading = true;
   error = '';
@@ -48,7 +51,9 @@ export class RecruiterDashboardComponent implements OnInit {
     private readonly hubService: RecruiterHubService,
     private readonly router: Router,
     private readonly tenantContext: TenantContextService,
-  ) {}
+  ) {
+    this.destroyRef.onDestroy(() => this.cancelRoutePreload?.());
+  }
 
   ngOnInit(): void {
     this.loadDashboard();
@@ -93,6 +98,8 @@ export class RecruiterDashboardComponent implements OnInit {
           this.insightsReady = true;
           this.chartsReady = true;
           this.loading = false;
+          this.cancelRoutePreload?.();
+          this.cancelRoutePreload = this.routePreloader?.scheduleForRole('recruiter');
         },
         error: (err) => {
           this.error = err?.error?.message || 'Unable to load recruiter dashboard.';
