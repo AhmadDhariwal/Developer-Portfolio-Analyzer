@@ -107,17 +107,86 @@
         <div>
           <h2 class="sa-section__title">Platform Overview</h2>
           <p class="sa-section__hint">
-            Organizations, active users, jobs, and AI throughput in window
+            Organizations, active users, jobs, and saved analysis artifacts
           </p>
         </div>
       </div>
       <app-sa-analytics-kpi-row [cards]="platformCards" />
     </section>
 
+    @if (data?.summary?.observedAiUsage; as usage) {
+      <section class="sa-section" aria-labelledby="observed-ai-usage">
+        <div class="sa-section__head">
+          <div>
+            <h2 id="observed-ai-usage" class="sa-section__title">Observed AI provider usage</h2>
+            @if (usage.status === 'available') {
+              <p class="sa-section__hint">
+                {{ usage.scope === 'organization' ? 'Selected organization' : 'Platform' }}
+                · {{ usage.window.from | date: 'medium' : 'UTC' }} to
+                {{ usage.window.to | date: 'medium' : 'UTC' }} UTC
+              </p>
+            }
+          </div>
+        </div>
+        @if (usage.status === 'available') {
+          <dl>
+            <dt>Executions with observed attempts</dt>
+            <dd>{{ usage.executions | number }}</dd>
+            <dt>Provider attempts</dt>
+            <dd>
+              {{ usage.attempts | number }} · {{ usage.succeeded | number }} successful,
+              {{ usage.failed | number }} failed, {{ usage.ambiguous | number }} ambiguous
+            </dd>
+            <dt>Dispatch awaiting confirmation</dt>
+            <dd>
+              {{ usage.pending | number }} pending, {{ usage.unresolved | number }} unresolved
+            </dd>
+            <dt>Retries and recovery</dt>
+            <dd>
+              {{ usage.retries ?? 0 | number }} retries,
+              {{ usage.fallbacks ?? 0 | number }} fallbacks,
+              {{ usage.recovered ?? 0 | number }} recovered attempts
+            </dd>
+            <dt>Reported input and output tokens</dt>
+            <dd>
+              {{ usage.inputTokens == null ? 'Unknown' : (usage.inputTokens | number) }} input,
+              {{ usage.outputTokens == null ? 'Unknown' : (usage.outputTokens | number) }} output ·
+              full token counts for {{ usage.attemptsWithUsage | number }} of
+              {{ usage.attempts | number }} attempts
+            </dd>
+            <dt>Estimated cost for priced attempts</dt>
+            <dd>
+              {{
+                usage.costUsdNanos == null
+                  ? 'Unknown'
+                  : (usage.costUsdNanos / 1000000000 | currency: 'USD' : 'symbol' : '1.2-9')
+              }}
+              · {{ usage.pricedAttempts | number }} of {{ usage.attempts | number }} attempts priced
+              · {{ usage.unknownCostAttempts ?? usage.attempts - usage.pricedAttempts | number }}
+              with unknown cost
+            </dd>
+          </dl>
+          @if (usage.providers.length) {
+            <ul aria-label="Attempts by provider">
+              @for (row of usage.providers; track row.provider) {
+                <li>{{ row.provider }} · {{ row.attempts | number }} attempts</li>
+              }
+            </ul>
+          }
+        } @else if (usage.status === 'unsupported_scope') {
+          <p>Provider usage is unavailable for these filters.</p>
+        } @else if (usage.status === 'disabled') {
+          <p>Provider usage accounting is disabled.</p>
+        } @else {
+          <p>Provider usage is temporarily unavailable.</p>
+        }
+      </section>
+    }
+
     <section class="sa-section">
       <div class="sa-section__head">
         <div>
-          <h2 class="sa-section__title">AI Usage & Analysis Telemetry</h2>
+          <h2 class="sa-section__title">Estimated AI activity by saved artifact</h2>
           <p class="sa-section__hint">
             Daily and monthly GitHub evaluations, resumes, and recommendations
           </p>
@@ -128,16 +197,16 @@
 
       <div class="sa-analytics__charts">
         <app-chart-container
-          title="Daily AI usage breakdown (UTC)"
-          subtitle="GitHub, resume, and recommendation jobs per UTC day"
+          title="Daily saved artifacts (UTC)"
+          subtitle="GitHub, resume, and recommendation artifacts per UTC day"
           height="300px"
         >
           <canvas #aiUsageChart></canvas>
         </app-chart-container>
 
         <app-chart-container
-          title="Monthly AI activity trend"
-          subtitle="Stacked analysis jobs across recent months"
+          title="Monthly saved artifact trend"
+          subtitle="Analysis artifacts across recent months"
           height="300px"
         >
           <canvas #platformChart></canvas>

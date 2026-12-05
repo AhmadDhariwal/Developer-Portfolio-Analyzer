@@ -16,8 +16,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { AuthService } from '../../../../shared/services/auth.service';
-import { Observable, Subject } from 'rxjs';
+import { AuthService, SessionUser } from '../../../../shared/services/auth.service';
+import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -31,6 +31,7 @@ import {
 } from '../../../../shared/services/tenant-context.service';
 import { ApiService } from '../../../../shared/services/api.service';
 import { ProfileService } from '../../../../shared/services/profile.service';
+import { RecruiterProfileCacheService } from '../../../../shared/services/recruiter-profile-cache.service';
 import { ThemeService } from '../../../../shared/services/theme.service';
 
 interface SearchSuggestion {
@@ -90,12 +91,20 @@ export class Navbar implements OnInit {
   selectedTeamId = '';
   selectedRole: 'admin' | 'manager' | 'member' | 'recruiter' | '' = '';
   private loadedTenantUserId = '';
+  private loadedTeamsOrgId = '';
+  private teamsRequest?: Subscription;
 
   private cachedRepos: any[] = [];
   private cachedSkills: SearchSuggestion[] = [];
   private lastLoadedGithubHandle = '';
-  private readonly searchSubject = new Subject<string>();
+  private searchOwner = '';
+  private searchGeneration = 0;
+  private githubRequest?: Subscription;
+  private searchOpen = false;
+  private searchCloseTimer?: ReturnType<typeof setTimeout>;
+  private readonly searchSubject = new Subject<void>();
   private readonly destroyRef = inject(DestroyRef);
+  private readonly recruiterProfileCache = inject(RecruiterProfileCacheService, { optional: true });
 
   private readonly navPages: SearchSuggestion[] = [
     { type: 'page', label: 'Dashboard', sublabel: 'Portfolio overview', route: '/app/dashboard' },
@@ -410,15 +419,17 @@ export class Navbar implements OnInit {
 
     this.searchSubject
       .pipe(debounceTime(250), takeUntilDestroyed(this.destroyRef))
-      .subscribe((query) => this.runSearch(query));
+      .subscribe(() => this.refreshActiveSearch());
 
     this.destroyRef.onDestroy(() => {
+      clearTimeout(this.searchCloseTimer);
       this.notificationService.disconnectStream();
     });
   }
 
   ngOnInit() {
     this.authService.currentUser$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((user) => {
+      this.syncSearchOwner(user);
       this.scheduleUi(() => {
         this.syncUserState(user);
         this.syncWorkspaceContext(user);
@@ -480,6 +491,7 @@ export class Navbar implements OnInit {
     }
 
     this.tenantContext.state$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((ctx) => {
+      this.syncSearchOwner(this.authService.getCurrentUser());
       this.scheduleUi(() => {
         this.selectedOrganizationId = ctx.organizationId;
         this.selectedTeamId = ctx.teamId;
@@ -501,6 +513,8 @@ export class Navbar implements OnInit {
   private syncWorkspaceContext(user: any): void {
     if (!user || !this.authService.isLoggedIn()) {
       this.loadedTenantUserId = '';
+      this.loadedTeamsOrgId = '';
+      this.teamsRequest?.unsubscribe();
       this.organizations = [];
       this.teams = [];
       this.recruiterTeams = [];
@@ -516,6 +530,8 @@ export class Navbar implements OnInit {
       return;
     }
     this.loadedTenantUserId = uid;
+    this.loadedTeamsOrgId = '';
+    this.teamsRequest?.unsubscribe();
     this.organizations = [];
     this.teams = [];
     this.recruiterTeams = [];
@@ -542,30 +558,31 @@ export class Navbar implements OnInit {
   }
 
   loadRecruiterTeams(): void {
-    this.apiService
-      .getRecruiterHubProfile()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (res) => {
-          this.scheduleUi(() => {
-            const profile = res?.profile;
-            this.recruiterOrganizationName = String(profile?.organization?.name || '').trim();
-            this.recruiterTeams = Array.isArray(profile?.teams)
-              ? profile.teams
-                  .map((team: any) => ({
-                    _id: String(team?._id || ''),
-                    name: String(team?.name || '').trim(),
-                  }))
-                  .filter((team: { _id: string; name: string }) => Boolean(team.name))
-              : [];
-          });
-        },
-        error: () => {
-          this.scheduleUi(() => {
-            this.recruiterTeams = [];
-          });
-        },
-      });
+    const profile$ = this.recruiterProfileCache
+      ? this.recruiterProfileCache.getProfile()
+      : this.apiService.getRecruiterHubProfile();
+
+    profile$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (res) => {
+        this.scheduleUi(() => {
+          const profile = res?.profile;
+          this.recruiterOrganizationName = String(profile?.organization?.name || '').trim();
+          this.recruiterTeams = Array.isArray(profile?.teams)
+            ? profile.teams
+                .map((team: any) => ({
+                  _id: String(team?._id || ''),
+                  name: String(team?.name || '').trim(),
+                }))
+                .filter((team: { _id: string; name: string }) => Boolean(team.name))
+            : [];
+        });
+      },
+      error: () => {
+        this.scheduleUi(() => {
+          this.recruiterTeams = [];
+        });
+      },
+    });
   }
 
   loadOrganizations(): void {
@@ -580,6 +597,7 @@ export class Navbar implements OnInit {
         next: (res) => {
           this.scheduleUi(() => {
             this.organizations = Array.isArray(res?.organizations) ? res.organizations : [];
+            let autoSelected = false;
             if (!this.selectedOrganizationId && this.organizations.length > 0) {
               const first = this.organizations[0];
               const effectiveRole = this.resolveEffectiveRole(first.myRole);
@@ -590,6 +608,7 @@ export class Navbar implements OnInit {
                 name: first.name,
                 myRole: effectiveRole,
               });
+              autoSelected = true;
             }
 
             if (
@@ -599,6 +618,8 @@ export class Navbar implements OnInit {
               this.selectedOrganizationId = '';
               this.selectedRole = this.resolveEffectiveRole('');
               this.selectedTeamId = '';
+              this.loadedTeamsOrgId = '';
+              this.teamsRequest?.unsubscribe();
               this.teams = [];
               this.tenantContext.clearAll();
             }
@@ -606,7 +627,7 @@ export class Navbar implements OnInit {
             const selectedOrg = this.organizations.find(
               (org) => org._id === this.selectedOrganizationId,
             );
-            if (selectedOrg) {
+            if (selectedOrg && !autoSelected) {
               const effectiveRole = this.resolveEffectiveRole(selectedOrg.myRole);
               this.selectedRole = effectiveRole;
               this.tenantContext.syncOrganization({
@@ -629,13 +650,21 @@ export class Navbar implements OnInit {
       });
   }
 
-  loadTeams(organizationId: string): void {
+  loadTeams(organizationId: string, force = false): void {
     if (!organizationId) {
+      this.teamsRequest?.unsubscribe();
+      this.loadedTeamsOrgId = '';
       this.teams = [];
       return;
     }
 
-    this.apiService
+    if (!force && organizationId === this.loadedTeamsOrgId) {
+      return;
+    }
+
+    this.teamsRequest?.unsubscribe();
+    this.loadedTeamsOrgId = organizationId;
+    this.teamsRequest = this.apiService
       .getTeams(organizationId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -647,6 +676,9 @@ export class Navbar implements OnInit {
           }
         },
         error: () => {
+          if (this.loadedTeamsOrgId === organizationId) {
+            this.loadedTeamsOrgId = '';
+          }
           this.teams = [];
         },
       });
@@ -709,13 +741,16 @@ export class Navbar implements OnInit {
     // Skip emails / blank handles — GitHub usernames cannot contain '@'.
     if (!handle || handle.includes('@') || /\s/.test(handle)) return;
 
-    this.http
+    const owner = this.searchOwner;
+    const generation = this.searchGeneration;
+    this.githubRequest = this.http
       .get<any[]>(
         `https://api.github.com/users/${encodeURIComponent(handle)}/repos?per_page=100&sort=updated`,
       )
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (repos) => {
+          if (generation !== this.searchGeneration || owner !== this.getSearchOwner()) return;
           this.cachedRepos = repos;
           // Extract unique languages as skill suggestions
           const langs = new Set<string>();
@@ -728,6 +763,7 @@ export class Navbar implements OnInit {
             sublabel: `Used in ${repos.filter((r) => r.language === lang).length} repo(s)`,
             route: '/app/skill-gap',
           }));
+          this.refreshActiveSearch();
         },
         error: () => {
           /* ignore rate limit / network errors */
@@ -735,13 +771,38 @@ export class Navbar implements OnInit {
       });
   }
 
+  onSearchFocus(): void {
+    this.syncSearchOwner(this.authService.getCurrentUser());
+    clearTimeout(this.searchCloseTimer);
+    this.searchOpen = true;
+    this.ensureGithubReposLoaded();
+    this.showSuggestions = this.suggestions.length > 0;
+  }
+
   onSearchInput(event: Event): void {
+    this.syncSearchOwner(this.authService.getCurrentUser());
+    clearTimeout(this.searchCloseTimer);
     const value = (event.target as HTMLInputElement).value;
+    this.searchOpen = true;
     this.searchQuery = value;
-    this.searchSubject.next(value);
+    this.ensureGithubReposLoaded();
+    if (!value.trim()) this.renderSearch('');
+    this.searchSubject.next();
   }
 
   runSearch(query: string): void {
+    this.syncSearchOwner(this.authService.getCurrentUser());
+    this.searchOpen = true;
+    this.searchQuery = query;
+    this.ensureGithubReposLoaded();
+    this.renderSearch(query);
+  }
+
+  private refreshActiveSearch(): void {
+    if (this.searchOpen && this.searchQuery.trim()) this.renderSearch(this.searchQuery);
+  }
+
+  private renderSearch(query: string): void {
     this.activeSuggestion = -1;
     const q = query.trim().toLowerCase();
     if (!q) {
@@ -785,6 +846,7 @@ export class Navbar implements OnInit {
   }
 
   selectSuggestion(suggestion: SearchSuggestion): void {
+    this.searchOpen = false;
     if (suggestion.route) {
       this.router.navigate([suggestion.route]);
     } else if (suggestion.url) {
@@ -797,6 +859,7 @@ export class Navbar implements OnInit {
 
   onSearchKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
+      this.searchOpen = false;
       this.showSuggestions = false;
       this.activeSuggestion = -1;
       return;
@@ -820,14 +883,18 @@ export class Navbar implements OnInit {
 
   @HostListener('document:keydown.escape')
   closeToolbarPopovers(): void {
+    this.searchOpen = false;
     if (this.showUserMenu) document.querySelector<HTMLElement>('.avatar-button')?.focus();
     if (this.showNotifications) this.notificationButton?.nativeElement.focus();
     this.showUserMenu = this.showNotifications = this.showSuggestions = false;
   }
 
   closeSearch(): void {
-    setTimeout(() => {
+    this.searchOpen = false;
+    clearTimeout(this.searchCloseTimer);
+    this.searchCloseTimer = setTimeout(() => {
       this.showSuggestions = false;
+      this.cdr.markForCheck();
     }, 150);
   }
 
@@ -983,15 +1050,13 @@ export class Navbar implements OnInit {
   }
 
   private syncUserState(user: any): void {
+    this.syncSearchOwner(user);
     if (!user) {
       this.userName = 'User';
       this.userHandle = '';
       this.userInitial = 'U';
       this.userAvatar = '';
       this.updateAvatarSrc();
-      this.cachedRepos = [];
-      this.cachedSkills = [];
-      this.lastLoadedGithubHandle = '';
       this.cdr.markForCheck();
       return;
     }
@@ -1014,10 +1079,51 @@ export class Navbar implements OnInit {
     }
 
     this.cdr.markForCheck();
+  }
 
-    if (this.userHandle && this.lastLoadedGithubHandle !== this.userHandle) {
-      this.lastLoadedGithubHandle = this.userHandle;
-      this.loadGithubRepos(this.userHandle);
+  private getSearchOwner(user = this.authService.getCurrentUser()): string {
+    const principal = user?._id || user?.email;
+    const token = this.authService.getToken();
+    if (!principal || !token) return '';
+    const { organizationId, teamId, myRole } = this.tenantContext.snapshot;
+    return JSON.stringify([
+      principal,
+      token,
+      user.role,
+      user['sessionRevision'],
+      user['organizationId'],
+      organizationId,
+      teamId,
+      myRole,
+      user.githubUsername || user.email,
+    ]);
+  }
+
+  private syncSearchOwner(user: SessionUser | null): void {
+    const owner = this.getSearchOwner(user);
+    if (owner === this.searchOwner) return;
+    this.searchOwner = owner;
+    this.searchGeneration++;
+    this.githubRequest?.unsubscribe();
+    this.githubRequest = undefined;
+    this.cachedRepos = [];
+    this.cachedSkills = [];
+    this.lastLoadedGithubHandle = '';
+    clearTimeout(this.searchCloseTimer);
+    this.searchOpen = false;
+    this.searchQuery = '';
+    this.suggestions = [];
+    this.showSuggestions = false;
+    this.activeSuggestion = -1;
+    this.cdr.markForCheck();
+  }
+
+  private ensureGithubReposLoaded(): void {
+    const handle = this.authService.getCurrentUser()?.githubUsername || '';
+    if (!this.searchOwner || !handle || this.lastLoadedGithubHandle === handle) {
+      return;
     }
+    this.lastLoadedGithubHandle = handle;
+    this.loadGithubRepos(handle);
   }
 }

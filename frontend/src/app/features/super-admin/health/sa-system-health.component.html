@@ -258,6 +258,9 @@
               <th>Status</th>
               <th>Interval</th>
               <th>Runtime State</th>
+              <th>Heartbeat</th>
+              <th>Last Success</th>
+              <th>Oldest Due Work</th>
             </tr>
           </thead>
           <tbody>
@@ -275,6 +278,9 @@
                 </td>
                 <td>{{ formatInterval(worker.intervalMs) }}</td>
                 <td>{{ worker.detail }}</td>
+                <td>{{ worker.heartbeatAt ? (worker.heartbeatAt | date: 'medium') : '—' }}</td>
+                <td>{{ worker.lastSuccessAt ? (worker.lastSuccessAt | date: 'medium') : '—' }}</td>
+                <td>{{ formatBacklog(worker.backlogVerified, worker.oldestDueAgeMs) }}</td>
               </tr>
             }
           </tbody>

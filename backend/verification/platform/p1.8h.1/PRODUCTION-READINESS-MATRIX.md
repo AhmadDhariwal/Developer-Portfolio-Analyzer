@@ -1,0 +1,12 @@
+# Production readiness and Super Admin visibility
+
+| Concern                                    | Current visibility                                                                                               | Remaining gate                                                                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Unknown cost and observed pricing coverage | Analytics states priced and unknown attempts separately from saved-artifact estimates.                           | No approved schedule or declared deployed model inventory. Keep schedule approval in Finance control.                    |
+| Recovery backlog                           | Analytics reports pending, unresolved and recovered counts for the authorized scope and retained interval.       | Collect backlog age and verify replay ownership operationally. The 30-day database window does not define log retention. |
+| Accounting failures and exhaustion         | Structured failure events and bounded phase counters. P1.8H.1 adds existing-stack alert rules.                   | Scrape worker-only roles, route alerts, verify delivery and retain sanitized records.                                    |
+| Provider coverage                          | Analytics shows observed provider attempt counts. Platform Health consumes provider status from the API process. | Neither proves the deployed credentials, returned model IDs, or role coverage of other processes.                        |
+| Unreconciled usage                         | The offline comparison reports unknown costs, unresolved and ambiguous attempts, and unmatched billings.         | No approved finance export or report store.                                                                              |
+| Exact model pricing schedules              | Operator configuration and per-attempt snapshots support verification and historical reproduction.               | Supply approved schedules and report effective per-process coverage.                                                     |
+
+No Super Admin UI, data scope or authorization changes were necessary. Billing reports and runtime alerting use finance and operations channels. Publishing either through Analytics would require an approved data source and access design.

@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   AfterViewChecked,
   ChangeDetectorRef,
@@ -11,12 +12,21 @@ import {
   effect,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
-import { Observable, Subscription, forkJoin, of } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
-import { Chart, ChartConfiguration, registerables } from 'chart.js';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { EMPTY, Observable, Subscription, combineLatest, forkJoin, of } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs/operators';
+import { Chart, ChartConfiguration } from 'chart.js';
+import { registerAppCharts } from '../../../../shared/utils/chart-registration';
 
+import { SharedMessageComponent } from '../../../../shared/components/message/message.component';
+import { AuthService } from '../../../../shared/services/auth.service';
+import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 import { ThemeService } from '../../../../shared/services/theme.service';
+import { WorkspaceRoutePreloaderService } from '../../../../core/services/workspace-route-preloader.service';
+import { AdminChartComponent } from '../../components/admin-chart/admin-chart.component';
+import { AdminLoaderComponent } from '../../components/admin-loader/admin-loader.component';
+import { AdminStatCardComponent } from '../../components/admin-stat-card/admin-stat-card.component';
 
 import {
   AdminDeveloper,
@@ -36,7 +46,16 @@ type DetailView = 'team' | 'recruiter' | 'developer' | '';
 
 @Component({
   selector: 'app-admin-dashboard-page',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    SharedMessageComponent,
+    AdminLoaderComponent,
+    AdminStatCardComponent,
+    AdminChartComponent,
+  ],
   templateUrl: './admin-dashboard.component.html',
   styleUrls: ['./admin-dashboard.component.scss'],
 })
@@ -64,9 +83,25 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
   };
 
   preferences: ConsolePreferences | null = null;
-  performance: PerformanceData | null = null;
   recruiters: AdminRecruiter[] = [];
-  developers: AdminDeveloper[] = [];
+
+  private _performance: PerformanceData | null = null;
+  get performance(): PerformanceData | null {
+    return this._performance;
+  }
+  set performance(value: PerformanceData | null) {
+    this._performance = value;
+    this.rebuildPerformanceDerived();
+  }
+
+  private _developers: AdminDeveloper[] = [];
+  get developers(): AdminDeveloper[] {
+    return this._developers;
+  }
+  set developers(value: AdminDeveloper[]) {
+    this._developers = Array.isArray(value) ? value : [];
+    this.cachedRecentPublicDevelopers = this._developers.slice(0, 4);
+  }
 
   selectedDays = 30;
   selectedTeamId = '';
@@ -82,13 +117,34 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly routePreloader = inject(WorkspaceRoutePreloaderService, { optional: true });
+  private cancelRoutePreload?: () => void;
   private configApplied = false;
+  private hasInitialized = false;
   private dashboardLoading = false;
+  private loadCycle = 0;
+  private contextKey = '';
+  private dashboardRequest?: Subscription;
+  private developersRequest?: Subscription;
   private performanceRequest?: Subscription;
   private chartsNeedRender = false;
   private teamChart: Chart | null = null;
   private recruiterChart: Chart | null = null;
   private funnelChart: Chart | null = null;
+  private cachedHiringFunnelValues: number[] = [0, 0, 0, 0];
+  private cachedHasHiringFunnelData = false;
+  private cachedTopTeams: TeamMetric[] = [];
+  private cachedLowActivityTeams: TeamMetric[] = [];
+  private cachedRecruiterHighlights: RecruiterMetric[] = [];
+  private cachedRecentPublicDevelopers: AdminDeveloper[] = [];
+  private cachedMonthlyTrendChartItems: Array<{ label: string; value: number }> = [];
+  private cachedHiringFunnelTotal = 0;
+  private cachedHiringFunnelLegend: Array<{ label: string; value: number; color: string }> = [
+    { label: 'Open Jobs', value: 0, color: '#4f46e5' },
+    { label: 'Draft Jobs', value: 0, color: '#0ea5e9' },
+    { label: 'Closed Jobs', value: 0, color: '#10b981' },
+    { label: 'Accepted Invites', value: 0, color: '#f59e0b' },
+  ];
 
   constructor(
     private readonly adminService: AdminHiringService,
@@ -96,16 +152,46 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
     private readonly performanceService: AdminPerformanceService,
     private readonly router: Router,
   ) {
-    Chart.register(...registerables);
+    registerAppCharts();
     const theme = inject(ThemeService);
+    const auth = inject(AuthService, { optional: true });
+    const tenant = inject(TenantContextService, { optional: true });
     effect(() => {
       theme.activeTheme();
       this.chartsNeedRender = true;
       this.cdr.markForCheck();
     });
+    if (auth?.currentUser$ && tenant?.state$) {
+      let contextInitialized = false;
+      combineLatest([auth.currentUser$, tenant.state$])
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(([user, state]) => {
+          const nextKey = user
+            ? [
+                user._id,
+                user.role,
+                user['sessionRevision'],
+                state.organizationId || user['organizationId'],
+                state.myRole,
+              ].join(':')
+            : '';
+          if (!contextInitialized) {
+            contextInitialized = true;
+            this.contextKey = nextKey;
+            return;
+          }
+          if (nextKey === this.contextKey) return;
+          this.contextKey = nextKey;
+          this.resetDashboardContext();
+          if (this.hasInitialized && nextKey) {
+            this.loadDashboard();
+          }
+        });
+    }
   }
 
   ngOnInit(): void {
+    this.hasInitialized = true;
     this.loadDashboard();
   }
 
@@ -117,6 +203,10 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
   }
 
   ngOnDestroy(): void {
+    this.cancelRoutePreload?.();
+    this.dashboardRequest?.unsubscribe();
+    this.developersRequest?.unsubscribe();
+    this.performanceRequest?.unsubscribe();
     this.destroyCharts();
   }
 
@@ -190,38 +280,27 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
   }
 
   get hasHiringFunnelData(): boolean {
-    return this.hiringFunnelValues.some((value) => value > 0);
+    return this.cachedHasHiringFunnelData;
   }
 
   private get hiringFunnelValues(): number[] {
-    const hiring = this.performance?.hiringAnalytics;
-    return [hiring?.open, hiring?.draft, hiring?.closed, hiring?.invitationFunnel?.accepted].map(
-      (value) => this.chartValue(value),
-    );
+    return this.cachedHiringFunnelValues;
   }
 
   get topTeams(): TeamMetric[] {
-    return [...(this.performance?.teamMetrics || [])]
-      .sort(
-        (a, b) =>
-          Number(b.performanceScore || b.engagementScore || 0) -
-          Number(a.performanceScore || a.engagementScore || 0),
-      )
-      .slice(0, 4);
+    return this.cachedTopTeams;
   }
 
   get lowActivityTeams(): TeamMetric[] {
-    return [...(this.performance?.teamMetrics || [])]
-      .sort((a, b) => Number(a.engagementScore || 0) - Number(b.engagementScore || 0))
-      .slice(0, 4);
+    return this.cachedLowActivityTeams;
   }
 
   get recruiterHighlights(): RecruiterMetric[] {
-    return (this.performance?.recruiterMetrics || []).slice(0, 6);
+    return this.cachedRecruiterHighlights;
   }
 
   get recentPublicDevelopers(): AdminDeveloper[] {
-    return this.developers.slice(0, 4);
+    return this.cachedRecentPublicDevelopers;
   }
 
   get focusTeam(): TeamMetric | null {
@@ -246,76 +325,186 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
   }
 
   get monthlyTrendChartItems(): Array<{ label: string; value: number }> {
-    return (this.performance?.hiringAnalytics?.monthlyTrend || []).map((item) => ({
-      label: item.label,
-      value: Number(item.count || 0),
-    }));
+    return this.cachedMonthlyTrendChartItems;
   }
 
   get hiringFunnelTotal(): number {
-    return this.hiringFunnelValues.reduce((sum, value) => sum + Number(value || 0), 0);
+    return this.cachedHiringFunnelTotal;
   }
 
   get hiringFunnelLegend(): Array<{ label: string; value: number; color: string }> {
-    const values = this.hiringFunnelValues;
+    return this.cachedHiringFunnelLegend;
+  }
+
+  private rebuildPerformanceDerived(): void {
+    const hiring = this._performance?.hiringAnalytics;
+    const funnelValues = [
+      hiring?.open,
+      hiring?.draft,
+      hiring?.closed,
+      hiring?.invitationFunnel?.accepted,
+    ].map((value) => this.chartValue(value));
+
+    this.cachedHiringFunnelValues = funnelValues;
+    this.cachedHasHiringFunnelData = funnelValues.some((value) => value > 0);
+    this.cachedHiringFunnelTotal = funnelValues.reduce((sum, value) => sum + Number(value || 0), 0);
+
     const labels = ['Open Jobs', 'Draft Jobs', 'Closed Jobs', 'Accepted Invites'];
     const colors = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b'];
-    return labels.map((label, idx) => ({
+    this.cachedHiringFunnelLegend = labels.map((label, idx) => ({
       label,
-      value: values[idx] || 0,
+      value: funnelValues[idx] || 0,
       color: colors[idx],
+    }));
+
+    const teamMetrics = this._performance?.teamMetrics || [];
+    this.cachedTopTeams = [...teamMetrics]
+      .sort(
+        (a, b) =>
+          Number(b.performanceScore || b.engagementScore || 0) -
+          Number(a.performanceScore || a.engagementScore || 0),
+      )
+      .slice(0, 4);
+    this.cachedLowActivityTeams = [...teamMetrics]
+      .sort((a, b) => Number(a.engagementScore || 0) - Number(b.engagementScore || 0))
+      .slice(0, 4);
+    this.cachedRecruiterHighlights = (this._performance?.recruiterMetrics || []).slice(0, 6);
+    this.cachedMonthlyTrendChartItems = (hiring?.monthlyTrend || []).map((item) => ({
+      label: item.label,
+      value: Number(item.count || 0),
     }));
   }
 
   loadDashboard(): void {
     if (this.dashboardLoading) return;
 
+    this.dashboardRequest?.unsubscribe();
+    this.developersRequest?.unsubscribe();
     this.performanceRequest?.unsubscribe();
+    const cycle = ++this.loadCycle;
+
     this.dashboardLoading = true;
     this.loading = true;
     this.refreshing = this.initialized;
     this.error = '';
     this.cdr.markForCheck();
 
-    forkJoin({
-      overview: this.adminService.getOverview(),
-      preferences: this.consoleService.getPreferences(),
-      recruiters: this.adminService.getRecruiters(),
-      developers: this.adminService.getDevelopers({
+    // Load recent developers independently so a slower directory query does not delay KPI/charts.
+    this.developersRequest = this.adminService
+      .getDevelopers({
         page: 1,
         limit: 4,
         sortBy: 'lastAnalyzedAt',
         sortOrder: 'desc',
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (developers) => {
+          if (cycle !== this.loadCycle) return;
+          this.developers = developers?.developers || [];
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          if (cycle !== this.loadCycle) return;
+          this.developers = [];
+          this.cdr.markForCheck();
+        },
+      });
+
+    const context$ = forkJoin({
+      overview: this.adminService.getOverview(),
+      recruiters: this.adminService.getRecruiters(),
+    }).pipe(
+      tap(({ overview, recruiters }) => {
+        if (cycle !== this.loadCycle) return;
+        this.overview = overview;
+        this.recruiters = recruiters;
+        this.cdr.markForCheck();
       }),
+    );
+
+    const performanceFlow$ = this.configApplied
+      ? forkJoin({
+          preferences: this.consoleService.getPreferences(),
+          performance: this.fetchPerformance(),
+        }).pipe(
+          tap(({ preferences }) => {
+            if (cycle !== this.loadCycle) return;
+            this.preferences = preferences;
+          }),
+          map(({ performance }) => performance),
+        )
+      : this.consoleService.getPreferences().pipe(
+          switchMap((preferences) => {
+            if (cycle !== this.loadCycle) return EMPTY;
+            this.preferences = preferences;
+            if (!this.configApplied) {
+              this.selectedDays = this.dashboardConfig.preferredDateRangeDays || 30;
+              this.selectedTeamId = '';
+              this.configApplied = true;
+            }
+            return this.fetchPerformance();
+          }),
+        );
+
+    this.dashboardRequest = forkJoin({
+      context: context$,
+      performance: performanceFlow$,
     })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ overview, preferences, recruiters, developers }) => {
+        next: ({ performance }) => {
+          if (cycle !== this.loadCycle) return;
           this.dashboardLoading = false;
-          this.overview = overview;
-          this.preferences = preferences;
-          this.recruiters = recruiters;
-          this.developers = developers.developers || [];
-
-          if (!this.configApplied) {
-            this.selectedDays = this.dashboardConfig.preferredDateRangeDays || 30;
-            this.selectedTeamId = '';
-            this.configApplied = true;
-          }
-
-          this.loadPerformance();
+          this.loading = false;
+          this.refreshing = false;
+          this.initialized = true;
+          this.analyticsLoadFailed = false;
+          this.performance = performance;
+          this.chartsNeedRender = true;
+          this.cdr.markForCheck();
+          this.cancelRoutePreload?.();
+          this.cancelRoutePreload = this.routePreloader?.scheduleForRole('admin');
         },
-        error: () => {
+        error: (err) => {
+          if (cycle !== this.loadCycle) return;
           this.dashboardLoading = false;
-          this.handleLoadError('Failed to load organization dashboard.');
+          this.handleLoadError(err?.error?.message || 'Failed to load organization dashboard.');
         },
       });
+  }
+
+  private resetDashboardContext(): void {
+    this.loadCycle++;
+    this.cancelRoutePreload?.();
+    this.dashboardRequest?.unsubscribe();
+    this.developersRequest?.unsubscribe();
+    this.performanceRequest?.unsubscribe();
+    this.dashboardLoading = false;
+    this.loading = false;
+    this.refreshing = false;
+    this.initialized = false;
+    this.configApplied = false;
+    this.analyticsLoadFailed = false;
+    this.error = '';
+    this.selectedTeamId = '';
+    this.selectedRecruiterId = '';
+    this.selectedStack = '';
+    this.selectedJobStatus = '';
+    this.preferences = null;
+    this.recruiters = [];
+    this.developers = [];
+    this.performance = null;
+    this.closeDetail();
+    this.destroyCharts();
+    this.cdr.markForCheck();
   }
 
   loadPerformance(): void {
     if (this.dashboardLoading) return;
 
     this.performanceRequest?.unsubscribe();
+    const cycle = ++this.loadCycle;
     this.loading = true;
     this.refreshing = this.initialized;
     this.error = '';
@@ -324,6 +513,7 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data) => {
+          if (cycle !== this.loadCycle) return;
           this.loading = false;
           this.refreshing = false;
           this.initialized = true;
@@ -333,6 +523,7 @@ export class AdminDashboardPageComponent implements OnInit, AfterViewChecked, On
           this.cdr.markForCheck();
         },
         error: (err) => {
+          if (cycle !== this.loadCycle) return;
           this.handleLoadError(err?.error?.message || 'Failed to load organization analytics.');
         },
       });

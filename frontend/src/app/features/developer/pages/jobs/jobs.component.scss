@@ -1,5 +1,21 @@
 @use '../../../../shared/styles/jobs-ui' as jobs;
 
+%jobs-panel {
+  @include jobs.panel;
+}
+
+%jobs-button {
+  @include jobs.button;
+}
+
+%jobs-primary {
+  @include jobs.primary;
+}
+
+%jobs-input {
+  @include jobs.input;
+}
+
 :host {
   display: block;
   min-width: 0;
@@ -20,16 +36,6 @@
     letter-spacing: -0.02em;
     color: var(--text-primary, #0f172a);
   }
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    h1,
-    h2,
-    h3,
-    h4 {
-      color: var(--text-primary, #f8fafc);
-    }
-  }
 }
 
 // ── Page Header ──────────────────────────────────────
@@ -42,11 +48,6 @@
   margin-bottom: 24px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border-color, #e2e8f0);
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    border-bottom-color: var(--border-color, #1e293b);
-  }
 }
 
 .header-main {
@@ -119,11 +120,6 @@ h1 {
   font-size: 13.5px;
   color: var(--text-muted, #64748b);
   max-width: 650px;
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    color: var(--text-muted, #94a3b8);
-  }
 }
 
 .header-actions {
@@ -133,7 +129,7 @@ h1 {
 }
 
 .btn-refresh {
-  @include jobs.button;
+  @extend %jobs-button;
   font-size: 13px;
   padding: 8px 14px;
   min-height: 40px;
@@ -210,29 +206,15 @@ h1 {
 
   :host-context([data-theme='dark']) &,
   :host-context(.dark) & {
-    background: var(--surface-secondary, #101622);
-    border-color: var(--border-color, #1e293b);
-
-    .tab-btn {
-      color: var(--text-secondary, #cbd5e1);
-
-      &:hover:not(.active) {
-        color: var(--text-primary, #f8fafc);
-        background: var(--surface-card, #151d2a);
-      }
-
-      &.active {
-        background: var(--surface-card, #151d2a);
-        color: var(--color-primary, #a5b4fc);
-        border-color: var(--border-color, #1e293b);
-      }
+    .tab-btn.active {
+      color: var(--color-primary-text, #a5b4fc);
     }
   }
 }
 
 // ── Alerts & Messages ────────────────────────────────
 .message {
-  @include jobs.panel;
+  @extend %jobs-panel;
   padding: 12px 16px;
   margin-bottom: 20px;
   display: flex;
@@ -255,32 +237,17 @@ h1 {
   }
 
   .btn-retry {
-    @include jobs.button;
+    @extend %jobs-button;
     font-size: 12px;
     padding: 4px 12px;
     min-height: 30px;
     background: var(--surface-card, #ffffff);
   }
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    &.warning {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.28);
-      color: #fde68a;
-    }
-
-    &.info {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.28);
-      color: #bae6fd;
-    }
-  }
 }
 
 // ── Context Banner ───────────────────────────────────
 .context-banner {
-  @include jobs.panel;
+  @extend %jobs-panel;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -354,28 +321,13 @@ h1 {
 
   :host-context([data-theme='dark']) &,
   :host-context(.dark) & {
-    background: var(--surface-card, #151d2a);
-    border-color: var(--border-color, #1e293b);
-
     .context-badge {
       background: rgba(99, 102, 241, 0.15);
-      color: var(--color-primary, #a5b4fc);
-    }
-
-    .context-stack {
-      color: var(--text-primary, #f8fafc);
-    }
-
-    .context-level {
-      color: var(--text-secondary, #cbd5e1);
-    }
-
-    .context-desc {
-      color: var(--text-muted, #94a3b8);
+      color: var(--color-primary-text, #a5b4fc);
     }
 
     .context-link {
-      color: var(--color-primary, #818cf8);
+      color: var(--color-primary-light, #818cf8);
     }
   }
 
@@ -443,7 +395,7 @@ h1 {
   }
 
   .search-input {
-    @include jobs.input;
+    @extend %jobs-input;
     width: 100%;
     height: 42px;
     padding-left: 36px;
@@ -452,7 +404,7 @@ h1 {
 }
 
 .btn-search-submit {
-  @include jobs.primary;
+  @extend %jobs-primary;
   height: 42px;
   padding: 0 20px;
   border-radius: var(--radius-md, 8px);
@@ -461,7 +413,7 @@ h1 {
 }
 
 .btn-mobile-filters {
-  @include jobs.button;
+  @extend %jobs-button;
   display: none;
   height: 42px;
   padding: 0 14px;
@@ -489,7 +441,7 @@ h1 {
 .learning-hint-card,
 .sidebar-tips-card,
 .sidebar-tools-card {
-  @include jobs.panel;
+  @extend %jobs-panel;
   padding: 16px;
   border-radius: var(--radius-lg, 12px);
 
@@ -589,43 +541,13 @@ h1 {
 
   :host-context([data-theme='dark']) &,
   :host-context(.dark) & {
-    .hint-header,
-    .card-header-row {
-      color: var(--text-primary, #f8fafc);
-
-      .hint-icon,
-      .card-icon {
-        color: var(--color-primary, #818cf8);
-      }
-    }
-
-    p {
-      color: var(--text-secondary, #cbd5e1);
-    }
-
-    .hint-link {
-      color: var(--color-primary, #818cf8);
-    }
-
-    .tips-list li {
-      color: var(--text-secondary, #cbd5e1);
-
-      &::before {
-        color: var(--color-primary, #818cf8);
-      }
-    }
-
-    .tools-nav .tool-item {
-      color: var(--text-secondary, #cbd5e1);
-
-      &:hover {
-        background: var(--surface-secondary, #101622);
-        color: var(--color-primary, #818cf8);
-
-        .tool-arrow {
-          color: var(--color-primary, #818cf8);
-        }
-      }
+    .hint-header .hint-icon,
+    .card-header-row .card-icon,
+    .hint-link,
+    .tips-list li::before,
+    .tools-nav .tool-item:hover,
+    .tools-nav .tool-item:hover .tool-arrow {
+      color: var(--color-primary-light, #818cf8);
     }
   }
 }
@@ -639,11 +561,6 @@ h1 {
   margin-bottom: 20px;
   padding-top: 24px;
   border-top: 1px solid var(--border-color, #e2e8f0);
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    border-top-color: var(--border-color, #1e293b);
-  }
 
   @media (max-width: 960px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -700,7 +617,7 @@ h1 {
   }
 
   .sort-select {
-    @include jobs.input;
+    @extend %jobs-input;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -725,14 +642,7 @@ h1 {
 
     :host-context([data-theme='dark']) &,
     :host-context(.dark) & {
-      background-color: var(--surface-input, #101622);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      color: var(--text-primary, #f8fafc);
-
-      option {
-        background-color: var(--surface-card, #151d2a);
-        color: var(--text-primary, #f8fafc);
-      }
     }
   }
 }
@@ -756,16 +666,11 @@ h1 {
   color: var(--text-muted, #64748b);
   margin: 14px 0;
   line-height: 1.5;
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    color: var(--text-muted, #94a3b8);
-  }
 }
 
 // ── Empty State ──────────────────────────────────────
 .empty-state {
-  @include jobs.panel;
+  @extend %jobs-panel;
   padding: 48px 24px;
   text-align: center;
   border-radius: var(--radius-lg, 12px);
@@ -794,19 +699,19 @@ h1 {
 
   .btn-reset-filters,
   .btn-primary {
-    @include jobs.button;
+    @extend %jobs-button;
     font-size: 13px;
     font-weight: 600;
   }
 
   .btn-primary {
-    @include jobs.primary;
+    @extend %jobs-primary;
   }
 }
 
 // ── Skeleton Loader ──────────────────────────────────
 .skeleton-card {
-  @include jobs.panel;
+  @extend %jobs-panel;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -870,7 +775,7 @@ h1 {
   border-top: 1px solid var(--border-color, #e2e8f0);
 
   .btn-page {
-    @include jobs.button;
+    @extend %jobs-button;
     min-height: 40px;
     padding: 8px 16px;
     font-size: 13px;
@@ -880,15 +785,6 @@ h1 {
     font-size: 12.5px;
     color: var(--text-muted, #64748b);
     font-weight: 500;
-  }
-
-  :host-context([data-theme='dark']) &,
-  :host-context(.dark) & {
-    border-top-color: var(--border-color, #1e293b);
-
-    .page-indicator {
-      color: var(--text-muted, #94a3b8);
-    }
   }
 }
 
@@ -915,7 +811,7 @@ h1 {
     }
 
     .btn-subtle {
-      @include jobs.button;
+      @extend %jobs-button;
       font-size: 12.5px;
       padding: 6px 14px;
       min-height: 34px;
@@ -924,7 +820,7 @@ h1 {
 }
 
 .unavailable-card {
-  @include jobs.panel;
+  @extend %jobs-panel;
   padding: 20px;
   border-radius: var(--radius-lg, 12px);
   display: flex;
@@ -965,7 +861,7 @@ h1 {
     margin-top: 8px;
 
     .btn-subtle {
-      @include jobs.button;
+      @extend %jobs-button;
       font-size: 12px;
       padding: 6px 12px;
       min-height: 38px;
@@ -975,7 +871,7 @@ h1 {
 
 // ── Legacy Import Banner ─────────────────────────────
 .legacy-banner {
-  @include jobs.panel;
+  @extend %jobs-panel;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -998,7 +894,7 @@ h1 {
   }
 
   .btn-import {
-    @include jobs.primary;
+    @extend %jobs-primary;
     white-space: nowrap;
     font-size: 13px;
     padding: 8px 16px;
@@ -1067,7 +963,7 @@ h1 {
 }
 // ── Hidden Jobs Security Access Panel ────────────────
 .hidden-access-panel {
-  @include jobs.panel;
+  @extend %jobs-panel;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1122,7 +1018,7 @@ h1 {
     }
 
     input {
-      @include jobs.input;
+      @extend %jobs-input;
       width: 100%;
       height: 42px;
       min-height: 42px;
@@ -1144,7 +1040,7 @@ h1 {
   }
 
   .btn-unlock-hidden {
-    @include jobs.primary;
+    @extend %jobs-primary;
     width: 100%;
     height: 42px;
     min-height: 42px;
@@ -1174,26 +1070,10 @@ h1 {
       border-color: rgba(99, 102, 241, 0.35);
     }
 
-    h3 {
-      color: var(--text-primary, #f8fafc);
-    }
-
-    #hidden-access-help {
-      color: var(--text-secondary, #cbd5e1);
-    }
-
-    .password-field-group label {
-      color: var(--text-secondary, #cbd5e1);
-    }
-
     .hidden-password-error {
       background: rgba(239, 68, 68, 0.15);
       border-color: rgba(239, 68, 68, 0.35);
       color: #fca5a5;
-    }
-
-    .cooldown-note {
-      color: var(--text-muted, #94a3b8);
     }
   }
 

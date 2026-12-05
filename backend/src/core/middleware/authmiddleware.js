@@ -2,6 +2,7 @@ const sessions = require('../../modules/auth/utils/authSessionToken');
 const developerContext = require('../developer-context/developerContextService');
 const jwt = require('jsonwebtoken');
 const User = require('../../modules/auth/models/user');
+const { withAuthorizedAiActor } = require('../ai/aiUsageScope');
 
 const normalizeUserRole = (role) => {
   const normalized = String(role || '').toLowerCase();
@@ -61,7 +62,7 @@ const protect = async (req, res, next) => {
       req.user.experienceLevel =
         developerContext.resolveExperienceLevel(req.user) || req.user.experienceLevel;
 
-      next();
+      withAuthorizedAiActor(req.user, next);
     } catch (error) {
       console.error(error);
       res.status(401).json({ message: 'Not authorized, token failed' });
@@ -90,7 +91,7 @@ const attachOptionalUser = async (req, _res, next) => {
     // Public routes remain accessible without a valid token; protected preview checks handle the absence of req.user.
   }
 
-  return next();
+  return withAuthorizedAiActor(req.user, next);
 };
 
 const authorizeRoles = (...roles) => {
@@ -146,7 +147,7 @@ const optionalProtect = (req, res, next) => {
               developerContext.resolveCareerStack(req.user) || req.user.careerStack;
             req.user.experienceLevel =
               developerContext.resolveExperienceLevel(req.user) || req.user.experienceLevel;
-            next();
+            withAuthorizedAiActor(req.user, next);
           })
           .catch((err) => {
             console.error(err);

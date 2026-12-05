@@ -44,6 +44,7 @@ const analyze = async (prompt, validate, preferredModel = '', privacyKey = '', o
     JSON.stringify({ schema: 4, preferredModel, prompt, privacyKey, policy: options.policy }),
     async (signal) => {
       const result = await aiService.runAIAnalysis(prompt, null, 0, {
+        feature: 'interview-prep',
         timeoutMs,
         returnMeta: true,
         signal,

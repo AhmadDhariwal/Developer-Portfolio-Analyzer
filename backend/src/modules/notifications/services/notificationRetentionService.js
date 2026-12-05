@@ -4,6 +4,7 @@ const User = require('../../auth/models/user');
 const Lease = require('../../integrations/models/integrationGovernanceState');
 const persistence = require('./notificationPersistenceService');
 const metrics = require('./notificationMetrics');
+const { localCycle } = require('../../../core/workers/workerRuntime');
 
 const LEASE_ID = 'notifications:retention:v1';
 let timer;
@@ -145,13 +146,14 @@ async function runOnce() {
 }
 
 let activeTick;
-function start() {
+function start({ run = localCycle } = {}) {
   const policy = configuration();
   if (!policy.workerEnabled || timer) return null;
-  timer = setInterval(() => {
+  const tick = () => {
     if (activeTick) return;
-    activeTick = runOnce()
+    activeTick = Promise.resolve(run(runOnce))
       .then((result) => {
+        if (!result) return;
         metrics.outcomes.inc({
           operation: 'retention',
           outcome: result.busy ? 'busy' : result.deletedCount ? 'committed' : 'empty'
@@ -163,8 +165,10 @@ function start() {
       .finally(() => {
         activeTick = null;
       });
-  }, policy.intervalMs);
+  };
+  timer = setInterval(tick, policy.intervalMs);
   timer.unref?.();
+  tick();
 }
 function stop() {
   clearInterval(timer);

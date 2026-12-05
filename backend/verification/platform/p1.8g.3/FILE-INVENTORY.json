@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-05T13:01:54.524Z",
+  "branch": "fix/architect-1",
+  "headCommit": "99eb89c65807e9696d7f8f6cf8f4135b65201c7f",
+  "modifiedAndCreatedSourceFiles": [
+    {
+      "path": "backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+      "bytes": 85011,
+      "sha256": "ac00bbc1702375969e7be8ce7e10e42a3a13eec154a6c070b264dcc9dff19eb9"
+    },
+    {
+      "path": "frontend/src/index.html",
+      "bytes": 2597,
+      "sha256": "e276e989f20e50aca8528e8177794608fb6200efd3d582c6cfa4cd9a6372ad3e"
+    },
+    {
+      "path": "frontend/src/app/core/services/workspace-route-preloader.service.ts",
+      "bytes": 6462,
+      "sha256": "27940ea7bcd2e5459da344465e8b723273b720990c509db26183b0510bddc9d4"
+    },
+    {
+      "path": "frontend/src/app/core/services/workspace-route-preloader.service.spec.ts",
+      "bytes": 5835,
+      "sha256": "c64fcd7b07791154fb8eb2306bf74d3f13b2c3e0724f6780f2e968e6362aa403"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.ts",
+      "bytes": 32784,
+      "sha256": "8bdf96bec4cee9592425efe766e2410a21e772f76f2b1d38f6877f92a1b62613"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "bytes": 24781,
+      "sha256": "b793fd20daf351b87e2295b03782586379e557f3d06ad4efb5b029df79b39d53"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-dashboard/recruiter-dashboard.component.ts",
+      "bytes": 11796,
+      "sha256": "f464ff295c7c223d748a8e1b213c48f1b2a58b63f213fbd9fe3afb5d1b71a49a"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/dashboard/dashboard.component.ts",
+      "bytes": 53792,
+      "sha256": "f937e80aa84640310f77ed41b34abb912f61cf5d6920b3d307332eec3e1cb38b"
+    }
+  ],
+  "verificationDeliverables": [
+    {
+      "path": "backend/verification/platform/p1.8g.3/FINAL-ACCEPTANCE.md",
+      "bytes": 3231,
+      "sha256": "12deed4aaa6de4a7c4b77859741b326a8b83ec622db4909b1e78cff3194c2454"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/IMPLEMENTATION-REPORT.md",
+      "bytes": 4094,
+      "sha256": "9e96d44d3218704f4230b6de8cb7f79081677909b1e42b0c8e702bb8123fccf7"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/ROOT-CAUSE-ANALYSIS.md",
+      "bytes": 3945,
+      "sha256": "a858ece64c84ae4338d42224f3a7bff8c1cf2ea15cc2ae31a19af62ad68ee318"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/PERFORMANCE-COMPARISON.md",
+      "bytes": 6512,
+      "sha256": "adfa7ef84ffb9daa58583de922ed1dab996b3982e7d9b8ca7c263a6a12d1ad9f"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/BUNDLE-ANALYSIS.md",
+      "bytes": 2141,
+      "sha256": "9243a229c78985700477d87c9a0dfc29f3e54c9542e40620cde08d2c83951cae"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/TEST-EVIDENCE.json",
+      "bytes": 3008,
+      "sha256": "ace8edfc1921e5c4e994b126b8e343cf1b3b4911e54ffd00031c36115cf1c16a"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/BROWSER-VERIFICATION.json",
+      "bytes": 6443,
+      "sha256": "47e50749ee17f0c78803ccc4b443d51957091c130fb503e61def77ebe95fb2e2"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/RAW-PERFORMANCE-SAMPLES.json",
+      "bytes": 16081030,
+      "sha256": "ceeb5e5eab0b5f83a3b5c1cb2f3f8a34e197fd6b082b129717973c87a48b35b3"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g.3/GIT-PRESERVATION-REPORT.md",
+      "bytes": 2508,
+      "sha256": "70fbc7f96a888920424f4040ab75b04b6506e62ad0c7bb64fd120a1a5a86a48a"
+    }
+  ]
+}

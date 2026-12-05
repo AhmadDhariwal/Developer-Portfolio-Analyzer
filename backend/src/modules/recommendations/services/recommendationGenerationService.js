@@ -27,9 +27,10 @@ const enrich = async ({ aiService, prompt, signalHash, identity, enabled, govern
     }
     aiCalled = true;
     const result = await aiService.runAIAnalysis(prompt, { __fallback: true }, 0, {
+      feature: 'recommendations',
       timeoutMs: 7000,
       returnMeta: true,
-      signal: governance?.signal,
+      signal: governance?.signal
     });
     return { ...(result && typeof result === 'object' ? result : { ok: false }), aiCalled: true };
   } catch {

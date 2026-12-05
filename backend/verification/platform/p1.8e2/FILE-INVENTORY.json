@@ -1,0 +1,255 @@
+{
+  "branch": "fix/architect-1",
+  "initiallyRequestedRef": "ab8c0feb7626fdaf3ff62cd46ac16b1bcfa010bd",
+  "actualHead": "2b14c9815b3460ac3641c79775c1b03f8288c072",
+  "baseCommit": [
+    {
+      "change": "M",
+      "path": "backend/index.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/cache/redisCacheService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/messaging/emailRetryQueueService.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/core/workers/workerCatalog.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/core/workers/workerRuntime.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/courses/services/courseCatalogMaintenanceService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/integrations/services/integrationSyncService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionIngestionService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionMaintenanceService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/jobs/services/jobSourceSyncService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/news/services/newsService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/notifications/services/notificationRetentionService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/super-admin/services/platformHealthService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/weekly-reports/workers/weeklyReports.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/core/workerRuntime.integration.test.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/fixtures/platformWorkerRuntimePreload.cjs"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/DEPLOYMENT-AND-ROLLBACK.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/RUNTIME-AND-RECOVERY-CONTRACT.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2/WORKER-OWNERSHIP-MATRIX.md"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/app/features/super-admin/health/sa-system-health.component.html"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/app/features/super-admin/health/sa-system-health.component.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts"
+    }
+  ],
+  "workingTree": [
+    {
+      "change": "M",
+      "path": "backend/src/core/workers/workerRuntime.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/super-admin/services/platformHealthService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/tests/core/workerRuntime.integration.test.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/tests/fixtures/platformWorkerRuntimePreload.cjs"
+    },
+    {
+      "change": "M",
+      "path": "backend/verification/platform/p1.8e2/DEPLOYMENT-AND-ROLLBACK.md"
+    },
+    {
+      "change": "??",
+      "path": "backend/verification/platform/p1.8e2/FILE-INVENTORY.json"
+    },
+    {
+      "change": "??",
+      "path": "backend/verification/platform/p1.8e2/FINAL-ACCEPTANCE.md"
+    },
+    {
+      "change": "??",
+      "path": "backend/verification/platform/p1.8e2/GIT-PRESERVATION-REPORT.md"
+    },
+    {
+      "change": "??",
+      "path": "backend/verification/platform/p1.8e2/HEALTH-EVIDENCE.md"
+    },
+    {
+      "change": "??",
+      "path": "backend/verification/platform/p1.8e2/IMPLEMENTATION-REPORT.md"
+    },
+    {
+      "change": "M",
+      "path": "backend/verification/platform/p1.8e2/RUNTIME-AND-RECOVERY-CONTRACT.md"
+    },
+    {
+      "change": "??",
+      "path": "backend/verification/platform/p1.8e2/TEST-EVIDENCE.md"
+    },
+    {
+      "change": "M",
+      "path": "backend/verification/platform/p1.8e2/WORKER-OWNERSHIP-MATRIX.md"
+    }
+  ],
+  "finalTestedSource": [
+    {
+      "path": "backend/index.js",
+      "sha256": "ef5f12e9064b16d91f212e93b74ea2e166105e5f79b9b79c615f394343638958"
+    },
+    {
+      "path": "backend/src/core/cache/redisCacheService.js",
+      "sha256": "5e5aebca7f12a670da085071c4e5e23eda0c104cec6037e83aaaa7353977f34e"
+    },
+    {
+      "path": "backend/src/core/messaging/emailRetryQueueService.js",
+      "sha256": "815c0c96120e180bbfb2cc43bebf5ad12ac9dd36fb918d66d7a4d70db318cff6"
+    },
+    {
+      "path": "backend/src/core/workers/workerCatalog.js",
+      "sha256": "097d61adf2a415075f255fd8749c34e83706aa4530790ebb6b866cd9ab493541"
+    },
+    {
+      "path": "backend/src/core/workers/workerRuntime.js",
+      "sha256": "0eb328dbfa22b837c272515379f4fb64789306bb8bbb2d1bcb080802ae27605d"
+    },
+    {
+      "path": "backend/src/modules/courses/services/courseCatalogMaintenanceService.js",
+      "sha256": "5870cb3aa73fdbeda8848222bf35f3b9f6bb9e0ef7a2cb938084b388107c9af0"
+    },
+    {
+      "path": "backend/src/modules/integrations/services/integrationSyncService.js",
+      "sha256": "d60107a1dc2b75872f894227af86123ac20fd638d73fc72aa8b21dac381a2f7f"
+    },
+    {
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionIngestionService.js",
+      "sha256": "3ddf60e26ccdecec880c27123d199c10bd1398c3c829613a42bcbe1e6e699eb9"
+    },
+    {
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionMaintenanceService.js",
+      "sha256": "55f5f0267e4c99cde449b162d7c549864e6ee3be2dc5b085285a92220b61adfd"
+    },
+    {
+      "path": "backend/src/modules/jobs/services/jobSourceSyncService.js",
+      "sha256": "47467cd870e1905763986678a06d27d9c2151144e6792cfa40d2b75a5c7bc667"
+    },
+    {
+      "path": "backend/src/modules/news/services/newsService.js",
+      "sha256": "28fb86b4c7975a4173e2c0951fdc558a2adffbf36f1aa70239bd682bb631c307"
+    },
+    {
+      "path": "backend/src/modules/notifications/services/notificationRetentionService.js",
+      "sha256": "b63d3d8dcaae4f990667ccf5481c1e915fd52a0c1b44d6f0aa57e260a9a70466"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/platformHealthService.js",
+      "sha256": "5647a56fea80cac0de5f2786373b674ccde2a8b6501abca2b13b5baa667570ca"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js",
+      "sha256": "d9ba8b70bd08a93232973e38c69c06fe229ec08f0c677e9a24d23a63a13052af"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/workers/weeklyReports.js",
+      "sha256": "d788650c0ecf9fe8bcd5afae1804d03c7a0e4cc10664132d38ee4d6e9f344252"
+    },
+    {
+      "path": "backend/src/tests/core/workerRuntime.integration.test.js",
+      "sha256": "4cc074994498478d4cc18f56a75084f4c55ec602c5250c6ad1e87daaa345294d"
+    },
+    {
+      "path": "backend/src/tests/fixtures/platformWorkerRuntimePreload.cjs",
+      "sha256": "d70fe7148c37cdec5ba557a946d6f0fdde0f8ad132767d2f6ce046b043080dab"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/health/sa-system-health.component.html",
+      "sha256": "36e3352fda881b5b905b3b8ef2499f99b608475b9fedbf4975d5a5003592b313"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/health/sa-system-health.component.ts",
+      "sha256": "beb9d9ee09641fb765b469b4eac128c8992f632934bbf24faf1d8069f41b77d9"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts",
+      "sha256": "ca892631349d5f275c28b0bf708454f64f661fb75e72288022029c27cb234b10"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/platform-read.models.ts",
+      "sha256": "79519ab6c74ef657c84a1cfeb403b968fa16153a19b04458de1a667abd1dbeaa"
+    }
+  ],
+  "moved": [],
+  "deleted": [],
+  "verifiedBuildOutputs": [
+    {
+      "path": "frontend/dist/frontend/browser/index.html",
+      "sha256": "5f005ac6c1a490b4729e1456cc02fdc350ce335c01ae1d92413b12a9b16db3bd"
+    },
+    {
+      "path": "frontend/dist/frontend/browser/main-T57MNI4W.js",
+      "sha256": "ce16e058692024ef46e0d40d8c8dfcc67363d4aa33d8a3c7a96964afc318bb01"
+    }
+  ]
+}

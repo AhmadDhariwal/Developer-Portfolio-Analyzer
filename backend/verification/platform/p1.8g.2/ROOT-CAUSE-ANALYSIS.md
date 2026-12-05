@@ -1,0 +1,10 @@
+# Root cause analysis
+
+| Finding   | Root cause                                                                                                    | Change                                                                                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SEARCH-1  | Repository responses populated the cache without refreshing suggestions already calculated by the debounce.   | Re-evaluate the current query when a response arrives while search is open.                                                                                 |
+| SEARCH-2  | The request lived for the Navbar component lifetime and the search cache tracked only the last GitHub handle. | Scope the cache and request to the current authenticated principal, session and workspace. Check the captured generation and current ownership on response. |
+| SEARCH-3  | Clearing the repository arrays left query text, selected index and displayed suggestions intact.              | Invalidate the whole search state on owner change, including logout and token rotation.                                                                     |
+| HARNESS-1 | A conditional selector permitted skipped input and the test asserted only absence of page errors.             | Require the search input, assert a visible result, and exercise controlled delayed responses and logout across two real fixture accounts.                   |
+
+The retained warm comparison conflated first visits and cached revisits. It also used a host-side DOM polling time as the readiness metric. The new comparison reports those separately and records browser-side DOM readiness and the next animation frame as rendering proxies.

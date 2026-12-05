@@ -8,6 +8,7 @@ const tokens = require('./integrationTokenService');
 const publicResources = require('./kaggleResourceObservationService');
 const governance = require('./integrationGovernanceService');
 const publicSnapshots = require('./integrationPublicSnapshotService');
+const { localCycle } = require('../../../core/workers/workerRuntime');
 let timer;
 let activeTick;
 let stopping = false;
@@ -145,6 +146,7 @@ async function syncConnectedProvidersForUser(userId, reason = 'manual') {
 async function syncDueConnections() {
   if (running || mongoose.connection.readyState !== 1) return;
   running = true;
+  let degraded = false;
   try {
     const due = await Connection.find(buildDueConnectionFilter())
       .sort({ nextSyncAt: 1 })
@@ -153,27 +155,36 @@ async function syncDueConnections() {
       .lean();
     for (const item of due) {
       if (stopping) break;
-      await syncProviderForUser(item.userId, item.provider, 'polling');
+      const result = await syncProviderForUser(item.userId, item.provider, 'polling');
+      if (!result.ok && result.status !== 409) degraded = true;
     }
+    return { degraded };
   } catch {
     console.error('Integration polling failed.');
+    return { degraded: true };
   } finally {
     running = false;
   }
 }
-function startIntegrationSyncWorker() {
+function startIntegrationSyncWorker({ run = localCycle } = {}) {
   if (timer) return timer;
   stopping = false;
-  timer = setInterval(
-    () => {
-      if (activeTick) return;
-      activeTick = syncDueConnections().finally(() => {
+  const tick = () => {
+    if (activeTick) return;
+    activeTick = Promise.resolve(run(syncDueConnections))
+      .catch(() => {
+        console.warn('Integration scheduler coordination failed.');
+      })
+      .finally(() => {
         activeTick = null;
       });
-    },
+  };
+  timer = setInterval(
+    tick,
     governance.integer('INTEGRATION_SYNC_INTERVAL_MS', 300000, 60000, 3600000)
   );
   timer.unref?.();
+  tick();
 }
 function stopIntegrationSyncWorker() {
   stopping = true;
