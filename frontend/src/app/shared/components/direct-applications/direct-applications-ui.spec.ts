@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { vi } from 'vitest';
 import { JobApplicationsService } from '../../services/job-applications.service';
 import { formatInitials, truncateSha256 } from './direct-application-ui.utils';
@@ -209,5 +209,37 @@ describe('Direct applications redesigned UI', () => {
     expect(steps[0].classList.contains('timeline-step--submitted')).toBe(true);
     expect(steps[1].classList.contains('timeline-step--reviewing')).toBe(true);
     expect(steps[1].classList.contains('timeline-step--latest')).toBe(true);
+  });
+
+  it('ignores unrelated input changes on JobApplicantsComponent and cancels superseded job loads', () => {
+    const firstRequest = new Subject<{ applications: any[] }>();
+    const secondRequest = new Subject<{ applications: any[] }>();
+    const applicants = vi
+      .fn()
+      .mockReturnValueOnce(firstRequest.asObservable())
+      .mockReturnValueOnce(secondRequest.asObservable());
+
+    TestBed.configureTestingModule({
+      imports: [JobApplicantsComponent],
+      providers: [{ provide: JobApplicationsService, useValue: { applicants } }],
+    });
+
+    const fixture = TestBed.createComponent(JobApplicantsComponent);
+    fixture.componentRef.setInput('jobId', 'job-1');
+    fixture.detectChanges();
+    expect(applicants).toHaveBeenCalledTimes(1);
+
+    // Changing only applicationId/jobId is required; triggering load with unchanged inputs via manual SimpleChanges no-ops.
+    fixture.componentInstance.ngOnChanges({ unrelated: {} as any });
+    expect(applicants).toHaveBeenCalledTimes(1);
+
+    fixture.componentRef.setInput('jobId', 'job-2');
+    fixture.detectChanges();
+    expect(applicants).toHaveBeenCalledTimes(2);
+    expect(firstRequest.observed).toBe(false);
+
+    secondRequest.next({ applications: [] });
+    secondRequest.complete();
+    expect(fixture.componentInstance.loading).toBe(false);
   });
 });

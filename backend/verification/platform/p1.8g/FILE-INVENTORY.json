@@ -1,0 +1,388 @@
+{
+  "workstream": "P1.8G (G07)",
+  "branch": "fix/architect-1",
+  "baseHead": "a5b69181fb6299c32f2850b4f212917349d27f7b",
+  "generatedAt": "2026-12-04T14:03:22.942Z",
+  "deletedTemporaryArtifacts": [
+    "C:\\Users\\AHMAD~1.HAS\\AppData\\Local\\Temp\\dpa-p18g-baseline.json",
+    "C:\\Users\\AHMAD~1.HAS\\AppData\\Local\\Temp\\dpa-p18g-candidate.json",
+    "C:\\Users\\AHMAD~1.HAS\\AppData\\Local\\Temp\\dpa-p18g-baseline-dist"
+  ],
+  "changedAndCreatedSources": [
+    {
+      "path": "backend/src/scripts/verifyFrontendPerformanceP18G.cjs",
+      "status": "created",
+      "bytes": 56866,
+      "sha256": "435d59ad49348300687435a09f1d16c6e7d6e41f4cfc9362b08334b4ecfe6b73"
+    },
+    {
+      "path": "frontend/src/app/shared/utils/chart-registration.ts",
+      "status": "created",
+      "bytes": 683,
+      "sha256": "9a81c3864918bdef9a78768dc37f95ab597754585c484976724b2ae79c8ef8c4"
+    },
+    {
+      "path": "frontend/src/app/shared/services/recruiter-profile-cache.service.ts",
+      "status": "created",
+      "bytes": 4237,
+      "sha256": "da756a6579a60d4dec3f36ec4e1fb2837cf8ce95a797fabf0ce8e427098e5165"
+    },
+    {
+      "path": "frontend/src/app/shared/services/frontend-cache-invalidation.service.ts",
+      "status": "modified",
+      "bytes": 5884,
+      "sha256": "2e0e494a144f75231544d824fd992c335aa47c202f2a6504fe00925e0d8bfe54"
+    },
+    {
+      "path": "frontend/src/app/shared/components/direct-applications/job-applicants.component.ts",
+      "status": "modified",
+      "bytes": 7687,
+      "sha256": "c08b7925a17e663d9ffbc2e7be184c9a92272507d7ac96ec137bb953769b4408"
+    },
+    {
+      "path": "frontend/src/app/shared/components/direct-applications/direct-applications-ui.spec.ts",
+      "status": "modified",
+      "bytes": 9769,
+      "sha256": "d980f532dd20d1b1202ebdcaf2d4fc528faff6590d6156a38b42e848217d1f0c"
+    },
+    {
+      "path": "frontend/src/app/app.routes.ts",
+      "status": "modified",
+      "bytes": 11631,
+      "sha256": "80b602605bb327234810017230d9661f230b7c4e9af6e14e25ce36ba3097fd32"
+    },
+    {
+      "path": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.ts",
+      "status": "modified",
+      "bytes": 33038,
+      "sha256": "253ab328f358305fc9c88e5a153cf9a27cfd5f4044856161a6fbcaecaafc190a"
+    },
+    {
+      "path": "frontend/src/app/core/layouts/main-layout/navbar/navbar.component.spec.ts",
+      "status": "modified",
+      "bytes": 11772,
+      "sha256": "006eb29c71d2e0b4d57332d3932b04ffe4e39846764a6216c34da4b960ca4443"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/dashboard/dashboard.component.ts",
+      "status": "modified",
+      "bytes": 53378,
+      "sha256": "c03b593f54bbc0a9d8268d8ab38ea90e3614ec99b8325e737434b792f27f020c"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/jobs/jobs.component.ts",
+      "status": "modified",
+      "bytes": 15140,
+      "sha256": "215ae324f6b6c70ed036e7a92c509333cbd0932d4906bdb90d0cfa2eee3cad84"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/jobs/jobs.component.scss",
+      "status": "modified",
+      "bytes": 22563,
+      "sha256": "167383719ee7725bdcf52917ec8b73ec8d5583a6885e526af34b932b6e594cd6"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/github-analyzer/components/github-charts/github-charts.component.ts",
+      "status": "modified",
+      "bytes": 7096,
+      "sha256": "6ae30c7dee622ebcc94feaba58167745634000c31783a9fe42b81bbc16cd6bc5"
+    },
+    {
+      "path": "frontend/src/app/features/public/pages/public-portfolio/public-portfolio.component.scss",
+      "status": "modified",
+      "bytes": 57465,
+      "sha256": "72dd9b2257e7e1afc33e1b6a9341829432ad1f5f0067f7d34d2bf6dd6f13c902"
+    },
+    {
+      "path": "frontend/src/app/features/admin/admin.module.ts",
+      "status": "modified",
+      "bytes": 2001,
+      "sha256": "e403546112b29454600edaaa2ededa8bc24f2fba1d6ba029019d05d6ea5ef3d6"
+    },
+    {
+      "path": "frontend/src/app/features/admin/admin-routing.module.ts",
+      "status": "modified",
+      "bytes": 4281,
+      "sha256": "4237db17a84db1b0f2da0957d6a7bd454372a105e6718ed06440af7feb2e2344"
+    },
+    {
+      "path": "frontend/src/app/features/admin/admin-routing.module.spec.ts",
+      "status": "modified",
+      "bytes": 10629,
+      "sha256": "5c0c00812942be8d597a3e878f385bdc5e4c591b838304c2464d0647b9c332ed"
+    },
+    {
+      "path": "frontend/src/app/features/admin/guards/organization-admin.guard.ts",
+      "status": "modified",
+      "bytes": 1893,
+      "sha256": "03d22bd0f00ea6dfc4b1156ddb65b77baf8eecb53337754b94fb9ddf2f74274c"
+    },
+    {
+      "path": "frontend/src/app/features/admin/services/organization-configuration.store.ts",
+      "status": "modified",
+      "bytes": 7944,
+      "sha256": "71f8447022320a9f1b156f7439dbc170ea9fd30dbf99fe2302440059e9295c56"
+    },
+    {
+      "path": "frontend/src/app/features/admin/components/admin-chart/admin-chart.component.ts",
+      "status": "modified",
+      "bytes": 16086,
+      "sha256": "8163b1638c1f61197cc086106d3392cc537e535658b63c35f5adfbd2384701c3"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.ts",
+      "status": "modified",
+      "bytes": 32347,
+      "sha256": "d4b979be10e5c8661f8f061ddfbb3e7bed906f3bfdfe1b08ef8a7898650fdbf0"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.spec.ts",
+      "status": "modified",
+      "bytes": 23324,
+      "sha256": "6d00a236d38cec609888dedd751169bf22e5b27a173045b6e1aa9da003aa60f8"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-developers/admin-developers.component.ts",
+      "status": "modified",
+      "bytes": 8752,
+      "sha256": "7b871fe0954937058b2d3711082080be1428c29d0bf66a5bb17ad9de7fe3571b"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-jobs/admin-jobs.component.ts",
+      "status": "modified",
+      "bytes": 18264,
+      "sha256": "ea8c705fe0e93da4db6fda01d29f79093ad35778fe910d78c21d61066b32bfc7"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-recruiters/admin-recruiters.component.ts",
+      "status": "modified",
+      "bytes": 23660,
+      "sha256": "ad5f3bd825f701abeb9143bb28b0fbae7f5c93b78adc9cdd2d11f1d83e3f7d6a"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/recruiter.module.ts",
+      "status": "modified",
+      "bytes": 2458,
+      "sha256": "5ca29309965fbc41d19584bb797367ef49e5c9ed3fbf4ee1ab11250f4c0369db"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/recruiter-hub-routing.module.ts",
+      "status": "modified",
+      "bytes": 2808,
+      "sha256": "72af6295a18f4fe6ebc2d98902430c3e965405711588cb9b2b37a5e662e449df"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/components/recruiter-performance-chart/recruiter-performance-chart.component.ts",
+      "status": "modified",
+      "bytes": 19613,
+      "sha256": "c058564490b7334b4d35556715af5b58e0a54fc7f7d85a6c55205455c152363c"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/services/recruiter-hub.service.ts",
+      "status": "modified",
+      "bytes": 1109,
+      "sha256": "8b845aa0dfa878f5f229aedd2fc5b7500373c8ce6a3607274ef27cac113d15a0"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/services/recruiter-hub.service.spec.ts",
+      "status": "modified",
+      "bytes": 5212,
+      "sha256": "6f82edec57359e47d6d4d6650223f636cce736451fa49d0ecab5618317668393"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/activity-logs/activity-logs.component.ts",
+      "status": "modified",
+      "bytes": 5259,
+      "sha256": "969e1e7c04f729f6784e35e2da28b06c5d9ebe8ab36646bb84b4ed9f5abdacbe"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/candidate-details/candidate-details.component.ts",
+      "status": "modified",
+      "bytes": 8682,
+      "sha256": "074752f564b60399fbbde5fdd76e1531e2ea145b418aa47c82e7dc05033f472d"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/candidates/candidates.component.ts",
+      "status": "modified",
+      "bytes": 12675,
+      "sha256": "791a6f6431e8b33ead1f2563625a65b8014e29dd0fff7088787f37c8075072f8"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/comparison/comparison.component.ts",
+      "status": "modified",
+      "bytes": 10804,
+      "sha256": "df2ce0bd4c71e3d1c5d295613f24ecb1ede135f70f60900dc7dbd5ca0c3d47c1"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/job-details/job-details.component.ts",
+      "status": "modified",
+      "bytes": 7837,
+      "sha256": "e3d6d3c818ad8d262cb65200212d8e2efa0907782c182f631439aa76d7ca0fa6"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/jobs/jobs.component.ts",
+      "status": "modified",
+      "bytes": 17650,
+      "sha256": "fea2b986c618a9d488e43e1c87f5469b0a993283b6de4937de187e5db186362f"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/matches/matches.component.ts",
+      "status": "modified",
+      "bytes": 15982,
+      "sha256": "dc927c7b4cf6525173dc168990e37a0bbee26cd1b2e29a9d0dd462137b98effa"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-analytics/recruiter-analytics.component.ts",
+      "status": "modified",
+      "bytes": 7494,
+      "sha256": "6c2877052561aa5212a511565f0cbd9d48bf2c013413aa3b4ee4a23075837b72"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-dashboard/recruiter-dashboard.component.ts",
+      "status": "modified",
+      "bytes": 11352,
+      "sha256": "f1c042651fcbb9f804dec06c2e73c0c5114d981f634940ed062768bb039e6ad1"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-profile/recruiter-profile.component.ts",
+      "status": "modified",
+      "bytes": 11217,
+      "sha256": "6859d18a16e30757ccb506ff0f01f8f6273c2c5ecdadbd9a95501221025d626d"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/shortlists/shortlists.component.ts",
+      "status": "modified",
+      "bytes": 18302,
+      "sha256": "66a301ded4fa19532d0745ef134218ffdd740179b9ac95407327f7bdcc69ae98"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin.routes.ts",
+      "status": "modified",
+      "bytes": 2625,
+      "sha256": "0dd5351047cb4b2eae543816d614126683863d81843136454ea88949a2d4400e"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/shared/super-admin.service.ts",
+      "status": "modified",
+      "bytes": 9263,
+      "sha256": "64fa775e3b9d1b65b67a67ca1bfcd0ce8455afc6befe9b5975ff413e6349a3d7"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/dashboard/super-admin-dashboard.component.ts",
+      "status": "modified",
+      "bytes": 24374,
+      "sha256": "6f4ed0952d8e7d82c36fa68a1329ebfa4e140e5d9b17011b64f1b04e6538fa33"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+      "status": "modified",
+      "bytes": 23869,
+      "sha256": "a4a9bddaeb26517060bbd3df11d6b3e52eb1a2a09e99c07279024373e4494e90"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/super-admin-performance.spec.ts",
+      "status": "created",
+      "bytes": 6033,
+      "sha256": "e823ea79ce917f83f6386c6cfd983c2722d6fab062f34b4f8d7e9c170d4fa4c7"
+    }
+  ],
+  "verificationDeliverables": [
+    {
+      "path": "backend/verification/platform/p1.8g/IMPLEMENTATION-REPORT.md",
+      "status": "created",
+      "bytes": 14722,
+      "sha256": "f5248a9a7ba03ac81982134d923d7b9529ed351916329572280921e3d7fabe19"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/BUNDLE-ANALYSIS.md",
+      "status": "created",
+      "bytes": 6047,
+      "sha256": "043fb6f6790b5571d33eac3ea28a89e285822a30589ec8214d80de6e34ed7c74"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/REQUEST-OPTIMIZATION-MATRIX.md",
+      "status": "created",
+      "bytes": 7249,
+      "sha256": "349be97f018425211de86433c4663cf2a8d6bd06f7ef5eeec0f254d0380e13f3"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/PERFORMANCE-EVIDENCE.md",
+      "status": "created",
+      "bytes": 9218,
+      "sha256": "b65c5703a2f653803792343134520356e896585f76cca70d98e386f1160f1f70"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/TEST-EVIDENCE.md",
+      "status": "created",
+      "bytes": 6918,
+      "sha256": "dd089600b4313422e9657a20c8a6ef08218b56e6b24237945d09e881154190cb"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/FINAL-ACCEPTANCE.md",
+      "status": "created",
+      "bytes": 2549,
+      "sha256": "f97456d7fa0ecfcdb00afeb85e8c3c238d8890b7ed51bd11be9c7dcae244441e"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/GIT-PRESERVATION-REPORT.md",
+      "status": "created",
+      "bytes": 5469,
+      "sha256": "29d9f0b16fa3077df5de4761d2c905a4d1c76003a8e747688e552c92093e7b2a"
+    },
+    {
+      "path": "backend/verification/platform/p1.8g/performance-comparison.json",
+      "status": "created",
+      "bytes": 36023,
+      "sha256": "a944946134e6dc6ca4584737d91b34639e33395c64bc79290037179c767dd4e0"
+    }
+  ],
+  "reviewedHead": "f388b0aa52192e0477f3f7a413f0a1fa74982256",
+  "productionBaselineHead": "f388b0aa52192e0477f3f7a413f0a1fa74982256",
+  "prTarget": null,
+  "stagedPathCount": 55,
+  "preservedP1_8F1PathCount": 28,
+  "stagedBinaryDiffFingerprint": "988cc966ffd9864802bde27a66cbfd75cdc64fa6",
+  "reviewUnstagedPaths": [
+    "backend/src/scripts/verifyFrontendPerformanceP18G.cjs",
+    "backend/verification/platform/p1.8g/BUNDLE-ANALYSIS.md",
+    "backend/verification/platform/p1.8g/FILE-INVENTORY.json",
+    "backend/verification/platform/p1.8g/FINAL-ACCEPTANCE.md",
+    "backend/verification/platform/p1.8g/GIT-PRESERVATION-REPORT.md",
+    "backend/verification/platform/p1.8g/IMPLEMENTATION-REPORT.md",
+    "backend/verification/platform/p1.8g/PERFORMANCE-EVIDENCE.md",
+    "backend/verification/platform/p1.8g/REQUEST-OPTIMIZATION-MATRIX.md",
+    "backend/verification/platform/p1.8g/TEST-EVIDENCE.md",
+    "backend/verification/platform/p1.8g/performance-comparison.json",
+    "frontend/src/app/app.routes.ts",
+    "frontend/src/app/features/admin/admin-routing.module.spec.ts",
+    "frontend/src/app/features/admin/guards/organization-admin.guard.ts",
+    "frontend/src/app/features/admin/services/organization-configuration.store.ts",
+    "frontend/src/app/features/recruiter/pages/recruiter-profile/recruiter-profile.component.ts",
+    "frontend/src/app/features/recruiter/services/recruiter-hub.service.spec.ts",
+    "frontend/src/app/features/recruiter/services/recruiter-hub.service.ts",
+    "frontend/src/app/features/super-admin/shared/super-admin.service.ts",
+    "frontend/src/app/features/super-admin/super-admin-performance.spec.ts",
+    "frontend/src/app/features/super-admin/super-admin.routes.ts",
+    "frontend/src/app/shared/services/recruiter-profile-cache.service.ts"
+  ],
+  "reviewMovedOrDeletedSourcePaths": [],
+  "reviewCleanup": [
+    {
+      "root": "frontend/.angular/p18g-closure-414f05",
+      "files": 1465,
+      "directories": 430,
+      "pathsSha256": "c85e29e7de617ffa68f9e3ae05156ebcd38f4556524b0b3b5283aa622619cc0a"
+    },
+    {
+      "root": "frontend/.angular/p18g-final-414f05",
+      "files": 2885,
+      "directories": 572,
+      "pathsSha256": "40f3852402aad0542a0ad9885a5d8743823e627f68fbc3014dba9d7cca416d66"
+    }
+  ],
+  "buildStatsSha256": {
+    "baseline": "37d57a340d6b6895ef2a0b197abcfce578361f5078650096a1a8151c84aa8582",
+    "finalCandidate": "595b2f355cfb12d7b8bc86bced35d32a84a10cbd8007eca5eca4b00f25a6cfba"
+  },
+  "testedSourceSetSha256": "791d786026d7a90d7f56a51d364037e587a0ad1db5343e1800b17e3bc9e3b37c"
+}

@@ -225,7 +225,7 @@
         ></app-admin-stat-card>
 
         <app-admin-stat-card
-          label="AI Analyses"
+          label="Recruiter operation events"
           [value]="data.aiStats.recentAnalyses"
           [hint]="data.aiStats.totalAnalyses + ' all time'"
           [badge]="comparisonLabel(comparison('aiAnalyses'))"
@@ -452,9 +452,9 @@
             <span>Status</span>
             <span>Total Jobs</span>
             <span>Recent Jobs</span>
-            <span>AI Calls</span>
+            <span>Operation events</span>
             <span>Candidates</span>
-            <span>Success %</span>
+            <span>Job closure</span>
             <span>Last Active</span>
             <span>Score</span>
           </div>
@@ -492,7 +492,11 @@
             <span class="ps-num">{{ r.recentJobs }}</span>
             <span class="ps-num">{{ r.totalAnalyses }}</span>
             <span class="ps-num">{{ r.candidatesAnalyzed }}</span>
-            <span class="ps-num">{{ r.hiringSuccessRate }}%</span>
+            <span class="ps-num">{{
+              r.jobClosureRate === null
+                ? 'No jobs'
+                : (r.jobClosureRate ?? r.hiringSuccessRate) + '%'
+            }}</span>
             <span class="ps-meta">{{
               r.lastActiveAt ? (r.lastActiveAt | date: 'short') : 'No recent activity'
             }}</span>
@@ -595,14 +599,18 @@
               <span class="ps-team-card__score-val">{{ t.engagementScore }}</span>
             </div>
             <div class="ps-team-card__score-row">
-              <span class="ps-team-card__score-lbl">Hiring Close Rate</span>
+              <span class="ps-team-card__score-lbl">Job closure rate</span>
               <div class="ps-progress">
                 <div
                   class="ps-progress__fill ps-progress__fill--green"
                   [style.width.%]="t.hiringPerformance"
                 ></div>
               </div>
-              <span class="ps-team-card__score-val">{{ t.hiringPerformance }}%</span>
+              <span class="ps-team-card__score-val">{{
+                t.jobClosureRate === null
+                  ? 'No jobs'
+                  : (t.jobClosureRate ?? t.hiringPerformance) + '%'
+              }}</span>
             </div>
             <div class="ps-team-card__action">
               <button type="button" class="ps-team-card__action-link" (click)="openTeamDetails(t)">
@@ -717,7 +725,7 @@
 
       <div class="ps-row">
         <div class="ps-card ps-card--half">
-          <h3 class="ps-card__title">Candidate Funnel</h3>
+          <h3 class="ps-card__title">Visible Candidate Analyses</h3>
           <div class="ps-empty-sm" *ngIf="(data.candidateAnalytics?.candidatesAnalyzed || 0) === 0">
             No candidates analyzed in this period.
           </div>
@@ -731,7 +739,7 @@
                 data.candidateAnalytics?.candidatesAnalyzed || 0
               }}</span>
             </div>
-            <div class="ps-funnel__row">
+            <div class="ps-funnel__row" *ngIf="data.candidateAnalytics?.aiEnhancementVerified">
               <span class="ps-funnel__label">AI Enhanced</span>
               <div class="ps-funnel__bar-wrap">
                 <div
@@ -749,7 +757,10 @@
               }}</span>
             </div>
           </div>
-          <div class="ps-acceptance-rate">
+          <div
+            class="ps-acceptance-rate"
+            *ngIf="data.candidateAnalytics?.aiEnhancementVerified; else noVerifiedAiEnhancement"
+          >
             <span class="ps-acceptance-rate__label">AI Enhanced Rate</span>
             <span
               class="ps-acceptance-rate__val"
@@ -759,13 +770,16 @@
               >{{ data.aiEffectiveness?.aiEnhancedRate || 0 }}%</span
             >
           </div>
+          <ng-template #noVerifiedAiEnhancement>
+            <p class="ps-meta">AI involvement is not verified for these analyses.</p>
+          </ng-template>
         </div>
 
         <div class="ps-card ps-card--half">
-          <h3 class="ps-card__title">AI Effectiveness</h3>
+          <h3 class="ps-card__title">Recruiter Operation Events</h3>
           <div class="ps-funnel">
             <div class="ps-funnel__row">
-              <span class="ps-funnel__label">AI Rank</span>
+              <span class="ps-funnel__label">Rank / analysis</span>
               <div class="ps-funnel__bar-wrap">
                 <div
                   class="ps-funnel__bar ps-funnel__bar--indigo"
@@ -802,7 +816,7 @@
             </div>
           </div>
           <div class="ps-meta">
-            Counts are based on recruiter AI Rank and Match endpoint calls in the selected period.
+            Counts are successful recruiter operation events in the selected period.
           </div>
         </div>
       </div>
@@ -838,8 +852,8 @@
 
       <app-admin-chart
         class="ps-chart-block"
-        title="AI Usage by Recruiter"
-        subtitle="All-time AI evaluation and scoring calls per recruiter"
+        title="Recruiter Operation Events by Recruiter"
+        subtitle="All-time successful match and analysis events per recruiter"
         mode="horizontal-bar"
         tone="indigo"
         [height]="260"

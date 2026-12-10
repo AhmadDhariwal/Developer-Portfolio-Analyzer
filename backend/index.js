@@ -9,6 +9,12 @@ const localApiOnly = process.argv.includes('--api-only');
 if (localApiOnly && env.NODE_ENV !== 'development') {
   throw Error('--api-only is available only in development.');
 }
+const runtimeMode = localApiOnly
+  ? 'api'
+  : String(process.env.APP_PROCESS_ROLE || 'combined').trim();
+if (!['api', 'worker', 'combined'].includes(runtimeMode))
+  throw Error('APP_PROCESS_ROLE must be api, worker or combined.');
+const { startPlatformWorkers } = require('./src/core/workers/workerCatalog');
 
 const express = require('express');
 const cors = require('cors');
@@ -43,43 +49,16 @@ const weeklyReportroute = require('./src/modules/weekly-reports/weeklyReport.rou
 const interviewPreproute = require('./src/modules/interview-prep/interviewPrep.routes');
 const careerSprintroute = require('./src/modules/career-sprint/careerSprint.routes');
 const newsroute = require('./src/modules/news/newsRoutes');
-const {
-  startNewsIngestionScheduler,
-  stopNewsIngestionScheduler,
-} = require('./src/modules/news/services/newsService');
 const supportroute = require('./src/modules/support/support.routes');
 const previewroute = require('./src/modules/workflows/preview.routes');
 const { auditLogMiddleware } = require('./src/core/middleware/auditLogMiddleware');
 const { requestContextMiddleware } = require('./src/core/middleware/requestContextMiddleware');
 const { globalRateLimiter } = require('./src/core/middleware/securityMiddleware');
 const { metricsMiddleware, metricsHandler } = require('./src/core/observability/metricsService');
+const { mountMetricsRouter } = require('./src/core/observability/metricRoute');
 const { initTracing, shutdownTracing } = require('./src/core/observability/tracingService');
 const superAdminRoutes = require('./src/modules/super-admin/routes/super-admin.routes');
-const {
-  startEmailRetryWorker,
-  stopEmailRetryWorker,
-} = require('./src/core/messaging/emailRetryQueueService');
-const {
-  startIntegrationSyncWorker,
-  stopIntegrationSyncWorker,
-} = require('./src/modules/integrations/services/integrationSyncService');
-const {
-  startJobSourceSyncWorker,
-  stopJobSourceSyncWorker,
-} = require('./src/modules/jobs/services/jobSourceSyncService');
-const {
-  startWeeklyReportScheduler,
-  stopWeeklyReportScheduler,
-} = require('./src/modules/weekly-reports/services/weeklyReportService');
 const { initRedisCache, closeRedisCache } = require('./src/core/cache/redisCacheService');
-const {
-  startInterviewQuestionIngestionScheduler,
-  stopInterviewQuestionIngestionScheduler,
-} = require('./src/modules/interview-prep/services/interviewQuestionIngestionService');
-const {
-  startInterviewQuestionMaintenanceScheduler,
-  stopInterviewQuestionMaintenanceScheduler,
-} = require('./src/modules/interview-prep/services/interviewQuestionMaintenanceService');
 const {
   getSettingsSnapshotSync,
   getSettings,
@@ -141,6 +120,8 @@ app.use(
     crossOriginEmbedderPolicy: false,
   }),
 );
+app.get('/metrics', metricsHandler);
+app.use(metricsMiddleware);
 app.use(cors());
 app.use(async (_req, res, next) => {
   try {
@@ -170,7 +151,7 @@ app.use((req, res, next) => {
     const path = String(req.path || req.originalUrl || '');
     if (path.startsWith('/api/super-admin')) return next();
     if (path.startsWith('/api/auth')) return next();
-    if (path === '/' || path.startsWith('/metrics') || path.startsWith('/uploads')) return next();
+    if (path === '/' || path.startsWith('/uploads')) return next();
 
     return res.status(503).json({
       message: 'Platform is under maintenance. Please try again later.',
@@ -187,7 +168,7 @@ app.use(
   require('./src/core/middleware/publicUploadAccess'),
   express.static(require('./src/core/storage/publicImageStorageService').root()),
 );
-app.use(metricsMiddleware);
+
 if (shouldLogRequests) {
   app.use((req, _res, next) => {
     logger.info('request', {
@@ -205,37 +186,36 @@ app.get('/', (req, res) => {
   res.send('DevInsight AI API is running...');
 });
 
-app.use('/api/auth', authroute);
-app.use('/api/github', githubroute);
-app.use('/api/resume', resumroute);
-app.use('/api/analysis', analysisroute);
-app.use('/api/dashboard', dashboardroute);
-app.use('/api/super-admin', superAdminRoutes);
-app.use('/api/skillgap', skillgaproute);
-app.use('/api/recommendations', recommendationsroute);
-app.use('/api/profile', profileroute);
-app.use('/api/courses', courseroute);
-app.use('/api/jobs', jobroute);
-app.use('/api/notifications', notificationroute);
-app.use('/api/audit-logs', auditroute);
-app.use('/api/workflows', workflowroute);
-app.use('/api/ai-versions', aiversionsroute);
-app.use('/api/tenant', tenantroute);
-app.use('/api/skill-graph', skillgraphroute);
-app.use('/api/integrations', integrationsroute);
-app.use('/api/simulator', scenarioroute);
-app.use('/api/public-profiles', publicProfileroute);
-app.use('/api/recruiter', recruiterroute);
-app.use('/api/recruiter-hub', recruiterHubRoute);
-app.use('/api/admin', adminroute);
-app.use('/api/admin-console', adminConsoleroute);
-app.use('/api/weekly-reports', weeklyReportroute);
-app.use('/api/interview-prep', interviewPreproute);
-app.use('/api/career-sprints', careerSprintroute);
-app.use('/api/news', newsroute);
-app.use('/api/support', supportroute);
-app.use('/api/preview', previewroute);
-app.get('/metrics', metricsHandler);
+mountMetricsRouter(app, '/api/auth', authroute);
+mountMetricsRouter(app, '/api/github', githubroute);
+mountMetricsRouter(app, '/api/resume', resumroute);
+mountMetricsRouter(app, '/api/analysis', analysisroute);
+mountMetricsRouter(app, '/api/dashboard', dashboardroute);
+mountMetricsRouter(app, '/api/super-admin', superAdminRoutes);
+mountMetricsRouter(app, '/api/skillgap', skillgaproute);
+mountMetricsRouter(app, '/api/recommendations', recommendationsroute);
+mountMetricsRouter(app, '/api/profile', profileroute);
+mountMetricsRouter(app, '/api/courses', courseroute);
+mountMetricsRouter(app, '/api/jobs', jobroute);
+mountMetricsRouter(app, '/api/notifications', notificationroute);
+mountMetricsRouter(app, '/api/audit-logs', auditroute);
+mountMetricsRouter(app, '/api/workflows', workflowroute);
+mountMetricsRouter(app, '/api/ai-versions', aiversionsroute);
+mountMetricsRouter(app, '/api/tenant', tenantroute);
+mountMetricsRouter(app, '/api/skill-graph', skillgraphroute);
+mountMetricsRouter(app, '/api/integrations', integrationsroute);
+mountMetricsRouter(app, '/api/simulator', scenarioroute);
+mountMetricsRouter(app, '/api/public-profiles', publicProfileroute);
+mountMetricsRouter(app, '/api/recruiter', recruiterroute);
+mountMetricsRouter(app, '/api/recruiter-hub', recruiterHubRoute);
+mountMetricsRouter(app, '/api/admin', adminroute);
+mountMetricsRouter(app, '/api/admin-console', adminConsoleroute);
+mountMetricsRouter(app, '/api/weekly-reports', weeklyReportroute);
+mountMetricsRouter(app, '/api/interview-prep', interviewPreproute);
+mountMetricsRouter(app, '/api/career-sprints', careerSprintroute);
+mountMetricsRouter(app, '/api/news', newsroute);
+mountMetricsRouter(app, '/api/support', supportroute);
+mountMetricsRouter(app, '/api/preview', previewroute);
 
 app.use((error, req, res, next) => {
   if (
@@ -279,10 +259,7 @@ const initializeRedisAtStartup = async () => {
 
 let server;
 let shutdownPromise;
-const workerStops = [];
-const startWorker = (start, stop) => {
-  if (start() !== null) workerStops.push(stop);
-};
+let workers;
 const closeResources = async () => {
   await Promise.allSettled([closeRedisCache(), shutdownTracing()]);
   await require('mongoose').disconnect();
@@ -299,38 +276,26 @@ const startServer = async () => {
   if (await startupCancelled()) return;
   await initializeRedisAtStartup();
   if (await startupCancelled()) return;
-  let retention;
-  let courses;
   if (!localApiOnly) {
-    retention = require('./src/modules/notifications/services/notificationRetentionService');
-    if (process.env.COURSES_MAINTENANCE_ENABLED !== 'false') {
-      courses = require('./src/modules/courses/services/courseCatalogMaintenanceService');
-    }
     await initTracing();
     if (await startupCancelled()) return;
   }
   await startSettingsSynchronization();
   if (await startupCancelled()) return;
 
+  if (runtimeMode !== 'api') workers = startPlatformWorkers({ mode: runtimeMode });
+  if (runtimeMode === 'worker') {
+    await workers.ready;
+    if (!shutdownPromise) logger.info('worker runtime started', { mode: runtimeMode });
+    return;
+  }
+
   server = app.listen(PORT, localApiOnly ? 'localhost' : undefined, () => {
     logger.info('server started', { port: PORT });
-    if (localApiOnly) {
-      logger.info('development API-only mode: loopback listener; background workers disabled.');
+    if (runtimeMode === 'api') {
+      logger.info('API-only runtime started', { loopback: localApiOnly });
       return;
     }
-    startWorker(retention.start, retention.stop);
-    startWorker(startEmailRetryWorker, stopEmailRetryWorker);
-    startWorker(startIntegrationSyncWorker, stopIntegrationSyncWorker);
-    startWorker(startJobSourceSyncWorker, stopJobSourceSyncWorker);
-    startWorker(startNewsIngestionScheduler, stopNewsIngestionScheduler);
-    if (courses) startWorker(courses.start, courses.stop);
-    if (process.env.WEEKLY_REPORT_PROCESS_ROLE !== 'api')
-      startWorker(startWeeklyReportScheduler, stopWeeklyReportScheduler);
-    startWorker(startInterviewQuestionIngestionScheduler, stopInterviewQuestionIngestionScheduler);
-    startWorker(
-      startInterviewQuestionMaintenanceScheduler,
-      stopInterviewQuestionMaintenanceScheduler,
-    );
     getSettings().catch((err) => logger.warn('settings warmup failed', { error: err?.message }));
 
     // Warn if GitHub token is missing (will hit rate limits very quickly)
@@ -383,7 +348,7 @@ const shutdown = () => {
       server.close(resolve);
       server.closeIdleConnections();
     });
-    const drains = workerStops.splice(0).map((stop) => Promise.resolve().then(stop));
+    const drains = [workers?.stop()];
     drains.push(require('./src/modules/notifications/services/notificationStreamService').stop());
     const results = await Promise.allSettled([listenerClosed, ...drains]);
     if (results.some((result) => result.status === 'rejected')) {

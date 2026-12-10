@@ -1,0 +1,60 @@
+{
+  "measuredAt": "2026-12-05T12:59:27Z",
+  "branch": "fix/architect-1",
+  "headCommit": "99eb89c65807e9696d7f8f6cf8f4135b65201c7f",
+  "environment": {
+    "browser": "Google Chrome (C:/Program Files/Google/Chrome/Application/chrome.exe)",
+    "database": "mongodb-memory-server (isolated disposable replica per verification run)",
+    "redisInstalledLocally": false
+  },
+  "angularUnitTests": {
+    "command": "npx ng test --watch=false --include src/app/core/services/workspace-route-preloader.service.spec.ts --include src/app/core/layouts/main-layout/navbar/navbar.component.spec.ts --include src/app/features/recruiter/services/recruiter-hub.service.spec.ts --include src/app/features/admin/admin-routing.module.spec.ts --include src/app/shared/components/direct-applications/direct-applications-ui.spec.ts --include src/app/core/guards/recruiter-guards.spec.ts --include src/app/shared/services/auth.service.spec.ts --include src/app/core/interceptors/auth.interceptor.spec.ts",
+    "testFilesPassed": 8,
+    "testFilesTotal": 8,
+    "testsPassed": 75,
+    "testsFailed": 0,
+    "suites": [
+      { "file": "src/app/core/services/workspace-route-preloader.service.spec.ts", "tests": 6, "passed": 6 },
+      { "file": "src/app/shared/services/auth.service.spec.ts", "tests": 13, "passed": 13 },
+      { "file": "src/app/core/guards/recruiter-guards.spec.ts", "tests": 3, "passed": 3 },
+      { "file": "src/app/core/interceptors/auth.interceptor.spec.ts", "tests": 5, "passed": 5 },
+      { "file": "src/app/features/recruiter/services/recruiter-hub.service.spec.ts", "tests": 4, "passed": 4 },
+      { "file": "src/app/features/admin/admin-routing.module.spec.ts", "tests": 20, "passed": 20 },
+      { "file": "src/app/shared/components/direct-applications/direct-applications-ui.spec.ts", "tests": 6, "passed": 6 },
+      { "file": "src/app/core/layouts/main-layout/navbar/navbar.component.spec.ts", "tests": 18, "passed": 18 }
+    ]
+  },
+  "typeScriptCheck": {
+    "command": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+    "exitCode": 0
+  },
+  "productionBuild": {
+    "command": "npx ng build --configuration production --stats-json",
+    "exitCode": 0,
+    "initialRawBytes": 467212,
+    "initialGzipBytes": 135187,
+    "initialAssetCount": 13,
+    "lazyAssetCount": 141,
+    "overBudgetWarnings": 0
+  },
+  "prettierCheck": {
+    "command": "node frontend/node_modules/prettier/bin/prettier.cjs --config frontend/.prettierrc --check ...",
+    "filesChecked": 7,
+    "exitCode": 0
+  },
+  "nodeSyntaxCheck": {
+    "command": "node --check backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+    "exitCode": 0
+  },
+  "gitWhitespaceChecks": {
+    "gitDiffCheckExitCode": 0,
+    "gitDiffCachedCheckExitCode": 0
+  },
+  "browserVerification": {
+    "primaryVariantPassed": 19,
+    "primaryVariantTotal": 19,
+    "freshVariantPassed": 19,
+    "freshVariantTotal": 19,
+    "artifact": "backend/verification/platform/p1.8g.3/BROWSER-VERIFICATION.json"
+  }
+}

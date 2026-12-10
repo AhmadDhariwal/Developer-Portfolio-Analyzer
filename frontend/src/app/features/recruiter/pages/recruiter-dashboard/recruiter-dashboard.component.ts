@@ -1,21 +1,45 @@
+import { CommonModule } from '@angular/common';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { finalize } from 'rxjs/operators';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { ActivityTimelineComponent } from '../../components/activity-timeline/activity-timeline.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterPerformanceChartComponent } from '../../components/recruiter-performance-chart/recruiter-performance-chart.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { AuthService } from '../../../../shared/services/auth.service';
+import { WorkspaceRoutePreloaderService } from '../../../../core/services/workspace-route-preloader.service';
 import { RecruiterHubService } from '../../services/recruiter-hub.service';
 import { TenantContextService } from '../../../../shared/services/tenant-context.service';
 
 @Component({
   selector: 'app-recruiter-dashboard',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterLink,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    RecruiterStatCardComponent,
+    RecruiterPerformanceChartComponent,
+    ActivityTimelineComponent,
+  ],
   templateUrl: './recruiter-dashboard.component.html',
   styleUrl: './recruiter-dashboard.component.scss',
 })
 export class RecruiterDashboardComponent implements OnInit {
   readonly policies = inject(OrganizationPolicyState);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly authService = inject(AuthService, { optional: true });
+  private readonly routePreloader = inject(WorkspaceRoutePreloaderService, { optional: true });
+  private cancelRoutePreload?: () => void;
+  private dashboardRequest?: Subscription;
   loading = true;
   error = '';
   metricsReady = false;
@@ -27,22 +51,28 @@ export class RecruiterDashboardComponent implements OnInit {
     private readonly hubService: RecruiterHubService,
     private readonly router: Router,
     private readonly tenantContext: TenantContextService,
-  ) {}
+  ) {
+    this.destroyRef.onDestroy(() => this.cancelRoutePreload?.());
+  }
 
   ngOnInit(): void {
     this.loadDashboard();
   }
 
   loadDashboard(): void {
+    this.dashboardRequest?.unsubscribe();
     this.loading = true;
     this.error = '';
     this.metricsReady = false;
     this.insightsReady = false;
     this.chartsReady = false;
 
-    this.hubService
+    this.dashboardRequest = this.hubService
       .getDashboard()
-      .pipe(finalize(() => this.cdr.markForCheck()))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.cdr.markForCheck()),
+      )
       .subscribe({
         next: (dashboard) => {
           this.dashboard = this.normalizeDashboard(dashboard);
@@ -68,6 +98,8 @@ export class RecruiterDashboardComponent implements OnInit {
           this.insightsReady = true;
           this.chartsReady = true;
           this.loading = false;
+          this.cancelRoutePreload?.();
+          this.cancelRoutePreload = this.routePreloader?.scheduleForRole('recruiter');
         },
         error: (err) => {
           this.error = err?.error?.message || 'Unable to load recruiter dashboard.';
@@ -83,7 +115,10 @@ export class RecruiterDashboardComponent implements OnInit {
   }
 
   get successRateLabel(): string {
-    return `${Number(this.dashboard?.metrics?.successRate || 0)}% success`;
+    const value = this.dashboard?.reporting
+      ? this.dashboard.reporting.matches.shortlistConversion
+      : this.dashboard?.metrics?.successRate;
+    return typeof value === 'number' ? `${value}% of matches shortlisted` : 'No matches';
   }
 
   get activityTrendLabel(): string {
@@ -217,6 +252,7 @@ export class RecruiterDashboardComponent implements OnInit {
     const payload = response?.dashboard || response || {};
     const defaults = this.defaultDashboard();
     return {
+      reporting: payload?.reporting || null,
       profile: {
         ...defaults.profile,
         ...(payload?.profile || {}),

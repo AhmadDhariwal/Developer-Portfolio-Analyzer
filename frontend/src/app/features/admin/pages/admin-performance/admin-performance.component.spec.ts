@@ -165,7 +165,7 @@ describe('AdminPerformanceComponent', () => {
     expect(text).toContain('Total Members');
     expect(text).toContain('Active Recruiters');
     expect(text).toContain('Team Engagement Score');
-    expect(text).toContain('Hiring Close Rate');
+    expect(text).toContain('Job closure rate');
   });
 
   it('describes the Skill Gap Trends as candidate analysis data', () => {

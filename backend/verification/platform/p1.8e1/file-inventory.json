@@ -1,0 +1,120 @@
+{
+  "branch": "fix/architecture",
+  "head": "0c84e69bb1f289124cf53b671f4ac0541b4b4c54",
+  "target": null,
+  "source": [
+    {
+      "path": "backend/src/core/messaging/emailAuditService.js",
+      "change": "modified",
+      "sha256": "7A5C1326FF91D366A49D67220B44B300DAF2A09E009FB2002654722FE28D04D6"
+    },
+    {
+      "path": "backend/src/core/messaging/emailRetryQueueService.js",
+      "change": "modified",
+      "sha256": "43842D81E07D07668AB73F3F32D5793A27625CE02B14A3B8C46557B765291EF4"
+    },
+    {
+      "path": "backend/src/core/messaging/emailService.js",
+      "change": "modified",
+      "sha256": "C7EA4C455656234B1059CEC5A69E7805ED978093A6C85E2502FFFEA59F6A2F3B"
+    },
+    {
+      "path": "backend/src/core/messaging/invitationEmailService.js",
+      "change": "modified",
+      "sha256": "90AFEB69AAE96FBB460863E1C92BD3934BC9BAAC465F1796F58617CD1BE98C9D"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/recruiterController.js",
+      "change": "modified",
+      "sha256": "CD88B17ADA7D8F8CB8889198EC818014C66C95B15691E0C277D8D397569069A7"
+    },
+    {
+      "path": "backend/src/modules/admin/controllers/tenantcontroller.js",
+      "change": "modified",
+      "sha256": "7EA0625FD796235BAE1AC4B626AF9D95255692A4556E70D2392A4910C717E84E"
+    },
+    {
+      "path": "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+      "change": "modified",
+      "sha256": "57101795E74297E4C5155959196032D9468E9FBE4DE41E3C354F9A3FD34CFBF7"
+    },
+    {
+      "path": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "change": "modified",
+      "sha256": "13BDDC35D36C6CF69B6CB58B6937A5E56F1A7B1A61C9A76155A2047ACD38F622"
+    },
+    {
+      "path": "backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js",
+      "change": "modified",
+      "sha256": "2A7840C99D0E0F8456A6CF390A25B08A4ABD257C9FB34EE0BC10868CBED1AA79"
+    },
+    {
+      "path": "backend/src/tests/admin/organizationGovernance.integration.test.js",
+      "change": "modified",
+      "sha256": "965F90B25A3C0BB0F655344EBC023690230D67CB5F8FC292E20E3B5156122B9C"
+    },
+    {
+      "path": "backend/src/tests/admin/invitationDelivery.integration.test.js",
+      "change": "added",
+      "sha256": "F693D836EEC68E9993B09F473F68BB3CC264060D260B32FF4A7536EABBC2D04F"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-console/admin-console.component.ts",
+      "change": "modified",
+      "sha256": "F1E561B241B4B77BAFA835E01E8965C1D44B72E39E25BD657C5C3585F870CD57"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-recruiters/admin-recruiters.component.ts",
+      "change": "modified",
+      "sha256": "97EED588A147A255BFA76C7B883F98B997117E361A302AF435E0B6C5C3597C1F"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/organization-invitations/organization-invitations.component.ts",
+      "change": "modified",
+      "sha256": "6101A7ACF3B7456C86712D0B6A5CEE42D43734F6129463A3F84670FE19FF2B88"
+    },
+    {
+      "path": "frontend/src/app/features/admin/services/admin-hiring.service.ts",
+      "change": "modified",
+      "sha256": "8430A718B76F9349427FEAF92667F762D141700B74A43B8D4E6B4CC8C311E614"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/pages/team-management/team-management.component.ts",
+      "change": "modified",
+      "sha256": "4693984F2C290AECFDAB7A07FD04881FAE38538D2E43A832B14D5239689A4F76"
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "backend/verification/platform/p1.8e1/IMPLEMENTATION-REPORT.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8e1/INVITATION-DISPATCH-MATRIX.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8e1/DELIVERY-STATE-AND-RECOVERY-CONTRACT.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8e1/TEST-EVIDENCE.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8e1/FINAL-ACCEPTANCE.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8e1/file-inventory.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8e1/git-preservation-report.md",
+      "change": "added"
+    }
+  ],
+  "repositoryMoves": [],
+  "repositoryDeletes": [],
+  "priorStagedPathsPreserved": 12
+}

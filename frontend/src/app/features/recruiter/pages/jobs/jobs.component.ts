@@ -1,10 +1,18 @@
+import { CommonModule } from '@angular/common';
 import { DestroyRef as PolicyDestroyRef } from '@angular/core';
 import { takeUntilDestroyed as takeUntilPolicyDestroyed } from '@angular/core/rxjs-interop';
 import { OrganizationPolicyState } from '../../../../shared/services/organization-policy-state.service';
 import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { OrganizationPolicyNoticeComponent } from '../../../../shared/components/organization-policy-notice/organization-policy-notice.component';
+import { UiErrorStateComponent } from '../../../../shared/components/ui-error-state/ui-error-state.component';
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { JobCardComponent } from '../../components/job-card/job-card.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+import { RecruiterStatCardComponent } from '../../components/recruiter-stat-card/recruiter-stat-card.component';
 import { RecruiterJobService } from '../../services/recruiter-job.service';
 
 type ConfirmState = {
@@ -16,7 +24,19 @@ type ConfirmState = {
 
 @Component({
   selector: 'app-recruiter-jobs',
-  standalone: false,
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    OrganizationPolicyNoticeComponent,
+    UiErrorStateComponent,
+    LoaderComponent,
+    EmptyStateComponent,
+    RecruiterStatCardComponent,
+    JobCardComponent,
+    ConfirmDialogComponent,
+  ],
   templateUrl: './jobs.component.html',
   styleUrl: './jobs.component.scss',
 })

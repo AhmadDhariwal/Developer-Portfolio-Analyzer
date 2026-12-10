@@ -1,8 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Observable, combineLatest, forkJoin, throwError } from 'rxjs';
-import { catchError, finalize, tap } from 'rxjs/operators';
+import { Observable, combineLatest, forkJoin, of, throwError } from 'rxjs';
+import { catchError, finalize, shareReplay, tap } from 'rxjs/operators';
 
 import {
   OrganizationConfigurationPatch,
@@ -33,7 +33,14 @@ export class OrganizationConfigurationStore {
   readonly context = signal('');
 
   private epoch = 0;
+  private organizationId = '';
   private loadSequence = 0;
+  private verifiedSeed: {
+    epoch: number;
+    governance: OrganizationGovernance;
+    seededAt: number;
+  } | null = null;
+  private activeLoad: { epoch: number; request$: Observable<unknown> } | null = null;
 
   constructor() {
     const auth = inject(AuthService);
@@ -53,7 +60,12 @@ export class OrganizationConfigurationStore {
           : '';
         if (key === this.context()) return;
         this.context.set(key);
+        this.organizationId = user
+          ? String(state.organizationId || user['organizationId'] || '')
+          : '';
         this.epoch++;
+        this.verifiedSeed = null;
+        this.activeLoad = null;
         this.committed.set(null);
         this.preferences.set(null);
         this.loading.set(false);
@@ -63,18 +75,57 @@ export class OrganizationConfigurationStore {
       });
   }
 
+  captureGovernanceEpoch(): number {
+    return this.epoch;
+  }
+
+  isCurrentGovernanceEpoch(epoch: number): boolean {
+    return this.epoch === epoch;
+  }
+
+  seedVerifiedGovernance(governance: OrganizationGovernance, epoch: number): void {
+    if (
+      !this.isCurrentGovernanceEpoch(epoch) ||
+      typeof governance?.version !== 'number' ||
+      !governance.organization?._id ||
+      (this.organizationId && governance.organization._id !== this.organizationId)
+    )
+      return;
+    this.verifiedSeed = {
+      epoch,
+      governance,
+      seededAt: Date.now(),
+    };
+  }
+
   load(): Observable<unknown> {
+    if (this.activeLoad && this.activeLoad.epoch === this.epoch) {
+      return this.activeLoad.request$;
+    }
+
     const epoch = this.epoch;
     const request = ++this.loadSequence;
+    const seed =
+      this.verifiedSeed &&
+      this.verifiedSeed.epoch === epoch &&
+      Date.now() - this.verifiedSeed.seededAt <= 5000
+        ? this.verifiedSeed.governance
+        : null;
+    this.verifiedSeed = null;
+
     this.loading.set(true);
     this.error.set('');
-    return forkJoin({
-      governance: this.api.getGovernance(),
+    const request$ = forkJoin({
+      governance: seed ? of(seed) : this.api.getGovernance(),
       preferences: this.console.getPreferences(),
     }).pipe(
       tap(({ governance, preferences }) => {
         if (epoch !== this.epoch || request !== this.loadSequence) return;
-        if (preferences.organization.governanceVersion !== governance.version)
+        if (
+          preferences.organization._id !== governance.organization._id ||
+          (this.organizationId && governance.organization._id !== this.organizationId) ||
+          preferences.organization.governanceVersion !== governance.version
+        )
           throw new HttpErrorResponse({
             status: 409,
             error: {
@@ -103,8 +154,12 @@ export class OrganizationConfigurationStore {
       }),
       finalize(() => {
         if (epoch === this.epoch && request === this.loadSequence) this.loading.set(false);
+        if (this.activeLoad?.request$ === request$) this.activeLoad = null;
       }),
+      shareReplay({ bufferSize: 1, refCount: true }),
     );
+    this.activeLoad = { epoch, request$ };
+    return request$;
   }
 
   save(patch: Omit<OrganizationConfigurationPatch, 'expectedVersion'>): Observable<unknown> {
@@ -116,6 +171,7 @@ export class OrganizationConfigurationStore {
     return this.api.updateGovernance({ ...patch, expectedVersion: current.version }).pipe(
       tap((response) => {
         if (epoch === this.epoch) {
+          this.verifiedSeed = null;
           this.committed.set({ ...current, ...response });
           this.tenant.syncOrganization?.({
             id: response.organization._id,
@@ -148,6 +204,7 @@ export class OrganizationConfigurationStore {
       .pipe(
         tap((response) => {
           if (epoch !== this.epoch) return;
+          this.verifiedSeed = null;
           this.preferences.set(response);
           this.committed.set({
             ...current,

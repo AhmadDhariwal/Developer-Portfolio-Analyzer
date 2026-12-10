@@ -1,0 +1,321 @@
+{
+  "branch": "fix/architect-1",
+  "head": "a10d14a2687cc41aa5f8ff55a1e4ea95d05c6bc8",
+  "targetBranch": null,
+  "initialStagedAndPreserved": [
+    {
+      "change": "M",
+      "path": "backend/src/core/messaging/emailRetryQueueService.js",
+      "headBlob": "4de3e629ba0af7dc72280531ae3bb052de590ad7",
+      "indexBlob": "0b7b3bed47c4f10868f72d34dc096caf6e5706bd"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/workers/workerCatalog.js",
+      "headBlob": "51c277db80697231ad004f10d29e4bcef905aede",
+      "indexBlob": "cd146f1623fe26c8105596cabe8613705de347b2"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/workers/workerRuntime.js",
+      "headBlob": "1eb437da28dabb393c37569e6dd86a601a9e929b",
+      "indexBlob": "f38656511bcf28f7e2b3f2804da650df6ef4e80c"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/courses/services/courseCatalogMaintenanceService.js",
+      "headBlob": "b0d4dc497b9542ff6f2aebdb34b608e44bd30995",
+      "indexBlob": "e11dd0397a32b7329f2983e0839aca4d52e459f2"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/interview-prep/services/interviewQuestionIngestionService.js",
+      "headBlob": "6db339cdcb8469d7cc1ff069b5ee72f5c9a65bd1",
+      "indexBlob": "2532ef92afed8b7433492050d3de9c44bc7d778d"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportDueSlot.js",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "f1292581e12a5e17f1fac9f7c3ab7fe7bfed0ba9"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js",
+      "headBlob": "74124096e84a6739c187d1c1cacfff837cab8789",
+      "indexBlob": "cfd9306c3f7523779311b016101be53a8c94d2a5"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/core/workerResilience.integration.test.js",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "3bd933a60cefde70fa9cddb84fef82e2a2a6c5a5"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/fixtures/platformWorkerResilienceProcess.cjs",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "e86a96557fafadd9a61af194230da37c5800450c"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/FAILURE-EVIDENCE.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "9d04ae2addaacb9c80df1eff73393b1934b6d6b7"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/FILE-INVENTORY.json",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "ace52fefd3c4d4474eba535fe855f0f5e821a0f5"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/FINAL-ACCEPTANCE.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "0fa62d99b066e4087012cea717abac55629ce063"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/GIT-PRESERVATION-REPORT.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "fe189699ec0ec95268b6e8cb23904454966c2cd1"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/IMPLEMENTATION-REPORT.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "9098390421cb889fb5068c9f650911bb4ba07f82"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/PERFORMANCE-EVIDENCE.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "57fa98096f48a18f202054f151aff1515a6a6920"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/PRODUCTION-GATES.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "9bb4531607ebd9c297253c1ea2e3e224937c5012"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8e2.1/SCHEDULER-RECOVERY-MATRIX.md",
+      "headBlob": "0000000000000000000000000000000000000000",
+      "indexBlob": "8e41ac503e35e3dd7314190c0b73d2ccf9c4c85c"
+    }
+  ],
+  "f1WorkingTree": [
+    {
+      "change": "M",
+      "path": "backend/src/core/ai/aiProviderManager.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/ai/aiservice.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/ai/aiTaskService.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/core/ai/aiUsageLedger.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/core/ai/aiUsagePricing.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/core/ai/aiUsageScope.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/core/middleware/authmiddleware.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/github/services/githubservice.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/interview-prep/providers/interviewAIProvider.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/recommendations/services/recommendationGenerationService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/resume/services/resumeservice.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/skill-gap/skillgapcontroller.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/super-admin/services/superAdminAnalyticsService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/workflows/analysiscontroller.js"
+    },
+    {
+      "change": "M",
+      "path": "backend/src/modules/workflows/services/workflowExecutorService.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/core/aiUsage.integration.test.js"
+    },
+    {
+      "change": "A",
+      "path": "backend/src/tests/fixtures/aiUsageFixture.cjs"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/AI-COVERAGE-MATRIX.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/FILE-INVENTORY.json"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/FINAL-ACCEPTANCE.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/GIT-PRESERVATION-REPORT.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/IMPLEMENTATION-REPORT.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/REMAINING-LIMITATIONS.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/TEST-EVIDENCE.md"
+    },
+    {
+      "change": "A",
+      "path": "backend/verification/platform/p1.8f1/USAGE-AND-COST-CONTRACT.md"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.html"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts"
+    }
+  ],
+  "finalTestedSources": [
+    {
+      "path": "backend/src/core/ai/aiProviderManager.js",
+      "sha256": "80cfce5d4381f186527a179ffc2dce31840f23879f4ce0649a3c45543686c1cf"
+    },
+    {
+      "path": "backend/src/core/ai/aiservice.js",
+      "sha256": "4a6350a8aa737302e3941a38613d9287afdac23774bd52d224843359110548c2"
+    },
+    {
+      "path": "backend/src/core/ai/aiTaskService.js",
+      "sha256": "9370bcafee96733312c45d8dab4ad40ab174fc238e3511221035354a99bdd50f"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageLedger.js",
+      "sha256": "9047ff69fc3a4f1a30922b0a0f7ee8cf7641587f26f4d44e5143252e154f41a3"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsagePricing.js",
+      "sha256": "51456da6f7c8abe713f1b87ccb1d903c223b59913b519213309557cb521f49cb"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageScope.js",
+      "sha256": "0b3259da141dc8fe87961d86680668e3f105a965f406aaecfd6c348421f39324"
+    },
+    {
+      "path": "backend/src/core/middleware/authmiddleware.js",
+      "sha256": "e4ca0ccc84b28bb44a4ab340cda2c0efdcee23b890f4cba814f8bdf36f75de64"
+    },
+    {
+      "path": "backend/src/modules/github/services/githubservice.js",
+      "sha256": "09888ebe4ab281a1dfe7b034995bdd613e7075d69195b272a66aee2e5232b472"
+    },
+    {
+      "path": "backend/src/modules/interview-prep/providers/interviewAIProvider.js",
+      "sha256": "47a7d647e2cb89dd28e23d8d1c423966bcedc51c32af85ca533726133fd785b4"
+    },
+    {
+      "path": "backend/src/modules/recommendations/services/recommendationGenerationService.js",
+      "sha256": "a87df764e7633c19413bdc3c63f94730f023842365795adcce3df3e9b1d48f12"
+    },
+    {
+      "path": "backend/src/modules/resume/services/resumeservice.js",
+      "sha256": "77cddaa6d0043bad18f814fb9e5c91f45631bea0cf85733927773b1e95af1788"
+    },
+    {
+      "path": "backend/src/modules/skill-gap/skillgapcontroller.js",
+      "sha256": "6cb38c914eadae923f5cfbaa2894476a969cabdd140a06924d021122ae61384b"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/superAdminAnalyticsService.js",
+      "sha256": "dcb413dedfecd2f14ce9034e8584a4d9d784f2757aa4374c616626eb407a91aa"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js",
+      "sha256": "6370d05fe650ad65c3e7f6a64c8a6109eaf34da2659f927c62bc37f920285892"
+    },
+    {
+      "path": "backend/src/modules/workflows/analysiscontroller.js",
+      "sha256": "2da1dbd3cb09e62ab3e2dc02eb6c0b7d5751e65f57365ac74ea1d55155532304"
+    },
+    {
+      "path": "backend/src/modules/workflows/services/workflowExecutorService.js",
+      "sha256": "8f4bb5e97e8592dc324a3a383e48fdadd5d385239c5807d02107433be9407dce"
+    },
+    {
+      "path": "backend/src/tests/core/aiUsage.integration.test.js",
+      "sha256": "6bf3ef358ceefafeab4b2e08aeb1a10bb798f9f39a901a89e87db9b147e2ad23"
+    },
+    {
+      "path": "backend/src/tests/fixtures/aiUsageFixture.cjs",
+      "sha256": "5797c0255604e84d8d10fc71a22f4e31fd77acf0373af3f8d44efad765e586e4"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+      "sha256": "513ddb2cf70611fb78339798d4613f7138103541438778c73f2c81d96cfb21ff"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/platform-analytics-health.spec.ts",
+      "sha256": "9235e4339cfaa9a8e4add1ded13652ddf9a75d0cdff672e91a9be4785e2038b7"
+    }
+  ],
+  "verifiedBuildOutputs": [
+    {
+      "path": "frontend/dist/frontend/browser/index.html",
+      "sha256": "84836e8273bd4550a2e0af79b4fd3b48524352f3c5b202e6011c5b51c38ffb0f"
+    },
+    {
+      "path": "frontend/dist/frontend/browser/chunk-HWCCZ4UZ.js",
+      "sha256": "d11dc52b4c57ba99723caa2bd0c1b42e698b06c1cb236468b73a8d9800491cb0"
+    },
+    {
+      "path": "frontend/dist/frontend/browser/main-PUL7ZK7D.js",
+      "sha256": "3fdd352e0f869c33acefa343d4060b55c25a024336628e6d3aa5cc46b80f6c3b"
+    }
+  ],
+  "moved": [],
+  "deleted": []
+}

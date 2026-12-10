@@ -98,6 +98,7 @@ export class JobsComponent implements OnInit, OnDestroy {
   private token = 0;
   contextOwner = '';
   private lastLoadedAt = 0;
+  private wasCoolingDown = false;
   private timer: ReturnType<typeof setInterval> | undefined;
   constructor(
     readonly actions: JobActionsService,
@@ -190,8 +191,14 @@ export class JobsComponent implements OnInit, OnDestroy {
       }),
     );
     this.timer = setInterval(() => {
-      this.now = Date.now();
-      this.cdr.markForCheck();
+      const now = Date.now();
+      const maxRetryAt = Math.max(this.retryAt, this.hiddenRetryAt, this.actions.retryAt);
+      const active = maxRetryAt > now;
+      if (active || this.wasCoolingDown) {
+        this.now = now;
+        this.cdr.markForCheck();
+      }
+      this.wasCoolingDown = active;
     }, 1000);
   }
   ngOnDestroy(): void {

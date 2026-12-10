@@ -1263,6 +1263,7 @@ Return valid JSON only: { "focusAreas": ["allowed_code"] }`.trim();
   try {
     aiResult = await Promise.race([
       aiService.runAIAnalysis(prompt, fallback, 0, {
+        feature: 'resume-analysis',
         timeoutMs: RESUME_AI_TIMEOUT_MS,
         signal: controller.signal
       }),

@@ -1,0 +1,150 @@
+{
+  "branch": "fix/architecture",
+  "head": "e6172c09c22afeacef91bc4df626562e39d136af",
+  "integrationTarget": null,
+  "sourceAndTests": [
+    {
+      "path": "backend/src/modules/admin/services/adminConsoleService.js",
+      "sha256": "E15AC27825955EA94403A0E1C22DB6EBDA445D1236A7598E07E751097094319B",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/admin/services/teamAnalyticsService.js",
+      "sha256": "8C5FFEAFB56980D597B9A5F897C3A41FD82966A6836F84BD2C544B131298B837",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/recruiterAnalyticsService.js",
+      "sha256": "428494A874B2038B362EC6C2F28D537C0E8019EAAA8E1D9B401AA9DC147193EA",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/recruiterDashboardService.js",
+      "sha256": "84B66E1A777284A217CC737A16B21CEAA892AC38FFFF5A83F08E4916EC1417F0",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/recruiter/services/hub/recruiterReportingService.js",
+      "sha256": "5A1911FB8157B34E8A70A74CCA0A5C85CE105E56D675606A772C9D50C2D03D58",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/super-admin/dto/platformResponses.js",
+      "sha256": "AB171303AA1A1341E18992762928C0662B503284B326A5651EC05957E426F2EC",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/recruiterDirectoryMetricsService.js",
+      "sha256": "EBD096B75236DBBE4A2AFD8CE7EB5627C3389738C913888E0E2BE3D67BDCDE3A",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/modules/super-admin/services/superAdminAnalyticsService.js",
+      "sha256": "4B20521E7EECE2F6C74985AA039A835DE320FB4C544CDEC20F5DE8351618A6B1",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.html",
+      "sha256": "871A323137C3F51398BD32A663C19A503961D2B853A9BABBA8DD25EF1EC9C7ED",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-dashboard/admin-dashboard.component.spec.ts",
+      "sha256": "2DD5966718CD503F66616E2EFDA0B260C90C1BECF73F5C375A26D1EFB71710B8",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.html",
+      "sha256": "DAEF8937DFD62521C32D1A62E22CBAB81DC8A46ACF0B271357F8B62B9C49A1FA",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.spec.ts",
+      "sha256": "F851DA3BE76C4CCFC6919BD311E4275654F854EADA14B443383471BF1B610FBB",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.component.ts",
+      "sha256": "77DF818AA25337234D12093FE5BDB61AE33501302B4C432667C3A366EF3A75C5",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/admin/pages/admin-performance/admin-performance.service.ts",
+      "sha256": "07F5A5253FCE936E8871815398348BEEFC4CEA3833309A1124A830D159A9172A",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-analytics/recruiter-analytics.component.html",
+      "sha256": "CDDD9DC492AEB335286C56CAC809413AFA24EA3C1DB036A42AB7535CC2F49FBA",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-analytics/recruiter-analytics.component.ts",
+      "sha256": "4B0FB2F0BD19ECFD8D7215624D6AA0D405A1706F5AB9199DC062517E4B9B77E1",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-dashboard/recruiter-dashboard.component.html",
+      "sha256": "8D8F4C5B1048028D7E34613FD6C26042C266FAABB3B6CACAA25B00AF6014A68A",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-dashboard/recruiter-dashboard.component.ts",
+      "sha256": "CE7F4598F76DA4574765EAB1D59289F2A0FFADC3C1139EF03A6C17AC4F6464F8",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.html",
+      "sha256": "4CA2F3C6FC3024BEBDB0494EEDDB0E48CEFA6C65AE6ED6B16FD9A899285824D2",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/analytics/sa-analytics.component.ts",
+      "sha256": "A0641BC75D6603389D22FE8053E5F30B5A2C1AA7B76467FA9CF91E695BFE142C",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/recruiters/components/sa-recruiter-analytics-drawer.component.ts",
+      "sha256": "01224D5F6C157DB8160FAE2418B29E06B950FC45EB92F56E5D5365E7A89DC6FC",
+      "change": "modified"
+    },
+    {
+      "path": "backend/src/tests/recruiter/reportingConsistency.integration.test.js",
+      "sha256": "4C04005E0A6CC8172B744C1289396C78BA20E71A8F1743966D6CCCA86A5210D6",
+      "change": "added"
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "backend/verification/platform/p1.8c1/CANONICAL-METRIC-CONTRACT.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c1/CROSS-MODULE-PARITY-MATRIX.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c1/FINAL-ACCEPTANCE.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c1/IMPLEMENTATION-REPORT.md",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c1/TEST-EVIDENCE.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c1/file-inventory.json",
+      "change": "added"
+    },
+    {
+      "path": "backend/verification/platform/p1.8c1/git-preservation-report.md",
+      "change": "added"
+    }
+  ],
+  "repositoryMoves": [],
+  "repositoryDeletions": [],
+  "priorStagedPathsPreserved": 65
+}

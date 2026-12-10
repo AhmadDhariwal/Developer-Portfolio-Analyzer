@@ -1,0 +1,3182 @@
+{
+  "environment": {
+    "node": "v24.19.0",
+    "os": "win32",
+    "arch": "x64",
+    "logicalCpus": 8,
+    "memoryBytes": 21264392192,
+    "database": "disposable local MongoDB replica set",
+    "topology": "real route modules on fixture Express; no external load balancer, scheduler fleet, or TLS",
+    "measuredAt": "2026-12-03T11:46:59.831Z",
+    "mongoVersion": "8.2.6"
+  },
+  "api": {
+    "normal": {
+      "inserted": {
+        "organizations": 2,
+        "users": 84,
+        "candidates": 80,
+        "jobs": 20,
+        "analyses": 81,
+        "auditRows": 80,
+        "teams": 1,
+        "memberships": 3
+      },
+      "totalCollectionsBeforeLoad": {
+        "users": 84,
+        "organizations": 2,
+        "memberships": 3,
+        "teams": 1,
+        "jobs": 20,
+        "auditlogs": 80,
+        "analyses": 81,
+        "recruitermatches": 0,
+        "notifications": 0,
+        "emaildeliveryjobs": 0,
+        "platformsettings": 1
+      },
+      "byOperation": {
+        "developer-summary": {
+          "samples": 32,
+          "concurrency": 4,
+          "elapsedMs": 859.344,
+          "requestsPerSecond": 37.238,
+          "errorRate": 0,
+          "statuses": {
+            "200": 32
+          },
+          "p50Ms": 102.055,
+          "p95Ms": 153.96,
+          "p99Ms": 174.804,
+          "mongoCommands": {
+            "find": 480,
+            "aggregate": 160
+          },
+          "mongoCommandsPerRequest": 20,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "find:analyses": {
+              "stages": [
+                "$clusterTime",
+                "FETCH",
+                "IXSCAN",
+                "PROJECTION_DEFAULT",
+                "SORT"
+              ],
+              "indexes": ["userId_1_updatedAt_-1_createdAt_-1"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 1
+                }
+              ]
+            }
+          }
+        },
+        "recruiter-candidates": {
+          "samples": 32,
+          "concurrency": 4,
+          "elapsedMs": 3961.364,
+          "requestsPerSecond": 8.078,
+          "errorRate": 0,
+          "statuses": {
+            "200": 32
+          },
+          "p50Ms": 496.516,
+          "p95Ms": 843.103,
+          "p99Ms": 1360.648,
+          "mongoCommands": {
+            "find": 404,
+            "aggregate": 102,
+            "abortTransaction": 37,
+            "commitTransaction": 32
+          },
+          "mongoCommandsPerRequest": 17.969,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$add",
+                "$and",
+                "$anyElementTrue",
+                "$arrayElemAt",
+                "$clusterTime",
+                "$concatArrays",
+                "$cond",
+                "$const",
+                "$convert",
+                "$cursor",
+                "$divide",
+                "$eq",
+                "$expr",
+                "$facet",
+                "$filter",
+                "$floor",
+                "$group",
+                "$gt",
+                "$gte",
+                "$ifNull",
+                "$in",
+                "$internalFacetTeeConsumer",
+                "$isArray",
+                "$isNumber",
+                "$let",
+                "$log",
+                "$lt",
+                "$lte",
+                "$map",
+                "$match",
+                "$max",
+                "$min",
+                "$multiply",
+                "$ne",
+                "$not",
+                "$objectToArray",
+                "$or",
+                "$pow",
+                "$project",
+                "$reduce",
+                "$set",
+                "$setUnion",
+                "$size",
+                "$slice",
+                "$sort",
+                "$sortArray",
+                "$strLenCP",
+                "$subtract",
+                "$sum",
+                "$switch",
+                "$trim",
+                "EQ_LOOKUP",
+                "FETCH",
+                "IXSCAN",
+                "PROJECTION_SIMPLE",
+                "coscan",
+                "filter",
+                "group",
+                "ixscan_generic",
+                "ixseek",
+                "limit",
+                "nlj",
+                "project",
+                "seek",
+                "union",
+                "unwind"
+              ],
+              "indexes": [
+                "organizationId_1_isPublic_1_role_1_isActive_1__id_1",
+                "userId_1",
+                "userId_1_analyzedAt_-1",
+                "userId_1_githubAnalysisVersion_1_updatedAt_-1"
+              ],
+              "executions": [
+                {
+                  "docsExamined": 130,
+                  "keysExamined": 131,
+                  "returned": 65,
+                  "executionTimeMs": 36
+                }
+              ]
+            }
+          }
+        },
+        "recruiter-dashboard": {
+          "samples": 32,
+          "concurrency": 4,
+          "elapsedMs": 2753.641,
+          "requestsPerSecond": 11.621,
+          "errorRate": 0,
+          "statuses": {
+            "200": 32
+          },
+          "p50Ms": 340.193,
+          "p95Ms": 452.058,
+          "p99Ms": 452.059,
+          "mongoCommands": {
+            "find": 544,
+            "aggregate": 96,
+            "commitTransaction": 32
+          },
+          "mongoCommandsPerRequest": 21,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 2
+                }
+              ]
+            },
+            "find:jobs": {
+              "stages": ["$clusterTime", "FETCH", "IXSCAN"],
+              "indexes": ["organizationId_1_recruiterId_1_updatedAt_-1"],
+              "executions": [
+                {
+                  "docsExamined": 20,
+                  "keysExamined": 20,
+                  "returned": 20,
+                  "executionTimeMs": 1
+                }
+              ]
+            },
+            "find:auditlogs": {
+              "stages": [
+                "$clusterTime",
+                "FETCH",
+                "IXSCAN",
+                "LIMIT",
+                "PROJECTION_SIMPLE"
+              ],
+              "indexes": ["organizationId_1_actor_1_timestamp_-1"],
+              "executions": [
+                {
+                  "docsExamined": 80,
+                  "keysExamined": 80,
+                  "returned": 80,
+                  "executionTimeMs": 5
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$and",
+                "$clusterTime",
+                "$eq",
+                "FETCH",
+                "GROUP",
+                "IXSCAN",
+                "filter",
+                "group",
+                "ixseek",
+                "limit",
+                "nlj",
+                "project",
+                "seek"
+              ],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 8
+                }
+              ]
+            }
+          }
+        },
+        "admin-overview": {
+          "samples": 32,
+          "concurrency": 4,
+          "elapsedMs": 940.822,
+          "requestsPerSecond": 34.013,
+          "errorRate": 0,
+          "statuses": {
+            "200": 32
+          },
+          "p50Ms": 109.283,
+          "p95Ms": 153.706,
+          "p99Ms": 172.329,
+          "mongoCommands": {
+            "find": 224,
+            "aggregate": 192
+          },
+          "mongoCommandsPerRequest": 13,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$clusterTime",
+                "GROUP",
+                "IXSCAN",
+                "group",
+                "ixscan_generic",
+                "project"
+              ],
+              "indexes": [
+                "organizationId_1_isPublic_1_role_1_isActive_1__id_1"
+              ],
+              "executions": [
+                {
+                  "docsExamined": 0,
+                  "keysExamined": 4,
+                  "returned": 1,
+                  "executionTimeMs": 2
+                }
+              ]
+            },
+            "aggregate:jobs": {
+              "stages": [
+                "$clusterTime",
+                "COUNT_SCAN",
+                "GROUP",
+                "group",
+                "ixseek",
+                "project"
+              ],
+              "indexes": ["organizationId_1"],
+              "executions": [
+                {
+                  "docsExamined": 0,
+                  "keysExamined": 20,
+                  "returned": 1,
+                  "executionTimeMs": 1
+                }
+              ]
+            }
+          }
+        },
+        "super-admin-dashboard": {
+          "samples": 32,
+          "concurrency": 4,
+          "elapsedMs": 1183.889,
+          "requestsPerSecond": 27.03,
+          "errorRate": 0,
+          "statuses": {
+            "200": 32
+          },
+          "p50Ms": 147.592,
+          "p95Ms": 180.706,
+          "p99Ms": 188.852,
+          "mongoCommands": {
+            "find": 160,
+            "aggregate": 512
+          },
+          "mongoCommandsPerRequest": 21,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$clusterTime",
+                "COLLSCAN",
+                "GROUP",
+                "group",
+                "project",
+                "scan"
+              ],
+              "indexes": [],
+              "executions": [
+                {
+                  "docsExamined": 84,
+                  "keysExamined": 0,
+                  "returned": 4,
+                  "executionTimeMs": 1
+                }
+              ]
+            },
+            "aggregate:jobs": {
+              "stages": [
+                "$clusterTime",
+                "COLLSCAN",
+                "GROUP",
+                "group",
+                "project",
+                "scan"
+              ],
+              "indexes": [],
+              "executions": [
+                {
+                  "docsExamined": 20,
+                  "keysExamined": 0,
+                  "returned": 1,
+                  "executionTimeMs": 3
+                }
+              ]
+            },
+            "aggregate:analyses": {
+              "stages": [
+                "$and",
+                "$clusterTime",
+                "$gte",
+                "$lt",
+                "COLLSCAN",
+                "GROUP",
+                "filter",
+                "group",
+                "project",
+                "scan"
+              ],
+              "indexes": [],
+              "executions": [
+                {
+                  "docsExamined": 81,
+                  "keysExamined": 0,
+                  "returned": 1,
+                  "executionTimeMs": 4
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "inserted": {
+        "organizations": 2,
+        "users": 804,
+        "candidates": 800,
+        "jobs": 200,
+        "analyses": 801,
+        "auditRows": 800,
+        "teams": 1,
+        "memberships": 3
+      },
+      "totalCollectionsBeforeLoad": {
+        "users": 888,
+        "organizations": 4,
+        "memberships": 6,
+        "teams": 2,
+        "jobs": 220,
+        "auditlogs": 880,
+        "analyses": 882,
+        "recruitermatches": 0,
+        "notifications": 0,
+        "emaildeliveryjobs": 0,
+        "platformsettings": 1
+      },
+      "byOperation": {
+        "developer-summary": {
+          "samples": 60,
+          "concurrency": 12,
+          "elapsedMs": 1771.749,
+          "requestsPerSecond": 33.865,
+          "errorRate": 0,
+          "statuses": {
+            "200": 60
+          },
+          "p50Ms": 342.99,
+          "p95Ms": 418.587,
+          "p99Ms": 458.131,
+          "mongoCommands": {
+            "find": 901,
+            "aggregate": 300
+          },
+          "mongoCommandsPerRequest": 20.017,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 1
+                }
+              ]
+            },
+            "find:analyses": {
+              "stages": [
+                "$clusterTime",
+                "FETCH",
+                "IXSCAN",
+                "PROJECTION_DEFAULT",
+                "SORT"
+              ],
+              "indexes": ["userId_1_updatedAt_-1_createdAt_-1"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 1
+                }
+              ]
+            }
+          }
+        },
+        "recruiter-candidates": {
+          "samples": 60,
+          "concurrency": 12,
+          "elapsedMs": 3067.495,
+          "requestsPerSecond": 19.56,
+          "errorRate": 0,
+          "statuses": {
+            "200": 60
+          },
+          "p50Ms": 574.335,
+          "p95Ms": 749.346,
+          "p99Ms": 771.823,
+          "mongoCommands": {
+            "find": 480,
+            "aggregate": 120,
+            "commitTransaction": 60
+          },
+          "mongoCommandsPerRequest": 11,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 1
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$add",
+                "$and",
+                "$anyElementTrue",
+                "$arrayElemAt",
+                "$clusterTime",
+                "$concatArrays",
+                "$cond",
+                "$const",
+                "$convert",
+                "$cursor",
+                "$divide",
+                "$eq",
+                "$expr",
+                "$facet",
+                "$filter",
+                "$floor",
+                "$group",
+                "$gt",
+                "$gte",
+                "$ifNull",
+                "$in",
+                "$internalFacetTeeConsumer",
+                "$isArray",
+                "$isNumber",
+                "$let",
+                "$log",
+                "$lt",
+                "$lte",
+                "$map",
+                "$match",
+                "$max",
+                "$min",
+                "$multiply",
+                "$ne",
+                "$not",
+                "$objectToArray",
+                "$or",
+                "$pow",
+                "$project",
+                "$reduce",
+                "$set",
+                "$setUnion",
+                "$size",
+                "$slice",
+                "$sort",
+                "$sortArray",
+                "$strLenCP",
+                "$subtract",
+                "$sum",
+                "$switch",
+                "$trim",
+                "EQ_LOOKUP",
+                "FETCH",
+                "IXSCAN",
+                "PROJECTION_SIMPLE",
+                "coscan",
+                "filter",
+                "group",
+                "ixscan_generic",
+                "ixseek",
+                "limit",
+                "nlj",
+                "project",
+                "seek",
+                "union",
+                "unwind"
+              ],
+              "indexes": [
+                "organizationId_1_isPublic_1_role_1_isActive_1__id_1",
+                "userId_1",
+                "userId_1_analyzedAt_-1",
+                "userId_1_githubAnalysisVersion_1_updatedAt_-1"
+              ],
+              "executions": [
+                {
+                  "docsExamined": 1282,
+                  "keysExamined": 1283,
+                  "returned": 641,
+                  "executionTimeMs": 220
+                }
+              ]
+            }
+          }
+        },
+        "recruiter-dashboard": {
+          "samples": 60,
+          "concurrency": 12,
+          "elapsedMs": 6179.16,
+          "requestsPerSecond": 9.71,
+          "errorRate": 0,
+          "statuses": {
+            "200": 60
+          },
+          "p50Ms": 1148.445,
+          "p95Ms": 1312.463,
+          "p99Ms": 1372.967,
+          "mongoCommands": {
+            "find": 1020,
+            "aggregate": 180,
+            "getMore": 180,
+            "commitTransaction": 60
+          },
+          "mongoCommandsPerRequest": 24,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "find:jobs": {
+              "stages": ["$clusterTime", "FETCH", "IXSCAN"],
+              "indexes": ["organizationId_1_recruiterId_1_updatedAt_-1"],
+              "executions": [
+                {
+                  "docsExamined": 200,
+                  "keysExamined": 200,
+                  "returned": 200,
+                  "executionTimeMs": 8
+                }
+              ]
+            },
+            "find:auditlogs": {
+              "stages": [
+                "$clusterTime",
+                "FETCH",
+                "IXSCAN",
+                "LIMIT",
+                "PROJECTION_SIMPLE"
+              ],
+              "indexes": ["organizationId_1_actor_1_timestamp_-1"],
+              "executions": [
+                {
+                  "docsExamined": 500,
+                  "keysExamined": 500,
+                  "returned": 500,
+                  "executionTimeMs": 7
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$and",
+                "$clusterTime",
+                "$eq",
+                "FETCH",
+                "GROUP",
+                "IXSCAN",
+                "filter",
+                "group",
+                "ixseek",
+                "limit",
+                "nlj",
+                "project",
+                "seek"
+              ],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 3
+                }
+              ]
+            }
+          }
+        },
+        "admin-overview": {
+          "samples": 60,
+          "concurrency": 12,
+          "elapsedMs": 1370.17,
+          "requestsPerSecond": 43.79,
+          "errorRate": 0,
+          "statuses": {
+            "200": 60
+          },
+          "p50Ms": 267.601,
+          "p95Ms": 308.527,
+          "p99Ms": 325.918,
+          "mongoCommands": {
+            "find": 420,
+            "aggregate": 360
+          },
+          "mongoCommandsPerRequest": 13,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$clusterTime",
+                "GROUP",
+                "IXSCAN",
+                "group",
+                "ixscan_generic",
+                "project"
+              ],
+              "indexes": [
+                "organizationId_1_isPublic_1_role_1_isActive_1__id_1"
+              ],
+              "executions": [
+                {
+                  "docsExamined": 0,
+                  "keysExamined": 4,
+                  "returned": 1,
+                  "executionTimeMs": 1
+                }
+              ]
+            },
+            "aggregate:jobs": {
+              "stages": [
+                "$clusterTime",
+                "COUNT_SCAN",
+                "GROUP",
+                "group",
+                "ixseek",
+                "project"
+              ],
+              "indexes": ["organizationId_1"],
+              "executions": [
+                {
+                  "docsExamined": 0,
+                  "keysExamined": 200,
+                  "returned": 1,
+                  "executionTimeMs": 3
+                }
+              ]
+            }
+          }
+        },
+        "super-admin-dashboard": {
+          "samples": 60,
+          "concurrency": 12,
+          "elapsedMs": 2948.072,
+          "requestsPerSecond": 20.352,
+          "errorRate": 0,
+          "statuses": {
+            "200": 60
+          },
+          "p50Ms": 603.492,
+          "p95Ms": 853.792,
+          "p99Ms": 863.239,
+          "mongoCommands": {
+            "find": 300,
+            "aggregate": 960
+          },
+          "mongoCommandsPerRequest": 21,
+          "observedQueryPlans": {
+            "find:users": {
+              "stages": ["$clusterTime", "EXPRESS_IXSCAN"],
+              "indexes": ["_id_"],
+              "executions": [
+                {
+                  "docsExamined": 1,
+                  "keysExamined": 1,
+                  "returned": 1,
+                  "executionTimeMs": 0
+                }
+              ]
+            },
+            "aggregate:users": {
+              "stages": [
+                "$clusterTime",
+                "COLLSCAN",
+                "GROUP",
+                "group",
+                "project",
+                "scan"
+              ],
+              "indexes": [],
+              "executions": [
+                {
+                  "docsExamined": 888,
+                  "keysExamined": 0,
+                  "returned": 4,
+                  "executionTimeMs": 3
+                }
+              ]
+            },
+            "aggregate:jobs": {
+              "stages": [
+                "$clusterTime",
+                "COLLSCAN",
+                "GROUP",
+                "group",
+                "project",
+                "scan"
+              ],
+              "indexes": [],
+              "executions": [
+                {
+                  "docsExamined": 220,
+                  "keysExamined": 0,
+                  "returned": 1,
+                  "executionTimeMs": 3
+                }
+              ]
+            },
+            "aggregate:analyses": {
+              "stages": [
+                "$and",
+                "$clusterTime",
+                "$gte",
+                "$lt",
+                "COLLSCAN",
+                "GROUP",
+                "filter",
+                "group",
+                "project",
+                "scan"
+              ],
+              "indexes": [],
+              "executions": [
+                {
+                  "docsExamined": 882,
+                  "keysExamined": 0,
+                  "returned": 1,
+                  "executionTimeMs": 5
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "mongoIndexes": {
+    "users": {
+      "declared": [
+        {
+          "key": {
+            "organizationId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "email": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "isActive": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "isPublic": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "onboardingCompleted": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "googleId": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "githubId": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "isPublic": 1,
+            "role": 1,
+            "isActive": 1,
+            "_id": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "isPublic": 1,
+            "role": 1,
+            "isActive": 1,
+            "_id": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "email_1",
+          "key": {
+            "email": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "isActive_1",
+          "key": {
+            "isActive": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "isPublic_1",
+          "key": {
+            "isPublic": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "onboardingCompleted_1",
+          "key": {
+            "onboardingCompleted": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "googleId_1",
+          "key": {
+            "googleId": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "githubId_1",
+          "key": {
+            "githubId": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "isPublic_1_role_1_isActive_1__id_1",
+          "key": {
+            "isPublic": 1,
+            "role": 1,
+            "isActive": 1,
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_isPublic_1_role_1_isActive_1__id_1",
+          "key": {
+            "organizationId": 1,
+            "isPublic": 1,
+            "role": 1,
+            "isActive": 1,
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "organizations": {
+      "declared": [
+        {
+          "key": {
+            "slug": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "ownerId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "isSuspended": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "ownerId": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "ownerId_1",
+          "key": {
+            "ownerId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "isSuspended_1",
+          "key": {
+            "isSuspended": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "ownerId_1_createdAt_-1",
+          "key": {
+            "ownerId": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "memberships": {
+      "declared": [
+        {
+          "key": {
+            "organizationId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "teamId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "userId": 1,
+            "teamId": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "role": 1,
+            "status": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "teamId_1",
+          "key": {
+            "teamId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1",
+          "key": {
+            "userId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_userId_1_teamId_1",
+          "key": {
+            "organizationId": 1,
+            "userId": 1,
+            "teamId": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_role_1_status_1",
+          "key": {
+            "organizationId": 1,
+            "role": 1,
+            "status": 1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "teams": {
+      "declared": [
+        {
+          "key": {
+            "organizationId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "isActive": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "slug": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "isActive": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "isActive_1",
+          "key": {
+            "isActive": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_slug_1",
+          "key": {
+            "organizationId": 1,
+            "slug": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_isActive_1_createdAt_-1",
+          "key": {
+            "organizationId": 1,
+            "isActive": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_createdAt_-1",
+          "key": {
+            "organizationId": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "jobs": {
+      "declared": [
+        {
+          "key": {
+            "organizationId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "recruiterId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "teamId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "published": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "recruiterId": 1,
+            "updatedAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "status": 1,
+            "updatedAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "teamShared": 1,
+            "teamId": 1,
+            "updatedAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "recruiterId_1",
+          "key": {
+            "recruiterId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "teamId_1",
+          "key": {
+            "teamId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "published_1",
+          "key": {
+            "published": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_recruiterId_1_updatedAt_-1",
+          "key": {
+            "organizationId": 1,
+            "recruiterId": 1,
+            "updatedAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_status_1_updatedAt_-1",
+          "key": {
+            "organizationId": 1,
+            "status": 1,
+            "updatedAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_teamShared_1_teamId_1_updatedAt_-1",
+          "key": {
+            "organizationId": 1,
+            "teamShared": 1,
+            "teamId": 1,
+            "updatedAt": -1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "auditlogs": {
+      "declared": [
+        {
+          "key": {
+            "organizationId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "teamId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "deleted": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "timestamp": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "actor": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "teamId": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "action": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "teamId": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "action": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "actor": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "actor": 1,
+            "action": 1,
+            "timestamp": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "teamId_1",
+          "key": {
+            "teamId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "deleted_1",
+          "key": {
+            "deleted": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "timestamp_1",
+          "key": {
+            "timestamp": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "actor_1_timestamp_-1",
+          "key": {
+            "actor": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_timestamp_-1",
+          "key": {
+            "organizationId": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "teamId_1_timestamp_-1",
+          "key": {
+            "teamId": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "action_1_timestamp_-1",
+          "key": {
+            "action": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_teamId_1_timestamp_-1",
+          "key": {
+            "organizationId": 1,
+            "teamId": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_action_1_timestamp_-1",
+          "key": {
+            "organizationId": 1,
+            "action": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_actor_1_timestamp_-1",
+          "key": {
+            "organizationId": 1,
+            "actor": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_actor_1_action_1_timestamp_-1",
+          "key": {
+            "organizationId": 1,
+            "actor": 1,
+            "action": 1,
+            "timestamp": -1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "analyses": {
+      "declared": [
+        {
+          "key": {
+            "userId": 1,
+            "updatedAt": -1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "githubAnalysisVersion": 1,
+            "updatedAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1_updatedAt_-1_createdAt_-1",
+          "key": {
+            "userId": 1,
+            "updatedAt": -1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1_githubAnalysisVersion_1_updatedAt_-1",
+          "key": {
+            "userId": 1,
+            "githubAnalysisVersion": 1,
+            "updatedAt": -1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "recruitermatches": {
+      "declared": [
+        {
+          "key": {
+            "recruiterId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "teamId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "jobId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "candidateId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "recruiterId": 1,
+            "jobId": 1,
+            "candidateId": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "recruiterId": 1,
+            "updatedAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "organizationId": 1,
+            "recruiterId": 1,
+            "jobId": 1,
+            "updatedAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "recruiterId_1",
+          "key": {
+            "recruiterId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "teamId_1",
+          "key": {
+            "teamId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "jobId_1",
+          "key": {
+            "jobId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "candidateId_1",
+          "key": {
+            "candidateId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "recruiterId_1_jobId_1_candidateId_1",
+          "key": {
+            "recruiterId": 1,
+            "jobId": 1,
+            "candidateId": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_recruiterId_1_updatedAt_-1",
+          "key": {
+            "organizationId": 1,
+            "recruiterId": 1,
+            "updatedAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "organizationId_1_recruiterId_1_jobId_1_updatedAt_-1",
+          "key": {
+            "organizationId": 1,
+            "recruiterId": 1,
+            "jobId": 1,
+            "updatedAt": -1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "notifications": {
+      "declared": [
+        {
+          "key": {
+            "userId": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "isRead": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "dedupeKey": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "type": 1,
+            "createdAt": -1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "type": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "notification_type_cursor",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "notification_inbox_cursor",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "isRead": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "notification_unread_cursor",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "organizationId": 1,
+            "teamId": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "notification_scope_cursor",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "security": 1,
+            "isRead": 1,
+            "createdAt": 1,
+            "_id": 1,
+            "userId": 1
+          },
+          "name": "notification_retention_scan",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "userId": 1,
+            "inboxRevision": 1,
+            "_id": 1
+          },
+          "name": "notification_clear_window",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1",
+          "key": {
+            "userId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1_createdAt_-1",
+          "key": {
+            "userId": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1_isRead_1_createdAt_-1",
+          "key": {
+            "userId": 1,
+            "isRead": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1_dedupeKey_1_createdAt_-1",
+          "key": {
+            "userId": 1,
+            "dedupeKey": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "userId_1_type_1_createdAt_-1",
+          "key": {
+            "userId": 1,
+            "type": 1,
+            "createdAt": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "notification_type_cursor",
+          "key": {
+            "userId": 1,
+            "type": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "notification_inbox_cursor",
+          "key": {
+            "userId": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "notification_unread_cursor",
+          "key": {
+            "userId": 1,
+            "isRead": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "notification_scope_cursor",
+          "key": {
+            "userId": 1,
+            "organizationId": 1,
+            "teamId": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "notification_retention_scan",
+          "key": {
+            "security": 1,
+            "isRead": 1,
+            "createdAt": 1,
+            "_id": 1,
+            "userId": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "notification_clear_window",
+          "key": {
+            "userId": 1,
+            "inboxRevision": 1,
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "emaildeliveryjobs": {
+      "declared": [
+        {
+          "key": {
+            "invitationId": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "nextAttemptAt": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        },
+        {
+          "key": {
+            "status": 1,
+            "nextAttemptAt": 1
+          },
+          "name": null,
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "invitationId_1",
+          "key": {
+            "invitationId": 1
+          },
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "nextAttemptAt_1",
+          "key": {
+            "nextAttemptAt": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "status_1_nextAttemptAt_1",
+          "key": {
+            "status": 1,
+            "nextAttemptAt": 1
+          },
+          "unique": false,
+          "partial": null
+        }
+      ]
+    },
+    "platformsettings": {
+      "declared": [
+        {
+          "key": {
+            "scope": 1
+          },
+          "name": null,
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "actual": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "scope_1",
+          "key": {
+            "scope": 1
+          },
+          "unique": true,
+          "partial": null
+        }
+      ]
+    }
+  },
+  "redis": {
+    "available": true,
+    "isolatedAuthenticatedRedis": true,
+    "disabled": {
+      "samples": 16,
+      "concurrency": 1,
+      "elapsedMs": 2307.533,
+      "requestsPerSecond": 6.934,
+      "errorRate": 0,
+      "statuses": {
+        "200": 16
+      },
+      "p50Ms": 141.152,
+      "p95Ms": 167.709,
+      "p99Ms": 167.709,
+      "redisEnabled": false
+    },
+    "cold": {
+      "samples": 16,
+      "p50Ms": 143.35,
+      "p95Ms": 170.022,
+      "p99Ms": 170.022,
+      "hits": 16,
+      "misses": 17
+    },
+    "warm": {
+      "samples": 16,
+      "p50Ms": 145.109,
+      "p95Ms": 202.335,
+      "p99Ms": 202.335,
+      "hits": 16,
+      "misses": 1
+    },
+    "summaryKeyCount": 1
+  },
+  "workersAndAi": {
+    "worker": {
+      "executionMs": 179.621,
+      "retentionBefore": 24,
+      "retentionAfter": 0,
+      "outcome": {
+        "deletedCount": 24,
+        "examined": 24,
+        "owners": 1
+      },
+      "retentionScheduledStatus": {
+        "running": false,
+        "enabled": true,
+        "activeTick": false,
+        "intervalMs": 3600000
+      },
+      "emailWorkerStatus": {
+        "running": false,
+        "activeRun": false,
+        "intervalMs": 30000
+      },
+      "emailDueBacklog": 0
+    },
+    "ai": {
+      "requests": 12,
+      "successes": 12,
+      "stubTransportCalls": 12,
+      "p50Ms": 154.993,
+      "p95Ms": 170.219,
+      "p99Ms": 170.219,
+      "providerAttemptMetrics": [
+        {
+          "provider": "gemini",
+          "health": {
+            "requests": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": 0,
+            "averageLatencyMs": 0,
+            "lastSuccessfulAt": null,
+            "lastFailureAt": null,
+            "cooldownRemainingMs": 0
+          }
+        },
+        {
+          "provider": "openai",
+          "health": {
+            "requests": 12,
+            "successes": 12,
+            "failures": 0,
+            "successRate": 100,
+            "averageLatencyMs": 54,
+            "lastSuccessfulAt": "2026-12-03T11:47:54.212Z",
+            "lastFailureAt": null,
+            "cooldownRemainingMs": 0
+          }
+        },
+        {
+          "provider": "groq",
+          "health": {
+            "requests": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": 0,
+            "averageLatencyMs": 0,
+            "lastSuccessfulAt": null,
+            "lastFailureAt": null,
+            "cooldownRemainingMs": 0
+          }
+        },
+        {
+          "provider": "anthropic",
+          "health": {
+            "requests": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": 0,
+            "averageLatencyMs": 0,
+            "lastSuccessfulAt": null,
+            "lastFailureAt": null,
+            "cooldownRemainingMs": 0
+          }
+        },
+        {
+          "provider": "xai",
+          "health": {
+            "requests": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": 0,
+            "averageLatencyMs": 0,
+            "lastSuccessfulAt": null,
+            "lastFailureAt": null,
+            "cooldownRemainingMs": 0
+          }
+        }
+      ]
+    }
+  },
+  "instrumentationOverhead": [
+    {
+      "mode": "off",
+      "samples": 400,
+      "concurrency": 8,
+      "elapsedMs": 527.775,
+      "requestsPerSecond": 757.899,
+      "errorRate": 0,
+      "statuses": {
+        "204": 400
+      },
+      "p50Ms": 10.365,
+      "p95Ms": 15.347,
+      "p99Ms": 16.743
+    },
+    {
+      "mode": "on",
+      "samples": 400,
+      "concurrency": 8,
+      "elapsedMs": 542.079,
+      "requestsPerSecond": 737.899,
+      "errorRate": 0,
+      "statuses": {
+        "204": 400
+      },
+      "p50Ms": 10.55,
+      "p95Ms": 15.912,
+      "p99Ms": 23.27
+    },
+    {
+      "mode": "on",
+      "samples": 400,
+      "concurrency": 8,
+      "elapsedMs": 607.751,
+      "requestsPerSecond": 658.164,
+      "errorRate": 0,
+      "statuses": {
+        "204": 400
+      },
+      "p50Ms": 10.802,
+      "p95Ms": 21.223,
+      "p99Ms": 60.74
+    },
+    {
+      "mode": "off",
+      "samples": 400,
+      "concurrency": 8,
+      "elapsedMs": 449.353,
+      "requestsPerSecond": 890.169,
+      "errorRate": 0,
+      "statuses": {
+        "204": 400
+      },
+      "p50Ms": 8.85,
+      "p95Ms": 12.746,
+      "p99Ms": 24.71
+    }
+  ],
+  "angular": {
+    "initialRawBytes": 4189169,
+    "chunks": [
+      {
+        "name": "chunk-DDKBWM37.js",
+        "initial": false,
+        "rawBytes": 480252,
+        "entryPoint": "src/app/features/recruiter/recruiter.module.ts"
+      },
+      {
+        "name": "chunk-DZYCV22C.js",
+        "initial": false,
+        "rawBytes": 686263,
+        "entryPoint": "src/app/features/super-admin/super-admin.module.ts"
+      },
+      {
+        "name": "chunk-IFIFEDSN.js",
+        "initial": true,
+        "rawBytes": 612583,
+        "entryPoint": null
+      },
+      {
+        "name": "chunk-PMJARRY4.js",
+        "initial": true,
+        "rawBytes": 40957,
+        "entryPoint": null
+      },
+      {
+        "name": "chunk-SQC3JCH4.js",
+        "initial": true,
+        "rawBytes": 7590,
+        "entryPoint": null
+      },
+      {
+        "name": "chunk-TONK5MBT.js",
+        "initial": false,
+        "rawBytes": 986820,
+        "entryPoint": "src/app/features/admin/admin.module.ts"
+      },
+      {
+        "name": "chunk-WQUEUE4S.js",
+        "initial": true,
+        "rawBytes": 1973,
+        "entryPoint": null
+      },
+      {
+        "name": "chunk-XFMVTXYR.js",
+        "initial": false,
+        "rawBytes": 10271,
+        "entryPoint": null
+      },
+      {
+        "name": "chunk-ZNEZMSM5.js",
+        "initial": true,
+        "rawBytes": 155842,
+        "entryPoint": null
+      },
+      {
+        "name": "main-Y4G5OHFU.js",
+        "initial": true,
+        "rawBytes": 3301742,
+        "entryPoint": "src/main.ts"
+      },
+      {
+        "name": "styles-B4WAFHNB.css",
+        "initial": true,
+        "rawBytes": 68482,
+        "entryPoint": "angular:styles/global:styles"
+      }
+    ],
+    "routes": {
+      "developer": {
+        "requestedPath": "/app/dashboard",
+        "finalPath": "/app/dashboard",
+        "api": [
+          {
+            "pathname": "/api/notifications",
+            "initiator": "xmlhttprequest",
+            "startMs": 1352,
+            "endMs": 2011,
+            "durationMs": 658,
+            "transferBytes": 425,
+            "status": 200
+          },
+          {
+            "pathname": "/api/tenant/organizations",
+            "initiator": "xmlhttprequest",
+            "startMs": 1356,
+            "endMs": 1476,
+            "durationMs": 120,
+            "transferBytes": 320,
+            "status": 200
+          },
+          {
+            "pathname": "/api/dashboard/summary",
+            "initiator": "xmlhttprequest",
+            "startMs": 1396,
+            "endMs": 1854,
+            "durationMs": 457,
+            "transferBytes": 10977,
+            "status": 200
+          },
+          {
+            "pathname": "/api/dashboard/integration-analytics",
+            "initiator": "xmlhttprequest",
+            "startMs": 1872,
+            "endMs": 1960,
+            "durationMs": 89,
+            "transferBytes": 475,
+            "status": 200
+          }
+        ],
+        "assets": [
+          {
+            "pathname": "/chunk-SQC3JCH4.js",
+            "initiator": "other",
+            "startMs": 135,
+            "endMs": 380,
+            "durationMs": 245,
+            "transferBytes": 7890
+          },
+          {
+            "pathname": "/chunk-ZNEZMSM5.js",
+            "initiator": "other",
+            "startMs": 135,
+            "endMs": 422,
+            "durationMs": 287,
+            "transferBytes": 156142
+          },
+          {
+            "pathname": "/chunk-PMJARRY4.js",
+            "initiator": "other",
+            "startMs": 135,
+            "endMs": 410,
+            "durationMs": 274,
+            "transferBytes": 41257
+          },
+          {
+            "pathname": "/chunk-WQUEUE4S.js",
+            "initiator": "other",
+            "startMs": 135,
+            "endMs": 391,
+            "durationMs": 256,
+            "transferBytes": 2273
+          },
+          {
+            "pathname": "/chunk-IFIFEDSN.js",
+            "initiator": "other",
+            "startMs": 135,
+            "endMs": 523,
+            "durationMs": 388,
+            "transferBytes": 612883
+          },
+          {
+            "pathname": "/main-Y4G5OHFU.js",
+            "initiator": "script",
+            "startMs": 135,
+            "endMs": 771,
+            "durationMs": 636,
+            "transferBytes": 3302042
+          },
+          {
+            "pathname": "/styles-B4WAFHNB.css",
+            "initiator": "link",
+            "startMs": 143,
+            "endMs": 513,
+            "durationMs": 370,
+            "transferBytes": 68782
+          }
+        ],
+        "navigation": [
+          {
+            "domContentLoadedMs": 1257,
+            "loadEventMs": 1927,
+            "transferBytes": 7520
+          }
+        ]
+      },
+      "recruiter": {
+        "requestedPath": "/app/recruiter",
+        "finalPath": "/app/recruiter/dashboard",
+        "api": [
+          {
+            "pathname": "/api/notifications",
+            "initiator": "xmlhttprequest",
+            "startMs": 846,
+            "endMs": 1285,
+            "durationMs": 440,
+            "transferBytes": 425,
+            "status": 200
+          },
+          {
+            "pathname": "/api/tenant/organizations",
+            "initiator": "xmlhttprequest",
+            "startMs": 849,
+            "endMs": 956,
+            "durationMs": 107,
+            "transferBytes": 1143,
+            "status": 200
+          },
+          {
+            "pathname": "/api/recruiter-hub/capabilities",
+            "initiator": "xmlhttprequest",
+            "startMs": 851,
+            "endMs": 1281,
+            "durationMs": 430,
+            "transferBytes": 1048,
+            "status": 200
+          },
+          {
+            "pathname": "/api/recruiter-hub/profile",
+            "initiator": "xmlhttprequest",
+            "startMs": 852,
+            "endMs": 1281,
+            "durationMs": 428,
+            "transferBytes": 623,
+            "status": 200
+          },
+          {
+            "pathname": "/api/recruiter-hub/analytics/dashboard",
+            "initiator": "xmlhttprequest",
+            "startMs": 857,
+            "endMs": 1301,
+            "durationMs": 444,
+            "transferBytes": 13999,
+            "status": 200
+          }
+        ],
+        "assets": [
+          {
+            "pathname": "/chunk-ZNEZMSM5.js",
+            "initiator": "other",
+            "startMs": 83,
+            "endMs": 153,
+            "durationMs": 70,
+            "transferBytes": 156142
+          },
+          {
+            "pathname": "/chunk-SQC3JCH4.js",
+            "initiator": "other",
+            "startMs": 83,
+            "endMs": 180,
+            "durationMs": 97,
+            "transferBytes": 7890
+          },
+          {
+            "pathname": "/chunk-PMJARRY4.js",
+            "initiator": "other",
+            "startMs": 83,
+            "endMs": 170,
+            "durationMs": 87,
+            "transferBytes": 41257
+          },
+          {
+            "pathname": "/chunk-WQUEUE4S.js",
+            "initiator": "other",
+            "startMs": 83,
+            "endMs": 188,
+            "durationMs": 105,
+            "transferBytes": 2273
+          },
+          {
+            "pathname": "/chunk-IFIFEDSN.js",
+            "initiator": "other",
+            "startMs": 83,
+            "endMs": 238,
+            "durationMs": 155,
+            "transferBytes": 612883
+          },
+          {
+            "pathname": "/main-Y4G5OHFU.js",
+            "initiator": "script",
+            "startMs": 83,
+            "endMs": 332,
+            "durationMs": 248,
+            "transferBytes": 3302042
+          },
+          {
+            "pathname": "/styles-B4WAFHNB.css",
+            "initiator": "link",
+            "startMs": 91,
+            "endMs": 199,
+            "durationMs": 108,
+            "transferBytes": 68782
+          },
+          {
+            "pathname": "/chunk-DDKBWM37.js",
+            "initiator": "script",
+            "startMs": 680,
+            "endMs": 748,
+            "durationMs": 68,
+            "transferBytes": 480552
+          },
+          {
+            "pathname": "/chunk-XFMVTXYR.js",
+            "initiator": "script",
+            "startMs": 764,
+            "endMs": 786,
+            "durationMs": 22,
+            "transferBytes": 10571
+          }
+        ],
+        "navigation": [
+          {
+            "domContentLoadedMs": 680,
+            "loadEventMs": 1102,
+            "transferBytes": 7520
+          }
+        ]
+      },
+      "admin": {
+        "requestedPath": "/app/admin/dashboard",
+        "finalPath": "/app/admin/dashboard",
+        "api": [
+          {
+            "pathname": "/api/notifications",
+            "initiator": "xmlhttprequest",
+            "startMs": 714,
+            "endMs": 933,
+            "durationMs": 219,
+            "transferBytes": 425,
+            "status": 200
+          },
+          {
+            "pathname": "/api/tenant/organizations",
+            "initiator": "xmlhttprequest",
+            "startMs": 717,
+            "endMs": 774,
+            "durationMs": 58,
+            "transferBytes": 1141,
+            "status": 200
+          },
+          {
+            "pathname": "/api/admin/overview",
+            "initiator": "xmlhttprequest",
+            "startMs": 731,
+            "endMs": 867,
+            "durationMs": 136,
+            "transferBytes": 1608,
+            "status": 200
+          },
+          {
+            "pathname": "/api/admin-console/preferences",
+            "initiator": "xmlhttprequest",
+            "startMs": 731,
+            "endMs": 842,
+            "durationMs": 111,
+            "transferBytes": 728,
+            "status": 200
+          },
+          {
+            "pathname": "/api/admin/recruiters",
+            "initiator": "xmlhttprequest",
+            "startMs": 732,
+            "endMs": 914,
+            "durationMs": 182,
+            "transferBytes": 3003,
+            "status": 200
+          },
+          {
+            "pathname": "/api/admin/developers",
+            "initiator": "xmlhttprequest",
+            "startMs": 732,
+            "endMs": 3056,
+            "durationMs": 2324,
+            "transferBytes": 2074,
+            "status": 200
+          },
+          {
+            "pathname": "/api/admin-console/performance",
+            "initiator": "xmlhttprequest",
+            "startMs": 3059,
+            "endMs": 3161,
+            "durationMs": 102,
+            "transferBytes": 11058,
+            "status": 200
+          }
+        ],
+        "assets": [
+          {
+            "pathname": "/chunk-ZNEZMSM5.js",
+            "initiator": "other",
+            "startMs": 37,
+            "endMs": 81,
+            "durationMs": 44,
+            "transferBytes": 156142
+          },
+          {
+            "pathname": "/chunk-SQC3JCH4.js",
+            "initiator": "other",
+            "startMs": 37,
+            "endMs": 83,
+            "durationMs": 46,
+            "transferBytes": 7890
+          },
+          {
+            "pathname": "/chunk-PMJARRY4.js",
+            "initiator": "other",
+            "startMs": 37,
+            "endMs": 81,
+            "durationMs": 44,
+            "transferBytes": 41257
+          },
+          {
+            "pathname": "/chunk-WQUEUE4S.js",
+            "initiator": "other",
+            "startMs": 37,
+            "endMs": 91,
+            "durationMs": 54,
+            "transferBytes": 2273
+          },
+          {
+            "pathname": "/chunk-IFIFEDSN.js",
+            "initiator": "other",
+            "startMs": 37,
+            "endMs": 110,
+            "durationMs": 73,
+            "transferBytes": 612883
+          },
+          {
+            "pathname": "/main-Y4G5OHFU.js",
+            "initiator": "script",
+            "startMs": 37,
+            "endMs": 174,
+            "durationMs": 137,
+            "transferBytes": 3302042
+          },
+          {
+            "pathname": "/styles-B4WAFHNB.css",
+            "initiator": "link",
+            "startMs": 43,
+            "endMs": 104,
+            "durationMs": 60,
+            "transferBytes": 68782
+          },
+          {
+            "pathname": "/chunk-TONK5MBT.js",
+            "initiator": "script",
+            "startMs": 608,
+            "endMs": 640,
+            "durationMs": 32,
+            "transferBytes": 987120
+          },
+          {
+            "pathname": "/chunk-XFMVTXYR.js",
+            "initiator": "script",
+            "startMs": 651,
+            "endMs": 668,
+            "durationMs": 16,
+            "transferBytes": 10571
+          }
+        ],
+        "navigation": [
+          {
+            "domContentLoadedMs": 608,
+            "loadEventMs": 924,
+            "transferBytes": 7520
+          }
+        ]
+      },
+      "super_admin": {
+        "requestedPath": "/super-admin/dashboard",
+        "finalPath": "/super-admin/dashboard",
+        "api": [
+          {
+            "pathname": "/api/super-admin/dashboard",
+            "initiator": "xmlhttprequest",
+            "startMs": 777,
+            "endMs": 1014,
+            "durationMs": 236,
+            "transferBytes": 3253,
+            "status": 200
+          },
+          {
+            "pathname": "/api/super-admin/analytics",
+            "initiator": "xmlhttprequest",
+            "startMs": 778,
+            "endMs": 1668,
+            "durationMs": 890,
+            "transferBytes": 6138,
+            "status": 200
+          },
+          {
+            "pathname": "/api/super-admin/health",
+            "initiator": "xmlhttprequest",
+            "startMs": 779,
+            "endMs": 1051,
+            "durationMs": 272,
+            "transferBytes": 4810,
+            "status": 200
+          }
+        ],
+        "assets": [
+          {
+            "pathname": "/chunk-SQC3JCH4.js",
+            "initiator": "other",
+            "startMs": 82,
+            "endMs": 190,
+            "durationMs": 108,
+            "transferBytes": 7890
+          },
+          {
+            "pathname": "/chunk-ZNEZMSM5.js",
+            "initiator": "other",
+            "startMs": 82,
+            "endMs": 189,
+            "durationMs": 108,
+            "transferBytes": 156142
+          },
+          {
+            "pathname": "/chunk-PMJARRY4.js",
+            "initiator": "other",
+            "startMs": 82,
+            "endMs": 189,
+            "durationMs": 107,
+            "transferBytes": 41257
+          },
+          {
+            "pathname": "/chunk-WQUEUE4S.js",
+            "initiator": "other",
+            "startMs": 82,
+            "endMs": 209,
+            "durationMs": 127,
+            "transferBytes": 2273
+          },
+          {
+            "pathname": "/chunk-IFIFEDSN.js",
+            "initiator": "other",
+            "startMs": 82,
+            "endMs": 212,
+            "durationMs": 130,
+            "transferBytes": 612883
+          },
+          {
+            "pathname": "/main-Y4G5OHFU.js",
+            "initiator": "script",
+            "startMs": 82,
+            "endMs": 334,
+            "durationMs": 252,
+            "transferBytes": 3302042
+          },
+          {
+            "pathname": "/styles-B4WAFHNB.css",
+            "initiator": "link",
+            "startMs": 92,
+            "endMs": 215,
+            "durationMs": 123,
+            "transferBytes": 68782
+          },
+          {
+            "pathname": "/chunk-DZYCV22C.js",
+            "initiator": "script",
+            "startMs": 665,
+            "endMs": 709,
+            "durationMs": 43,
+            "transferBytes": 686563
+          }
+        ],
+        "navigation": [
+          {
+            "domContentLoadedMs": 666,
+            "loadEventMs": 1151,
+            "transferBytes": 7520
+          }
+        ]
+      }
+    },
+    "cleanup": {
+      "browserStopped": true,
+      "temporaryFilesRemoved": 508
+    },
+    "build": {
+      "configuration": "production",
+      "command": "npm run build -- --stats-json --output-path <disposable-output>",
+      "estimatedInitialTransferBytes": 619780,
+      "estimateSource": "Angular CLI rounded display",
+      "warnings": [
+        {
+          "type": "initial",
+          "budgetBytes": 4000000,
+          "rawBytes": 4189169
+        },
+        {
+          "type": "component stylesheet",
+          "surface": "public portfolio",
+          "displayedRawKilobytes": 49.97
+        },
+        {
+          "type": "component stylesheet",
+          "surface": "jobs",
+          "displayedRawKilobytes": 54.4
+        }
+      ]
+    }
+  },
+  "prometheus": {
+    "status": 200,
+    "metricFamilies": [
+      "dpa_http_errors_total",
+      "dpa_http_request_duration_ms",
+      "dpa_http_requests_total",
+      "dpa_news_catalog_articles",
+      "dpa_news_catalog_reads_total",
+      "dpa_news_ingestion_total",
+      "dpa_news_provider_admissions_total",
+      "dpa_news_queue_delay_ms",
+      "dpa_news_topic_articles",
+      "dpa_nodejs_active_handles",
+      "dpa_nodejs_active_handles_total",
+      "dpa_nodejs_active_requests",
+      "dpa_nodejs_active_requests_total",
+      "dpa_nodejs_active_resources",
+      "dpa_nodejs_active_resources_total",
+      "dpa_nodejs_eventloop_lag_max_seconds",
+      "dpa_nodejs_eventloop_lag_mean_seconds",
+      "dpa_nodejs_eventloop_lag_min_seconds",
+      "dpa_nodejs_eventloop_lag_p50_seconds",
+      "dpa_nodejs_eventloop_lag_p90_seconds",
+      "dpa_nodejs_eventloop_lag_p99_seconds",
+      "dpa_nodejs_eventloop_lag_seconds",
+      "dpa_nodejs_eventloop_lag_stddev_seconds",
+      "dpa_nodejs_external_memory_bytes",
+      "dpa_nodejs_gc_duration_seconds",
+      "dpa_nodejs_heap_size_total_bytes",
+      "dpa_nodejs_heap_size_used_bytes",
+      "dpa_nodejs_heap_space_size_available_bytes",
+      "dpa_nodejs_heap_space_size_total_bytes",
+      "dpa_nodejs_heap_space_size_used_bytes",
+      "dpa_nodejs_version_info",
+      "dpa_notification_delivery_lag_seconds",
+      "dpa_notification_email_backlog",
+      "dpa_notification_operation_seconds",
+      "dpa_notification_operations_total",
+      "dpa_notification_stream_connections",
+      "dpa_portfolio_admission_duration_seconds",
+      "dpa_portfolio_admission_total",
+      "dpa_process_cpu_seconds_total",
+      "dpa_process_cpu_system_seconds_total",
+      "dpa_process_cpu_user_seconds_total",
+      "dpa_process_resident_memory_bytes",
+      "dpa_process_start_time_seconds"
+    ]
+  },
+  "cleanup": {
+    "mongoStopped": true,
+    "temporaryFilesRemoved": 385,
+    "productionDataUsed": false
+  },
+  "phase": "P1.8B2",
+  "measurementLimitations": [
+    "Fixture route modules on a dedicated Express app, not deployed ingress or fleet throughput.",
+    "Normal and high runs used different concurrent loads. Cold process startup is not part of endpoint timing.",
+    "Browser captures completed same-origin resources at measured desktop viewport; persistent streams can outlast capture.",
+    "No production traffic, indexes, Redis, worker lag, scrape reachability, credentials or provider costs were verified."
+  ]
+}

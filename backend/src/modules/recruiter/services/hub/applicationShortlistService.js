@@ -236,7 +236,7 @@ async function listApplicationShortlists({ query, ...scope }) {
       const lockedJobs = await Job.collection.updateMany(
         {
           _id: { $in: valid.map((row) => row.jobId) },
-          organizationId: ctx.actor.organizationId,
+          organizationId: ctx.organization._id,
           recruiterId: ctx.actor._id
         },
         { $inc: { recruiterJobAccessRevision: 1 } },

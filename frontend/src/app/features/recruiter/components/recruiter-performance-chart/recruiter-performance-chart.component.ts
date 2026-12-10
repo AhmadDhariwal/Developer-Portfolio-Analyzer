@@ -11,10 +11,11 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { Chart, ChartConfiguration, ChartType, registerables } from 'chart.js';
+import { Chart, ChartConfiguration, ChartType } from 'chart.js';
+import { registerAppCharts } from '../../../../shared/utils/chart-registration';
 import { ThemeService } from '../../../../shared/services/theme.service';
 
-Chart.register(...registerables);
+registerAppCharts();
 
 export type ChartTone = 'indigo' | 'blue' | 'cyan' | 'green' | 'orange' | 'purple';
 export type ChartMode =

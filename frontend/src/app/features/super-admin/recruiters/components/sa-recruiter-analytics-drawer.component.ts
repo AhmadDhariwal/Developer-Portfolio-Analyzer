@@ -43,8 +43,8 @@ import { FormsModule } from '@angular/forms';
                 <strong>{{ data?.matchesGenerated ?? 0 }}</strong>
               </div>
               <div class="sa-drawer__card">
-                <span>Hiring rate</span>
-                <strong>{{ data?.hiringRate ?? 0 }}%</strong>
+                <span>Job closure rate</span>
+                <strong>{{ closureRate === null ? 'No jobs' : closureRate + '%' }}</strong>
               </div>
               <div class="sa-drawer__card">
                 <span>Activity score</span>
@@ -107,11 +107,11 @@ import { FormsModule } from '@angular/forms';
                 </div>
               </div>
               <div class="sa-drawer__bar-row">
-                <span>Hiring rate</span>
+                <span>Job closure rate</span>
                 <div class="sa-drawer__track">
                   <div
                     class="sa-drawer__fill sa-drawer__fill--success"
-                    [style.width.%]="barWidth(data?.hiringRate ?? 0)"
+                    [style.width.%]="barWidth(closureRate ?? 0)"
                   ></div>
                 </div>
               </div>
@@ -352,6 +352,12 @@ export class SaRecruiterAnalyticsDrawerComponent {
   @Output() close = new EventEmitter<void>();
   @Output() assignTeam = new EventEmitter<void>();
   @Output() removeTeam = new EventEmitter<string>();
+
+  get closureRate(): number | null {
+    return this.data?.reporting
+      ? this.data.reporting.jobs.closureRate
+      : (this.data?.hiringRate ?? 0);
+  }
 
   barWidth(value: number, multiplier = 1): number {
     return Math.max(6, Math.min(100, Number(value || 0) * multiplier));

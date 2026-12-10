@@ -1,0 +1,127 @@
+{
+  "pricingAndCliUnit": {
+    "passed": 8,
+    "failed": 0,
+    "cases": [
+      "exact price and model rules",
+      "unknown unsupported usage",
+      "CLI reproducibility",
+      "exact matching and half-open window",
+      "filtered duplicate rejection",
+      "sanitized replay exhaustion and counter initialization"
+    ]
+  },
+  "freshMongoIntegration": {
+    "passed": 1,
+    "failed": 0,
+    "tenantAttempts": [6, 8],
+    "attempts": 14,
+    "executions": 12,
+    "priced": 7,
+    "knownFixtureCostUsdNanos": 6205500,
+    "pendingAfterKill": 1,
+    "concurrentReplayIdempotent": true,
+    "replayFailureObservable": true,
+    "productionDataUsed": false,
+    "temporaryFilesRemoved": 207
+  },
+  "promtool": {
+    "version": "3.5.0",
+    "officialArchiveChecksumVerified": true,
+    "syntax": "pass",
+    "rulesLoaded": 4,
+    "syntheticRuleTests": "pass",
+    "deliveryTested": false
+  },
+  "syntheticReconciliation": {
+    "reportSha256": "fd1cee9402532ac30660f5f77d62b3019156d028d0d4e2f238c76cb1ec42b843",
+    "repeatedOutputByteIdentical": true,
+    "report": {
+      "from": "2026-10-01T00:00:00.000Z",
+      "to": "2026-11-01T00:00:00.000Z",
+      "evidenceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "comparison_requires_review",
+      "groups": [
+        {
+          "provider": "openai",
+          "model": "gpt-fixture-2026-10-01",
+          "confirmedAttempts": 2,
+          "ambiguous": 1,
+          "pending": 0,
+          "unresolved": 0,
+          "retries": 0,
+          "failed": 0,
+          "recovered": 0,
+          "notDispatched": 0,
+          "unknownCost": 1,
+          "missingInput": 1,
+          "missingOutput": 1,
+          "executionsWithId": 0,
+          "known": {
+            "inputTokens": "100",
+            "outputTokens": "30",
+            "costUsdNanos": "500"
+          },
+          "billed": {
+            "inputTokens": "115",
+            "outputTokens": "34",
+            "costUsdNanos": "900"
+          },
+          "billedMinusKnown": {
+            "inputTokens": "15",
+            "outputTokens": "4",
+            "costUsdNanos": "400"
+          },
+          "unmatchedBilling": false
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-fixture-2026-10-02",
+          "confirmedAttempts": 0,
+          "ambiguous": 0,
+          "pending": 0,
+          "unresolved": 0,
+          "retries": 0,
+          "failed": 0,
+          "recovered": 0,
+          "notDispatched": 0,
+          "unknownCost": 0,
+          "missingInput": 0,
+          "missingOutput": 0,
+          "executionsWithId": 0,
+          "known": {
+            "inputTokens": "0",
+            "outputTokens": "0",
+            "costUsdNanos": "0"
+          },
+          "billed": {
+            "inputTokens": "20",
+            "outputTokens": "2",
+            "costUsdNanos": "250"
+          },
+          "billedMinusKnown": {
+            "inputTokens": "20",
+            "outputTokens": "2",
+            "costUsdNanos": "250"
+          },
+          "unmatchedBilling": true
+        }
+      ]
+    },
+    "approvedInvoice": false
+  },
+  "preflight": {
+    "p18hHashesVerified": 19,
+    "mismatches": 0,
+    "stagedPaths": 20
+  },
+  "production": {
+    "configuredModelsVerified": false,
+    "pricingApproval": false,
+    "retainedLogDestinationVerified": false,
+    "alertDeliveryVerified": false,
+    "liveBillableCalls": 0,
+    "deployment": false,
+    "permanentWrites": false
+  }
+}

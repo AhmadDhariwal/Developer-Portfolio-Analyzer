@@ -1,38 +1,85 @@
-import { SaTeamsComponent } from './teams/sa-teams.component';
 import { Routes } from '@angular/router';
-import { SaShellComponent } from './sa-shell.component';
-import { SuperAdminDashboardComponent } from './dashboard/super-admin-dashboard.component';
-import { SaOrganizationsComponent } from './organizations/sa-organizations.component';
-import { SaAdminsComponent } from './admins/sa-admins.component';
-import { SaRecruitersComponent } from './recruiters/sa-recruiters.component';
-import { SaDevelopersComponent } from './developers/sa-developers.component';
-import { SaAnalyticsComponent } from './analytics/sa-analytics.component';
-import { SaSupportComponent } from './support/sa-support.component';
-import { SaUserDetailsComponent } from './user-details/sa-user-details.component';
-import { SuperAdminSettingsComponent } from './settings/super-admin-settings.component';
-import { SaOrganizationDetailComponent } from './organizations/sa-organization-detail.component';
-import { SaPlatformActivityComponent } from './activity/sa-platform-activity.component';
-import { SaSystemHealthComponent } from './health/sa-system-health.component';
 
 export const SUPER_ADMIN_ROUTES: Routes = [
   {
     path: '',
-    component: SaShellComponent,
+    loadComponent: () => import('./sa-shell.component').then((m) => m.SaShellComponent),
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: SuperAdminDashboardComponent },
-      { path: 'organizations', component: SaOrganizationsComponent },
-      { path: 'organizations/:id', component: SaOrganizationDetailComponent },
-      { path: 'activity-logs', component: SaPlatformActivityComponent },
-      { path: 'admins', component: SaAdminsComponent },
-      { path: 'recruiters', component: SaRecruitersComponent },
-      { path: 'developers', component: SaDevelopersComponent },
-      { path: 'teams', component: SaTeamsComponent },
-      { path: 'analytics', component: SaAnalyticsComponent },
-      { path: 'health', component: SaSystemHealthComponent },
-      { path: 'support', component: SaSupportComponent },
-      { path: 'users/:id', component: SaUserDetailsComponent },
-      { path: 'settings', component: SuperAdminSettingsComponent },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./dashboard/super-admin-dashboard.component').then(
+            (m) => m.SuperAdminDashboardComponent,
+          ),
+      },
+      {
+        path: 'organizations',
+        loadComponent: () =>
+          import('./organizations/sa-organizations.component').then(
+            (m) => m.SaOrganizationsComponent,
+          ),
+      },
+      {
+        path: 'organizations/:id',
+        loadComponent: () =>
+          import('./organizations/sa-organization-detail.component').then(
+            (m) => m.SaOrganizationDetailComponent,
+          ),
+      },
+      {
+        path: 'activity-logs',
+        loadComponent: () =>
+          import('./activity/sa-platform-activity.component').then(
+            (m) => m.SaPlatformActivityComponent,
+          ),
+      },
+      {
+        path: 'admins',
+        loadComponent: () =>
+          import('./admins/sa-admins.component').then((m) => m.SaAdminsComponent),
+      },
+      {
+        path: 'recruiters',
+        loadComponent: () =>
+          import('./recruiters/sa-recruiters.component').then((m) => m.SaRecruitersComponent),
+      },
+      {
+        path: 'developers',
+        loadComponent: () =>
+          import('./developers/sa-developers.component').then((m) => m.SaDevelopersComponent),
+      },
+      {
+        path: 'teams',
+        loadComponent: () => import('./teams/sa-teams.component').then((m) => m.SaTeamsComponent),
+      },
+      {
+        path: 'analytics',
+        loadComponent: () =>
+          import('./analytics/sa-analytics.component').then((m) => m.SaAnalyticsComponent),
+      },
+      {
+        path: 'health',
+        loadComponent: () =>
+          import('./health/sa-system-health.component').then((m) => m.SaSystemHealthComponent),
+      },
+      {
+        path: 'support',
+        loadComponent: () =>
+          import('./support/sa-support.component').then((m) => m.SaSupportComponent),
+      },
+      {
+        path: 'users/:id',
+        loadComponent: () =>
+          import('./user-details/sa-user-details.component').then((m) => m.SaUserDetailsComponent),
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./settings/super-admin-settings.component').then(
+            (m) => m.SuperAdminSettingsComponent,
+          ),
+      },
     ],
   },
 ];

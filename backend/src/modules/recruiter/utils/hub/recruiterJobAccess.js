@@ -9,6 +9,9 @@ const { Types } = require('mongoose');
 const workflowBudget = require('./applicationWorkflowBudget');
 const { policyValues, restrictionError } = require('../../../admin/config/organizationPolicies');
 const { platformInSession } = require('../../../admin/services/organizationGovernanceService');
+const {
+  hasRecruiterMembershipFallback
+} = require('../../../../core/middleware/organizationContextResolver');
 
 const denied = (message = 'Job access is unavailable.', statusCode = 403) =>
   Object.assign(new Error(message), { statusCode });
@@ -48,7 +51,7 @@ async function context(scope, session, atomicActorFence = false) {
   // Acquire the existing actor fence as the first transaction operation. Reading
   // actor/organization before this write creates a stale snapshot on every rival
   // commit and repeats those reads on conflict. The filter retains all authority.
-  const actor = atomicActorFence
+  let actor = atomicActorFence
     ? await readWithFence(
         User,
         {
@@ -60,6 +63,28 @@ async function context(scope, session, atomicActorFence = false) {
         { _id: 1, organizationId: 1, role: 1, isActive: 1, sessionRevision: 1 }
       )
     : await User.findOne(actorFilter).session(session).lean();
+  let usesMembershipFallback = false;
+  if (!actor) {
+    const fallbackActor = await User.findById(recruiterId)
+      .session(session)
+      .select('organizationId role isActive sessionRevision')
+      .lean();
+    if (
+      !fallbackActor ||
+      (scope.sessionRevision !== undefined &&
+        Number(fallbackActor.sessionRevision || 0) !== scope.sessionRevision) ||
+      !(await hasRecruiterMembershipFallback(fallbackActor, organizationId, session))
+    )
+      throw denied();
+    await fence(
+      User,
+      fallbackActor,
+      { ...fenceFilter, organizationId: fallbackActor.organizationId ?? null },
+      session
+    );
+    actor = fallbackActor;
+    usesMembershipFallback = true;
+  }
   const organization = atomicActorFence
     ? await readWithFence(
         Organization,
@@ -73,11 +98,11 @@ async function context(scope, session, atomicActorFence = false) {
         .session(session)
         .setOptions(workflowBudget.cursorOptions(session))
         .lean();
-  if (!actor || !organization) throw denied();
+  if (!organization) throw denied();
   const platform = await platformInSession(session);
   if (platform.recruiter?.enableRecruiterAccess === false)
     throw restrictionError('recruiterAccess', 'platform_policy');
-  if (!atomicActorFence)
+  if (!atomicActorFence && !usesMembershipFallback)
     await fence(User, actor, { ...fenceFilter, organizationId: organization._id }, session);
   if (!atomicActorFence)
     await fence(Organization, organization, { isSuspended: { $ne: true } }, session);
@@ -107,7 +132,7 @@ async function context(scope, session, atomicActorFence = false) {
     }
   }
   // Legacy direct organization affiliation keeps creator access, never a team grant.
-  if (memberships.length && !direct && !grants.size)
+  if ((usesMembershipFallback || memberships.length) && !direct && !grants.size)
     throw denied('Organization membership is not active.');
   return {
     recruiterId,

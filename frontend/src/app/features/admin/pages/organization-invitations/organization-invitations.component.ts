@@ -10,7 +10,7 @@ import { ConfirmDialogComponent } from '../../../../shared/components/confirm-di
 import { OrganizationInvitation } from '../../../../shared/models/organization-governance.model';
 import { ApiService } from '../../../../shared/services/api.service';
 import { OrganizationShellComponent } from '../../components/organization-shell/organization-shell.component';
-import { AdminHiringService } from '../../services/admin-hiring.service';
+import { AdminHiringService, InvitationReceipt } from '../../services/admin-hiring.service';
 import { OrganizationConfigurationStore } from '../../services/organization-configuration.store';
 import { AdminConsoleService } from '../admin-console/admin-console.service';
 
@@ -200,9 +200,9 @@ export class OrganizationInvitationsComponent {
         next: (result) => {
           if (context !== this.store.context()) return;
           if (delivery) {
-            const receipt = result as { invitationLink: string; emailSent: boolean };
+            const receipt = result as InvitationReceipt;
             this.message.set(
-              `${success}. ${receipt.emailSent ? 'Email sent by the configured provider.' : 'Email was not delivered. Use the secure invitation link if provided.'}`,
+              `${success}. ${receipt.emailSent ? 'Email sent by the configured provider.' : receipt.deliveryNotice || 'Email was not delivered. Use the secure invitation link if provided.'}`,
             );
             this.deliveryLink.set(receipt.invitationLink || '');
             this.form = { name: '', email: '', teamId: '' };

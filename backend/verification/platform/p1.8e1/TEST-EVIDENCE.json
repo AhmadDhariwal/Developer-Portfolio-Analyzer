@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "branch": "fix/architecture",
+  "head": "0c84e69bb1f289124cf53b671f4ac0541b4b4c54",
+  "productionDataUsed": false,
+  "realEmailsSent": 0,
+  "implementation": {
+    "command": "node --test --test-concurrency=2 --test-reporter=tap backend/src/tests/admin/invitationDelivery.integration.test.js backend/src/tests/admin/invitationAuthorityRevocation.integration.test.js backend/src/tests/admin/organizationGovernance.integration.test.js backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": {
+      "fresh": false,
+      "atomicRollback": true,
+      "authorizedAuditAndSingleSend": true,
+      "postCommitAndLeaseRecovery": true,
+      "inFlightResendDeduplicated": true,
+      "knownRetryTimeoutAndUnconfirmedCrash": true,
+      "invalidatedIntents": true,
+      "manualMode": true,
+      "legacySmtp": true,
+      "providerCalls": 11,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 207,
+        "productionDataUsed": false
+      }
+    }
+  },
+  "freshFinal": {
+    "reviewer": "Separate fresh-fixture verification performed by the implementing agent",
+    "command": "Set DPA_E1_FRESH=1 and DPA_E1_BROWSER_BUILD to the Angular output root, then run node --test --test-reporter=tap backend/src/tests/admin/invitationDelivery.integration.test.js",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "observations": {
+      "fresh": true,
+      "atomicRollback": true,
+      "authorizedAuditAndSingleSend": true,
+      "postCommitAndLeaseRecovery": true,
+      "inFlightResendDeduplicated": true,
+      "knownRetryTimeoutAndUnconfirmedCrash": true,
+      "invalidatedIntents": true,
+      "manualMode": true,
+      "legacySmtp": true,
+      "browser": ["queued delivery notice", "manual share link"],
+      "providerCalls": 12,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 212,
+        "productionDataUsed": false
+      }
+    },
+    "browserRecovery": "The real permission refresh control resolved the initial fixture page's unavailable permission state."
+  },
+  "frontend": {
+    "specCommand": "npm test -- --watch=false --include='**/admin-console.component.spec.ts' --include='**/organization-members.component.spec.ts'",
+    "specsPassed": 23,
+    "filesPassed": 2,
+    "buildCommand": "npm run build -- --output-path <disposable output directory>",
+    "buildPassed": true,
+    "typeCheck": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+    "typeCheckPassed": true,
+    "buildWarnings": [
+      "Initial bundle 4.19 MB against 4.00 MB",
+      "Developer Jobs stylesheet 54.40 kB against 48.00 kB",
+      "Public Portfolio stylesheet 49.97 kB against 48.00 kB"
+    ],
+    "browser": "Headless Edge, production assets and real fixture invitation API with stubbed provider."
+  },
+  "staticChecks": {
+    "prettierWriteAndCheck": "PASS",
+    "backendSyntax": "PASS",
+    "stagedAndUnstagedWhitespace": "PASS",
+    "sourceHashes": "file-inventory.json"
+  },
+  "cleanup": {
+    "temporaryBuildFolder": "dpa-e1-angular-ijoktv0cq3",
+    "temporaryBuildFilesRemoved": 30,
+    "historicalFixtureRestored": "backend/verification/admin/p1.6a.2/raw-audit-inspection.json"
+  },
+  "limitations": [
+    "Transport timeout simulated through a provider timeout error; the full wall-clock timeout was not benchmarked.",
+    "No live provider, production topology or mixed-version rollout was exercised.",
+    "Admin security remediation's legacy delivery stub was migrated and syntax-checked. Its wider release sweep was outside these focused suites."
+  ]
+}

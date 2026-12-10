@@ -15,7 +15,8 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { Chart, ChartConfiguration, registerables } from 'chart.js';
+import { Chart, ChartConfiguration } from 'chart.js';
+import { registerAppCharts } from '../../../../../../shared/utils/chart-registration';
 import { UiBadgeComponent } from '../../../../../../shared/components';
 import {
   GitHubAnalysisResult,
@@ -24,7 +25,7 @@ import {
 } from '../../../../../../shared/services/github.service';
 import { ThemeService } from '../../../../../../shared/services/theme.service';
 import { GithubPresentation, LANG_COLOURS } from '../../github-presentation';
-Chart.register(...registerables);
+registerAppCharts();
 @Component({
   selector: 'app-github-charts',
   standalone: true,

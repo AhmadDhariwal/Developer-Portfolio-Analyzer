@@ -1,0 +1,366 @@
+{
+  "date": "2026-12-03",
+  "branch": "fix/architecture",
+  "head": "e6172c09c22afeacef91bc4df626562e39d136af",
+  "status": "PASS",
+  "scope": "P1.8C1; focused local checks",
+  "environment": {
+    "host": "Windows PowerShell",
+    "mongo": "8.2.6 disposable loopback replica set",
+    "redis": "disabled",
+    "providers": "unconfigured; no live provider calls",
+    "browser": "Headless Edge against production Angular assets and real fixture reporting routes",
+    "productionDataUsed": false
+  },
+  "implementation": {
+    "command": "node --test --test-concurrency=2 --test-reporter=tap backend/src/tests/recruiter/reportingConsistency.integration.test.js backend/src/tests/admin/adminScopeAndAnalytics.integration.test.js backend/src/tests/admin/platformAnalyticsCapacityHealth.integration.test.js backend/src/tests/recruiter/candidateAnalytics.integration.test.js",
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": {
+      "variant": "implementation",
+      "expected": {
+        "closure": 60,
+        "alphaClosure": 50,
+        "shortlistedMatches": 1
+      },
+      "observed": {
+        "recruiter": {
+          "window": null,
+          "jobs": {
+            "total": 5,
+            "closed": 3,
+            "closureRate": 60
+          },
+          "matches": {
+            "total": 3,
+            "shortlisted": 1,
+            "shortlistConversion": 33
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": {
+            "total": 4,
+            "submitted": 1,
+            "reviewing": 1,
+            "rejected": 1,
+            "withdrawn": 1
+          },
+          "analysisEvents": 2
+        },
+        "organization": {
+          "window": null,
+          "jobs": {
+            "total": 6,
+            "closed": 3,
+            "closureRate": 50
+          },
+          "matches": {
+            "total": 3,
+            "shortlisted": 1,
+            "shortlistConversion": 33
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": {
+            "total": 4,
+            "submitted": 1,
+            "reviewing": 1,
+            "rejected": 1,
+            "withdrawn": 1
+          },
+          "analysisEvents": 2
+        },
+        "red": {
+          "window": null,
+          "jobs": {
+            "total": 2,
+            "closed": 1,
+            "closureRate": 50
+          },
+          "matches": {
+            "total": 2,
+            "shortlisted": 1,
+            "shortlistConversion": 50
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": null,
+          "analysisEvents": 1
+        },
+        "historic": {
+          "window": {
+            "since": "2026-03-03T00:00:00.000Z",
+            "until": "2026-03-10T00:00:00.000Z"
+          },
+          "jobs": {
+            "total": 0,
+            "closed": 0,
+            "closureRate": null
+          },
+          "matches": {
+            "total": 0,
+            "shortlisted": 0,
+            "shortlistConversion": null
+          },
+          "shortlists": {
+            "candidate": 0,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 0,
+            "submitted": 0,
+            "reviewing": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "analysisEvents": 2
+        },
+        "empty": {
+          "window": null,
+          "jobs": {
+            "total": 0,
+            "closed": 0,
+            "closureRate": null
+          },
+          "matches": {
+            "total": 0,
+            "shortlisted": 0,
+            "shortlistConversion": null
+          },
+          "shortlists": {
+            "candidate": 0,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 0,
+            "submitted": 0,
+            "reviewing": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "analysisEvents": 0
+        }
+      },
+      "historicalTeamInvariant": true,
+      "teamDirectoryParity": true,
+      "browserRoutes": [],
+      "ownRoleBoundaries": true,
+      "privateEvidenceExcluded": true,
+      "sourceFactsUnchangedOnReads": true,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 376,
+        "productionDataUsed": false
+      }
+    }
+  },
+  "finalVerification": {
+    "reviewer": "Same agent, separate final verification pass; hand-calculated different fixture expectations",
+    "command": "With DPA_C1_FINAL_FIXTURE=1 and DPA_C1_BROWSER_BUILD pointing to the production output root, run node --test --test-reporter=tap backend/src/tests/recruiter/reportingConsistency.integration.test.js",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": {
+      "variant": "fresh-final",
+      "expected": {
+        "closure": 40,
+        "alphaClosure": 33,
+        "shortlistedMatches": 2
+      },
+      "observed": {
+        "recruiter": {
+          "window": null,
+          "jobs": {
+            "total": 5,
+            "closed": 2,
+            "closureRate": 40
+          },
+          "matches": {
+            "total": 3,
+            "shortlisted": 2,
+            "shortlistConversion": 67
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": {
+            "total": 4,
+            "submitted": 1,
+            "reviewing": 1,
+            "rejected": 1,
+            "withdrawn": 1
+          },
+          "analysisEvents": 2
+        },
+        "organization": {
+          "window": null,
+          "jobs": {
+            "total": 6,
+            "closed": 2,
+            "closureRate": 33
+          },
+          "matches": {
+            "total": 3,
+            "shortlisted": 2,
+            "shortlistConversion": 67
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": {
+            "total": 4,
+            "submitted": 1,
+            "reviewing": 1,
+            "rejected": 1,
+            "withdrawn": 1
+          },
+          "analysisEvents": 2
+        },
+        "red": {
+          "window": null,
+          "jobs": {
+            "total": 2,
+            "closed": 1,
+            "closureRate": 50
+          },
+          "matches": {
+            "total": 2,
+            "shortlisted": 2,
+            "shortlistConversion": 100
+          },
+          "shortlists": {
+            "candidate": 1,
+            "applicationLinked": 1
+          },
+          "applications": null,
+          "analysisEvents": 1
+        },
+        "historic": {
+          "window": {
+            "since": "2026-03-03T00:00:00.000Z",
+            "until": "2026-03-10T00:00:00.000Z"
+          },
+          "jobs": {
+            "total": 0,
+            "closed": 0,
+            "closureRate": null
+          },
+          "matches": {
+            "total": 0,
+            "shortlisted": 0,
+            "shortlistConversion": null
+          },
+          "shortlists": {
+            "candidate": 0,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 0,
+            "submitted": 0,
+            "reviewing": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "analysisEvents": 2
+        },
+        "empty": {
+          "window": null,
+          "jobs": {
+            "total": 0,
+            "closed": 0,
+            "closureRate": null
+          },
+          "matches": {
+            "total": 0,
+            "shortlisted": 0,
+            "shortlistConversion": null
+          },
+          "shortlists": {
+            "candidate": 0,
+            "applicationLinked": 0
+          },
+          "applications": {
+            "total": 0,
+            "submitted": 0,
+            "reviewing": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "analysisEvents": 0
+        }
+      },
+      "historicalTeamInvariant": true,
+      "teamDirectoryParity": true,
+      "browserRoutes": [
+        {
+          "path": "/app/recruiter/analytics",
+          "label": "Match-to-shortlist conversion",
+          "value": "67%"
+        },
+        {
+          "path": "/app/admin/performance?tab=teams",
+          "label": "Job closure rate",
+          "value": "50%"
+        },
+        {
+          "path": "/super-admin/analytics",
+          "label": "Job closure rate",
+          "value": "43%"
+        }
+      ],
+      "ownRoleBoundaries": true,
+      "privateEvidenceExcluded": true,
+      "sourceFactsUnchangedOnReads": true,
+      "cleanup": {
+        "mongoStopped": true,
+        "temporaryFilesRemoved": 382,
+        "productionDataUsed": false
+      }
+    }
+  },
+  "angular": {
+    "specCommandFromFrontend": "npm test -- --watch=false --include='**/admin-performance.component.spec.ts' --include='**/admin-dashboard.component.spec.ts' --include='**/recruiter-analytics.component.spec.ts' --include='**/platform-analytics-health.spec.ts' --include='**/super-admin.components.spec.ts'",
+    "filesPassed": 5,
+    "specsPassed": 29,
+    "specsFailed": 0,
+    "typeCheck": "node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.app.json",
+    "typeCheckPassed": true,
+    "productionCommandFromFrontend": "npm run build -- --output-path <disposable output directory>",
+    "productionBuildPassed": true,
+    "buildWarnings": [
+      "Initial total 4.19 MB against a 4.00 MB warning budget",
+      "Developer Jobs stylesheet 54.40 kB against a 48.00 kB warning budget",
+      "Public Portfolio stylesheet 49.97 kB against a 48.00 kB warning budget"
+    ],
+    "testRunnerWarning": "jsdom canvas getContext is unimplemented; affected specs passed and real browser rendering was separately tested."
+  },
+  "staticChecks": {
+    "backendJavaScriptSyntax": "PASS, all 9 changed or new files",
+    "prettierWriteAndCheck": "PASS, all 22 changed or new source and test files",
+    "unStagedGitWhitespace": "PASS",
+    "stagedGitWhitespace": "PASS",
+    "sourceHashes": "file-inventory.json"
+  },
+  "cleanup": {
+    "angularOutputs": [
+      {
+        "directoryLeaf": "dpa-c1-angular-lsgebsb5az",
+        "filesRemoved": 30
+      },
+      {
+        "directoryLeaf": "dpa-c1-angular-kpj7rkgmh88",
+        "filesRemoved": 30
+      }
+    ],
+    "repositoryFilesDeleted": 0
+  }
+}
