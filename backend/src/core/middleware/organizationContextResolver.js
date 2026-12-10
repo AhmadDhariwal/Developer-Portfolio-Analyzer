@@ -77,7 +77,7 @@ async function resolveAccountTenant(actor, { session = null, diagnose = false } 
       ...(role === 'admin' && { teamId: null, role: 'admin' })
     };
     const membership = await Membership.findOne(filter)
-      .sort({ updatedAt: -1 })
+      .sort({ updatedAt: -1, _id: -1 })
       .select('organizationId role teamId')
       .session(session)
       .lean();

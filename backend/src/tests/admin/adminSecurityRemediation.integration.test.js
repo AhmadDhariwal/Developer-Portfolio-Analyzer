@@ -22,6 +22,7 @@ const { createRequire } = require('node:module');
 const { randomBytes } = require('node:crypto');
 
 const root = path.resolve(__dirname, '../../../..');
+const { evidenceWriter } = require('../fixtures/verificationEvidence');
 const backendRequire = createRequire(path.join(root, 'backend/package.json'));
 
 // Isolate runtime environment before requiring any backend modules.
@@ -88,6 +89,15 @@ test(
   'P1.6C.3.1 Admin security, compatibility, Policies 7/8 and invitation regressions',
   { timeout: 180000 },
   async (t) => {
+    const filename = process.env.DPA_REPRODUCE
+      ? 'before-backend-evidence.json'
+      : 'backend-evidence.json';
+    const directory = process.env.DPA_ADMIN_REMEDIATION_EVIDENCE_DIR;
+    const writeEvidence = evidenceWriter(
+      t,
+      filename,
+      directory && path.resolve(root, directory, filename)
+    );
     const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'dpa-qa-backend-p16c3-'));
     const mongo = await startMongo({
       replicaSet: 'qa-backend-p16c3',
@@ -1650,15 +1660,7 @@ test(
         assert.equal(disabledRow.probes['DELETE /api/audit-logs/:id'].status, 403);
 
         evidence.legacyAdminAuthorization = { matrixResults };
-        fs.writeFileSync(
-          path.join(
-            root,
-            process.env.DPA_ADMIN_REMEDIATION_EVIDENCE_DIR ||
-              'backend/verification/admin/p1.6c.3.1',
-            process.env.DPA_REPRODUCE ? 'before-backend-evidence.json' : 'backend-evidence.json'
-          ),
-          JSON.stringify(evidence, null, 2) + '\n'
-        );
+        writeEvidence(evidence);
         if (!process.env.DPA_REPRODUCE) {
           for (const row of matrixResults.filter((r) => r.actor.startsWith('disabledDirect'))) {
             for (const [endpoint, result] of Object.entries(row.probes)) {
@@ -1804,13 +1806,6 @@ test(
     };
     assert.equal(auditWriteErrors.length, 0);
 
-    fs.writeFileSync(
-      path.join(
-        root,
-        process.env.DPA_ADMIN_REMEDIATION_EVIDENCE_DIR || 'backend/verification/admin/p1.6c.3.1',
-        process.env.DPA_REPRODUCE ? 'before-backend-evidence.json' : 'backend-evidence.json'
-      ),
-      JSON.stringify(evidence, null, 2) + '\n'
-    );
+    writeEvidence(evidence);
   }
 );

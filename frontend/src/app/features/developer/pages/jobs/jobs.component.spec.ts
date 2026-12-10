@@ -16,11 +16,11 @@ describe('Jobs Hub request lifecycle', () => {
   let response: Subject<JobsResponse>;
   let user: BehaviorSubject<any>;
   let api: { getJobs: ReturnType<typeof vi.fn>; clearCache: ReturnType<typeof vi.fn> };
-  beforeEach(() => {
+  beforeEach(async () => {
     response = new Subject();
     user = new BehaviorSubject({ _id: 'owner-a' });
     api = { getJobs: vi.fn(() => response), clearCache: vi.fn() };
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [JobsComponent],
       providers: [
         {
@@ -66,7 +66,7 @@ describe('Jobs Hub request lifecycle', () => {
           },
         },
       ],
-    });
+    }).compileComponents();
   });
   it('never loads hidden records before account-password confirmation', () => {
     (TestBed.inject(ActivatedRoute).snapshot as any).queryParamMap = convertToParamMap({

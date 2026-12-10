@@ -11,7 +11,7 @@ import { DEFAULT_CAREER_PROFILE } from '../../../../shared/models/career-profile
 import { JobsComponent } from './jobs.component';
 
 describe('JobsComponent internal jobs tab integration', () => {
-  function setup(initialView = 'discover') {
+  async function setup(initialView = 'discover') {
     const currentUser = { _id: 'dev-1', role: 'developer', name: 'Dev User' };
     const authMock = {
       currentUser$: new BehaviorSubject(currentUser).asObservable(),
@@ -49,7 +49,7 @@ describe('JobsComponent internal jobs tab integration', () => {
       submit: vi.fn(),
     };
 
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [JobsComponent],
       providers: [
         provideHttpClient(),
@@ -64,7 +64,7 @@ describe('JobsComponent internal jobs tab integration', () => {
           },
         },
       ],
-    });
+    }).compileComponents();
 
     const httpMock = TestBed.inject(HttpTestingController);
     const fixture: ComponentFixture<JobsComponent> = TestBed.createComponent(JobsComponent);
@@ -75,8 +75,8 @@ describe('JobsComponent internal jobs tab integration', () => {
     TestBed.resetTestingModule();
   });
 
-  it('places Internal jobs alongside existing tabs and isolates internal workspace requests', () => {
-    const { fixture, httpMock, directApi } = setup('discover');
+  it('places Internal jobs alongside existing tabs and isolates internal workspace requests', async () => {
+    const { fixture, httpMock, directApi } = await setup('discover');
     fixture.detectChanges();
 
     const discoverReq = httpMock.match(
@@ -110,6 +110,8 @@ describe('JobsComponent internal jobs tab integration', () => {
     const internalTab = tabButtons.find((b) => b.textContent?.trim() === 'Internal jobs')!;
     internalTab.click();
     fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
 
     httpMock.expectNone(
       (req) => req.url.includes('/api/jobs') && !req.url.includes('/api/jobs/internal'),
@@ -120,8 +122,10 @@ describe('JobsComponent internal jobs tab integration', () => {
     httpMock.verify();
   });
 
-  it('supports deep-linking directly to ?view=internal without firing external job searches', () => {
-    const { fixture, httpMock, directApi } = setup('internal');
+  it('supports deep-linking directly to ?view=internal without firing external job searches', async () => {
+    const { fixture, httpMock, directApi } = await setup('internal');
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     httpMock.expectNone(

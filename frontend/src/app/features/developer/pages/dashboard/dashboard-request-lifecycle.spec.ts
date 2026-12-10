@@ -1,8 +1,13 @@
+import { TestBed } from '@angular/core/testing';
 import { Observable, Subject, of } from 'rxjs';
 import { Chart } from 'chart.js';
+import { AuthService } from '../../../../shared/services/auth.service';
 import { DashboardComponent } from './dashboard.component';
 
 describe('Personal dashboard request lifecycle', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: AuthService, useValue: null }] });
+  });
   const create = () => {
     const summary = new Subject<any>();
     const api = {
@@ -18,12 +23,15 @@ describe('Personal dashboard request lifecycle', () => {
       clearModule: vi.fn(),
       setCurrentSignalHash: vi.fn(),
     };
-    const page = new DashboardComponent(
-      api as never,
-      { careerStack: 'Backend', experienceLevel: 'Student' } as never,
-      { detectChanges: vi.fn() } as never,
-      cache as never,
-      { bypassSecurityTrustHtml: (value: string) => value } as never,
+    const page = TestBed.runInInjectionContext(
+      () =>
+        new DashboardComponent(
+          api as never,
+          { careerStack: 'Backend', experienceLevel: 'Student' } as never,
+          { detectChanges: vi.fn() } as never,
+          cache as never,
+          { bypassSecurityTrustHtml: (value: string) => value } as never,
+        ),
     );
     return { page, api, summary, cache };
   };

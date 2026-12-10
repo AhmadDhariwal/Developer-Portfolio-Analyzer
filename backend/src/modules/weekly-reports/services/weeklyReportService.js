@@ -1816,7 +1816,9 @@ const startWeeklyReportScheduler = ({
     if (schedulerRun) return schedulerRun;
     schedulerRun = Promise.resolve(
       run(async ({ shouldContinue }) => {
-        if (+startOfWeek(new Date(slot)) !== +startOfWeek()) return { skipped: true };
+        const scheduledAt = new Date(slot);
+        if (!Number.isFinite(+scheduledAt) || +startOfWeek(scheduledAt) !== +startOfWeek())
+          return { skipped: true };
         try {
           const result = await runWeeklyReportBatch({ dryRun, shouldContinue });
           return { degraded: result.failed > 0 };
@@ -1840,6 +1842,8 @@ const startWeeklyReportScheduler = ({
   };
   weeklyReportSchedulerTask = cron.schedule(
     scheduleExpr,
+    // Node-cron 3 can pass a timezone-adjusted Date or a manual trigger
+    // marker. Generate the UTC slot key at the live callback boundary.
     () => tick(cronSlot(scheduleExpr)),
     timezone ? { timezone } : undefined,
   );
@@ -1850,7 +1854,8 @@ const startWeeklyReportScheduler = ({
   if (catchup || recovery || startupCatchup) {
     const now = new Date();
     const week = startOfWeek(now);
-    const interrupted = recovery && recoveredSlot >= +week && recoveredSlot <= +now;
+    const interrupted =
+      recovery && Number.isFinite(recoveredSlot) && recoveredSlot >= +week && recoveredSlot <= +now;
     const dueSlot = interrupted
       ? recoveredSlot
       : require('./weeklyReportDueSlot').latestDueSlot(scheduleExpr, timezone, week, now);

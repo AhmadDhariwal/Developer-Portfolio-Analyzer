@@ -66,7 +66,7 @@ test('all six worker stop hooks cancel scheduling and await owned work', async (
       };
       const clocks = {
         setInterval(callback) {
-          tick = callback;
+          if (kind !== 'weekly') tick = callback;
           return handle;
         },
         clearInterval() {

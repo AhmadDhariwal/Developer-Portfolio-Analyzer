@@ -1,0 +1,277 @@
+{
+  "branch": "fix/p1.8-integration",
+  "head": "9273986197c1ad0347ef7a89e72cec218c4611a3",
+  "indexRawSha256": "588a7ea2f3d0b772ddffa137f6877e914259de5f237595c6fbd955615258c09c",
+  "historicalBaselineVerified": 160,
+  "files": [
+    {
+      "path": "backend/src/core/middleware/organizationContextResolver.js",
+      "status": "modified",
+      "headSha256": "4a657fd58fca5d266f3e32a49c6d69f477c20e012071ad57c4cffbe98505eabf",
+      "workingTreeRawSha256": "312b72f85995b13cc58e6adb34abe27c9a7751ee13e3436c3a33bc6bed1d41a3",
+      "workingTreeLfSha256": "7e7ab180f8214b0ae27c1f93355f74665b4a68a0300560d724c74203d6e5b351"
+    },
+    {
+      "path": "backend/src/modules/integrations/services/integrationMongoGovernanceService.js",
+      "status": "modified",
+      "headSha256": "f494ddd1349d22d90c9cd2150dae55b1cd4b00e9b2a3e7d66a7ad6d6467db85f",
+      "workingTreeRawSha256": "54942dde9029c516c5afcdf03cf1859cb6ea098de19bba0d19fa8cf131e1c041",
+      "workingTreeLfSha256": "e0a30fe27a42fae3878375f9a564f042005f203da2312f014fe1d9403f4545b1"
+    },
+    {
+      "path": "backend/src/modules/jobs/services/internalJobRecruiterEligibility.js",
+      "status": "added",
+      "headSha256": null,
+      "workingTreeRawSha256": "83011b96f9cab76850b9f33bb8054247d0e3870faba305491261f795dab23942",
+      "workingTreeLfSha256": "83011b96f9cab76850b9f33bb8054247d0e3870faba305491261f795dab23942"
+    },
+    {
+      "path": "backend/src/modules/jobs/services/jobApplicationService.js",
+      "status": "modified",
+      "headSha256": "652fee668b361c03d268331a7e77a202d6bdecaf46558e318b67b01440b1c9b6",
+      "workingTreeRawSha256": "80dc63d089ce8c2c005abb51b1a91a81f8584ddef9006eaad9c26146e4a4b975",
+      "workingTreeLfSha256": "470e5757bda2832996da2ca8a83e089e0fbdeb96b67c86680a77a11a287873d2"
+    },
+    {
+      "path": "backend/src/modules/recruiter/utils/hub/recruiterJobAccess.js",
+      "status": "modified",
+      "headSha256": "7a248a777d5da2cd3f1fd76e8984f61d3469ebe1a86641ac49ffc55899149ee8",
+      "workingTreeRawSha256": "508968c5759eb5b01e88a648dfde3031bbd1da149369e8ce379504d1d181bec4",
+      "workingTreeLfSha256": "03f2a19694f688b0de5c37629353ac436e53c3a2c29a6931a6a921cb8e34898c"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/services/weeklyReportService.js",
+      "status": "modified",
+      "headSha256": "6370d05fe650ad65c3e7f6a64c8a6109eaf34da2659f927c62bc37f920285892",
+      "workingTreeRawSha256": "676528e030715ee4dc5033fd32a717af319cb234a7f4746469b5c4f84216b078",
+      "workingTreeLfSha256": "8c3834cec73e480f410260fd7d26bb01378fbf85fd713a65c7de7ba2bedad6ce"
+    },
+    {
+      "path": "backend/src/scripts/p184BrowserVerification.cjs",
+      "status": "added",
+      "headSha256": null,
+      "workingTreeRawSha256": "830a72c0469a6ec8a828e448e447362b0f52202c9d913480f6cdbfd4c953e5fc",
+      "workingTreeLfSha256": "830a72c0469a6ec8a828e448e447362b0f52202c9d913480f6cdbfd4c953e5fc"
+    },
+    {
+      "path": "backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+      "status": "modified",
+      "headSha256": "ac00bbc1702375969e7be8ce7e10e42a3a13eec154a6c070b264dcc9dff19eb9",
+      "workingTreeRawSha256": "c68fd6ee4537bf42ca9257d19dfc84f974b6643119e8c441cd35296a22eb38a9",
+      "workingTreeLfSha256": "98b7abd4519db29ca33f1acbe9d1a452a6ae7bc319be876838f482d2794b77d3"
+    },
+    {
+      "path": "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+      "status": "modified",
+      "headSha256": "57101795e74297e4c5155959196032d9468e9fbe4de41e3c354f9a3fd34cfbf7",
+      "workingTreeRawSha256": "0fb6f62e46dddfb5a3426f7dde627e812c5df3eeb0a16ed2a33ab02b412ceb14",
+      "workingTreeLfSha256": "64c7ea756271caee61776c865678098c66cac53e9b6aa214ed71ea00cb2d06d5"
+    },
+    {
+      "path": "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "status": "modified",
+      "headSha256": "13bddc35d36c6cf69b6cb58b6937a5e56f1a7b1a61c9a76155a2047acd38f622",
+      "workingTreeRawSha256": "7792eb956cb2ed89c53e8d92d665795da6c8ea9511e4c8fc11ad47aaa160c5b7",
+      "workingTreeLfSha256": "d65c7d5956508c28b50810625cac9066ed6788081e4a7641c663bd29d93999f3"
+    },
+    {
+      "path": "backend/src/tests/core/apiShutdown.test.js",
+      "status": "modified",
+      "headSha256": "c0127795d3bc362a5a657761c82a83fc880aec49ea75216d5ecad7e2f095d89d",
+      "workingTreeRawSha256": "5763582b11c35538fcced1d8626a9047913171bc3d3f062fb774ee96aacc01c1",
+      "workingTreeLfSha256": "cf0066ca4b4230cfeb18e7d9104d43c218cb953be48bfece095b40e243e0c4c2"
+    },
+    {
+      "path": "backend/src/tests/core/authenticationAdmission.integration.test.js",
+      "status": "added",
+      "headSha256": null,
+      "workingTreeRawSha256": "f212867a02eb3e29eba9c9ed880705aaa6d029082b52e06f12faf64e7796de47",
+      "workingTreeLfSha256": "f212867a02eb3e29eba9c9ed880705aaa6d029082b52e06f12faf64e7796de47"
+    },
+    {
+      "path": "backend/src/tests/core/verificationEvidence.test.js",
+      "status": "added",
+      "headSha256": null,
+      "workingTreeRawSha256": "6290abcc238cc2bd30e260d274ce5b95f9407fccbeeb8f58aa8a97cb225a8eee",
+      "workingTreeLfSha256": "6290abcc238cc2bd30e260d274ce5b95f9407fccbeeb8f58aa8a97cb225a8eee"
+    },
+    {
+      "path": "backend/src/tests/core/workerLifecycle.test.js",
+      "status": "modified",
+      "headSha256": "6b237509f5a67992c458a1346b5ea309c343066b1afa91ba316ef5e96346f165",
+      "workingTreeRawSha256": "dfd8075f68ce1477c1bdede4633040d7f7e3ae09479a54555bdc22cfc0d89035",
+      "workingTreeLfSha256": "2fcb50ec6a22a03c11a8db1579411ee3e561c742dcbe64af31a458c70dda73cb"
+    },
+    {
+      "path": "backend/src/tests/core/workerResilience.integration.test.js",
+      "status": "modified",
+      "headSha256": "fa2b878244922ffb21051eb7c541b24c4588d12251cb82931e85c444b92fdbb1",
+      "workingTreeRawSha256": "d1b3ad2738f169a97815bd3cf837a9a7ab03440cb849071dd8175b0c1c1ee1f8",
+      "workingTreeLfSha256": "41026e6996cda5dd2f1cad35a4c77e608a2679085bcdd0827edc9390a7dedde2"
+    },
+    {
+      "path": "backend/src/tests/fixtures/apiLifecycleProbe.js",
+      "status": "modified",
+      "headSha256": "d138abc1fe0c6b05726a62be0ffef3b47645223a1e33c6270cbfd2e7edaa6139",
+      "workingTreeRawSha256": "ff7164c5ca5638eda25467a0a052ba8675891c14e5fa3050fef70e87bf308c39",
+      "workingTreeLfSha256": "26103fcc158f63ce2d5bb782ff57c7a4b48d85bdf78188b1ec92511de8176bff"
+    },
+    {
+      "path": "backend/src/tests/fixtures/platformWorkerResilienceProcess.cjs",
+      "status": "modified",
+      "headSha256": "2bd5e1e3808857de67ee520e9f297d4f420efdb11ee8a1ca3c5a837a016f622f",
+      "workingTreeRawSha256": "065a550c19611c3b5ffb0f94d780fad461df09e7717e24ff1cd2aa674bd48170",
+      "workingTreeLfSha256": "ee1aa4aadb8727b5333fa6d4e61fb0b4a9d6205b6583405b8aa85ec5900d4474"
+    },
+    {
+      "path": "backend/src/tests/fixtures/verificationEvidence.js",
+      "status": "added",
+      "headSha256": null,
+      "workingTreeRawSha256": "215804a5fa9f27fdd6956568916e9dd39f920c5f5c3ccb1fa243515a54469a96",
+      "workingTreeLfSha256": "215804a5fa9f27fdd6956568916e9dd39f920c5f5c3ccb1fa243515a54469a96"
+    },
+    {
+      "path": "backend/src/tests/jobs/jobApplications.integration.test.js",
+      "status": "modified",
+      "headSha256": "7aebd635344da42a3902f606e2b74495aa2fc90eaa73403e43de6e002e44ddaf",
+      "workingTreeRawSha256": "71785c2c29e33e5c679f11a9729dacad1a793b4e4ccbfbe12501d3de676f5f78",
+      "workingTreeLfSha256": "dbabb5b87765b8cb029256171c46f61206731200b90f5e41dde8f69f1e10d1dc"
+    },
+    {
+      "path": "backend/src/tests/weekly-reports/weeklyReportScheduler.test.js",
+      "status": "modified",
+      "headSha256": "26eff41d19201f1f2f0b968a4829f7ac9dc0d43958388c16d3c7b87af03e676c",
+      "workingTreeRawSha256": "aeae89e079c8f8a076cf0d1bb2adfcb2bd6cd95192854b8fb5c3ac30b77f3dfc",
+      "workingTreeLfSha256": "b9e927621590b6ef03f0b66b9ba031be6fed7e622ed62602d1afb388b1c9fad4"
+    },
+    {
+      "path": "backend/src/tests/weekly-reports/weeklyReportsReliability.integration.test.js",
+      "status": "modified",
+      "headSha256": "a131df351eeba5684be0d89c5dc3e5dc00e89135b8f5688da9cd297842c08fa7",
+      "workingTreeRawSha256": "1b22cf3bf95d5be60236155956291ec03d77bf812ed46ad5ef8a4c81a1c5f32d",
+      "workingTreeLfSha256": "f4ba1092ed90872e8cb501cec4df2b858a3c61bc84c4df79bfb0af3b6573c545"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/dashboard/dashboard-request-lifecycle.spec.ts",
+      "status": "modified",
+      "headSha256": "63f372143089e3d17a59832646477c5c795e70c04f56409df6e700c450b91bc5",
+      "workingTreeRawSha256": "822c8ca3994684360009f5f9317f62a3df4c619e3072cc61cf0a5bbf304f49f4",
+      "workingTreeLfSha256": "822c8ca3994684360009f5f9317f62a3df4c619e3072cc61cf0a5bbf304f49f4"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/dashboard/dashboard-skill-gap-contract.spec.ts",
+      "status": "modified",
+      "headSha256": "5c08cbd1dd3cbdf7c3e8b9b07816ffc4e63f63a6edf9d831ba1b76fbb7463372",
+      "workingTreeRawSha256": "99c566c56b8f725f634425e70773d6a5d9eaa8efde746d47611da29dd01ccbd0",
+      "workingTreeLfSha256": "99c566c56b8f725f634425e70773d6a5d9eaa8efde746d47611da29dd01ccbd0"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/jobs/jobs-internal-tab.spec.ts",
+      "status": "modified",
+      "headSha256": "9db9e52fbab7845bc4c07a77103b796dcc69cb452a87f850579b5a92c2c113aa",
+      "workingTreeRawSha256": "36c427ebd7ebd9a4f63c1094fcf8519bc00334463f2186269ed6ef0392400a4f",
+      "workingTreeLfSha256": "36c427ebd7ebd9a4f63c1094fcf8519bc00334463f2186269ed6ef0392400a4f"
+    },
+    {
+      "path": "frontend/src/app/features/developer/pages/jobs/jobs.component.spec.ts",
+      "status": "modified",
+      "headSha256": "e2abb6ae212123d72fb5ff752e7e2f60a2cfd425d9ed6a061b1eafd605dff733",
+      "workingTreeRawSha256": "1831c826c4dbf40fe3f319a1f6bcc58eb4e93b3e884ab432e47477a72738f82b",
+      "workingTreeLfSha256": "1831c826c4dbf40fe3f319a1f6bcc58eb4e93b3e884ab432e47477a72738f82b"
+    },
+    {
+      "path": "frontend/src/app/features/recruiter/pages/recruiter-analytics/recruiter-analytics.component.spec.ts",
+      "status": "modified",
+      "headSha256": "10f84c80cb2be8b089a7dfb008e032a3425cdbf9dae3b4201480ef14d5561999",
+      "workingTreeRawSha256": "c78eecf2f84812caf59cf2e75546c8dcadb0e505493ff13c50b65283529a301b",
+      "workingTreeLfSha256": "c78eecf2f84812caf59cf2e75546c8dcadb0e505493ff13c50b65283529a301b"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/sa-shell.component.html",
+      "status": "modified",
+      "headSha256": "a331a4a0d10d61bd449032dca278cb37fcd1d83b53379e0faaa284ba0919c8a2",
+      "workingTreeRawSha256": "2249590efed825b3adcecca06fde5bab51a0111d01e58cefe8e27c3cedfaa319",
+      "workingTreeLfSha256": "2249590efed825b3adcecca06fde5bab51a0111d01e58cefe8e27c3cedfaa319"
+    },
+    {
+      "path": "frontend/src/app/features/super-admin/sa-shell.component.scss",
+      "status": "modified",
+      "headSha256": "bb6e0e29c11d47fd9f6d0c0aee3951f46e1016cd9f7abb6722be8ac64e64771c",
+      "workingTreeRawSha256": "3d1e5401e5f3ed5cdd7b8b824781ac611dc237da105cc61808855f43a832c5f2",
+      "workingTreeLfSha256": "3d1e5401e5f3ed5cdd7b8b824781ac611dc237da105cc61808855f43a832c5f2"
+    },
+    {
+      "path": "frontend/src/app/shared/components/direct-applications/application-shortlist-ui.spec.ts",
+      "status": "modified",
+      "headSha256": "b8f78a4136bc54631f6c3aa5c8370e4c152487675318058379c19ecaa16cec13",
+      "workingTreeRawSha256": "c0794e36d472cabe2eecf979c7a909caefd621043d474b9c8f7527e8d34682d5",
+      "workingTreeLfSha256": "c0794e36d472cabe2eecf979c7a909caefd621043d474b9c8f7527e8d34682d5"
+    }
+  ],
+  "byFinding": {
+    "DEF-01": [
+      "backend/src/tests/core/apiShutdown.test.js",
+      "backend/src/tests/fixtures/apiLifecycleProbe.js"
+    ],
+    "DEF-02": [
+      "backend/src/modules/weekly-reports/services/weeklyReportService.js",
+      "backend/src/tests/core/workerLifecycle.test.js",
+      "backend/src/tests/weekly-reports/weeklyReportScheduler.test.js",
+      "backend/src/tests/weekly-reports/weeklyReportsReliability.integration.test.js"
+    ],
+    "DEF-03": [
+      "frontend/src/app/features/developer/pages/dashboard/dashboard-request-lifecycle.spec.ts",
+      "frontend/src/app/features/developer/pages/dashboard/dashboard-skill-gap-contract.spec.ts",
+      "frontend/src/app/features/developer/pages/jobs/jobs-internal-tab.spec.ts",
+      "frontend/src/app/features/developer/pages/jobs/jobs.component.spec.ts",
+      "frontend/src/app/features/recruiter/pages/recruiter-analytics/recruiter-analytics.component.spec.ts",
+      "frontend/src/app/shared/components/direct-applications/application-shortlist-ui.spec.ts"
+    ],
+    "DEF-04": [
+      "backend/src/core/middleware/organizationContextResolver.js",
+      "backend/src/modules/jobs/services/internalJobRecruiterEligibility.js",
+      "backend/src/modules/jobs/services/jobApplicationService.js",
+      "backend/src/modules/recruiter/utils/hub/recruiterJobAccess.js",
+      "backend/src/scripts/p184BrowserVerification.cjs",
+      "backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+      "backend/src/tests/jobs/jobApplications.integration.test.js"
+    ],
+    "DEF-05": [
+      "backend/src/scripts/p184BrowserVerification.cjs",
+      "backend/src/scripts/verifyFrontendPerformanceP18G1.cjs",
+      "frontend/src/app/features/super-admin/sa-shell.component.html",
+      "frontend/src/app/features/super-admin/sa-shell.component.scss"
+    ],
+    "DEF-06": [
+      "backend/src/tests/admin/adminRegressionClosure.integration.test.js",
+      "backend/src/tests/admin/adminSecurityRemediation.integration.test.js",
+      "backend/src/tests/core/verificationEvidence.test.js",
+      "backend/src/tests/fixtures/verificationEvidence.js",
+      "backend/src/tests/weekly-reports/weeklyReportsReliability.integration.test.js"
+    ],
+    "PERF-01": [
+      "backend/src/modules/integrations/services/integrationMongoGovernanceService.js",
+      "backend/src/tests/core/authenticationAdmission.integration.test.js",
+      "backend/src/tests/core/workerResilience.integration.test.js",
+      "backend/src/tests/fixtures/platformWorkerResilienceProcess.cjs"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "browser-evidence.json",
+      "rawSha256": "342884ce03f9c64ab6005b629dd066bbda1847e8e6821e96e2e6ab268a9669b7"
+    },
+    {
+      "path": "worker-placement-evidence.json",
+      "rawSha256": "d38f9c47218f8be849397bb60ddb7f66cb216525c4a49178312d77d476a1d2f7"
+    },
+    {
+      "path": "worker-placement-after.json",
+      "rawSha256": "15794eb7bf651f910c9263244e885e3ddae02b9596f896a2488b4be03dc3b489"
+    },
+    {
+      "path": "weekly-reliability-evidence.json",
+      "rawSha256": "917d20d406b0fa50cc8da9d29f461ac91a468c898d57ad6ea9d297da86941759"
+    }
+  ]
+}

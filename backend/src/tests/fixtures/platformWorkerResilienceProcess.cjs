@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const mongoose = require('mongoose');
+const { performance } = require('node:perf_hooks');
 const { setTimeout: delay } = require('node:timers/promises');
 
 assert.equal(process.env.DPA_E21_FIXTURE, '1');
@@ -12,6 +13,28 @@ function send(type, details = {}) {
 
 if (require.main !== module) {
   require('./platformWorkerRuntimePreload.cjs');
+  const mongoFailures = {};
+  const poolFailures = {};
+  const count = (target, key) => {
+    target[key] = (target[key] || 0) + 1;
+  };
+  if (process.env.DPA_E21_MEASURE === '1') {
+    const connect = mongoose.connect.bind(mongoose);
+    mongoose.connect = async (uri, options) => {
+      const result = await connect(uri, { ...options, monitorCommands: true });
+      const client = result.connection.getClient();
+      client.on('commandFailed', ({ commandName, failure }) => {
+        const reason = Number.isInteger(failure.code)
+          ? failure.code
+          : failure.name === 'MongoOperationTimeoutError'
+            ? 'timeout'
+            : 'other';
+        count(mongoFailures, `${commandName}:${reason}`);
+      });
+      client.on('connectionCheckOutFailed', ({ reason }) => count(poolFailures, reason));
+      return result;
+    };
+  }
   const mail = require('@sendgrid/mail');
   const sendMail = mail.send;
   mail.send = async (message) => {
@@ -20,7 +43,13 @@ if (require.main !== module) {
   };
   process.on('message', (message) => {
     if (message === 'stats')
-      send('stats', { cpu: process.cpuUsage(), rss: process.memoryUsage.rss() });
+      send('stats', {
+        cpu: process.cpuUsage(),
+        rss: process.memoryUsage.rss(),
+        activeLoopMs: performance.eventLoopUtilization().active,
+        mongoFailures,
+        poolFailures
+      });
   });
 } else {
   async function main() {

@@ -11,6 +11,8 @@ const { requireObjectId } = require('../../recruiter/utils/recruiterValidation')
 const notifications = require('../../notifications/services/notificationService');
 const persistence = require('../../notifications/services/notificationTransactionService');
 const workflowBudget = require('../../recruiter/utils/hub/applicationWorkflowBudget');
+const { fenceApplicationJobOwner } = require('../../recruiter/utils/hub/recruiterJobAccess');
+const recruiterEligibilityStages = require('./internalJobRecruiterEligibility');
 const fail = (message, statusCode = 400) => Object.assign(Error(message), { statusCode });
 const eligible = { published: true, status: 'open', archivedAt: null };
 const applicationId = (job, applicant) =>
@@ -63,23 +65,8 @@ async function discover() {
       }
     },
     { $unwind: '$organization' },
-    {
-      $lookup: {
-        from: User.collection.name,
-        localField: 'recruiterId',
-        foreignField: '_id',
-        as: 'recruiter'
-      }
-    },
-    { $unwind: '$recruiter' },
-    {
-      $match: {
-        'organization.isSuspended': { $ne: true },
-        'recruiter.role': 'recruiter',
-        'recruiter.isActive': { $ne: false },
-        $expr: { $eq: ['$recruiter.organizationId', '$organizationId'] }
-      }
-    },
+    { $match: { 'organization.isSuspended': { $ne: true } } },
+    ...recruiterEligibilityStages,
     { $sort: { createdAt: -1, _id: -1 } },
     { $limit: 50 },
     {
@@ -159,21 +146,10 @@ async function submit(user, jobId, payload = {}) {
         { session, returnDocument: 'after', timestamps: false }
       ).lean();
       if (!job || !job.organizationId) throw fail('This job is unavailable for applications.', 409);
-      const org = await Organization.findOne({
-        _id: job.organizationId,
-        isSuspended: { $ne: true }
-      })
-        .session(session)
-        .lean();
-      const recruiter = await User.findOne({
-        _id: job.recruiterId,
-        organizationId: job.organizationId,
-        role: 'recruiter',
-        isActive: { $ne: false }
-      })
-        .session(session)
-        .lean();
-      if (!org || !recruiter) throw fail('This job is unavailable for applications.', 409);
+      const org = await fenceApplicationJobOwner(job, session).catch((error) => {
+        if (error.statusCode === 403) throw fail('This job is unavailable for applications.', 409);
+        throw error;
+      });
       const at = new Date();
       const [application] = await Application.create(
         [

@@ -177,7 +177,6 @@
 }
 
 .sa-nav__scroll a,
-.sa-nav__workspace-link,
 .sa-nav__exit {
   position: relative;
   display: flex;
@@ -290,7 +289,6 @@
   }
 
   .sa-nav__scroll a,
-  .sa-nav__workspace-link,
   .sa-nav__exit {
     justify-content: center;
     padding: 8px;
@@ -512,7 +510,6 @@
     }
 
     .sa-nav__scroll a,
-    .sa-nav__workspace-link,
     .sa-nav__exit {
       justify-content: flex-start;
       padding: 8px 10px;
