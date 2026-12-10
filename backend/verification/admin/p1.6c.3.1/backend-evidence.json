@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-29T07:15:59.416Z",
+  "executedAt": "2026-12-10T09:12:46.333Z",
   "policy7": {
     "disabledDenials": {
       "adminInviteRecruiter": 403,
@@ -226,7 +226,7 @@
           "POST /api/admin-console/teams": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED team 6b0bd13e5037a3f8af1b076e (existed=true)",
+            "dbEffect": "CREATED team 6b1a6d1bf6bd9ccbfe796277 (existed=true)",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -289,15 +289,15 @@
           },
           "POST /api/admin/invite-recruiter": {
             "status": 201,
-            "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
-            "dbEffect": "CREATED invitation 6b0bd13f5037a3f8af1b07d5",
+            "message": "Recruiter invitation sent successfully.",
+            "dbEffect": "CREATED invitation 6b1a6d1cf6bd9ccbfe7962d6",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
           },
           "POST /api/admin/invitations/:id/resend": {
             "status": 200,
-            "message": "Invitation resend attempted but email was not sent automatically.",
+            "message": "Invitation email has been sent.",
             "dbEffect": "no DB write",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
@@ -306,7 +306,7 @@
           "POST /api/admin/recruiters/direct": {
             "status": 201,
             "message": "Recruiter created successfully.",
-            "dbEffect": "CREATED recruiter account 6b0bd13f5037a3f8af1b07f8",
+            "dbEffect": "CREATED recruiter account 6b1a6d1cf6bd9ccbfe79631a",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -338,7 +338,7 @@
           "POST /api/admin/jobs": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED job 6b0bd1405037a3f8af1b082a",
+            "dbEffect": "CREATED job 6b1a6d1cf6bd9ccbfe796348",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -484,7 +484,7 @@
           "POST /api/admin-console/teams": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED team 6b0bd1415037a3f8af1b092e (existed=true)",
+            "dbEffect": "CREATED team 6b1a6d1df6bd9ccbfe796447 (existed=true)",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -547,15 +547,15 @@
           },
           "POST /api/admin/invite-recruiter": {
             "status": 201,
-            "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
-            "dbEffect": "CREATED invitation 6b0bd1425037a3f8af1b0995",
+            "message": "Recruiter invitation sent successfully.",
+            "dbEffect": "CREATED invitation 6b1a6d1ef6bd9ccbfe7964a6",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
           },
           "POST /api/admin/invitations/:id/resend": {
             "status": 200,
-            "message": "Invitation resend attempted but email was not sent automatically.",
+            "message": "Invitation email has been sent.",
             "dbEffect": "no DB write",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
@@ -564,7 +564,7 @@
           "POST /api/admin/recruiters/direct": {
             "status": 201,
             "message": "Recruiter created successfully.",
-            "dbEffect": "CREATED recruiter account 6b0bd1435037a3f8af1b09b8",
+            "dbEffect": "CREATED recruiter account 6b1a6d1ef6bd9ccbfe7964ea",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -596,7 +596,7 @@
           "POST /api/admin/jobs": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED job 6b0bd1445037a3f8af1b09ea",
+            "dbEffect": "CREATED job 6b1a6d1ef6bd9ccbfe796518",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -742,7 +742,7 @@
           "POST /api/admin-console/teams": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED team 6b0bd1455037a3f8af1b0add (existed=true)",
+            "dbEffect": "CREATED team 6b1a6d1ff6bd9ccbfe796606 (existed=true)",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -805,15 +805,15 @@
           },
           "POST /api/admin/invite-recruiter": {
             "status": 201,
-            "message": "Recruiter invitation created. Email was not sent automatically; share the invitation link manually.",
-            "dbEffect": "CREATED invitation 6b0bd1465037a3f8af1b0b43",
+            "message": "Recruiter invitation sent successfully.",
+            "dbEffect": "CREATED invitation 6b1a6d20f6bd9ccbfe796664",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
           },
           "POST /api/admin/invitations/:id/resend": {
             "status": 200,
-            "message": "Invitation resend attempted but email was not sent automatically.",
+            "message": "Invitation email has been sent.",
             "dbEffect": "no DB write",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
@@ -822,7 +822,7 @@
           "POST /api/admin/recruiters/direct": {
             "status": 201,
             "message": "Recruiter created successfully.",
-            "dbEffect": "CREATED recruiter account 6b0bd1465037a3f8af1b0b65",
+            "dbEffect": "CREATED recruiter account 6b1a6d20f6bd9ccbfe7966a6",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true
@@ -854,7 +854,7 @@
           "POST /api/admin/jobs": {
             "status": 201,
             "message": null,
-            "dbEffect": "CREATED job 6b0bd1465037a3f8af1b0b96",
+            "dbEffect": "CREATED job 6b1a6d20f6bd9ccbfe7966d3",
             "persistedStateUnchanged": null,
             "denialAuditOnly": null,
             "noTokenOrCookie": true

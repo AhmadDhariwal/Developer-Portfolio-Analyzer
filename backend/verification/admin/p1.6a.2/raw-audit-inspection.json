@@ -4,8 +4,8 @@
   "syntheticSecretAbsent": true,
   "records": [
     {
-      "_id": "6b0bd1081fff97924f41b19e",
-      "actor": "6b0bd1041fff97924f41ae4f",
+      "_id": "6b1a6d056d778eeed2798fdc",
+      "actor": "6b1a6cff6d778eeed2798c28",
       "organizationId": null,
       "teamId": null,
       "action": "POST /api/profile?tab=settings",
@@ -30,11 +30,11 @@
       "userAgent": "node",
       "deleted": false,
       "deletedAt": null,
-      "timestamp": "2026-11-29T07:15:20.636Z"
+      "timestamp": "2026-12-10T09:12:37.068Z"
     },
     {
-      "_id": "6b0bd1081fff97924f41b1a0",
-      "actor": "6b0bd1041fff97924f41ae4f",
+      "_id": "6b1a6d056d778eeed2798fde",
+      "actor": "6b1a6cff6d778eeed2798c28",
       "organizationId": null,
       "teamId": null,
       "action": "POST /api/profile",
@@ -56,11 +56,11 @@
       "userAgent": "node",
       "deleted": false,
       "deletedAt": null,
-      "timestamp": "2026-11-29T07:15:20.649Z"
+      "timestamp": "2026-12-10T09:12:37.086Z"
     },
     {
-      "_id": "6b0bd1081fff97924f41b1a2",
-      "actor": "6b0bd1041fff97924f41ae4f",
+      "_id": "6b1a6d056d778eeed2798fe0",
+      "actor": "6b1a6cff6d778eeed2798c28",
       "organizationId": null,
       "teamId": null,
       "action": "POST /api/integrations/callback",
@@ -73,11 +73,11 @@
       "userAgent": "node",
       "deleted": false,
       "deletedAt": null,
-      "timestamp": "2026-11-29T07:15:20.666Z"
+      "timestamp": "2026-12-10T09:12:37.102Z"
     },
     {
-      "_id": "6b0bd1081fff97924f41b1a4",
-      "actor": "6b0bd1041fff97924f41ae4f",
+      "_id": "6b1a6d056d778eeed2798fe2",
+      "actor": "6b1a6cff6d778eeed2798c28",
       "organizationId": null,
       "teamId": null,
       "action": "POST /api/recruiter-hub/shortlists?jobId=0123456789abcdef01234567",
@@ -90,7 +90,7 @@
       "userAgent": "node",
       "deleted": false,
       "deletedAt": null,
-      "timestamp": "2026-11-29T07:15:20.672Z"
+      "timestamp": "2026-12-10T09:12:37.117Z"
     }
   ]
 }
