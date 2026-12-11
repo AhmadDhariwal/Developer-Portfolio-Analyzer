@@ -236,22 +236,24 @@ module.exports = {
 
 if (require.main === module) {
   const apply = process.argv.includes('--apply');
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+  const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
 
-  if (!uri) {
-    console.error('MONGODB_URI is required');
+  try {
+    const { uri } = resolveMongoUri(process.env);
+
+    mongoose
+      .connect(uri)
+      .then(async () => {
+        const result = await repairRecruiterLegacyRecords({ apply });
+        console.log(JSON.stringify(result, null, 2));
+        await mongoose.disconnect();
+      })
+      .catch((error) => {
+        console.error(sanitizeMongoErrorMessage(error));
+        process.exit(1);
+      });
+  } catch (error) {
+    console.error(sanitizeMongoErrorMessage(error));
     process.exit(1);
   }
-
-  mongoose
-    .connect(uri)
-    .then(async () => {
-      const result = await repairRecruiterLegacyRecords({ apply });
-      console.log(JSON.stringify(result, null, 2));
-      await mongoose.disconnect();
-    })
-    .catch((error) => {
-      console.error(error);
-      process.exit(1);
-    });
 }

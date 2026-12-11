@@ -13,15 +13,17 @@ const migrate = async (Recommendation) =>
 if (require.main === module) {
   require('dotenv').config();
   const mongoose = require('mongoose');
+  const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
   (async () => {
     try {
-      await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI);
+      const { uri } = resolveMongoUri(process.env);
+      await mongoose.connect(uri);
       console.log(await migrate(require('../modules/recommendations/models/recommendation')));
     } finally {
       await mongoose.disconnect();
     }
   })().catch((error) => {
-    console.error(error.message);
+    console.error(sanitizeMongoErrorMessage(error));
     process.exitCode = 1;
   });
 }

@@ -16,22 +16,25 @@
 
 require('dotenv').config();
 const mongoose = require('mongoose');
-
-const MONGO_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/aianalyzer';
+const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../src/core/config/mongoUriConfig');
 
 async function run() {
-  await mongoose.connect(MONGO_URI);
-  console.log('[fix] Connected to', MONGO_URI);
+  const { uri } = resolveMongoUri(process.env);
+  await mongoose.connect(uri);
+  console.log('[fix] Connected to MongoDB');
 
   const db = mongoose.connection.db;
-  const usersCol       = db.collection('users');
+  const usersCol = db.collection('users');
   const membershipsCol = db.collection('memberships');
-  const orgsCol        = db.collection('organizations');
+  const orgsCol = db.collection('organizations');
 
   // ── 1. Load all orgs ──────────────────────────────────────────────────────
   const orgs = await orgsCol.find({}).toArray();
-  const validOrgIds = new Set(orgs.map(o => String(o._id)));
-  console.log(`[fix] Found ${orgs.length} organizations:`, orgs.map(o => `${o.name} (${o._id})`).join(', '));
+  const validOrgIds = new Set(orgs.map((o) => String(o._id)));
+  console.log(
+    `[fix] Found ${orgs.length} organizations:`,
+    orgs.map((o) => `${o.name} (${o._id})`).join(', ')
+  );
 
   if (orgs.length === 0) {
     console.error('[fix] No organizations found. Create an org first.');
@@ -39,7 +42,7 @@ async function run() {
   }
 
   // Default org: prefer "icommunix" or the first one
-  const defaultOrg = orgs.find(o => o.name === 'icommunix') || orgs[0];
+  const defaultOrg = orgs.find((o) => o.name === 'icommunix') || orgs[0];
   console.log(`[fix] Default org: ${defaultOrg.name} (${defaultOrg._id})`);
 
   // ── 2. Find all recruiters ────────────────────────────────────────────────
@@ -49,9 +52,13 @@ async function run() {
   let fixed = 0;
 
   for (const recruiter of recruiters) {
-    const userId    = recruiter._id;
-    const rawOrgId  = String(recruiter.organizationId || '').trim();
-    const hasValidOrg = rawOrgId && rawOrgId !== 'null' && /^[0-9a-fA-F]{24}$/.test(rawOrgId) && validOrgIds.has(rawOrgId);
+    const userId = recruiter._id;
+    const rawOrgId = String(recruiter.organizationId || '').trim();
+    const hasValidOrg =
+      rawOrgId &&
+      rawOrgId !== 'null' &&
+      /^[0-9a-fA-F]{24}$/.test(rawOrgId) &&
+      validOrgIds.has(rawOrgId);
 
     // Check for active membership
     const activeMembership = await membershipsCol.findOne({
@@ -75,7 +82,9 @@ async function run() {
         const mOrgId = String(anyMembership.organizationId);
         if (validOrgIds.has(mOrgId)) {
           targetOrgId = mOrgId;
-          console.log(`[fix] Found org from existing membership for ${recruiter.email}: ${targetOrgId}`);
+          console.log(
+            `[fix] Found org from existing membership for ${recruiter.email}: ${targetOrgId}`
+          );
         }
       }
     }
@@ -88,10 +97,7 @@ async function run() {
     const targetOrgObjectId = new mongoose.Types.ObjectId(targetOrgId);
 
     // ── 3. Set organizationId on User ──────────────────────────────────────
-    await usersCol.updateOne(
-      { _id: userId },
-      { $set: { organizationId: targetOrgObjectId } }
-    );
+    await usersCol.updateOne({ _id: userId }, { $set: { organizationId: targetOrgObjectId } });
     console.log(`[fix] Set organizationId=${targetOrgId} on user ${recruiter.email}`);
 
     // ── 4. Upsert active org-level Membership ──────────────────────────────
@@ -124,7 +130,7 @@ async function run() {
   await mongoose.disconnect();
 }
 
-run().catch(err => {
-  console.error('[fix] Fatal error:', err);
+run().catch((err) => {
+  console.error('[fix] Fatal error:', sanitizeMongoErrorMessage(err));
   process.exit(1);
 });

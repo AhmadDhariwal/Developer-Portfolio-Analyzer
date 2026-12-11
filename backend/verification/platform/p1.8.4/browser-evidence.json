@@ -1,0 +1,68 @@
+{
+  "mode": "verify",
+  "measuredAt": "2026-12-10T11:02:52.093Z",
+  "bundle": {
+    "initialRawBytes": 226625,
+    "initialGzipBytes": 56379,
+    "initialAssetCount": 12,
+    "lazyAssetCount": 142,
+    "overBudgetStylesheets": []
+  },
+  "checks": [
+    {
+      "name": "developer compiled workspace",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "recruiter compiled workspace",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "admin compiled workspace",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "super_admin compiled workspace",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "Super Admin navigation at 1440px",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "Super Admin navigation at 390px",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "Portfolio Settings displays saved legacy icon identifiers",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "Public portfolio legacy SVG icons at 1440px",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "Public portfolio legacy SVG icons at 390px",
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "Membership-fallback Recruiter publishes and receives a Developer application",
+      "published": true,
+      "inbox": true,
+      "status": "withdrawn",
+      "affiliation": null,
+      "passed": true
+    }
+  ],
+  "passedCount": 10,
+  "totalChecks": 10
+}

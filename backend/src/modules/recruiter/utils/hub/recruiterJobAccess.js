@@ -9,9 +9,7 @@ const { Types } = require('mongoose');
 const workflowBudget = require('./applicationWorkflowBudget');
 const { policyValues, restrictionError } = require('../../../admin/config/organizationPolicies');
 const { platformInSession } = require('../../../admin/services/organizationGovernanceService');
-const {
-  hasRecruiterMembershipFallback
-} = require('../../../../core/middleware/organizationContextResolver');
+const { resolveAccountTenant } = require('../../../../core/middleware/organizationContextResolver');
 
 const denied = (message = 'Job access is unavailable.', statusCode = 403) =>
   Object.assign(new Error(message), { statusCode });
@@ -35,7 +33,7 @@ async function readWithFence(model, filter, session, projection) {
   );
 }
 
-async function context(scope, session, atomicActorFence = false) {
+async function context(scope, session, atomicActorFence = false, checkPlatform = true) {
   const recruiterId = requireObjectId(scope.recruiterId, 'recruiterId');
   const organizationId = requireObjectId(scope.organizationId, 'organizationId');
   const actorFilter = {
@@ -63,18 +61,20 @@ async function context(scope, session, atomicActorFence = false) {
         { _id: 1, organizationId: 1, role: 1, isActive: 1, sessionRevision: 1 }
       )
     : await User.findOne(actorFilter).session(session).lean();
-  let usesMembershipFallback = false;
+  let selectedMembership;
   if (!actor) {
     const fallbackActor = await User.findById(recruiterId)
       .session(session)
       .select('organizationId role isActive sessionRevision')
       .lean();
     if (
-      !fallbackActor ||
+      fallbackActor?.role !== 'recruiter' ||
       (scope.sessionRevision !== undefined &&
-        Number(fallbackActor.sessionRevision || 0) !== scope.sessionRevision) ||
-      !(await hasRecruiterMembershipFallback(fallbackActor, organizationId, session))
+        Number(fallbackActor.sessionRevision || 0) !== scope.sessionRevision)
     )
+      throw denied();
+    const resolved = await resolveAccountTenant(fallbackActor, { session });
+    if (resolved.source !== 'membership' || resolved.context.organizationId !== organizationId)
       throw denied();
     await fence(
       User,
@@ -83,7 +83,7 @@ async function context(scope, session, atomicActorFence = false) {
       session
     );
     actor = fallbackActor;
-    usesMembershipFallback = true;
+    selectedMembership = resolved.selectedMembership;
   }
   const organization = atomicActorFence
     ? await readWithFence(
@@ -99,10 +99,10 @@ async function context(scope, session, atomicActorFence = false) {
         .setOptions(workflowBudget.cursorOptions(session))
         .lean();
   if (!organization) throw denied();
-  const platform = await platformInSession(session);
-  if (platform.recruiter?.enableRecruiterAccess === false)
+  const platform = checkPlatform ? await platformInSession(session) : null;
+  if (platform?.recruiter?.enableRecruiterAccess === false)
     throw restrictionError('recruiterAccess', 'platform_policy');
-  if (!atomicActorFence && !usesMembershipFallback)
+  if (!atomicActorFence && !selectedMembership)
     await fence(User, actor, { ...fenceFilter, organizationId: organization._id }, session);
   if (!atomicActorFence)
     await fence(Organization, organization, { isSuspended: { $ne: true } }, session);
@@ -124,7 +124,7 @@ async function context(scope, session, atomicActorFence = false) {
   const grants = new Map();
   for (const membership of active) {
     const team = teams.find((entry) => String(entry._id) === String(membership.teamId));
-    if (membership.teamId && !team) continue;
+    if (membership.teamId && !team && !membership._id.equals(selectedMembership?._id)) continue;
     await fence(Membership, membership, { status: 'active', role: membership.role }, session);
     if (team) {
       await fence(Team, team, { organizationId: organization._id, isActive: true }, session);
@@ -132,7 +132,7 @@ async function context(scope, session, atomicActorFence = false) {
     }
   }
   // Legacy direct organization affiliation keeps creator access, never a team grant.
-  if ((usesMembershipFallback || memberships.length) && !direct && !grants.size)
+  if ((selectedMembership || memberships.length) && !direct && !grants.size)
     throw denied('Organization membership is not active.');
   return {
     recruiterId,
@@ -144,6 +144,12 @@ async function context(scope, session, atomicActorFence = false) {
     policies: policyValues(organization),
     platform
   };
+}
+
+async function fenceApplicationJobOwner(job, session) {
+  const scope = { recruiterId: job.recruiterId, organizationId: job.organizationId };
+  const { organization } = await context(scope, session, true, false);
+  return organization;
 }
 
 function permissions(job, ctx) {
@@ -244,6 +250,7 @@ async function withAccess(scope, work, { deadline } = {}) {
 
 module.exports = {
   withAccess,
+  fenceApplicationJobOwner,
   permissions,
   requirePermission,
   sharingTeam,

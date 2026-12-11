@@ -189,13 +189,7 @@ const explainRecruiterQueryPlans = async ({ organizationId, recruiterId } = {}) 
     ? new mongoose.Types.ObjectId(String(recruiterId))
     : new mongoose.Types.ObjectId();
 
-  const [
-    jobsPlan,
-    matchesPlan,
-    shortlistsPlan,
-    auditPlan,
-    publicUsersPlan
-  ] = await Promise.all([
+  const [jobsPlan, matchesPlan, shortlistsPlan, auditPlan, publicUsersPlan] = await Promise.all([
     Job.find({ organizationId: orgId, recruiterId: recId })
       .sort({ updatedAt: -1 })
       .limit(50)
@@ -246,26 +240,28 @@ module.exports = {
 if (require.main === module) {
   const apply = process.argv.includes('--apply');
   const explain = process.argv.includes('--explain');
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+  const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
 
-  if (!uri) {
-    console.error('MONGODB_URI is required');
+  try {
+    const { uri } = resolveMongoUri(process.env);
+
+    mongoose
+      .connect(uri)
+      .then(async () => {
+        const indexReport = await ensureRecruiterIndexes({ dryRun: !apply });
+        const output = {
+          ...indexReport,
+          ...(explain ? { queryPlans: await explainRecruiterQueryPlans() } : {})
+        };
+        console.log(JSON.stringify(output, null, 2));
+        await mongoose.disconnect();
+      })
+      .catch((error) => {
+        console.error(sanitizeMongoErrorMessage(error));
+        process.exit(1);
+      });
+  } catch (error) {
+    console.error(sanitizeMongoErrorMessage(error));
     process.exit(1);
   }
-
-  mongoose
-    .connect(uri)
-    .then(async () => {
-      const indexReport = await ensureRecruiterIndexes({ dryRun: !apply });
-      const output = {
-        ...indexReport,
-        ...(explain ? { queryPlans: await explainRecruiterQueryPlans() } : {})
-      };
-      console.log(JSON.stringify(output, null, 2));
-      await mongoose.disconnect();
-    })
-    .catch((error) => {
-      console.error(error);
-      process.exit(1);
-    });
 }

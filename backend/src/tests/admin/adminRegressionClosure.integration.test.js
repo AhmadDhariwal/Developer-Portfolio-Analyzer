@@ -2,11 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { randomBytes } = require('node:crypto');
-const fs = require('node:fs');
-const path = require('node:path');
 const express = require('express');
 const mongoose = require('mongoose');
 const { startMongo } = require('../fixtures/disposableRequestMongo');
+const { evidenceWriter } = require('../fixtures/verificationEvidence');
 const User = require('../../modules/auth/models/user');
 const Organization = require('../../modules/admin/models/organization');
 const Team = require('../../modules/admin/models/team');
@@ -21,6 +20,11 @@ test(
   'Admin regression closure uses only a disposable replica set',
   { timeout: 120000 },
   async (t) => {
+    const writeEvidence = evidenceWriter(
+      t,
+      'raw-audit-inspection.json',
+      process.env.ADMIN_AUDIT_VERIFICATION_OUTPUT
+    );
     const mongo = await startMongo({ replicaSet: 'admin-regression-closure' });
     const previousSecret = process.env.JWT_SECRET;
     process.env.JWT_SECRET = randomBytes(32).toString('hex');
@@ -390,23 +394,12 @@ test(
           raw.find((record) => record.route === '/api/integrations/callback').before,
           null
         );
-        const output =
-          process.env.ADMIN_AUDIT_VERIFICATION_OUTPUT ||
-          path.resolve(__dirname, '../../../verification/admin/p1.6a.2/raw-audit-inspection.json');
-        fs.mkdirSync(path.dirname(output), { recursive: true });
-        fs.writeFileSync(
-          output,
-          JSON.stringify(
-            {
-              productionDataUsed: false,
-              rawDocumentsInspected: raw.length,
-              syntheticSecretAbsent: true,
-              records: raw
-            },
-            null,
-            2
-          ) + '\n'
-        );
+        writeEvidence({
+          productionDataUsed: false,
+          rawDocumentsInspected: raw.length,
+          syntheticSecretAbsent: true,
+          records: raw
+        });
       }
     );
   }

@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { createHash, randomBytes } = require('node:crypto');
 const { once } = require('node:events');
 const net = require('node:net');
+const os = require('node:os');
 const { resolve } = require('node:path');
 const test = require('node:test');
 const { setTimeout: delay } = require('node:timers/promises');
@@ -109,12 +110,13 @@ async function fixture(t, label) {
     };
     return child;
   }
-  async function app(mode, tasks) {
+  async function app(mode, tasks, measure = false) {
     const port = await freePort();
     const process = launch(['--require', preload, entry], {
       APP_PROCESS_ROLE: mode,
       WORKER_TASKS: tasks,
-      PORT: String(port)
+      PORT: String(port),
+      ...(measure && { DPA_E21_MEASURE: '1' })
     });
     return { process, origin: 'http://127.0.0.1:' + port };
   }
@@ -257,6 +259,14 @@ const percentile = (samples, p) => {
   return Number(sorted[Math.ceil(sorted.length * p) - 1].toFixed(1));
 };
 
+const failureReasons = new Map([
+  ['Notification controls temporarily unavailable.', 'notification-admission-unavailable'],
+  ['Notifications temporarily unavailable.', 'notification-read-unavailable'],
+  ['Authentication is temporarily unavailable. Please retry.', 'authentication-unavailable'],
+  ['Authentication controls temporarily unavailable.', 'authentication-admission-unavailable'],
+  ['Notification request limit reached.', 'notification-rate-limit']
+]);
+
 function processStats(child) {
   const index = child.events.length;
   child.send('stats');
@@ -272,23 +282,29 @@ async function measure(api, processes, request, backlog) {
   const start = await stats();
   const rssPeak = start.map(({ rss }) => rss);
   const samples = [];
-  const errorStatuses = {};
-  const logError = (code) => {
-    errorStatuses[code] = (errorStatuses[code] || 0) + 1;
-  };
   await backlog();
   for (let round = 0; round < 16; round++) {
     await Promise.all(
-      Array.from({ length: 6 }, async () => {
+      Array.from({ length: 6 }, async (_, requestIndex) => {
         const start = performance.now();
+        let status = null;
+        let reason = null;
         try {
           const res = await request(api, '/api/notifications?limit=1');
-          if (!res.ok) logError(res.status);
-          await res.arrayBuffer();
-        } catch (error) {
-          logError(error.name);
+          status = res.status;
+          if (res.ok) await res.arrayBuffer();
+          else {
+            const payload = await res.json().catch(() => null);
+            reason = failureReasons.get(payload?.message) || 'other-http-error';
+          }
+        } catch {
+          reason = 'request-or-response-transport-error';
         }
-        samples.push(performance.now() - start);
+        samples[round * 6 + requestIndex] = {
+          status,
+          reason,
+          durationMs: Number((performance.now() - start).toFixed(1))
+        };
       })
     );
     if (round % 4 === 0)
@@ -301,14 +317,38 @@ async function measure(api, processes, request, backlog) {
   const cpuMs = end.map(({ cpu }, i) =>
     Math.round((cpu.user + cpu.system - start[i].cpu.user - start[i].cpu.system) / 1000)
   );
+  const failures = samples.filter(({ reason }) => reason);
+  const latencies = samples.map(({ durationMs }) => durationMs);
+  const countChanges = (before, after) =>
+    Object.fromEntries(
+      Object.entries(after)
+        .filter(([key, value]) => value > (before[key] || 0))
+        .map(([key, value]) => [key, value - (before[key] || 0)])
+    );
   return {
     requests: samples.length,
-    errors: Object.values(errorStatuses).reduce((sum, count) => sum + count, 0),
-    errorStatuses,
-    p50Ms: percentile(samples, 0.5),
-    p95Ms: percentile(samples, 0.95),
+    errors: failures.length,
+    errorStatuses: Object.fromEntries(
+      Object.entries(Object.groupBy(failures, ({ status }) => status ?? 'transport')).map(
+        ([status, rows]) => [status, rows.length]
+      )
+    ),
+    errorReasons: Object.fromEntries(
+      Object.entries(Object.groupBy(failures, ({ reason }) => reason)).map(([reason, rows]) => [
+        reason,
+        rows.length
+      ])
+    ),
+    p50Ms: percentile(latencies, 0.5),
+    p95Ms: percentile(latencies, 0.95),
     cpuMs,
-    peakRssMiB: rssPeak.map((bytes) => Math.round(bytes / 1048576))
+    activeLoopMs: end.map((row, i) => Math.round(row.activeLoopMs - start[i].activeLoopMs)),
+    mongoCommandFailures: end.map((row, i) =>
+      countChanges(start[i].mongoFailures, row.mongoFailures)
+    ),
+    mongoPoolFailures: end.map((row, i) => countChanges(start[i].poolFailures, row.poolFailures)),
+    peakRssMiB: rssPeak.map((bytes) => Math.round(bytes / 1048576)),
+    samples
   };
 }
 
@@ -472,7 +512,21 @@ test(
     };
 
     const results = {};
-    for (const mode of fresh ? ['separated', 'combined'] : ['combined', 'separated']) {
+    const order =
+      process.env.DPA_E21_SEPARATED_FIRST === '1' || fresh
+        ? ['separated', 'combined']
+        : ['combined', 'separated'];
+    evidence.performanceConfiguration = {
+      order,
+      redis: 'unconfigured',
+      rounds: 16,
+      concurrency: 6,
+      intervalMs: 550,
+      logicalParallelism: os.availableParallelism(),
+      totalMemoryMiB: Math.round(os.totalmem() / 1048576)
+    };
+    evidence.performance = results;
+    for (const mode of order) {
       // Each placement gets an equivalent principal and feed, within the
       // Notifications route's real per-owner 120-read limit.
       const reader = await actor('benchmark-' + mode, 'developer');
@@ -483,15 +537,19 @@ test(
         type: 'info'
       });
       const readRequest = (api, path) => request(api, path, reader);
-      const api = await app(mode === 'combined' ? 'combined' : 'api', 'emailRetryQueue');
-      const worker = mode === 'separated' ? await app('worker', 'emailRetryQueue') : api;
+      const api = await app(mode === 'combined' ? 'combined' : 'api', 'emailRetryQueue', true);
+      const worker = mode === 'separated' ? await app('worker', 'emailRetryQueue', true) : api;
       await listen(api);
       await waitFor(
         'worker idle before the ' + mode + ' sample',
         async () => (await health(api, 'emailRetryQueue')).status === 'idle'
       );
-      for (let i = 0; i < 4; i++)
-        assert.equal((await readRequest(api, '/api/notifications?limit=1')).status, 200);
+      const warmupStatuses = [];
+      for (let i = 0; i < 4; i++) {
+        const response = await readRequest(api, '/api/notifications?limit=1');
+        warmupStatuses.push(response.status);
+        await response.arrayBuffer();
+      }
       let queued;
       const startEvent = worker.process.events.length;
       results[mode] = await measure(
@@ -506,12 +564,7 @@ test(
           );
         }
       );
-      evidence.performance = results;
-      assert.ok(results[mode].errors < results[mode].requests);
-      assert.ok(
-        Object.keys(results[mode].errorStatuses).every((code) => code === '503'),
-        JSON.stringify(results[mode].errorStatuses)
-      );
+      results[mode].warmupStatuses = warmupStatuses;
       results[mode].handoffsDuringSample = worker.process.events
         .slice(startEvent)
         .filter(({ kind }) => kind?.startsWith('load-')).length;
@@ -532,6 +585,14 @@ test(
       if (mode === 'separated') await drain(worker.process);
       await drain(api.process);
     }
-    evidence.performance = results;
+    for (const [mode, result] of Object.entries(results)) {
+      assert.deepEqual(result.warmupStatuses, [200, 200, 200, 200], `${mode} warm-up`);
+      assert.equal(result.requests, 96, `${mode} sample count`);
+      assert.equal(
+        result.errors,
+        0,
+        `${mode} HTTP acceptance: ${JSON.stringify(result.errorReasons)}`
+      );
+    }
   }
 );

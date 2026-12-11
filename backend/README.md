@@ -103,3 +103,23 @@ Run from `backend`:
 - `GET /api/interview-prep/history`
 
 Backward compatibility is preserved for existing `skill`, pagination, and filter behavior.
+
+## Runtime Modes, Observability & Database Configuration
+
+### Database URI Resolution
+
+`MONGODB_URI` is the canonical database connection variable across API, combined, worker, and operational CLI entry points (`src/core/config/mongoUriConfig.js`). Legacy `MONGO_URI` is accepted only when `MONGODB_URI` is unset or identical; conflicting values or invalid URI formats fail closed during startup validation without exposing credentials or connection strings.
+
+### Process Roles & Worker Metrics
+
+- `APP_PROCESS_ROLE=combined` (default): runs Express API routes (`/metrics` on `PORT`) and `startPlatformWorkers()` in one process.
+- `APP_PROCESS_ROLE=api` (or `--api-only` in development): runs the Express API and `/metrics` only.
+- `APP_PROCESS_ROLE=worker`: runs selected `WORKER_TASKS` without exposing application API routes; set `WORKER_METRICS_PORT` (and optional `WORKER_METRICS_HOST`, default `127.0.0.1`) to enable the authenticated `/metrics` listener using `METRICS_SCRAPE_TOKEN`.
+- Compatibility Weekly Reports worker (`src/modules/weekly-reports/workers/weeklyReports.js`): supports the same `WORKER_METRICS_HOST` / `WORKER_METRICS_PORT` / `METRICS_SCRAPE_TOKEN` metrics-only listener without exposing application API routes.
+
+### AI Accounting & Billing Reconciliation CLIs
+
+- **Recovery Replay (dry-run by default):** `node src/scripts/replayAiUsageRecovery.js --input <file>` (pass `--apply --ack authorized-ai-recovery-replay` to persist authorized terminal recovery events).
+- **Read-Only Accounting Export:** `node src/scripts/exportAiUsageAccounting.js --from <UTC-ISO> --to <UTC-ISO> [--out <file>]`
+- **Offline Billing Normalization:** `node src/scripts/normalizeAiBillingEvidence.js --from <UTC-ISO> --to <UTC-ISO> --input <file> [--attempts <export.json>] [--out <file>]`
+- **Offline Usage Reconciliation:** `node src/scripts/reconcileAiUsage.js <reconciliation-bundle.json>`

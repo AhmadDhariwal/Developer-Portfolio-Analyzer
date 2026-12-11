@@ -3,9 +3,10 @@
 const mongoose = require('mongoose');
 const fs = require('node:fs');
 const maintenance = require('../modules/courses/services/courseCatalogMaintenanceService');
+const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
 
 (async () => {
-  const uri = process.env.MONGO_URI;
+  const { uri } = resolveMongoUri(process.env);
   if (!/^mongodb:\/\/127\.0\.0\.1:\d+\/integration_live_acceptance\?/.test(uri || ''))
     throw Error('Use verifyLearningIsolated.js audit with disposable loopback Mongo.');
   await mongoose.connect(uri);
@@ -24,6 +25,6 @@ const maintenance = require('../modules/courses/services/courseCatalogMaintenanc
     await mongoose.disconnect();
   }
 })().catch((error) => {
-  console.error(error.message);
+  console.error(sanitizeMongoErrorMessage(error));
   process.exitCode = 1;
 });

@@ -1673,15 +1673,11 @@ async function capturePairedComparison(
     const summarizeLap = (stepTag) => {
       const bSums = (fn) =>
         baselineJourneys.map((j) =>
-          round(
-            j.steps.filter((s) => s.step === stepTag).reduce((acc, s) => acc + (fn(s) || 0), 0)
-          )
+          round(j.steps.filter((s) => s.step === stepTag).reduce((acc, s) => acc + (fn(s) || 0), 0))
         );
       const cSums = (fn) =>
         candidateJourneys.map((j) =>
-          round(
-            j.steps.filter((s) => s.step === stepTag).reduce((acc, s) => acc + (fn(s) || 0), 0)
-          )
+          round(j.steps.filter((s) => s.step === stepTag).reduce((acc, s) => acc + (fn(s) || 0), 0))
         );
       const bFrames = bSums((s) => s.browserTiming?.nextFrameMs);
       const cFrames = cSums((s) => s.browserTiming?.nextFrameMs);
@@ -1708,12 +1704,14 @@ async function capturePairedComparison(
         candidateScriptMs: summarizeStats(cSums((s) => s.rendererWorkMs?.ScriptDuration)),
         baselineStyleLayoutMs: summarizeStats(
           bSums(
-            (s) => (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+            (s) =>
+              (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
           )
         ),
         candidateStyleLayoutMs: summarizeStats(
           cSums(
-            (s) => (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+            (s) =>
+              (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
           )
         ),
         baselineLongTaskMs: summarizeStats(bSums((s) => s.longTasks?.totalMs)),
@@ -1750,14 +1748,16 @@ async function capturePairedComparison(
             pick(
               baselineJourneys,
               (s) =>
-                (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+                (s.rendererWorkMs?.LayoutDuration || 0) +
+                (s.rendererWorkMs?.RecalcStyleDuration || 0)
             )
           ),
           candidateStyleLayoutP50: median(
             pick(
               candidateJourneys,
               (s) =>
-                (s.rendererWorkMs?.LayoutDuration || 0) + (s.rendererWorkMs?.RecalcStyleDuration || 0)
+                (s.rendererWorkMs?.LayoutDuration || 0) +
+                (s.rendererWorkMs?.RecalcStyleDuration || 0)
             )
           ),
           candidateAssetsP50: median(pick(candidateJourneys, (s) => s.assetCount || 0)),
@@ -2200,7 +2200,15 @@ async function main() {
 
     let output;
     if (mode !== 'verify') {
-      const rolesArg = typeof args.roles === 'string' ? new Set(args.roles.split(',').map((s) => s.trim()).filter(Boolean)) : null;
+      const rolesArg =
+        typeof args.roles === 'string'
+          ? new Set(
+              args.roles
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean)
+            )
+          : null;
       const rolePairs = parseRolePairsArg(args['role-pairs']);
       const paired = await capturePairedComparison(
         browser,
@@ -2272,12 +2280,10 @@ async function main() {
         ...paired
       };
     } else {
-      const checks = await runTargetedVerificationSuite(
-        browser,
-        collector,
-        candidateServerInfo.url,
-        fixture
-      );
+      const verify = args.p184
+        ? require('./p184BrowserVerification.cjs').verifyP184
+        : runTargetedVerificationSuite;
+      const checks = await verify(browser, collector, candidateServerInfo.url, fixture);
       output = {
         mode: 'verify',
         measuredAt: new Date().toISOString(),
@@ -2296,6 +2302,7 @@ async function main() {
 
     fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
     fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n');
+    if (args.p184) assert.equal(output.passedCount, output.totalChecks, 'P1.8.4 browser checks');
     console.log(
       JSON.stringify({ mode, outPath, ok: true, initialRawBytes: candidateBundle.initialRawBytes })
     );

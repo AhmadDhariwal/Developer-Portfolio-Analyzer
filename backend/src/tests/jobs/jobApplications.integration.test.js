@@ -7,6 +7,8 @@ const Job = require('../../modules/recruiter/models/Job');
 const Application = require('../../modules/jobs/models/jobApplication');
 const User = require('../../modules/auth/models/user');
 const Organization = require('../../modules/admin/models/organization');
+const Membership = require('../../modules/admin/models/membership');
+const Team = require('../../modules/admin/models/team');
 const Resume = require('../../modules/resume/models/resumeFile');
 const Profile = require('../../modules/public-portfolio/models/publicProfile');
 const storage = require('../../modules/resume/services/resumeStorageService');
@@ -582,5 +584,192 @@ test(
         404
       );
     });
+    const hiringResume = await Resume.create({
+      userId: developer,
+      fileName: 'authority-fixture.pdf',
+      fileUrl: '/test-only.pdf',
+      fileSize: pdf.length
+    });
+    await t.test(
+      'publication, discovery, inbox and withdrawal share recruiter tenant authority',
+      async () => {
+        const team = await Team.create({
+          organizationId: orgId,
+          name: 'Hiring team',
+          slug: 'hiring-team',
+          createdBy: recruiter
+        });
+        for (const [index, membership] of [
+          null,
+          { teamId: null },
+          { teamId: team._id }
+        ].entries()) {
+          const owner = new mongoose.Types.ObjectId();
+          const organizationId = membership ? null : orgId;
+          await User.collection.insertOne({
+            _id: owner,
+            name: 'Hiring fixture',
+            email: `hiring-${index}@application.test`,
+            role: 'recruiter',
+            organizationId,
+            sessionRevision: 0,
+            isActive: true
+          });
+          if (membership)
+            await Membership.create({ ...membership, organizationId: orgId, userId: owner });
+          const created = await request('/recruiter-hub/jobs', owner, 'POST', {
+            title: `Open fixture ${index}`,
+            requiredSkills: ['Angular'],
+            location: 'Remote',
+            published: true
+          });
+          assert.equal(created.status, 201, JSON.stringify(created.body));
+          const hiringJob = await Job.findOne({ recruiterId: owner, published: true }).lean();
+          assert.ok(hiringJob);
+          const found = await request('/jobs/internal');
+          const submitted = await request(
+            `/jobs/internal/${hiringJob._id}/applications`,
+            developer,
+            'POST',
+            {
+              consent: true,
+              sharePortfolio: false,
+              resumeId: String(hiringResume._id)
+            }
+          );
+          assert.deepEqual(
+            {
+              visible: found.body.jobs.some((entry) => entry._id === String(hiringJob._id)),
+              submission: submitted.status
+            },
+            { visible: true, submission: 201 },
+            JSON.stringify(submitted.body)
+          );
+          const inbox = await request(`/recruiter-hub/jobs/${hiringJob._id}/applications`, owner);
+          assert.equal(inbox.status, 200);
+          assert.equal(inbox.body.applications[0]._id, submitted.body.application._id);
+          const withdrew = await request(
+            `/jobs/internal/applications/${submitted.body.application._id}/withdraw`,
+            developer,
+            'POST',
+            { expectedStatus: 'submitted' }
+          );
+          assert.equal(withdrew.status, 200);
+          assert.equal(withdrew.body.application.status, 'withdrawn');
+          assert.equal(String((await User.findById(owner)).organizationId), String(organizationId));
+        }
+      }
+    );
+    await t.test(
+      'discovery and submission deny revoked, vetoed, inactive and wrong-tenant authority',
+      async (t) => {
+        const owner = await User.findOne({ email: 'hiring-2@application.test' }).lean();
+        assert.ok(owner);
+        const team = await Team.findOne({ organizationId: orgId, slug: 'hiring-team' });
+        const grant = await Membership.findOne({ userId: owner._id, teamId: team._id });
+        const hiringJob = await Job.create({
+          recruiterId: owner._id,
+          organizationId: orgId,
+          title: 'Authority fence fixture',
+          published: true
+        });
+        const path = `/jobs/internal/${hiringJob._id}/applications`;
+        const input = { consent: true, sharePortfolio: false, resumeId: String(hiringResume._id) };
+        const visible = async () =>
+          (await request('/jobs/internal')).body.jobs.some(
+            ({ _id }) => _id === String(hiringJob._id)
+          );
+        const denied = async () => {
+          assert.equal(await visible(), false);
+          assert.equal((await request(path, developer, 'POST', input)).status, 409);
+          assert.equal(await Application.countDocuments({ jobId: hiringJob._id }), 0);
+        };
+        assert.equal(await visible(), true);
+        for (const status of ['invited', 'disabled']) {
+          const veto = await Membership.create({
+            organizationId: orgId,
+            userId: owner._id,
+            status
+          });
+          await denied();
+          await Membership.deleteOne({ _id: veto._id });
+        }
+        await Membership.updateOne({ _id: grant._id }, { status: 'disabled' });
+        await denied();
+        await Membership.updateOne({ _id: grant._id }, { status: 'active' });
+        await Team.updateOne({ _id: team._id }, { isActive: false });
+        await denied();
+        await Team.updateOne({ _id: team._id }, { isActive: true });
+        await User.updateOne({ _id: owner._id }, { isActive: false });
+        await denied();
+        await User.updateOne({ _id: owner._id }, { isActive: true });
+        const destination = await Organization.create({
+          name: 'Other organization',
+          slug: 'hiring-other',
+          ownerId: foreign,
+          createdBy: foreign
+        });
+        const competing = await Membership.create({
+          organizationId: destination._id,
+          userId: owner._id
+        });
+        await denied();
+        await User.updateOne({ _id: owner._id }, { organizationId: destination._id });
+        await Membership.deleteOne({ _id: competing._id });
+        await denied();
+        await User.collection.updateOne(
+          { _id: owner._id },
+          { $set: { organizationId: ` ${destination._id} ` } }
+        );
+        await denied();
+        await User.updateOne({ _id: owner._id }, { organizationId: null });
+
+        await Job.insertMany(
+          Array.from({ length: 52 }, (_, index) => ({
+            recruiterId: owner._id,
+            organizationId: destination._id,
+            title: `Wrong-tenant listing ${index}`,
+            published: true,
+            createdAt: new Date(Date.now() + 60000)
+          }))
+        );
+        const available = (await request('/jobs/internal')).body.jobs;
+        assert.ok(available.some(({ _id }) => _id === String(hiringJob._id)));
+        assert.ok(
+          available.every(({ organizationId }) => organizationId !== String(destination._id))
+        );
+
+        // Change authority after the transaction establishes its snapshot and updates
+        // the job. The matching write fence must conflict and recheck current authority.
+        const originalUpdate = Job.findOneAndUpdate;
+        let changeAuthority;
+        t.mock.method(Job, 'findOneAndUpdate', function (...args) {
+          const query = originalUpdate.apply(this, args);
+          const originalLean = query.lean.bind(query);
+          query.lean = async () => {
+            const result = await originalLean();
+            if (changeAuthority && String(result?._id) === String(hiringJob._id)) {
+              const change = changeAuthority;
+              changeAuthority = null;
+              await change();
+            }
+            return result;
+          };
+          return query;
+        });
+        for (const [model, id, field, before, after] of [
+          [Organization, orgId, 'isSuspended', false, true],
+          [Membership, grant._id, 'status', 'active', 'disabled'],
+          [User, owner._id, 'organizationId', null, destination._id]
+        ]) {
+          changeAuthority = () => model.updateOne({ _id: id }, { [field]: after });
+          assert.equal((await request(path, developer, 'POST', input)).status, 409, field);
+          assert.equal(changeAuthority, null, field);
+          await denied();
+          await model.updateOne({ _id: id }, { [field]: before });
+        }
+        assert.equal((await User.findById(owner._id)).organizationId, null);
+      }
+    );
   }
 );

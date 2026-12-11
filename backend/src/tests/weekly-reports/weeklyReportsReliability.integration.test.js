@@ -2,21 +2,28 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const mongoose = require('mongoose');
 const { startMongo } = require('../fixtures/disposableRequestMongo');
+const { evidenceWriter } = require('../fixtures/verificationEvidence');
 const State = require('../../modules/weekly-reports/models/weeklyReportCoordination');
 const Report = require('../../modules/weekly-reports/models/weeklyReport');
 const User = require('../../modules/auth/models/user');
-const { withLease } = require('../../modules/weekly-reports/services/weeklyReportCoordinationService');
+const {
+  withLease,
+} = require('../../modules/weekly-reports/services/weeklyReportCoordinationService');
 const { deliver } = require('../../modules/weekly-reports/services/weeklyReportDeliveryService');
 const { fork } = require('node:child_process');
 const { once } = require('node:events');
 const path = require('node:path');
-const fs = require('node:fs');
 const { performance } = require('node:perf_hooks');
 
 test(
   'isolated Mongo: independent clients, lease takeover, fencing and uncertain email',
   { skip: process.env.WEEKLY_REPORT_TEST_MONGO !== '1' },
   async (t) => {
+    const writeEvidence = evidenceWriter(
+      t,
+      'mongo-results.json',
+      process.env.WEEKLY_REPORT_RELIABILITY_EVIDENCE_FILE,
+    );
     const mongo = await startMongo({ replicaSet: 'weekly-finalization' });
     let peer;
     t.after(async () => {
@@ -231,34 +238,25 @@ test(
       },
     );
     assert.equal(exposed, null);
-    const output = path.join(__dirname, '../../../verification/weekly-reports/finalization');
-    fs.mkdirSync(output, { recursive: true });
-    fs.writeFileSync(
-      path.join(output, 'mongo-results.json'),
-      JSON.stringify(
-        {
-          passed: true,
-          generationMs,
-          forcedReplayMs: replayMs,
-          environment: 'disposable local Windows MongoDB replica set',
-          realProvidersUsed: false,
-          assertions: [
-            'independent-client lease exclusion',
-            'real child-process crash takeover',
-            'expired-token fencing',
-            'same-week deterministic replay',
-            'AI deterministic fallback',
-            'ninth-source persistence',
-            'owner-scoped latest',
-            'scheduler keyset pagination',
-            'notification preference suppression',
-            'one concurrent email send',
-            'uncertain outcome blocks resend',
-          ],
-        },
-        null,
-        2,
-      ),
-    );
+    writeEvidence({
+      passed: true,
+      generationMs,
+      forcedReplayMs: replayMs,
+      environment: 'disposable local Windows MongoDB replica set',
+      realProvidersUsed: false,
+      assertions: [
+        'independent-client lease exclusion',
+        'real child-process crash takeover',
+        'expired-token fencing',
+        'same-week deterministic replay',
+        'AI deterministic fallback',
+        'ninth-source persistence',
+        'owner-scoped latest',
+        'scheduler keyset pagination',
+        'notification preference suppression',
+        'one concurrent email send',
+        'uncertain outcome blocks resend',
+      ],
+    });
   },
 );

@@ -230,20 +230,77 @@ async function authWindow(prefix, windowMs) {
     windowMs < 1
   )
     throw unavailable();
-  return transaction(async (session, now) => {
-    const state = await State.collection.findOne({ _id: prefix }, { session });
-    if (
-      state &&
-      (!(state.expiresAt instanceof Date) || !Number.isFinite(state.expiresAt.getTime()))
-    )
+  try {
+    await initialize();
+    const now = new Date();
+    const deadline = +now + STORE_TIMEOUT_MS;
+    const expiresAt = new Date(+now + windowMs);
+    if (!Number.isFinite(+expiresAt)) throw unavailable();
+    const options = () => {
+      const timeoutMS = deadline - Date.now();
+      if (timeoutMS < 1) throw unavailable();
+      return { timeoutMS, writeConcern: { w: 'majority' } };
+    };
+    const active = { $gt: ['$expiresAt', now] };
+    const validCount = {
+      $and: [
+        { $gte: ['$count', 0] },
+        { $lt: ['$count', Number.MAX_SAFE_INTEGER] },
+        {
+          $eq: [
+            '$count',
+            { $convert: { input: '$count', to: 'long', onError: null, onNull: null } }
+          ]
+        }
+      ]
+    };
+    // All authenticated requests for an identity share this key. Update that
+    // document atomically so parallel hits do not restart competing transactions.
+    const advance = () =>
+      State.collection.findOneAndUpdate(
+        {
+          _id: prefix,
+          expiresAt: {
+            $gte: new Date(-8640000000000000),
+            $lte: new Date(8640000000000000)
+          },
+          $expr: {
+            $and: [
+              { $eq: [{ $type: '$expiresAt' }, 'date'] },
+              { $cond: [active, validCount, true] }
+            ]
+          }
+        },
+        [
+          {
+            $set: {
+              count: { $cond: [active, { $add: ['$count', 1] }, 1] },
+              expiresAt: { $cond: [active, '$expiresAt', expiresAt] },
+              leases: []
+            }
+          }
+        ],
+        { ...options(), returnDocument: 'after', projection: { count: 1, expiresAt: 1 } }
+      );
+    let state = await advance();
+    if (!state) {
+      const first = { _id: prefix, count: 1, leases: [], expiresAt };
+      try {
+        await State.collection.insertOne(first, options());
+        state = first;
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        // A concurrent first hit may have created the window. An invalid
+        // existing row still fails the update filter and remains unmodified.
+        state = await advance();
+      }
+    }
+    if (!Number.isSafeInteger(state?.count) || !Number.isFinite(+state.expiresAt))
       throw unavailable();
-    const active = state && state.expiresAt.getTime() > now;
-    const count = active ? state.count + 1 : 1;
-    if (!Number.isSafeInteger(count) || count < 1) throw unavailable();
-    const until = active ? state.expiresAt.getTime() : now + windowMs;
-    await write({ _id: prefix, count, leases: [], expiresAt: new Date(until) }, session);
-    return { count, until };
-  });
+    return { count: state.count, until: +state.expiresAt };
+  } catch {
+    throw unavailable();
+  }
 }
 
 async function notificationStream(owner, reservation = null) {

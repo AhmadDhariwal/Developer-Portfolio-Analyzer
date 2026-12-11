@@ -1,13 +1,21 @@
+import { TestBed } from '@angular/core/testing';
+import { AuthService } from '../../../../shared/services/auth.service';
 import { DashboardComponent } from './dashboard.component';
 
 describe('Dashboard Skill Gap nullable coverage contract', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: AuthService, useValue: null }] });
+  });
   const create = () =>
-    new DashboardComponent(
-      {} as never,
-      {} as never,
-      {} as never,
-      {} as never,
-      { bypassSecurityTrustHtml: (value: string) => value } as never,
+    TestBed.runInInjectionContext(
+      () =>
+        new DashboardComponent(
+          {} as never,
+          {} as never,
+          {} as never,
+          {} as never,
+          { bypassSecurityTrustHtml: (value: string) => value } as never,
+        ),
     );
 
   it('preserves explicit null after a measured score and does not borrow the previous score', () => {

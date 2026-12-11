@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -10,8 +9,7 @@ describe('Recruiter Analytics population accuracy', () => {
   async function mount(response: any) {
     const service = { getAnalytics: vi.fn().mockReturnValue(response) };
     await TestBed.configureTestingModule({
-      imports: [CommonModule],
-      declarations: [RecruiterAnalyticsComponent],
+      imports: [RecruiterAnalyticsComponent],
       providers: [provideRouter([]), { provide: RecruiterHubService, useValue: service }],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();

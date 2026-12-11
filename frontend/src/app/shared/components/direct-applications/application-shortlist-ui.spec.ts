@@ -1,10 +1,8 @@
 import { OrganizationPolicyState } from '../../services/organization-policy-state.service';
 import { policyStateFixture } from '../../testing/organization-policy-state.fixture';
-import { CommonModule } from '@angular/common';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormsModule } from '@angular/forms';
-import { provideRouter, RouterLink } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { JobApplicantsComponent } from './job-applicants.component';
 import { JobApplicationsService } from '../../services/job-applications.service';
@@ -167,8 +165,7 @@ describe('Owner-only application shortlist workflow', () => {
   });
   async function shortlists(service: any) {
     await TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, RouterLink, ShortlistCardComponent],
-      declarations: [ShortlistsComponent],
+      imports: [ShortlistsComponent],
       providers: [
         { provide: OrganizationPolicyState, useFactory: policyStateFixture },
         provideRouter([]),

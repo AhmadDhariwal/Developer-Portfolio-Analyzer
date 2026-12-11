@@ -34,12 +34,12 @@ function reportWriteFailure(phase, id, record) {
   );
 }
 
-async function persistOutcome(id, expiresAt, record, phase = 'outcome') {
+async function persistOutcome(id, expiresAt, record, phase = 'outcome', options = writeOptions) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       // The first terminal observation wins even if a retry, a late intent,
       // or a write with unknown acknowledgement is applied more than once.
-      await State.updateOne(
+      const updateResult = await State.updateOne(
         { _id: id },
         [
           {
@@ -60,20 +60,21 @@ async function persistOutcome(id, expiresAt, record, phase = 'outcome') {
             }
           }
         ],
-        { ...writeOptions, upsert: true, updatePipeline: true }
+        { ...options, upsert: true, updatePipeline: true }
       );
-      return true;
+      const wrote = Boolean(updateResult?.upsertedCount || updateResult?.modifiedCount);
+      return { ok: true, status: wrote ? 'recovered' : 'duplicate' };
     } catch {
       if (attempt < 2) await delay(50 * (attempt + 1), undefined, { ref: false });
     }
   }
   reportWriteFailure(phase, id, record);
-  return false;
+  return { ok: false, status: 'write_failed' };
 }
 
 // Internal reconciliation of records from the trusted application log sink.
 // No caller can use a log record to specify an actor or tenant.
-async function reconcileOutcomeEvidence(event) {
+async function reconcileOutcomeEvidence(event, { detailed = false, writeTimeoutMs } = {}) {
   const id = typeof event?.attemptId === 'string' ? event.attemptId : '';
   const parts = /^ai-usage:v1:(\d{13}):([\da-f-]{36}):([1-5])$/.exec(id);
   if (
@@ -83,18 +84,29 @@ async function reconcileOutcomeEvidence(event) {
     !Object.hasOwn(PROVIDERS, event.provider) ||
     !['succeeded', 'failed', 'ambiguous', 'not_dispatched'].includes(event.outcome) ||
     !['initial', 'retry', 'fallback'].includes(event.relation)
-  )
-    return false;
+  ) {
+    return detailed ? { ok: false, status: 'rejected' } : false;
+  }
   const time = Number(parts[1]);
   const now = Date.now();
-  if (time + retentionMs <= now || time > now) return false;
+  if (time + retentionMs <= now || time > now) {
+    return detailed ? { ok: false, status: 'rejected' } : false;
+  }
   const observedStart = Date.parse(event.startedAt);
   const startedAt = observedStart >= time && observedStart <= now ? observedStart : time;
   const knownInt = (value) => (Number.isSafeInteger(value) && value >= 0 ? value : null);
   const claimedCost = knownInt(event.costUsdNanos);
   const pricing = validatePricingEvidence(event.pricing, startedAt, claimedCost);
   const priceVersion = event.pricing && !pricing ? null : modelLabel(event.priceVersion);
-  return persistOutcome(
+  const boundedTimeout =
+    Number.isInteger(writeTimeoutMs) && writeTimeoutMs >= 80
+      ? Math.min(5000, writeTimeoutMs)
+      : writeOptions.timeoutMS;
+  const replayWriteOptions =
+    boundedTimeout === writeOptions.timeoutMS
+      ? writeOptions
+      : { timeoutMS: boundedTimeout, maxTimeMS: boundedTimeout, writeConcern: { w: 'majority' } };
+  const result = await persistOutcome(
     id,
     new Date(time + retentionMs),
     {
@@ -117,8 +129,10 @@ async function reconcileOutcomeEvidence(event) {
       ...(priceVersion && pricing && { pricing }),
       recoveredAt: new Date()
     },
-    'recovery'
+    'recovery',
+    replayWriteOptions
   );
+  return detailed ? result : Boolean(result?.ok);
 }
 
 function startAttempt(execution, provider, model, ordinal, attemptTimeoutMs) {
@@ -186,7 +200,7 @@ function startAttempt(execution, provider, model, ordinal, attemptTimeoutMs) {
         outputTokens: usage?.output ?? null,
         usageDimensions: usage?.dimensions ?? null,
         ...estimateCost(provider, observedModel, usage, startedAt)
-      });
+      }).then((result) => Boolean(result?.ok));
       return completion;
     }
   };
