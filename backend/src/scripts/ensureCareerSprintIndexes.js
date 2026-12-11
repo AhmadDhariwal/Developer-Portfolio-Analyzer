@@ -20,10 +20,16 @@ const REQUIRED_INDEXES = [
     partialFilterExpression: { creationKey: { $type: 'string' } }
   },
   { key: { userId: 1, updatedAt: -1 }, name: 'career_sprint_user_updated_at' },
-  { key: { userId: 1, sprintStartDate: 1, sprintEndDate: 1 }, name: 'career_sprint_user_sprint_window' },
+  {
+    key: { userId: 1, sprintStartDate: 1, sprintEndDate: 1 },
+    name: 'career_sprint_user_sprint_window'
+  },
   { key: { userId: 1, weekStartDate: -1 }, name: 'career_sprint_user_week_start_desc' },
   { key: { userId: 1, weekStartDate: 1, weekEndDate: 1 }, name: 'career_sprint_user_week_window' },
-  { key: { userId: 1, 'tasks.isCompleted': 1, 'tasks.endDate': 1 }, name: 'career_sprint_user_task_completion' }
+  {
+    key: { userId: 1, 'tasks.isCompleted': 1, 'tasks.endDate': 1 },
+    name: 'career_sprint_user_task_completion'
+  }
 ];
 
 const ensureCareerSprintIndexes = async (model = CareerSprint) => {
@@ -41,7 +47,8 @@ const ensureCareerSprintIndexes = async (model = CareerSprint) => {
         JSON.stringify(matched.key) !== JSON.stringify(index.key) ||
         (index.unique &&
           (matched.unique !== true ||
-            JSON.stringify(matched.partialFilterExpression) !== JSON.stringify(index.partialFilterExpression)))
+            JSON.stringify(matched.partialFilterExpression) !==
+              JSON.stringify(index.partialFilterExpression)))
       ) {
         throw new Error(
           `Index ${index.name} requires an explicit safe deployment migration; existing index constraints differ.`
@@ -53,7 +60,9 @@ const ensureCareerSprintIndexes = async (model = CareerSprint) => {
     await collection.createIndex(index.key, {
       name: index.name,
       background: true,
-      ...(index.unique ? { unique: true, partialFilterExpression: index.partialFilterExpression } : {})
+      ...(index.unique
+        ? { unique: true, partialFilterExpression: index.partialFilterExpression }
+        : {})
     });
     created.push(index.name);
   }
@@ -100,20 +109,22 @@ module.exports = {
 
 if (require.main === module) {
   const mongoose = require('mongoose');
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
-  if (!uri) {
-    console.error('MONGODB_URI is required');
+  const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
+  try {
+    const { uri } = resolveMongoUri(process.env);
+    mongoose
+      .connect(uri)
+      .then(async () => {
+        const result = await ensureCareerSprintIndexes();
+        console.log(JSON.stringify(result, null, 2));
+        await mongoose.disconnect();
+      })
+      .catch((error) => {
+        console.error(sanitizeMongoErrorMessage(error));
+        process.exit(1);
+      });
+  } catch (error) {
+    console.error(sanitizeMongoErrorMessage(error));
     process.exit(1);
   }
-  mongoose
-    .connect(uri)
-    .then(async () => {
-      const result = await ensureCareerSprintIndexes();
-      console.log(JSON.stringify(result, null, 2));
-      await mongoose.disconnect();
-    })
-    .catch((error) => {
-      console.error(error);
-      process.exit(1);
-    });
 }

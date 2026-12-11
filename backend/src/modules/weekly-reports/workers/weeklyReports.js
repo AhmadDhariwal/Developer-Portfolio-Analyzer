@@ -1,6 +1,18 @@
 // Compatibility entry point for the existing dedicated Weekly Reports process.
-require('dotenv').config();
+const path = require('node:path');
+require('dotenv').config({
+  path: path.resolve(__dirname, '../../../../.env'),
+  quiet: true
+});
 const mongoose = require('mongoose');
+const {
+  resolveMongoUri,
+  sanitizeMongoErrorMessage
+} = require('../../../core/config/mongoUriConfig');
+const {
+  parseWorkerMetricsConfig,
+  startWorkerMetricsServer
+} = require('../../../core/observability/workerMetricsServer');
 const { startPlatformWorkers } = require('../../../core/workers/workerCatalog');
 const { closeRedisCache, initRedisCache } = require('../../../core/cache/redisCacheService');
 const {
@@ -8,15 +20,22 @@ const {
   stopSettingsSynchronization
 } = require('../../super-admin/services/platformSettingsService');
 let workers;
+let workerMetrics;
 let shutdownPromise;
 
 const stop = () => {
   if (shutdownPromise) return shutdownPromise;
-  const deadline = setTimeout(() => process.exit(1), 15000);
+  const deadline = setTimeout(() => {
+    workerMetrics?.closeAllConnections();
+    process.exit(1);
+  }, 15000);
   deadline.unref();
   shutdownPromise = (async () => {
     try {
-      await workers?.stop();
+      const results = await Promise.allSettled([workerMetrics?.stop(), workers?.stop()]);
+      if (results.some((result) => result.status === 'rejected')) {
+        throw Error('Weekly Reports worker drain failed.');
+      }
     } finally {
       stopSettingsSynchronization();
       await closeRedisCache();
@@ -42,7 +61,14 @@ async function start() {
   ) {
     throw Error('Enable WEEKLY_REPORT_SCHEDULER_ENABLED explicitly for the dedicated worker.');
   }
-  await mongoose.connect(process.env.MONGODB_URI);
+  parseWorkerMetricsConfig(process.env);
+  const { uri, legacyFallback } = resolveMongoUri(process.env);
+  if (legacyFallback) {
+    console.warn(
+      '[config] MONGO_URI is deprecated; set MONGODB_URI as the canonical database variable.'
+    );
+  }
+  await mongoose.connect(uri);
   if (shutdownPromise) return mongoose.disconnect();
   await require('../models/weeklyReportCoordination').init();
   await require('../models/weeklyReportRevision').init();
@@ -61,9 +87,14 @@ async function start() {
     'weeklyReport,weeklyReportDelivery'
   );
   await workers.ready;
+  if (shutdownPromise) return;
+  workerMetrics = await startWorkerMetricsServer({ mode: 'worker' });
+  if (shutdownPromise) {
+    await workerMetrics?.stop();
+  }
 }
-start().catch(async () => {
-  console.error('Weekly Reports worker startup failed.');
+start().catch(async (error) => {
+  console.error('Weekly Reports worker startup failed:', sanitizeMongoErrorMessage(error));
   process.exitCode = 1;
   await shutdown();
 });

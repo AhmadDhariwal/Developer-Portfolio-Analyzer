@@ -55,6 +55,7 @@ const { auditLogMiddleware } = require('./src/core/middleware/auditLogMiddleware
 const { requestContextMiddleware } = require('./src/core/middleware/requestContextMiddleware');
 const { globalRateLimiter } = require('./src/core/middleware/securityMiddleware');
 const { metricsMiddleware, metricsHandler } = require('./src/core/observability/metricsService');
+const { startWorkerMetricsServer } = require('./src/core/observability/workerMetricsServer');
 const { mountMetricsRouter } = require('./src/core/observability/metricRoute');
 const { initTracing, shutdownTracing } = require('./src/core/observability/tracingService');
 const superAdminRoutes = require('./src/modules/super-admin/routes/super-admin.routes');
@@ -258,6 +259,7 @@ const initializeRedisAtStartup = async () => {
 };
 
 let server;
+let workerMetrics;
 let shutdownPromise;
 let workers;
 const closeResources = async () => {
@@ -286,7 +288,21 @@ const startServer = async () => {
   if (runtimeMode !== 'api') workers = startPlatformWorkers({ mode: runtimeMode });
   if (runtimeMode === 'worker') {
     await workers.ready;
-    if (!shutdownPromise) logger.info('worker runtime started', { mode: runtimeMode });
+    if (await startupCancelled()) return;
+    workerMetrics = await startWorkerMetricsServer({ mode: runtimeMode });
+    if (await startupCancelled()) {
+      await workerMetrics?.stop();
+      return;
+    }
+    if (!shutdownPromise) {
+      logger.info('worker runtime started', {
+        mode: runtimeMode,
+        ...(workerMetrics && {
+          metricsHost: workerMetrics.host,
+          metricsPort: workerMetrics.port,
+        }),
+      });
+    }
     return;
   }
 
@@ -339,6 +355,7 @@ const shutdown = () => {
       'shutdown deadline exceeded; unfinished jobs retain their durable recovery leases',
     );
     server?.closeAllConnections();
+    workerMetrics?.closeAllConnections();
     process.exit(1);
   }, 15000);
   deadline.unref();
@@ -348,7 +365,7 @@ const shutdown = () => {
       server.close(resolve);
       server.closeIdleConnections();
     });
-    const drains = [workers?.stop()];
+    const drains = [workerMetrics?.stop(), workers?.stop()];
     drains.push(require('./src/modules/notifications/services/notificationStreamService').stop());
     const results = await Promise.allSettled([listenerClosed, ...drains]);
     if (results.some((result) => result.status === 'rejected')) {

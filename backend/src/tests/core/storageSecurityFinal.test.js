@@ -72,6 +72,8 @@ test('startup validates B2 before success logs and does not disclose JWT secret 
     Object.assign(process.env, previous);
   });
   for (const key of Object.keys(process.env)) if (key.startsWith('B2_')) delete process.env[key];
+  process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/storage_security_fixture';
+  delete process.env.MONGO_URI;
   process.env.JWT_SECRET = 'NEVER-PRINT-THIS-SECRET-OR-ITS-FRAGMENTS';
   process.env.STORAGE_DRIVER = 'filesystem';
   const logs = [];
@@ -87,6 +89,7 @@ test('startup validates B2 before success logs and does not disclose JWT secret 
   env.validateEnv();
   assert.match(logs.join(' '), /JWT_SECRET=configured/);
   assert.ok(!logs.join(' ').includes('NEVER'));
+  assert.ok(!logs.join(' ').includes('storage_security_fixture'));
   const count = logs.length;
   process.env.STORAGE_DRIVER = 'b2';
   assert.throws(() => env.validateEnv(), /configuration/);

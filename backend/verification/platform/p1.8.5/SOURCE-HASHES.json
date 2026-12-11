@@ -1,0 +1,312 @@
+{
+  "phase": "p1.8.5",
+  "branch": "fix/p1.8-integration",
+  "head": "0965bcb8d6323f61906ab8d9d9b1959e52b256b4",
+  "lastAcceptedApplicationCommit": "bfb9360b702889494fb9a49265d72c1f622395f9",
+  "openingIndexRawSha256": "4b08646538bc46de9dfb08bde85ceeb92310b3f40e9c94c4c6720e206073fd81",
+  "closingIndexRawSha256": "4b08646538bc46de9dfb08bde85ceeb92310b3f40e9c94c4c6720e206073fd81",
+  "p184BaselineVerification": {
+    "totalChecked": 29,
+    "matched": 29,
+    "intentionallyModifiedInP185": []
+  },
+  "packageManifestHashes": [
+    {
+      "path": "package.json",
+      "rawSha256": "f4018490abbd164cc41f5bbd2bf072399d9f0e6d8764db117afa288d4236ab48",
+      "lfSha256": "d68392959c6447d20eb2c4ca6b5c676857182d29e37c5a012dc9fea6046352e7"
+    },
+    {
+      "path": "backend/package.json",
+      "rawSha256": "3f40b35d5ec9965b51b37e8ca5b3c96268bf5919eeded25ad49984a1be76d00e",
+      "lfSha256": "78cc70abc8db19cf8e6606294f79b1c4eaf687cd67b9b21d4ba79d7ae8bbdc7c"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "rawSha256": "bef7d1e685ee8d6d7c4d64b9ea44bcc119dd21e82e715210525c8f514f1e5844",
+      "lfSha256": "025cdb688c5c9b4e23e827ada9e3eee56b02ba57085969d98077ed6e05a796f2"
+    },
+    {
+      "path": "frontend/package.json",
+      "rawSha256": "1d547c187e6ac2b0f07763d250aba08a5739602f97a7d24828fea6d64a204ede",
+      "lfSha256": "4569689f4e80390a5011e043158501f1b8d481d9b3ae49bdcdfe70f8ca3d4e0e"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "rawSha256": "c6b1040055f2e5050170c5fbf2333887d12b573175a2701a9704d69fd02cc28b",
+      "lfSha256": "d58801d57997536f7b32b3c29859f2142004e3090638e3f7d09093cf22576d19"
+    }
+  ],
+  "preservedHistoricalEvidenceHashes": [
+    {
+      "path": "backend/verification/admin/p1.6a.2/raw-audit-inspection.json",
+      "rawSha256": "02fe3490285caaa4e0f143104aceebf1cefb6f3c2c7bc1ecd9a6c15607ecd33b",
+      "lfSha256": "f0705a97b5c3659e6158b8709b19401a482df46a7bc19bd4cf66f8f75cd2af87"
+    },
+    {
+      "path": "backend/verification/admin/p1.6c.3.1/backend-evidence.json",
+      "rawSha256": "3a0f82e18331ab71b0186b1c5199b1030db4b4bcf00bb7284686a9959fc80321",
+      "lfSha256": "eb7adbac676aadf86ef94df1af87390c508eacb589c435d7cdcac14b3b15fb31"
+    },
+    {
+      "path": "backend/verification/weekly-reports/finalization/mongo-results.json",
+      "rawSha256": "3a3c03ff6ce91d6ad1ee01418ec969ba9dad11f3939af7627a00cac50997cd98",
+      "lfSha256": "0a56db62bd2fefb5aadb744df6241eadf1b9aa68e33c0158b14a81187b55312a"
+    }
+  ],
+  "changedFilesCount": 36,
+  "changedFiles": [
+    {
+      "path": "backend/.env.example",
+      "status": "modified",
+      "headBlobSha256": "b3421ae1ecf318be3b2ca9e5c89c1716d3908e859e176421350c2ce895930e3c",
+      "workingTreeRawSha256": "4cf9662dcda0e62d0b0cb0c50969d44ba80f638fded6622d241e374cb515086a",
+      "workingTreeLfSha256": "24f1dc582c96ed80dac027656fed04d758537bdbddce9410bb0795900c51880d"
+    },
+    {
+      "path": "backend/README.md",
+      "status": "modified",
+      "headBlobSha256": "ecf6c1b6296e3234c10cbde468e96db5f8006872683efe1ed25bc5ce58182373",
+      "workingTreeRawSha256": "217c2dd79788f6b3c18ef1d9c760a64f15a61ab562bf206dcb6f80955afb0ca9",
+      "workingTreeLfSha256": "78f079acdda306d7f6fc1eafe8835e133d280bf809ae3bef5b593064b20a974b"
+    },
+    {
+      "path": "backend/index.js",
+      "status": "modified",
+      "headBlobSha256": "ef5f12e9064b16d91f212e93b74ea2e166105e5f79b9b79c615f394343638958",
+      "workingTreeRawSha256": "bb51b68579a4d3e3ee73ba36de46cda3b2de391a70e1f8bfcc9b1182daa96098",
+      "workingTreeLfSha256": "79280b0e1bf8f5849cc3385a17d8b6a9272cbac72484ebacf8e7da33ba08f950"
+    },
+    {
+      "path": "backend/scripts/fix-recruiter-org-context.js",
+      "status": "modified",
+      "headBlobSha256": "352ef0a2e94babfd253a9014976c44891e2466caf2ffe1718d6a226070a772d7",
+      "workingTreeRawSha256": "abf2263640fc13d632a45e3005a25f08b59259cb31af6c3c8a14b2f0427dc423",
+      "workingTreeLfSha256": "29d45bf6e9c384f034b26cdf26c87c2b24924b10685f4accea154a4feb29ca57"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageLedger.js",
+      "status": "modified",
+      "headBlobSha256": "c1b705a3e47eb3347630c3b7c486c1630bb8e0bcf20d83727652628fec0a70b7",
+      "workingTreeRawSha256": "42aabca9a08248eb870fbb71e7ec24bfb31e5c363ec8bd782def58279f40e40d",
+      "workingTreeLfSha256": "2345ab92a946af5f1694e183e647e3cbece8c3e1f6b5a6c82e8aeda22730057f"
+    },
+    {
+      "path": "backend/src/core/config/db.js",
+      "status": "modified",
+      "headBlobSha256": "3778724d7596cc1f7574a336c114ee5246b4455a71ba109491a8a13b221684cf",
+      "workingTreeRawSha256": "c1a1d0fea3e2c6fba29cd2bc0100d22843c70cc3585b78535bb22b5e42459ddb",
+      "workingTreeLfSha256": "2f3d4933509157aa742d6bc5c92538ef82824f22f489037471572b600b8c1cdf"
+    },
+    {
+      "path": "backend/src/core/config/env.js",
+      "status": "modified",
+      "headBlobSha256": "3828308a14999df4316ab2a12aaf8d8997b87f890915c6bcdd21bb4e0145f38f",
+      "workingTreeRawSha256": "6d59077fe6e8cfb89ebfacf5a045d0d709302d7e5386e44b4718c2db1c29cabd",
+      "workingTreeLfSha256": "39cd786453aacc61a65c9fad39c66c20c249bda43b1600f037a7412a5a915e69"
+    },
+    {
+      "path": "backend/src/core/storage/storageCleanupWorkerService.js",
+      "status": "modified",
+      "headBlobSha256": "eb1cde7ac79a523ab47651481c1c05ef17cca68cbad3366379aed3aeffb67ceb",
+      "workingTreeRawSha256": "250a89e299f7b5af60816c54612681beb6713287cfd52544d4caab1ecf13d27c",
+      "workingTreeLfSha256": "488be87be7590f464c0e875acbe2c35fab055a29d859f2929b8b8bc7e0152497"
+    },
+    {
+      "path": "backend/src/modules/weekly-reports/workers/weeklyReports.js",
+      "status": "modified",
+      "headBlobSha256": "d788650c0ecf9fe8bcd5afae1804d03c7a0e4cc10664132d38ee4d6e9f344252",
+      "workingTreeRawSha256": "5a6ef14c71623455f032bdc6164fa19b181febce6e29ff2a4667e65a3a111b81",
+      "workingTreeLfSha256": "81b02f89e75b88fdf0c72a144f260a3ec81fff0dd8b42d788cd076f7c5240798"
+    },
+    {
+      "path": "backend/src/scripts/auditCareerSprintData.js",
+      "status": "modified",
+      "headBlobSha256": "756765aa5eda67be67d610b914d5dd1404586cccdc5abe653dbf9c5091b7755f",
+      "workingTreeRawSha256": "a3aa0522a91c781e4b0bdc1857412175f5ba1651e5e1a6312a0c2349bebc514e",
+      "workingTreeLfSha256": "a08e31421e6ebf61fa03c7332c055a37a14b0c8c1a2dac2e93e72e7e070e4242"
+    },
+    {
+      "path": "backend/src/scripts/auditCourseCatalog.js",
+      "status": "modified",
+      "headBlobSha256": "4085e492b387876aeeb383acb34e7df21eb0904774c4aa074c7908153b835812",
+      "workingTreeRawSha256": "ec8685dd0c646f1d0ad65c76ac97b3337459b6a36c273e8685130d2ed6dcee86",
+      "workingTreeLfSha256": "5873c282227f7ce87c7060ac5e3f52aa4948f5929effd1c26afdbb04e6f066f8"
+    },
+    {
+      "path": "backend/src/scripts/auditInterviewCoverage.js",
+      "status": "modified",
+      "headBlobSha256": "8201e1ab2b2a63fc8b5eea32f49b66be5a05742fc69a624818c17c57bbdf41e3",
+      "workingTreeRawSha256": "824cdefa4173f2a0b8a7d9a4b03f989143685c0f6eb592e3c70980f0daa238ed",
+      "workingTreeLfSha256": "33a637650eb11baea04686cbdd9e6e09f844ed62b55785697257a7b6d4faa703"
+    },
+    {
+      "path": "backend/src/scripts/ensureCareerSprintIndexes.js",
+      "status": "modified",
+      "headBlobSha256": "9fc925e6f55956f2180b540f486ab67d244ef41c721c2478af16a9e0fc854a7a",
+      "workingTreeRawSha256": "b7d8028040b07a76534a88608e242a5023ef311b76b9f166011a36f88e052f54",
+      "workingTreeLfSha256": "e31abcf9e8e7ab2abf3fab043b6f0217c8492d860585b5dde162bbd852ce093a"
+    },
+    {
+      "path": "backend/src/scripts/ensureRecruiterIndexes.js",
+      "status": "modified",
+      "headBlobSha256": "bbf460b15a158548a3b3984e99e5d082303e17ce8cee736b19c3c759ea0e54da",
+      "workingTreeRawSha256": "3f2e7af8033e45cf156c689accc650ca92210dc17d7911d5d14a9e804b738929",
+      "workingTreeLfSha256": "acbb6f473a05d9c1622c9f1cee47212bf3d12e49c9996b70653e5e040790eab9"
+    },
+    {
+      "path": "backend/src/scripts/migrateCareerSprintReservations.js",
+      "status": "modified",
+      "headBlobSha256": "283c2116f83661c08b09b57a56178f99f9a2432d5eadc3b2d0bfd01473f2b174",
+      "workingTreeRawSha256": "00cee78796737bf8fbfd5a34ff29e9c843a0277336ee25b793acd053a28b4cf9",
+      "workingTreeLfSha256": "4375778f35af41454b9bd0befac5f94b6755fbdfa5fb4239081b0a1f1e9c8441"
+    },
+    {
+      "path": "backend/src/scripts/migrateCourseIndexes.js",
+      "status": "modified",
+      "headBlobSha256": "9875a70fc6dc4035f37206cdfcd3c6536e77203cc6275213863fad3b3fc1d693",
+      "workingTreeRawSha256": "50db6934b3980f43f8f0c6b7ac192bcbfe995a582fda993ce70cd7053c14a78f",
+      "workingTreeLfSha256": "168c358474c7e626ebd96a53bee59d22f0a2681b654a7ddf1b5e2337dde66c6e"
+    },
+    {
+      "path": "backend/src/scripts/migrateRecommendationIndexes.js",
+      "status": "modified",
+      "headBlobSha256": "5523db341219171c141eb572466890f51d5a83f05eaed3213b1f368a3682b8e2",
+      "workingTreeRawSha256": "e0ecfa00f5a1bf00f7a9d39a445bc38489656b02972f51cccbc8a9300db306cb",
+      "workingTreeLfSha256": "f3a7b146a1f133c9fb88fdd380af939f98d13f5e9d28ae49ae165b7bd93553cc"
+    },
+    {
+      "path": "backend/src/scripts/migrateRecommendationSnapshotIndex.js",
+      "status": "modified",
+      "headBlobSha256": "3ea287c9a054f1bdc3872d21ed28eb2d1ad730031d7b54d82ce2be35b5f73d9f",
+      "workingTreeRawSha256": "c3ed0f4aa9cd8ea26699cfe5467fc386fb12e8a91b94acfe3c77a7992cab3d53",
+      "workingTreeLfSha256": "d9fa0c6429cac0f3243907f542794a91936c777bdb7c1a7379f0caabd86ae296"
+    },
+    {
+      "path": "backend/src/scripts/migrateSavedPreviewIndexes.js",
+      "status": "modified",
+      "headBlobSha256": "6f927798274f8dd3b73e8229ad95891064562aee815c700b95d1ebc649bd11ad",
+      "workingTreeRawSha256": "3130b294cedbe70e8d0f18316556c352cf932ce744c0d3fbf1004d555551f005",
+      "workingTreeLfSha256": "3ac132cb257cfb0b059046b572fffa0dada183aa0ee3da049a50da8b43656b82"
+    },
+    {
+      "path": "backend/src/scripts/repairRecruiterLegacyRecords.js",
+      "status": "modified",
+      "headBlobSha256": "0abf15fd1fb329c7c8aba7e4945f264a195f4248903a514276fc2892c37b6a59",
+      "workingTreeRawSha256": "ac4cad690eab02a3f2c7d763c4848b5a8f53f30b754b420ea862a0a4e83530c7",
+      "workingTreeLfSha256": "4546c9415eb8c67356b7a8c3729b55c33ccad73765b9ad35e72328915ccb1fdf"
+    },
+    {
+      "path": "backend/src/tests/core/storageSecurityFinal.test.js",
+      "status": "modified",
+      "headBlobSha256": "bdbaae6f4f19ee313e8ffe3f160495b11d43cc9688e214c430621d8f8fdb834e",
+      "workingTreeRawSha256": "16d3a47f94b49a6aba30aba5f1e2c9a3fa8f0205080b3f150f35a628431525b3",
+      "workingTreeLfSha256": "8f02424e22fb9c8e67a228b8fb0b19545bb409c2d31e821dfa045947eadd445c"
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "status": "modified",
+      "headBlobSha256": "e9939b6929b8f798839ee49025cb5ae1170020ecce0c5101c72fe125bd483b5f",
+      "workingTreeRawSha256": "94d2733c63082dd27663961b2ed989e0cdadaf58f0efd8f9c3bcf08a4e00bb68",
+      "workingTreeLfSha256": "e24de835d714a52f9ca34df9aa36f446f91b21016a7f2e55122c5ea25947ef84"
+    },
+    {
+      "path": "backend/src/core/ai/aiBillingNormalization.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "78c25eb6de1c629a5a27704601f089575d04e175c82e09013948f421f266ec68",
+      "workingTreeLfSha256": "78c25eb6de1c629a5a27704601f089575d04e175c82e09013948f421f266ec68"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageExport.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "3b18766506f35d7a01389a66b85d75e9f31c86aabe3142530fbd2c2bcf8a2682",
+      "workingTreeLfSha256": "3b18766506f35d7a01389a66b85d75e9f31c86aabe3142530fbd2c2bcf8a2682"
+    },
+    {
+      "path": "backend/src/core/ai/aiUsageRecoveryReplay.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "c04695f0aa2d0415be5203e8aa5b0832aff42849e55b032b38df8e8a012d9556",
+      "workingTreeLfSha256": "c04695f0aa2d0415be5203e8aa5b0832aff42849e55b032b38df8e8a012d9556"
+    },
+    {
+      "path": "backend/src/core/config/mongoUriConfig.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "d2a3a305b86effec185650b31c22a7ff5c05bccc75e74dd0556c4f652aec6d50",
+      "workingTreeLfSha256": "d2a3a305b86effec185650b31c22a7ff5c05bccc75e74dd0556c4f652aec6d50"
+    },
+    {
+      "path": "backend/src/core/observability/workerMetricsServer.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "836521cc958421a54b84edf133d72e92d85f5d15f71a58664ec48b9592ae0740",
+      "workingTreeLfSha256": "836521cc958421a54b84edf133d72e92d85f5d15f71a58664ec48b9592ae0740"
+    },
+    {
+      "path": "backend/src/scripts/exportAiUsageAccounting.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "717e67a39e6571a688875e50242ed4a8beac96020f27358eaf7e1eab2c225c8e",
+      "workingTreeLfSha256": "717e67a39e6571a688875e50242ed4a8beac96020f27358eaf7e1eab2c225c8e"
+    },
+    {
+      "path": "backend/src/scripts/normalizeAiBillingEvidence.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "f79496f5ef16910a3323584f9700f184c98e3d5c642a64d6af91b3f610d0f08e",
+      "workingTreeLfSha256": "f79496f5ef16910a3323584f9700f184c98e3d5c642a64d6af91b3f610d0f08e"
+    },
+    {
+      "path": "backend/src/scripts/replayAiUsageRecovery.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "2747b2c0bd4f113ddd92135a971211b05917be2018d94ec8642f1784052b4797",
+      "workingTreeLfSha256": "2747b2c0bd4f113ddd92135a971211b05917be2018d94ec8642f1784052b4797"
+    },
+    {
+      "path": "backend/src/tests/core/aiUsageExportAndBilling.integration.test.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "8a1688426d72809994c388ec56cb28cc510beae7caf64bd5bb7bf480b2d7bece",
+      "workingTreeLfSha256": "8a1688426d72809994c388ec56cb28cc510beae7caf64bd5bb7bf480b2d7bece"
+    },
+    {
+      "path": "backend/src/tests/core/aiUsageRecoveryReplay.integration.test.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "ba29cd238a5fa645a9322c705e171e49c5d059b1b7476037d6b3459f477a2106",
+      "workingTreeLfSha256": "ba29cd238a5fa645a9322c705e171e49c5d059b1b7476037d6b3459f477a2106"
+    },
+    {
+      "path": "backend/src/tests/core/mongoUriConfig.test.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "98be3e00085eb9b6bddbad140cf68a1703a0591cba658e0b7d5b3f362c579dba",
+      "workingTreeLfSha256": "98be3e00085eb9b6bddbad140cf68a1703a0591cba658e0b7d5b3f362c579dba"
+    },
+    {
+      "path": "backend/src/tests/core/workerMetrics.integration.test.js",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "c408da5660a0aef4c270ddb50b1c8900903d46639b32f1a6ec267b8bcad26e41",
+      "workingTreeLfSha256": "c408da5660a0aef4c270ddb50b1c8900903d46639b32f1a6ec267b8bcad26e41"
+    },
+    {
+      "path": "backend/src/tests/fixtures/p185SyntheticBilling/synthetic-all-providers-intake.json",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "73fc724aae5482750b8e4228931de01fb545215243263e2254fae4216f324e58",
+      "workingTreeLfSha256": "73fc724aae5482750b8e4228931de01fb545215243263e2254fae4216f324e58"
+    },
+    {
+      "path": "backend/src/tests/fixtures/p185SyntheticBilling/synthetic-providers-intake.csv",
+      "status": "added",
+      "headBlobSha256": null,
+      "workingTreeRawSha256": "98be1476b952250350c0312e3232831c68ee83dc8e2fa166a401418726f61477",
+      "workingTreeLfSha256": "98be1476b952250350c0312e3232831c68ee83dc8e2fa166a401418726f61477"
+    }
+  ]
+}

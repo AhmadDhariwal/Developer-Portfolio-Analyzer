@@ -45,9 +45,10 @@ async function runBatch() {
   return summary;
 }
 const mongoose = require('mongoose');
+const { resolveMongoUri } = require('../config/mongoUriConfig');
+
 async function runCli() {
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
-  if (!uri) throw Error('Explicit MongoDB connection configuration is required.');
+  const { uri } = resolveMongoUri(process.env);
   require('./b2ObjectStorageService').configuration();
   try {
     await mongoose.connect(uri, {

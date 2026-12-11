@@ -1,0 +1,49 @@
+{
+  "format": "dpa-billing-intake:v1",
+  "from": "2026-10-01T00:00:00Z",
+  "to": "2026-11-01T00:00:00Z",
+  "currency": "USD",
+  "sourceLabel": "SYNTHETIC_FIXTURE_ONLY_DO_NOT_USE_FOR_FINANCE_SIGNOFF",
+  "entries": [
+    {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-synthetic",
+      "uncachedInputTokens": "1000",
+      "cachedInputTokens": "200",
+      "nonReasoningOutputTokens": "300",
+      "reasoningTokens": "100",
+      "costUsd": "0.001250000"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6-luna-synthetic",
+      "inputTokens": "2500",
+      "outputTokens": "500",
+      "costUsd": "0.010250000"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b-synthetic",
+      "inputTokens": "1500",
+      "outputTokens": "350",
+      "costUsd": "0.002100000"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5-synthetic",
+      "uncachedInputTokens": "800",
+      "cachedInputTokens": "100",
+      "cacheCreation5mTokens": "50",
+      "cacheCreation1hTokens": "50",
+      "outputTokens": "400",
+      "costUsd": "0.004500000"
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7-synthetic",
+      "inputTokens": "900",
+      "outputTokens": "250",
+      "costUsd": "0.003330000"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 const { z } = require('zod');
 const { newsEnvShape, validateNewsRelationships } = require('../../modules/news/config/newsConfig');
+const { resolveMongoUri } = require('./mongoUriConfig');
+const { parseWorkerMetricsConfig } = require('../observability/workerMetricsServer');
 
 const envSchema = z.object({
   ...newsEnvShape,
@@ -27,7 +29,10 @@ const envSchema = z.object({
   TWILIO_SID: z.string().optional(),
   TWILIO_TOKEN: z.string().optional(),
   TWILIO_PHONE_NUMBER: z.string().optional(),
-  MONGO_URI: z.string().optional()
+  MONGODB_URI: z.string().optional(),
+  MONGO_URI: z.string().optional(),
+  WORKER_METRICS_HOST: z.string().optional(),
+  WORKER_METRICS_PORT: z.string().optional()
 });
 
 const validateEnv = () => {
@@ -37,8 +42,15 @@ const validateEnv = () => {
     throw new Error(`Environment validation failed: ${issues.join('; ')}`);
   }
 
+  const mongoConfig = resolveMongoUri(process.env);
+  parseWorkerMetricsConfig(process.env);
   require('../storage/b2ObjectStorageService').configuration(process.env);
-  const env = parsed.data;
+  const env = { ...parsed.data, MONGODB_URI: mongoConfig.uri };
+  if (mongoConfig.legacyFallback) {
+    console.warn(
+      '[config] MONGO_URI is deprecated; set MONGODB_URI as the canonical database variable.'
+    );
+  }
   validateNewsRelationships(env);
   const fs = require('node:fs');
   const path = require('node:path');
@@ -61,7 +73,7 @@ const validateEnv = () => {
   }
 
   console.log(
-    `[config] env loaded: NODE_ENV=${env.NODE_ENV}, PORT=${env.PORT}, JWT_ISSUER=${env.JWT_ISSUER}, JWT_AUDIENCE=${env.JWT_AUDIENCE}, JWT_SECRET=configured`
+    `[config] env loaded: NODE_ENV=${env.NODE_ENV}, PORT=${env.PORT}, JWT_ISSUER=${env.JWT_ISSUER}, JWT_AUDIENCE=${env.JWT_AUDIENCE}, JWT_SECRET=configured, DB=configured`
   );
   return env;
 };

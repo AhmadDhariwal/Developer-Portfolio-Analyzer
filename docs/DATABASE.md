@@ -4,7 +4,13 @@
 
 - **Database**: MongoDB
 - **ODM**: Mongoose 9
-- **Connection**: `backend/src/config/db.js`
+- **Connection**: `backend/src/core/config/db.js` (via `backend/src/core/config/mongoUriConfig.js`)
+
+## Configuration Resolution
+
+- `MONGODB_URI` is the documented primary configuration variable.
+- Legacy `MONGO_URI` compatibility is preserved only when `MONGODB_URI` is unset or matches `MONGO_URI` identically; conflicting `MONGODB_URI` and `MONGO_URI` values fail startup validation safely (`MONGODB_CONFIG_CONFLICT`) without logging credentials or URIs.
+- Startup (`validateEnv()`), `connectDB()`, the dedicated Weekly Reports worker (`backend/src/modules/weekly-reports/workers/weeklyReports.js`), and operational database scripts resolve URIs through `resolveMongoUri()` and sanitize errors via `sanitizeMongoErrorMessage()`.
 
 ## Collections Map
 

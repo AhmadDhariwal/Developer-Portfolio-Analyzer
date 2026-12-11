@@ -127,12 +127,8 @@ if (require.main === module) {
   (async () => {
     const mongoose = require('mongoose');
     const AnalysisCache = require('../modules/skill-gap/models/analysisCache');
-    const uri = process.env.MONGO_URI || process.env.MONGODB_URI;
-    if (!uri) {
-      console.error('MONGO_URI is required');
-      process.exitCode = 1;
-      return;
-    }
+    const { resolveMongoUri, sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
+    const { uri } = resolveMongoUri(process.env);
     await mongoose.connect(uri);
     const report = await migrateCourseIndexes(
       AnalysisCache,
@@ -141,7 +137,8 @@ if (require.main === module) {
     console.log(JSON.stringify(report, null, 2));
     await mongoose.disconnect();
   })().catch((error) => {
-    console.error(error);
+    const { sanitizeMongoErrorMessage } = require('../core/config/mongoUriConfig');
+    console.error(sanitizeMongoErrorMessage(error));
     process.exitCode = 1;
   });
 }
